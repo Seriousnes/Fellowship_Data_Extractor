@@ -99,4 +99,5 @@ Native routines already decoded, with their addresses. Grep `references/binary/`
 | Stagger pool, buckets, cap and log line | [references/binary/stagger.md](references/binary/stagger.md) |
 | Multi-target falloff and target selection defaults | [references/binary/targeting.md](references/binary/targeting.md) |
 | Combat log lines and ids | [references/binary/combat-log.md](references/binary/combat-log.md) |
-| Leaps, timers, movement, tick and event tasks, wipe, respawn, death | [references/binary/movement-and-respawn.md](references/binary/movement-and-respawn.md) |
+| Mana regeneration timer | [references/binary/resources.md](references/binary/resources.md) |
+| Leaps, timers, movement, tick and event tasks, wipe, respawn, death, character state tags | [references/binary/movement-and-respawn.md](references/binary/movement-and-respawn.md) |

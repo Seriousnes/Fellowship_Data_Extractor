@@ -86,3 +86,17 @@ Decoded against **26320967**, the death of a character and the alive state of a 
 | Death state handler of the base class: bit 0 of the character's flags in the targeting registry (handle at character +0xA82) | **0x1452F0BD0**; flag write 0x145534A50 |
 | Filter context of a target query: the four state bytes of the state filter (+8 to +0xB) as bits 1, 2, 4 and 8, required for 1 and forbidden for 0 | **0x1450C9260**; 0x1450C9402 to 0x1450C9474 |
 | List walk's flag test: required bits (context +0), forbidden bits (context +4), entry flags (+0x30 of a 0x38 byte entry) | 0x1455346E0 to 0x1455346F2 |
+
+## Character state tags
+
+Decoded against **26320967**, the state tags of a character, written up in `docs/character-state-tags.md`:
+
+| What | Where |
+| --- | --- |
+| `CRCharacterBase::Tick` (vtable +0x500), called by the hero's `Tick` (0x145318D60) | **0x1452F3F10**; call 0x14531972D |
+| State bytes +0x921 to +0x928 and their tags: `CharacterContext.InCombat` 0x14A3CA108, `.Moving` 0x14A3CA110, `.Dead` 0x14A3CA128, `.LowHealth` 0x14A3CA138, `.Healthy` 0x14A3CA140, `.AboveHalfHealth` 0x14A3CA148 | registrations 0x140FA82A0, 0x140FA87E0, 0x140FA7EE0, 0x140FA85A0, 0x140FA8120, 0x140FA7E20 |
+| `LowHealth`: `MaxHealth x LowHealthFractionTheshold >= Health` | 0x1452F4498 to 0x1452F44BF; `mulss` 0x1452F44AD, `comiss` 0x1452F44BC, `setae` 0x1452F44BF |
+| `Healthy`: `Health >= MaxHealth x HealthyFractionTheshold`; `AboveHalfHealth`: `Health >= MaxHealth x 0.5` | 0x1452F45AC to 0x1452F45BE; 0x1452F46AB to 0x1452F46BD |
+| `LowHealthFractionTheshold` character +0xCFC, `HealthyFractionTheshold` +0xD00; config values 0.3 and 0.8 | record 0x148B4B328; `DefaultGame.ini` `[/Script/fellowship.CRCharacterBase]` |
+| Tag helper: count of the tag in the component's map (+0xF20) changed by 1 | 0x1452F5460 |
+| `ActorTypeTags.NonInteractive` tag global; a character with it leaves the routine | 0x14A3CA6C0; 0x1452F3F3F |
