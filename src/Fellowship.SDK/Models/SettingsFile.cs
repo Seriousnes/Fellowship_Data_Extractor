@@ -81,6 +81,8 @@ public sealed record SettingsFile
 
     public DamageAbsorption DamageAbsorption { get; init; } = new();
 
+    public EffectDurationRefresh EffectDurationRefresh { get; init; } = new();
+
     public StaggerSettings? Stagger { get; init; }
 
     public RespawnSettings? Respawn { get; init; }

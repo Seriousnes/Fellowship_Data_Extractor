@@ -69,7 +69,8 @@ the new spec's.
 document.
 
 An effect with the asset tag `EffectLogic.CarryOverDuration` and without `EffectLogic.Proc` restarts with
-`Duration + min(Duration x GameplayEffectRefreshDurationCarryOverLimit, time remaining)`.
+`Duration + min(Duration x GameplayEffectRefreshDurationCarryOverLimit, time remaining)`. `settings.json`
+`effectDurationRefresh` has the rule, both tags and the limit as `carryOverLimit`.
 
 ## Damage added to a running periodic effect
 

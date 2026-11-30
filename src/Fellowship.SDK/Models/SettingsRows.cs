@@ -255,3 +255,26 @@ public sealed record DamageAbsorption
     /// <summary>The most times one hit goes through the effects.</summary>
     public int MostPasses { get; init; }
 }
+
+/// <summary>
+/// The duration an effect restarts with when its stack refreshes, as the ability system component's refresh routine
+/// computes it (build 26320967: 0x1452D7CD0, <c>mulss</c> 0x1452D7E11 to <c>addss</c> 0x1452D7E22).
+/// </summary>
+public sealed record EffectDurationRefresh
+{
+    public string DisplayText { get; init; } = string.Empty;
+
+    public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
+
+    /// <summary>The asset tag of an effect that keeps part of its time remaining on a refresh.</summary>
+    public string CarryOverTag { get; init; } = string.Empty;
+
+    /// <summary>The asset tag of an effect that restarts at its duration even with <see cref="CarryOverTag"/>.</summary>
+    public string ExcludedTag { get; init; } = string.Empty;
+
+    /// <summary>
+    /// The most time remaining kept, as a share of the duration
+    /// (<c>CRAbilitySystemGlobals.GameplayEffectRefreshDurationCarryOverLimit</c>).
+    /// </summary>
+    public double CarryOverLimit { get; init; }
+}
