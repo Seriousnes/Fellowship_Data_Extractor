@@ -133,6 +133,7 @@ public static class DocumentProjection
             CastTimeScalesWithHaste = entity.CastTimeScalesWithHaste,
             ChannelingData = entity.ChannelingData,
             DamageModificationTasks = entity.DamageModificationTasks,
+            Curves = entity.Curves,
             ActivationBlockedTags = entity.ActivationBlockedTags,
             TargetAcquisition = entity.TargetAcquisition,
             TargetSelection = entity.TargetSelection,

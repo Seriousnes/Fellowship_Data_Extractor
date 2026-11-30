@@ -118,6 +118,9 @@ public sealed record Entity
     /// <summary>The <c>CRAbilityTask_DamageModificationTask</c> calls of the ability's graph.</summary>
     public IReadOnlyList<DamageModificationTask>? DamageModificationTasks { get; init; }
 
+    /// <summary>The <c>CurveFloat</c> assets the ability's graph evaluates with <c>GetFloatValue</c>.</summary>
+    public IReadOnlyList<EvaluatedCurve>? Curves { get; init; }
+
     /// <summary>Asset name of the main effect's <c>EffectAppliedToTheInstigatorOfTheMainEffect</c>.</summary>
     [JsonIgnore]
     public string? InstigatorDependencyEffectName { get; init; }
