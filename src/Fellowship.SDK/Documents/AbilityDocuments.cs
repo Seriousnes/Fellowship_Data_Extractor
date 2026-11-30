@@ -81,6 +81,12 @@ public sealed class AbilityDocument : EntityDocument
     /// </summary>
     public IReadOnlyList<DamageModificationTask>? DamageModificationTasks { get; init; }
 
+    /// <summary>
+    /// The <c>CurveFloat</c> assets the ability's graph evaluates with <c>GetFloatValue</c>, each with the instance
+    /// variable holding it and its keys.
+    /// </summary>
+    public IReadOnlyList<EvaluatedCurve>? Curves { get; init; }
+
     /// <summary>The ability's <c>ActivationBlockedTags</c>. An owner with one of them cannot activate the ability.</summary>
     public IReadOnlyList<string>? ActivationBlockedTags { get; init; }
 

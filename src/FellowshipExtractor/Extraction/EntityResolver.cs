@@ -486,6 +486,7 @@ public sealed class EntityResolver
                 ScaleTimeWithAttackSpeed = AbilityTaskReads.ScalesWithAttackSpeed(cdo, _provider) ? true : null,
                 ChannelingData = AbilityTaskReads.Channeling(cdo, _provider),
                 DamageModificationTasks = Empty(DamageModificationTasks.Of(cdo, _mappings)),
+                Curves = Empty(EvaluatedCurves.Of(cdo)),
                 InheritedAbilityTags = Empty(AbilityTaskReads.AbilityTags(cdo, _provider)),
                 ActivationBlockedTags = Empty(AbilityTaskReads.ActivationBlockedTags(cdo, _provider)),
                 LogAsADifferentAbility = Owned(CombatLogIds.LogAsADifferentAbility(cdo, _provider), AbilityTable),
