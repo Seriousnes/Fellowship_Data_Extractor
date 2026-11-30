@@ -1397,6 +1397,26 @@
     "critChanceAttribute": "CritChance",
     "mostPasses": 30
   },
+  "effectDurationRefresh": {
+    "displayText": "A refreshed effect with the carry-over tag and without the excluded tag restarts at D \u002B clamp(D \u00D7 L, 0, R). Any other refreshed effect restarts at D.",
+    "symbols": [
+      {
+        "symbol": "D",
+        "meaning": "the effect\u0027s duration"
+      },
+      {
+        "symbol": "L",
+        "meaning": "the carry-over limit"
+      },
+      {
+        "symbol": "R",
+        "meaning": "the effect\u0027s time remaining at the refresh"
+      }
+    ],
+    "carryOverTag": "EffectLogic.CarryOverDuration",
+    "excludedTag": "EffectLogic.Proc",
+    "carryOverLimit": 0.3
+  },
   "stagger": {
     "period": 3,
     "periodRow": "Stagger.Period",

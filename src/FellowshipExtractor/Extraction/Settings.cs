@@ -85,6 +85,8 @@ public sealed class Settings
 
     public DamageAbsorption DamageAbsorption { get; }
 
+    public EffectDurationRefresh EffectDurationRefresh { get; }
+
     public IReadOnlyDictionary<string, IReadOnlyList<AttributeCapture>> RelevantAttributesToCapture { get; }
 
     public IReadOnlyList<LeagueKindEntry> LeagueKinds { get; }
@@ -162,6 +164,7 @@ public sealed class Settings
         LeagueKinds = leagues.Kinds;
         Items = items.Values with { StatEnchantPower = enchants.Power };
         DamageAbsorption = DamageAbsorptions.Read(provider);
+        EffectDurationRefresh = EffectDurationRefreshes.Read(provider);
         RelevantAttributesToCapture = CalculationCaptures.Read(provider);
 
         StatCalculation = statCalculation;
@@ -250,6 +253,7 @@ public sealed class Settings
         MultiTargetDamageFalloff = MultiTargetDamageFalloff,
         ProcPerMinuteRoll = ProcPerMinuteRoll,
         DamageAbsorption = DamageAbsorption,
+        EffectDurationRefresh = EffectDurationRefresh,
         Stagger = Stagger,
         Respawn = Respawn,
         LeagueKinds = LeagueKinds,
