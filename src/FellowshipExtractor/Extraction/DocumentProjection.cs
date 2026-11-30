@@ -250,6 +250,7 @@ public static class DocumentProjection
             Icon = entity.Icon,
             Duration = entity.Duration,
             DurationScaling = entity.DurationScaling,
+            DurationsByTag = entity.DurationsByTag,
             Period = entity.Period,
             Cooldown = entity.Cooldown,
             Range = entity.Range,
@@ -1395,6 +1396,7 @@ public static class DocumentProjection
                 RequiredSourceTags = talent is null ? link.RequiredSourceTags : null,
                 RequiredTargetTags = link.RequiredTargetTags,
                 BannedSourceTags = link.BannedSourceTags,
+                Flags = link.Flags,
             });
         }
 

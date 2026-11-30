@@ -1442,6 +1442,10 @@
     "excludedTag": "EffectLogic.Proc",
     "carryOverLimit": 0.3
   },
+  "characterStateHealthFractions": {
+    "LowHealth": 0.3,
+    "Healthy": 0.8
+  },
   "stagger": {
     "period": 3,
     "periodRow": "Stagger.Period",
