@@ -84,9 +84,161 @@ the factor is `DefaultAbsorbDeductionCritScaler` (character +0xCF8) with chance 
 The setter 0x1452E4DC0 writes the pool to the effect's `SetByCaller.System.EffectAbsorptionPool`
 magnitude (tag global 0x14A3CA668) and sets `CurrentAbsorption` to the sum of the pools.
 
-`CrAddOnAbsorbValue` (0x14521BE40) adds to a pool. Under `UseAbsorbMultipliers` the added value is
-multiplied by the target's `IncomingAbsorptionMultiplier` (0x14521BFEA), the instigator's
-`OutgoingAbsorptionMultiplier` (0x14521BFFA) and, for a hero, 1 plus Expertise (0x14521C02F).
+## The pool of an effect
+
+`CRAbsorptionEffect`'s constructor (0x1450E67B0) creates a `CRAbsorbEffectComponent` and an asset tag
+component with `EffectType.Absorption`. The component's class is 0x144F2E4C0, its size 0x3F0 and its
+vtable 0x148ADC220.
+
+| Member | Offset | Constructor value | Where |
+| --- | --- | --- | --- |
+| `UseAbsorptionMultipliers` | +0x28 | true | 0x144F2F00D, in the constructor 0x144F2EFF0 |
+| `UseAscensionScaling` | +0x29 | true | 0x144F2F00D |
+| `CasualPowerScaling` | +0x2A | `CasterStats` | 0x144F2F01A |
+| `AbsorbMagnitude` | +0x30 | | |
+| `AbsorbConsumptionScaler` | +0x210 | | |
+
+`ECRHealAndShieldScaling` is `CasterStats` 0, `FixedAmount` 1 and `TargetHealth` 2 (0x148C773D8). A cooked
+component states a member only where it differs from the constructor's value.
+
+`FGameplayEffectSpec::SetupAttributeCaptureDefinitions` (0x144A8FC80) calls each effect component's
+virtual +0x2F8 (0x144A8FE9F). The absorb component's (0x1450BBDC0) adds the capture definitions of both
+magnitudes, so an `AttributeBased` `AbsorbMagnitude` has the attribute of the spec's creation.
+
+### A new active effect
+
+`InternalOnActiveGameplayEffectAdded` (0x144A80A10) calls the virtual +0x2D0 of each component of a new
+active effect (0x144A80A72). The absorb component's is 0x1450BE9B0, and its work is under authority:
+
+```
+bind the removal handler to the effect's OnEffectRemoved          # 0x1450BEA16, handler 0x1450BF430
+M = AbsorbMagnitude of the effect's spec                          # 0x1450BEA3C, 0 for a missing SetByCaller
+CrAddOnAbsorbValue(Handle, M, UseAbsorptionMultipliers,
+                   UseAscensionScaling, false, true)              # 0x1450BEA67
+S = AbsorbConsumptionScaler of the effect's spec, default 1       # 0x1450BEA9B
+SetByCaller.System.EffectAbsorptionConsumptionScaler = S          # 0x1450BEAE2, on the active effect's spec
+```
+
+A `ScalableFloat` or `AttributeBased` scaler of 0 or less writes no magnitude (0x1450BEAD2).
+
+### `CrAddOnAbsorbValue`
+
+`CrAddOnAbsorbValue(Handle, Value, UseAbsorbMultipliers, UseAscensionScaling, CapToOriginalValue,
+UpdateOriginalValue)` is 0x14521BE40 (exec thunk 0x144F5C810). The target is the avatar of the handle's
+component and the instigator is the effect context's `GetInstigator`. Both are `CRCharacterBase`, and the
+routine adds nothing with either missing (0x14521BE9E, 0x14521BF56).
+
+```
+V = Value
+if UseAscensionScaling and the instigator's owned tags have no HeroModifier.ReduceHealingAndAbsorb
+   and the game state is no Stronghold:                           # 0x14521BF64 to 0x14521BFBC
+    V *= row of GlobalAscensionReduceAbsorptionScalerKey          # 0x14521BFCF, getter 0x1450CDB10
+if UseAbsorbMultipliers:
+    V *= target IncomingAbsorptionMultiplier                      # virtual +0xA20, 0x14521BFEA
+    V *= instigator OutgoingAbsorptionMultiplier                  # virtual +0xA28, 0x14521BFFA
+    V *= 1 + instigator Expertise, for a CRFellowshipCharacter    # 0x14521C02A to 0x14521C037
+    V *= power scale(instigator, target, CasualPowerScaling)      # 0x14521C06D, routine 0x145362710
+pool = pool before + V                                            # getter 0x1452EAC00, 0x14521C099
+if CapToOriginalValue:
+    pool = clamp(pool, 0, SetByCaller.System.EffectOriginalAbsorption)   # 0x14521C0B5 to 0x14521C0C1
+if UpdateOriginalValue:
+    SetByCaller.System.EffectOriginalAbsorption = pool            # 0x14521C0E1, tag global 0x14A3CA678
+target pool of Handle = pool                                      # setter 0x1452E4DC0, 0x14521C0F4
+```
+
+- **`IncomingAbsorptionMultiplier`, `OutgoingAbsorptionMultiplier`**: `CRBasicAttributeSet` +0x288 and
+  +0x298 (getters 0x1452EC3E0, 0x1452ECAD0). The constructor value of each is 1 (0x1450BBA88,
+  0x1450BBAA3).
+- **Expertise**: `CRHeroAttributeSet` +0x58 (0x145310E20).
+- **Ascension row**: `GlobalAscensionReduceAbsorptionScalerKey` (globals +0x360) is
+  `Ascensions.ReducedHealingAndAbsorb.WhenNotApplied.AbsorbScaler` in `[/Script/fellowship.CRAbilitySystemGlobals]`
+  of `DefaultGame.ini`. The row is 1.0. The tag global is 0x14A3CA520 and the Stronghold test is
+  `IsInStronghold` (0x14523D200).
+- **`CasualPowerScaling`**: read from the effect's `CRAbsorbEffectComponent` (0x145210FA0, 0x14521C05D).
+
+The pool is a `float` with no rounding. The setter (0x1452E4DC0) has the pools in
+`CachedAbsorptionValuesMap` (character +0xA88), keyed by the active effect's handle. A value of 0 or less
+removes the handle's entry.
+
+### The power scale
+
+0x145362710 takes the instigator, the target and an `ECRHealAndShieldScaling` member. The healing gather
+calls it too (0x1450DB9C6).
+
+- With `CasterStats` the scale is 1 unless the target is a hero and the game state's
+  `IsPowerScalingActive` (vtable +0x848) is true.
+- `CRGameStateDungeon`'s `IsPowerScalingActive` (0x1453543D0) is true for a `DungeonGameMode` (+0x45C)
+  other than `QuickPlay`, with a profile for the mode in `ConfigPerGameMode` of
+  `[/Script/fellowship.CRPowerScalingSettings]`, at a `CurrentDungeonDifficulty` (+0x458) of the
+  profile's `HighestDungeonDifficultyToScaleAt` or less (0x1453632C0).
+  `Hero.PowerScaling.HighestDungeonDifficultyToScaleAt` is 20.
+- With power scaling active and two heroes, the `CasterStats` scale is
+  `f(target) x target CasualHealthScaling / (f(instigator) x instigator CasualDamageScaling)`.
+  `f` is `MaxHealth / CasualHealthScaling / BaseHealth` (0x1453625E0). `CasualDamageScaling` and
+  `CasualHealthScaling` are `CRHeroAttributeSet` +0x238 and +0x248.
+- `FixedAmount` has the target's `CasualHealthScaling`, and `TargetHealth` has 1.
+
+### The end of an effect
+
+The removal handler (0x1450BF430) reports a pool above 0 to the meters (0x14527BB90) and removes the
+handle's entry (0x1452E4C10).
+
+### An application on a stack
+
+`ApplyGameplayEffectSpec` (0x144A6A660) calls `InternalOnActiveGameplayEffectAdded` for a new active
+effect and `OnStackCountChange` (0x144A86B80) for an application on a stack (0x144A6B6B8 to 0x144A6B6E2).
+`OnStackCountChange` calls no effect component. The absorb component binds `OnEffectRemoved`
+(effect +0x348) and has no listener on `OnStackChanged` (effect +0x360).
+
+An application on the stack of an absorption effect therefore:
+
+- leaves the pool at its value before the application, because the pool is keyed by the handle and
+  the stack has the same handle;
+- restarts the duration under `StackDurationRefreshPolicy`;
+- replaces the spec (0x144A6A93B), so `SetByCaller.System.EffectAbsorptionConsumptionScaler` is the new
+  spec's. A spec with no such magnitude has the pass's default of 1 (0x1450E4DB0, read 0x1450E4E3F).
+
+`effect-stacks.md` has the stack rule. The other writers of a pool are the natives
+`AuthRemoveAbsorptionByHandle` (exec thunk 0x144F871D0) and `AuthUpdateAbsorption` (0x144F87260) of
+`CRCharacterBase`, and the absorption pass.
+
+`CrGetRemainingAbsorbValue(Handle)` (0x145222400) is the handle's pool. `ApplyExternalEffectSpec`
+(0x145216BF0) applies a spec to each target of the target data through the target data's
+`ApplyGameplayEffectSpec`.
+
+### Sylvie's absorption effects
+
+Both effects state `AbsorbMagnitude` and `AbsorbConsumptionScaler` alone, so each has
+`UseAbsorptionMultipliers` true, `UseAscensionScaling` true and `CasualPowerScaling` `CasterStats`.
+
+Natural Protector, effect 2240 (`GE_Mosse_Talent_TargetAbsorb`, `AggregateByTarget`, `StackCountMax` 1):
+
+- `GA_Mosse_PlacedAoeBuff` makes one spec at the cast of Safe Haven (ubergraph offset 331) and gives it to
+  `BP_Mosse_PlacedAoeBuff_PlacedAOEActor`. `AbsorbMagnitude` is
+  `Mosse.Talent.TargetAbsorb.IntellectCoefficient` (17.55) x Intellect with `bSnapshot`, the Intellect of
+  the cast.
+- The actor's `OnTryApplyEffect` applies the spec once to each target, for an instigator with the tag
+  `Talents.Mosse.TargetAbsorb` (ubergraph offsets 798 to 1114).
+- A new effect's pool is `17.55 x Intellect x IncomingAbsorptionMultiplier x OutgoingAbsorptionMultiplier x
+  (1 + Expertise)`, times the ascension row and the power scale.
+- An application on a target with the effect, from a second Safe Haven, is an application on the stack.
+
+Unyielding Bloom, effect 2172 (`GE_Mosse_Talent_DurationalAoeHealPlacement_OverhealGivesAbsorb_AbsorbBuff`,
+`AggregateBySource`, `StackCountMax` 1):
+
+- `GA_Mosse_Talent_Passive_DurationalAoeHealPlacement_OverhealGivesAbsorb_Monitor` runs on each
+  `Event.Healing` event with the effect asset tag `CustomAssetTags.Mosse.DurationalAoeHealPlacement.Heal`
+  and a target passing its targeting filters (ubergraph offsets 2305 to 2536). The route has no test of the
+  overheal amount.
+- `cap = MaxAbsorbMainStatFraction (10) x primary attribute x (Expertise + 1)` (offsets 866 to 970).
+- With no Unyielding Bloom of the owner on the target: `SetBycaller.Absorb = clamp(overheal x OverhealScaler
+  (0.5), 0, cap)` and the spec is applied (offsets 1420 to 2254).
+- With one: `SetBycaller.Absorb = clamp(CrGetRemainingAbsorbValue + overheal x 0.5, 0, cap)`,
+  `RemoveGameplayEffectWithHandle` removes the effect, and the spec is applied (offsets 1054 to 1369).
+- Each application is therefore a new active effect with the pool `SetBycaller.Absorb x
+  IncomingAbsorptionMultiplier x OutgoingAbsorptionMultiplier x (1 + Expertise)`, times the ascension row
+  and the power scale. The pool left of the removed effect is in `SetBycaller.Absorb`, so each application
+  multiplies it by those factors again.
 
 ## The hooks
 
