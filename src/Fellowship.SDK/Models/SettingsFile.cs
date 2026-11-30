@@ -90,6 +90,15 @@ public sealed record SettingsFile
     public IReadOnlyDictionary<string, double> CharacterStateHealthFractions { get; init; } =
         new Dictionary<string, double>(StringComparer.Ordinal);
 
+    /// <summary>
+    /// The test of each state in <see cref="CharacterStateHealthFractions"/>, with <c>f</c> its fraction.
+    /// <c>CRCharacterBase::Tick</c> runs it once a frame and grants or removes the state's tag.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> CharacterStateComparisons { get; init; } =
+        new Dictionary<string, string>(StringComparer.Ordinal);
+
+    public ManaRegeneration ManaRegeneration { get; init; } = new();
+
     public StaggerSettings? Stagger { get; init; }
 
     public RespawnSettings? Respawn { get; init; }

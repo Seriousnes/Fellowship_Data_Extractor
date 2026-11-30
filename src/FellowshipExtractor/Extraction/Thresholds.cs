@@ -23,6 +23,27 @@ public sealed class Thresholds
     public const string ComparisonEnum = "EWaitAttributeChangeComparison";
 
     private const string StateSuffix = "FractionTheshold";
+
+    /// <summary>
+    /// The test of each configured state in <c>CRCharacterBase::Tick</c> (build 26320967: 0x1452F3F10). LowHealth:
+    /// <c>MaxHealth × f &gt;= Health</c> (<c>comiss</c> 0x1452F44BC, <c>setae</c> 0x1452F44BF). Healthy:
+    /// <c>Health &gt;= MaxHealth × f</c>.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<string, string> Tests = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["LowHealth"] = "Health <= MaxHealth × f",
+        ["Healthy"] = "Health >= MaxHealth × f",
+    };
+
+    /// <summary>The test of each configured state. A state the binary's table lacks stops the export.</summary>
+    public static IReadOnlyDictionary<string, string> StateComparisons(IReadOnlyDictionary<string, double> states) =>
+        states.Keys.ToDictionary(
+            state => state,
+            state => Tests.TryGetValue(state, out var test)
+                ? test
+                : throw new InvalidOperationException(
+                    $"[{Section}] sets {state}{StateSuffix}, and the test CRCharacterBase::Tick runs for it is not decoded."),
+            StringComparer.Ordinal);
     private const string StateAttribute = "Health";
     private const string StateMaximum = "MaxHealth";
     private const string MaximumPrefix = "Max";
