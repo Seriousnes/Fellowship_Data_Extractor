@@ -267,6 +267,30 @@ public sealed record DamageAbsorption
 }
 
 /// <summary>
+/// A hero's Mana regeneration: a timer of the tick time, set again after each tick and fired on a server frame.
+/// </summary>
+public sealed record ManaRegeneration
+{
+    public string DisplayText { get; init; } = string.Empty;
+
+    public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
+
+    /// <summary>The tag choosing the in-combat attributes.</summary>
+    public string InCombatTag { get; init; } = string.Empty;
+
+    public string TickTimeAttribute { get; init; } = string.Empty;
+
+    public string RateAttribute { get; init; } = string.Empty;
+
+    public string OutOfCombatTickTimeAttribute { get; init; } = string.Empty;
+
+    public string OutOfCombatRateAttribute { get; init; } = string.Empty;
+
+    /// <summary>Server frames a second (<c>NetServerMaxTickRate</c>).</summary>
+    public double ServerTickRate { get; init; }
+}
+
+/// <summary>
 /// The duration an effect restarts with when its stack refreshes, as the ability system component's refresh routine
 /// computes it (build 26320967: 0x1452D7CD0, <c>mulss</c> 0x1452D7E11 to <c>addss</c> 0x1452D7E22).
 /// </summary>

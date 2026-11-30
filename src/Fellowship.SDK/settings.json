@@ -1446,6 +1446,33 @@
     "LowHealth": 0.3,
     "Healthy": 0.8
   },
+  "characterStateComparisons": {
+    "LowHealth": "Health \u003C= MaxHealth \u00D7 f",
+    "Healthy": "Health \u003E= MaxHealth \u00D7 f"
+  },
+  "manaRegeneration": {
+    "displayText": "Each tick sets Mana to min(Mana \u002B MaxMana \u00D7 R, MaxMana) while the hero is alive and below MaxMana, then starts the next tick T seconds later. The tick fires on the first server frame past its expiry and keeps no remainder, so ticks are ceil(T \u00D7 F) frames apart. In combat (the hero has the in-combat tag) T is ManaRegenTickTime and R ManaRegenRate; out of combat they are OutOfCombatManaRegenTickTime and OutOfCombatManaRegenRate.",
+    "symbols": [
+      {
+        "symbol": "T",
+        "meaning": "the tick time in seconds"
+      },
+      {
+        "symbol": "R",
+        "meaning": "the share of MaxMana a tick gives"
+      },
+      {
+        "symbol": "F",
+        "meaning": "the server\u0027s frame rate, serverTickRate"
+      }
+    ],
+    "inCombatTag": "CharacterContext.InCombat",
+    "tickTimeAttribute": "ManaRegenTickTime",
+    "rateAttribute": "ManaRegenRate",
+    "outOfCombatTickTimeAttribute": "OutOfCombatManaRegenTickTime",
+    "outOfCombatRateAttribute": "OutOfCombatManaRegenRate",
+    "serverTickRate": 30
+  },
   "stagger": {
     "period": 3,
     "periodRow": "Stagger.Period",
