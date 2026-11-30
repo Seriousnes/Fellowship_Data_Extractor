@@ -218,6 +218,13 @@ public sealed class EffectDocument : EntityDocument
     /// </summary>
     public bool? LogsEffectEvents { get; init; }
 
+    /// <summary>
+    /// The pool flags of the effect's <c>CRAbsorbEffectComponent</c>, for an effect with one. When the effect becomes
+    /// active its pool is <c>AbsorbMagnitude</c> times the factors these flags select; settings.json
+    /// <c>damageAbsorption.poolText</c> has the rule.
+    /// </summary>
+    public AbsorbPool? AbsorbPool { get; init; }
+
     /// <summary>Effects applying this one through a linked effect component.</summary>
     public IReadOnlyList<EffectLink>? LinkedBy { get; init; }
 
