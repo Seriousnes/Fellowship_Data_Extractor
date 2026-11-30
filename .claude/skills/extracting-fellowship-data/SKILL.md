@@ -94,8 +94,8 @@ Native routines already decoded, with their addresses. Grep `references/binary/`
 | --- | --- |
 | Item stat magnitude, tempering, armor rounding, power potential, Power Score, slot enums | [references/binary/items-and-stats.md](references/binary/items-and-stats.md) |
 | Cost tags, proc rolls, cooldowns, charms, activation, casting, channeling, cancel, delay task, ability time rate | [references/binary/abilities.md](references/binary/abilities.md) |
-| Effect periods, partial ticks, refresh, applied-effect listeners, duration policy, stacks | [references/binary/effects.md](references/binary/effects.md) |
-| Damage and healing formulas, absorption, schools, armor, attribute captures, area actor, hero setup and grants | [references/binary/damage.md](references/binary/damage.md) |
+| Effect periods, partial ticks, refresh, applied-effect listeners, duration policy, stacks, visual delay | [references/binary/effects.md](references/binary/effects.md) |
+| Damage and healing formulas, absorption, absorption pool at application, schools, armor, attribute captures, area actor, hero setup and grants | [references/binary/damage.md](references/binary/damage.md) |
 | Stagger pool, buckets, cap and log line | [references/binary/stagger.md](references/binary/stagger.md) |
 | Multi-target falloff and target selection defaults | [references/binary/targeting.md](references/binary/targeting.md) |
 | Combat log lines and ids | [references/binary/combat-log.md](references/binary/combat-log.md) |

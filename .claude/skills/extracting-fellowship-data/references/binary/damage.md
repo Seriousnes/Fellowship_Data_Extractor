@@ -163,3 +163,39 @@ up in `docs/attribute-captures.md`:
 | Source formula's `EHitType` factor: 0.75 for `GlancingBlow` (3), `CritMultiplier` for `CriticalStrike` (4), `(CritChance - 1) x G + CritMultiplier` for `GrievousCriticalStrike` (5), 1.5 for `CrushingBlow` (6); `G` from the row of `GlobalGrievousCritScalerKey` (globals +0x368) | 0x1451079B8 to 0x1451079F9; 0x1450CDBF0 |
 | Attack table roll's thresholds in `ECRAttackResult` order: miss (values +0x0C), dodge (+0x04), parry (+0x10), 0, block (+0x08), crit (+0x00), 0 | 0x14510C51D to 0x14510C5CD |
 | Healing gather's `HealScale` factor of the source and target characters | 0x145362710, called at 0x1450DB9C6 |
+
+## Absorption pool at application
+
+Decoded against **26320967**, the pool of an absorption effect at its application, written up in
+`docs/damage-absorption.md`:
+
+| What | Where |
+| --- | --- |
+| `CRAbsorptionEffect` constructor: `Infinite` policy, asset tag component with `EffectType.Absorption`, `AbsorbEffectComponent` subobject | **0x1450E67B0** |
+| `CRAbsorbEffectComponent`: static class (size 0x3F0), constructor, vtable | 0x144F2E4C0, **0x144F2EFF0**, 0x148ADC220 |
+| Component members: `UseAbsorptionMultipliers` +0x28, `UseAscensionScaling` +0x29, `CasualPowerScaling` +0x2A, `AbsorbMagnitude` +0x30, `AbsorbConsumptionScaler` +0x210 | reflection records from 0x148ADA5A0 |
+| Constructor values: both flags true (`mov word ptr [rbx+28h],101h`), `CasualPowerScaling` 0 | 0x144F2F00D, 0x144F2F01A |
+| `ECRHealAndShieldScaling`: `CasterStats` 0, `FixedAmount` 1, `TargetHealth` 2 | 0x148C773D8 |
+| Component `OnActiveGameplayEffectAdded` (vtable +0x2D0): removal handler bind, `AbsorbMagnitude`, `CrAddOnAbsorbValue`, consumption scaler | **0x1450BE9B0**; 0x1450BEA16, 0x1450BEA3C, 0x1450BEA67, 0x1450BEAE2 |
+| Component capture definitions (vtable +0x2F8), called by `SetupAttributeCaptureDefinitions` | 0x1450BBDC0; 0x144A8FC80, call 0x144A8FE9F |
+| Removal handler: pool left to the meters, entry removed | 0x1450BF430; 0x14527BB90, 0x1452E4C10 |
+| `InternalOnActiveGameplayEffectAdded`, component loop; `OnStackCountChange` with no component call | **0x144A80A10**, 0x144A80A72; 0x144A86B80 |
+| `ApplyGameplayEffectSpec` end: stack to `OnStackCountChange`, new effect to `InternalOnActiveGameplayEffectAdded` | 0x144A6B6B8 to 0x144A6B6E2 |
+| Active effect event set: `OnEffectRemoved` +0x348, `OnStackChanged` +0x360 | bind 0x1450BEA16, broadcast 0x144A86C7F |
+| `CrAddOnAbsorbValue(Handle, Value, UseAbsorbMultipliers, UseAscensionScaling, CapToOriginalValue, UpdateOriginalValue)`, exec thunk 0x144F5C810 | **0x14521BE40** |
+| Its ascension term: tag `HeroModifier.ReduceHealingAndAbsorb` (global 0x14A3CA520) among the instigator's owned tags (component +0x1028), `IsInStronghold` 0x14523D200, row getter of `GlobalAscensionReduceAbsorptionScalerKey` (globals +0x360) | 0x14521BF64 to 0x14521BFD8; 0x1450CDB10 |
+| Healing's condition for the row of `GlobalAscensionReduceHealingScalerKey` | 0x145244280 |
+| `IncomingAbsorptionMultiplier` +0x288, `OutgoingAbsorptionMultiplier` +0x298 of `CRBasicAttributeSet`, constructor value 1 | getters 0x1452EC3E0, 0x1452ECAD0; stores 0x1450BBA88, 0x1450BBAA3 |
+| `Expertise` +0x58, `CasualDamageScaling` +0x238, `CasualHealthScaling` +0x248 of `CRHeroAttributeSet` | 0x145310E20; records 0x148C0EFC0, 0x148C0F740, 0x148C0F780 |
+| `SetByCaller.System.EffectOriginalAbsorption` tag global; cap and write in `CrAddOnAbsorbValue` | 0x14A3CA678; 0x14521C0B5, 0x14521C0E1 |
+| Effect's `CRAbsorbEffectComponent` lookup, `CasualPowerScaling` read | 0x145210FA0, 0x14521C05D |
+| Power scale of a heal or an absorb: per character `MaxHealth / CasualHealthScaling / BaseHealth` | **0x145362710**, 0x1453625E0 |
+| `CRGameStateBase`: vtable 0x148BF2B28, `CurrentDungeonDifficulty` +0x458, `DungeonGameMode` +0x45C, `PowerScalingConfig` +0x4E0, `IsPowerScalingActive` (vtable +0x848) false | 0x1411A3840; config lookup 0x1453533F0 |
+| `CRGameStateDungeon` vtable 0x148BF6488, `IsPowerScalingActive`; profile's `HighestDungeonDifficultyToScaleAt` (+0x30) test | **0x1453543D0**, 0x1453632C0 |
+| `EDungeonGameMode`: `Unknown` 0, `Contract` 1, `QuickPlay` 2, `Zone` 3, `Pinnacle` 4, `Casual` 5 | 0x148BEFC30 |
+| `CRPowerScalingSettings` static class, profile by game mode | 0x14504B680, 0x145372F10 |
+| `CRCharacterBase` natives `AuthRemoveAbsorptionByHandle`, `AuthUpdateAbsorption` (exec thunks) | 0x144F871D0, 0x144F87260 |
+| `CrGetRemainingAbsorbValue`, exec thunk 0x144F61430 | 0x145222400 |
+| `ApplyExternalEffectSpec`, exec thunk 0x144F59CE0 | 0x145216BF0 |
+| SetByCaller magnitude of an active effect by handle: write (component vtable +0x6E8), read | 0x145243230, 0x145232130 |
+| Absorption pass's consumption scaler read from the active effect's spec, default 1 | 0x1450E4E3F, 0x1450E4DB0 |

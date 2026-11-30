@@ -90,3 +90,23 @@ Decoded against **26320967**, the effect stack rule in `EffectStacks.cs`, writte
 | `CalculateAndSetMultiTargetDamageFalloffScaler` in this build, exec thunk 0x144F5AD60; actor count from `GetAllActorsFromTargetData` 0x144A0D930 | **0x145218380**, `sqrtss` 0x1452184C1 |
 | `AcquireTargets_CylinderAoe`, exec thunk 0x145072420; character query, flat list walk | **0x1450FAD20**; 0x1450F3920, 0x145534620 |
 | `CRGameplayEffectDamage` static class | 0x144FF3E90 |
+
+## Visual delay of a spec
+
+Decoded against **26320967**, the visual delay of a spec, written up in `docs/effect-stacks.md`:
+
+| What | Where |
+| --- | --- |
+| `FellowshipMakeEffectSpec(EffectClass, VisualDelay, ScaleVisualDelayWithAbilitySpeed, Level, StackCount)`: `MakeOutgoingSpec`, `SetStackCount`, visual delay | 0x1450E0230; 0x1450E02F5, 0x1450E0332, 0x1450E0391 |
+| Visual delay on a spec: `/ ability time factor` under the scale flag | 0x145244120, `divss` 0x14524416C |
+| `ServerVisualizationTime` (`CRGameplayEffectContext` +0x80) = world time (world vtable +0x730) + delay | **0x14522CFC0**, store 0x14522D00E |
+| Context members: `CachedInstigatorLifeIndex` +0x84, `EffectContextID` +0x88, `AbilityActivationID` +0x90, `RootGEDef` +0x98 | records from 0x148BE9728 |
+| `UCRGameplayCueManager`: static class, vtable, cue handling (+0x318), tick over the kept cues | 0x144FF1B20, 0x148BE9150, **0x1450EDB70**, 0x1450F22D0 |
+| Kept `Executed` cues: list at manager +0x2C8, element 0xF0, time +0xEC; engine handling | 0x1450EDC07 to 0x1450EDDC7; 0x144A7D3A0 |
+| Health change routine: Health set, then the event with `VisualizationWorldTime` (+0x80) from the context | 0x1450C4E72, 0x1450C4F70 |
+| Health change event members: `OverHealOrOverKillAmount` +0x6C, `VisualizationWorldTime` +0x80, `TargetHealthPercent` +0x84 | records 0x148AAED90, 0x148AAEDD0 |
+| `GetVisualDelayFromEffectContext`, `GetVisualDelayFromEffectSpec`, `GetRemainingActiveEffectVisualDelay` | 0x14523A170, 0x14523A1D0, 0x145239890 |
+| `CRAbilitySystemComponent::ApplyGameplayEffectSpecToSelf`: `Status.Stasis` test, chance to apply, engine calls | 0x1452D0F50; 0x1452D1042, 0x1452D14C3, 0x1452D156A, 0x1452D159A |
+| Log record time: `FDateTime` clock to Unix seconds (+0) and milliseconds (+8) | **0x145277950**, clock 0x14130C1A0 |
+| Damage writer: record constructor, then the time | 0x145297249, 0x145297252 |
+| Line writer's time text, `%Y-%m-%dT%H:%M:%S` | 0x145284D30, literal 0x148D350C8 |
