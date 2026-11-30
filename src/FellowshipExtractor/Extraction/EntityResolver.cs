@@ -498,6 +498,7 @@ public sealed class EntityResolver
                 LogIdClass = hits ? logged.IdClass(policy) : null,
                 LoggedUnder = hits ? LoggedUnder(tag, logged, policy) : null,
                 LogsEffectEvents = CombatLogIds.LogsEffectEvents(cdo, logged, policy, _provider) ? true : null,
+                AbsorbPool = AbsorbPools.Of(cdo, _mappings),
                 InstigatorDependencyEffectName = ActorDependencies.Of(cdo, _provider)?.AppliedToTheInstigator,
                 OwnerDependencyEffectName = ActorDependencies.Of(cdo, _provider)?.AppliedToTheOwner,
                 ActorDependency = ActorDependencies.IsDependent(cdo, _provider) ? true : null,

@@ -232,6 +232,12 @@ public sealed record DamageAbsorption
     /// <summary>The amount, hit points and absorption of the hit's combat log line.</summary>
     public string LoggedAmountText { get; init; } = string.Empty;
 
+    /// <summary>
+    /// The pool of an effect with a <c>CRAbsorbEffectComponent</c> when the effect becomes active, and on an application
+    /// to its stack. An effect document's <c>absorbPool</c> has the component's flags.
+    /// </summary>
+    public string PoolText { get; init; } = string.Empty;
+
     public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
 
     /// <summary>The tag of an effect the hit is split over.</summary>

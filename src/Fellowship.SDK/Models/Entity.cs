@@ -455,6 +455,9 @@ public sealed record Entity
     /// <summary>True for an effect whose application, refresh, stack change and removal each write a combat log line.</summary>
     public bool? LogsEffectEvents { get; init; }
 
+    /// <summary>The pool flags of the effect's <c>CRAbsorbEffectComponent</c>.</summary>
+    public AbsorbPool? AbsorbPool { get; init; }
+
     /// <summary>The ability's <c>LogAsADifferentAbility</c>.</summary>
     public IconSource? LogAsADifferentAbility { get; init; }
 

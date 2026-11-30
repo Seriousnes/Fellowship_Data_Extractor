@@ -282,6 +282,7 @@ public static class DocumentProjection
             LogIdClass = entity.LogIdClass,
             LoggedUnder = references.At(entity.LoggedUnder),
             LogsEffectEvents = entity.LogsEffectEvents,
+            AbsorbPool = entity.AbsorbPool,
             LinkedBy = Linked(entity, references),
             AppliedOnCommitOf = Commits(entity, references),
             PartOf = references.Of(EntityType.Ability, roles.PartOf(entity.Name)),
