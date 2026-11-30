@@ -731,6 +731,65 @@ Decoded against **26320967**, the visual delay of a spec, written up in `docs/ef
 | Damage writer: record constructor, then the time | 0x145297249, 0x145297252 |
 | Line writer's time text, `%Y-%m-%dT%H:%M:%S` | 0x145284D30, literal 0x148D350C8 |
 
+Decoded against **26320967**, the commit of a hero ability and the order at a cast's end, written up in
+`docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| `FellowshipCommitHeroAbility(out Result, ApplyGlobalCooldown, InvalidatePredictionKey, CancelAbilityOnCommitFail, ApplyPaddingCooldownOnCommit)`, exec thunk 0x144FED5F0, parameter records 0x148BE1650 to 0x148BE1750 | **0x1450E0060** |
+| Its authority test (activation mode at ability +0xDC), `CommitAbility` call, `CancelAbility` call, padding cooldown | 0x1449DE580; 0x1450E00D6, 0x1450E0130, 0x1450DA320 |
+| `ECRInitializeAbilityResult`: `OnServerCommitSuccess` 0, `OnClientActivate` 1, `OnServerCommitFailed` 2 | stores 0x1450E00EF, 0x1450E0180, 0x1450E00FF |
+| `CRGameplayAbility` vtable 0x148BE1FB0: `CommitAbility` +0x370, `CommitAbilityCooldown` +0x378, `CommitAbilityCost` +0x380, `CommitCheck` +0x388, `CommitExecute` +0x390, cost effect getter +0x3A0, `CheckCooldown` +0x3A8, `ApplyCooldown` +0x3B0, `CheckCost` +0x3B8, `ApplyCost` +0x3C0 | 0x1450DC8F0, 0x1449DAED0, 0x1449DAF60, 0x1449DAFF0, **0x1450DCB70**, 0x1449DDDF0, 0x1450DBF50, 0x1450D9990, 0x1450DC4C0, **0x1450D9F60** |
+| Engine `CommitAbility`, `CommitExecute`, `ApplyCost` (`CostGameplayEffectClass` +0x1A8) | 0x1449DAE00, 0x1449DB0E0, 0x1449D9070 |
+| `BypassCostProcs` (+0x418, entry 0xC: tag +0, `ConsumeProcEffectWhenUsed` +8) test over the owner's active effects | 0x1450E1F90 |
+| Cost effect getter for the cost check, vtable +0x4E8; the targeting ability's body reads the main spec's default object | 0x1450EC180 |
+| `CRGameplayAbilityTargeting_HeroSelection` vtable, `CheckCost`, `CommitExecute` with the main ability's activation | 0x148BE54D0, 0x1450EB220, **0x1450EB940** (0x1450EBB38) |
+| `K2_CommitGlobalCooldown` exec thunk into the global cooldown application | 0x144FEE580, 0x1450E2870 |
+| Cast effect's removal handler: finished flag, `EndTask`, then `OnFinished` | **0x14511EFC0**; 0x14511EFDD, 0x14511F001, 0x14511F011 |
+| `UGameplayTask::EndTask` into `OnDestroy` (vtable +0x308) | 0x1443B8770 |
+| Character's cast delegates: cast end +0x6A0, channel end +0x6B8, cast start +0x6D0, channel start +0x6E8; broadcasts 0x1451202B7, 0x14511BF74 | helpers 0x14511D4F0, 0x14511D420 |
+| Logger's binds of them, cast end handler, cast start handler, activation handler (component +0x12D8) | 0x145293DC8 to 0x145293F0E; 0x145295790, 0x145294C90, 0x145294750 |
+| Cast record fill with the source's unit frame (record +0x118: mask +0x28, Resources +0x30, MaxResources +0x40) | 0x14528DC10, call 0x14528DDB4, fill 0x14528E7C0 |
+| Cast record constructors: activated, start, success | 0x14526EDC0, 0x14526EEE0, 0x14526EF70 |
+| Component's `NotifyAbilityActivated` override (vtable 0x148AB98B8 +0x728): listeners at +0x12D8, event with tag global 0x14A3CA6E8 | 0x1452D7E80 |
+| `RESOURCE_CHANGED` writer's `Mana` attribute | 0x145297E00, name load 0x145298519 |
+
+Decoded against **26320967**, `CRLinkedEffectComponent`, written up in `docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| Static class body (size 0x40), constructor, vtable; one override, `OnActiveGameplayEffectAdded` (+0x2D0) | 0x14502F880, **0x145030020**, 0x148C495C0; **0x1450BEF10** |
+| Constructor values: `ShouldChildrenRemoveLinkedOnDestroy` +0x28 and `ShouldParentRemoveLinkedOnDestroy` +0x29 true, `ShouldChildrenUpdateLinkedStackCount` +0x2A and `ShouldParentUpdateLinkedStackCount` +0x2B false | `mov dword ptr [rbx+28h],101h` 0x14503003D; records 0x148C46E40 to 0x148C46F00 |
+| `AdditionalEffectsToApply` +0x30, entry 0x70: `EffectClass` +0x00, `RequiredSourceTags` +0x08, `ApplyTo` +0x28, `RequiredTargetTags` +0x30, `BannedSourceTags` +0x50 | records 0x148C46F40, 0x148C46F80 |
+| Entry's tag test against the parent spec's `CapturedSourceTags` (+0x60) and `CapturedTargetTags` (+0xE8) | 0x1450EB070, called at 0x1450BF0EA |
+| Authority test (container +0x118), linked spec from the parent's spec, apply (+0x6B0) | 0x1450BEF28, 0x144A802C0, 0x1450BF316 |
+| Handles kept on the effect context (+0xA0, count +0xA8) | 0x1450BF01E, 0x1450BF329 |
+| Removal handler on `OnEffectRemoved` of the parent (flag test 0x1450BEFAD) and of each linked effect (0x1450BF374): `RemoveActiveGameplayEffect(handle, 1)` on every handle | **0x1450BF520**, call 0x1450BF5DE |
+| Stack handler on `OnStackChanged` under the two stack flags | 0x1450C3CB0; tests 0x1450BEFFC, 0x1450BF3A3 |
+| `GameplayEffectComponent` vtable and constructor | 0x1489478B8, 0x144AA0090 |
+
+Decoded against **26320967**, a hero's possession and the combat event sender, written up in
+`docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| `APlayerController::OnPossess`: `PossessedBy` (pawn vtable +0x7B8), then `APawn::DispatchRestart` | **0x143DACCF0**; 0x143DACD6F, 0x143DACF04 |
+| `APawn::DispatchRestart`, `PawnClientRestart` (+0x7E0), `Restart` (+0x7D8), `APawn::PossessedBy`, `ACharacter::PossessedBy` | 0x143D0F130, 0x143D267E0, 0x143D2E490, 0x143D26910, 0x14374CB80 |
+| Hero vtable 0x148CFBD20: `BeginPlay` +0x530, `PossessedBy` +0x7B8, `Restart` +0x7D8, alive getter +0xA10, `AddCharacterAbilities` +0xAC0, event sender +0xB20 | 0x145315D90, 0x145315C60, 0x145317420, 0x144F3AC00, 0x14530DF40, 0x1452E4900 |
+| Base character `PossessedBy`: `InitAbilityActorInfo`, `AddCharacterAbilities` under authority | **0x1452F1600**; 0x1452F1624, 0x1452F16D1 |
+| Hero `AddCharacterAbilities`: given flag +0x918, lists +0xE20 and +0xE18 through the give helper, `Abilities` (+0x8E8, record 0x148B4A8F8) with `GiveAbility`; base body with the startup effects | **0x14530DF40**; 0x145311AA0, 0x14530E18A; 0x1452E7BA0 |
+| TalentComponent loadout setter (one caller, 0x1453175AD) into the talent application; one talent's tags and abilities | 0x145446510, call 0x1454465CE; 0x145440CA9, 0x145440F63 |
+| `IsAlive` exec thunk, virtual +0xA10: dead flag (+0x92D) is 0 | 0x144F88820, 0x144F3AC00 |
+| Combat event sender, authority alone: `HandleGameplayEvent` on the character's own component | **0x1452E4900**, call 0x1452E4B40 (0x144A12590) |
+| Health change notification: target's +0xB18, then source's +0xB20; its callers in the damage and healing drivers | **0x1450E3600**; 0x1450E3783, 0x1450E379B; 0x1450DD85F, 0x1450DEE30 |
+| Calculation context: target component +0x370, source component +0x378, source avatar +0x380, target avatar +0x388 | 0x145106953 to 0x1451069A0; getters 0x144AAB560, 0x144AAB420 |
+| Health change info: source +0x00, target +0x08, `TotalHealthChange` +0x10, heal flags +0x14, damage flags +0x15, `HitType` +0x38, `OverHealOrOverKillAmount` +0x6C | fills 0x1450DD69D to 0x1450DD7A3, 0x1450DEBF4 to 0x1450DEC62 |
+| Event tag globals, 8 bytes each from `Event.Damage`: `.Ability`, `.DoT`, `.AutoAttack`, `.CriticalHit.Ability` (0x14A3CA920), `.CriticalHit.DoT`, `.CriticalHit.AutoAttack`, `.Dodged`, `.Missed`, `.Parried`, `Event.Immune` (0x14A3CA950), `Event.Healing`, `.HoT`, `.CriticalHit` (0x14A3CA968), `.CriticalHit.HoT`, `Event.Reflected.Outgoing.Damage`, `Event.Reflected.Outgoing.Healing` (0x14A3CA980) | 0x14A3CA900; literals from 0x148D40360 |
+| Healing driver: periodic flag, roll, `HitType` 4 or 5, heal flag for a heal above 0, `EffectLogic.NoLogging` test, overheal | 0x1450DE36C, 0x1450DE4DF (0x145108350), 0x1450DE4E4 to 0x1450DE515, 0x1450DE72A, 0x1450DEC79, 0x1450DED34 to 0x1450DEE20 |
+| Damage driver's `EffectLogic.NoLogging` test | 0x1450DD5CF |
+| Other callers of the sender: immunity (flag word 0x2000) and one execution | 0x145226FBF, 0x1452EF173; 0x145108EB3 |
+| Current life test: context `CachedInstigatorLifeIndex` (+0x84) against the character's life index (+0xAD8) | 0x145246590 |
+
 ## Traps this build sets
 
 **An omitted asset field is a live C++ constructor default, not zero.** `DA_StatCalculationSettings`
