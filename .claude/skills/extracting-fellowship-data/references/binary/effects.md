@@ -110,3 +110,19 @@ Decoded against **26320967**, the visual delay of a spec, written up in `docs/ef
 | Log record time: `FDateTime` clock to Unix seconds (+0) and milliseconds (+8) | **0x145277950**, clock 0x14130C1A0 |
 | Damage writer: record constructor, then the time | 0x145297249, 0x145297252 |
 | Line writer's time text, `%Y-%m-%dT%H:%M:%S` | 0x145284D30, literal 0x148D350C8 |
+
+## Linked effects
+
+Decoded against **26320967**, `CRLinkedEffectComponent`, written up in `docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| Static class body (size 0x40), constructor, vtable; one override, `OnActiveGameplayEffectAdded` (+0x2D0) | 0x14502F880, **0x145030020**, 0x148C495C0; **0x1450BEF10** |
+| Constructor values: `ShouldChildrenRemoveLinkedOnDestroy` +0x28 and `ShouldParentRemoveLinkedOnDestroy` +0x29 true, `ShouldChildrenUpdateLinkedStackCount` +0x2A and `ShouldParentUpdateLinkedStackCount` +0x2B false | `mov dword ptr [rbx+28h],101h` 0x14503003D; records 0x148C46E40 to 0x148C46F00 |
+| `AdditionalEffectsToApply` +0x30, entry 0x70: `EffectClass` +0x00, `RequiredSourceTags` +0x08, `ApplyTo` +0x28, `RequiredTargetTags` +0x30, `BannedSourceTags` +0x50 | records 0x148C46F40, 0x148C46F80 |
+| Entry's tag test against the parent spec's `CapturedSourceTags` (+0x60) and `CapturedTargetTags` (+0xE8) | 0x1450EB070, called at 0x1450BF0EA |
+| Authority test (container +0x118), linked spec from the parent's spec, apply (+0x6B0) | 0x1450BEF28, 0x144A802C0, 0x1450BF316 |
+| Handles kept on the effect context (+0xA0, count +0xA8) | 0x1450BF01E, 0x1450BF329 |
+| Removal handler on `OnEffectRemoved` of the parent (flag test 0x1450BEFAD) and of each linked effect (0x1450BF374): `RemoveActiveGameplayEffect(handle, 1)` on every handle | **0x1450BF520**, call 0x1450BF5DE |
+| Stack handler on `OnStackChanged` under the two stack flags | 0x1450C3CB0; tests 0x1450BEFFC, 0x1450BF3A3 |
+| `GameplayEffectComponent` vtable and constructor | 0x1489478B8, 0x144AA0090 |
