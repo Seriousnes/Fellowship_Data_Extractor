@@ -61,7 +61,14 @@ public sealed class Thresholds
     /// <summary>Native state fractions, keyed by state: <c>LowHealthFractionTheshold</c> gives LowHealth.</summary>
     public IReadOnlyDictionary<string, double> States => _states;
 
-    public static Thresholds Read(AbstractFileProvider provider, TypeMappings mappings, ConstantsTable constants)
+    public static Thresholds Read(AbstractFileProvider provider, TypeMappings mappings, ConstantsTable constants) =>
+        new(StateFractions(provider), mappings, constants);
+
+    /// <summary>
+    /// The health fraction of each native character state, from the <c>*FractionTheshold</c> keys of
+    /// <c>[/Script/fellowship.CRCharacterBase]</c>: <c>LowHealthFractionTheshold</c> gives LowHealth.
+    /// </summary>
+    public static IReadOnlyDictionary<string, double> StateFractions(AbstractFileProvider provider)
     {
         var config = ConfigIni.Read(provider, ItemSettings.ConfigPath, Section);
         var states = new Dictionary<string, double>(StringComparer.Ordinal);
@@ -84,7 +91,7 @@ public sealed class Thresholds
                 "health fraction and every LowHealth or Healthy requirement reads with no threshold.");
         }
 
-        return new Thresholds(states, mappings, constants);
+        return states;
     }
 
     public IReadOnlyList<Threshold> Of(UObject? cdo)

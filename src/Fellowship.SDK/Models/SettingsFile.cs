@@ -83,6 +83,13 @@ public sealed record SettingsFile
 
     public EffectDurationRefresh EffectDurationRefresh { get; init; } = new();
 
+    /// <summary>
+    /// The health fraction of each native character state (<c>CharacterContext.LowHealth</c> for <c>LowHealth</c>), from
+    /// the <c>*FractionTheshold</c> keys of <c>[/Script/fellowship.CRCharacterBase]</c> in DefaultGame.ini.
+    /// </summary>
+    public IReadOnlyDictionary<string, double> CharacterStateHealthFractions { get; init; } =
+        new Dictionary<string, double>(StringComparer.Ordinal);
+
     public StaggerSettings? Stagger { get; init; }
 
     public RespawnSettings? Respawn { get; init; }

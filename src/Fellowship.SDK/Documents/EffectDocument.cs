@@ -21,6 +21,12 @@ public sealed class EffectDocument : EntityDocument
     /// <summary>The attribute the duration is a share of, where no one number states it.</summary>
     public DurationScaling? DurationScaling { get; init; }
 
+    /// <summary>
+    /// The duration the effect's custom duration calculation answers when the effect's source holds one tag the
+    /// calculation tests, for each tag that changes it. <see cref="Duration"/> is the answer with none of them.
+    /// </summary>
+    public IReadOnlyDictionary<string, double>? DurationsByTag { get; init; }
+
     public double? Period { get; init; }
     public double? Cooldown { get; init; }
     public double? Range { get; init; }

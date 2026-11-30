@@ -334,6 +334,9 @@ public sealed record Entity
     [JsonIgnore]
     public IReadOnlyList<string>? DurationGates { get; init; }
 
+    /// <summary>The duration a custom duration calculation answers with each tag of its source that changes it.</summary>
+    public IReadOnlyDictionary<string, double>? DurationsByTag { get; init; }
+
     [JsonIgnore]
     public IReadOnlyDictionary<string, CountRead>? Counts { get; init; }
 

@@ -862,6 +862,7 @@ public sealed class EntityResolver
                 RequiredSourceTags = Empty(link.RequiredSourceTags),
                 RequiredTargetTags = Empty(link.RequiredTargetTags),
                 BannedSourceTags = Empty(link.BannedSourceTags),
+                Flags = link.Flags,
             });
         }
 
@@ -1787,6 +1788,7 @@ public sealed class EntityResolver
             Coefficients = Stated(reachable, split.Own, taken, tuning, bands, ownBand, [.. scaling]),
             Modifiers = magnitudes.Modifiers.Count == 0 ? null : magnitudes.Modifiers,
             DurationGates = magnitudes.DurationGates.Count == 0 ? null : magnitudes.DurationGates,
+            DurationsByTag = magnitudes.DurationsByTag.Count == 0 ? null : magnitudes.DurationsByTag,
             Placeholders = placeholders.Count == 0 ? null : placeholders,
             Generates = Empty(Gains.Of(cdo, assetName)),
             Thresholds = Empty(_thresholds.Of(cdo)),
@@ -2877,6 +2879,7 @@ public sealed class EntityResolver
         TalentGates = Union(outer.TalentGates, inner.TalentGates),
         GrantedTags = Union(outer.GrantedTags, inner.GrantedTags),
         DurationGates = Union(outer.DurationGates, inner.DurationGates),
+        DurationsByTag = outer.DurationsByTag ?? inner.DurationsByTag,
         Rows = Union(outer.Rows, inner.Rows),
         TagRows = Union(outer.TagRows, inner.TagRows),
         NamespaceRows = Union(outer.NamespaceRows, inner.NamespaceRows),

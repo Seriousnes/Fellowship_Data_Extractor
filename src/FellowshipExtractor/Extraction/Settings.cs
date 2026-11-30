@@ -85,6 +85,8 @@ public sealed class Settings
 
     public EffectDurationRefresh EffectDurationRefresh { get; }
 
+    public IReadOnlyDictionary<string, double> CharacterStateHealthFractions { get; }
+
     public IReadOnlyDictionary<string, IReadOnlyList<AttributeCapture>> RelevantAttributesToCapture { get; }
 
     public IReadOnlyList<LeagueKindEntry> LeagueKinds { get; }
@@ -155,6 +157,7 @@ public sealed class Settings
         Items = items.Values with { StatEnchantPower = enchants.Power };
         DamageAbsorption = DamageAbsorptions.Read(provider);
         EffectDurationRefresh = EffectDurationRefreshes.Read(provider);
+        CharacterStateHealthFractions = Thresholds.StateFractions(provider);
         RelevantAttributesToCapture = CalculationCaptures.Read(provider);
 
         StatCalculation = statCalculation;
@@ -243,6 +246,7 @@ public sealed class Settings
         ProcPerMinuteRoll = ProcPerMinuteRoll,
         DamageAbsorption = DamageAbsorption,
         EffectDurationRefresh = EffectDurationRefresh,
+        CharacterStateHealthFractions = CharacterStateHealthFractions,
         Stagger = Stagger,
         Respawn = Respawn,
         LeagueKinds = LeagueKinds,
