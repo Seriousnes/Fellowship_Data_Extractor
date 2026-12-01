@@ -823,6 +823,56 @@ Decoded against **26320967**, the state tags of a character, written up in `docs
 | Tag helper: count of the tag in the component's map (+0xF20) changed by 1 | 0x1452F5460 |
 | `ActorTypeTags.NonInteractive` tag global; a character with it leaves the routine | 0x14A3CA6C0; 0x1452F3F3F |
 
+Decoded against **26320967**, the hero threat target acquisition, the targeting filters and the aggro subsystem,
+written up in `docs/hero-threat-targeting-spirit-and-resource-lines.md`:
+
+| What | Where |
+| --- | --- |
+| `AcquireTargets_HeroThreat(TargetingCharacter, SelectionPolicy, FilterCollection)`, exec thunk 0x145072740 | **0x1450FB130** |
+| `CRAggroSubsystem`: static class (size 0xE8), vtable, getter from an object's world; map owner to targets +0x48, map target to owners +0x98 | 0x144F326E0, 0x148AE20D0, 0x1452C6DE0 |
+| Lookup in the target to owners map; relation adder `(subsystem, owner, target)` | 0x1452C7840; **0x1452C25A0** |
+| Relation removers: a character's, an owner's, a component's | 0x1452C5500, 0x1452C5870, 0x1452CE280 |
+| `CRAggroComponent` (AI character +0xDB8): threat list +0x138 (entry 0x10: target, threat +8, time +0xC), threat add, additive wrapper, threat getter | **0x145143870**, 0x145141AA0, 0x145140FD0 |
+| Threat add's tests: hostility table, `CharacterStatus.PauseSuccessiveThreatGeneration` (0x14A3CA228), relation adder call | 0x148D2CB40, 0x1451439FF, 0x145143AC1 |
+| Applied effect threat handler, bound by the base character's `PossessedBy` to component +0x1A0 and +0x170 | **0x1452EFFC0**; 0x1452F1675, 0x1452F16B7 |
+| Its tags: `EffectLogic.NoThreatGeneration`, `EffectType.Beneficial`, `EffectType.Harmful`, `Effect.Buff`, `Effect.Debuff` | 0x14A3C9E98, 0x14A3C9E68, 0x14A3C9E70, 0x14A3C8D20, 0x14A3C8D30 |
+| Threat to nearby AI characters; `CharacterStatus.DoNotReceiveThreadPropagation` | 0x14513CCD0; 0x14A3CA230 |
+| Threat execution (set-by-caller tag global 0x14A3CA5D0); threat multiplier execution (`SetByCaller.ThreatMultiplier` 0x14A3CA5D8); an execution over the same map with the tag global 0x14A3CA5E0 | 0x145108410; 0x145109880; 0x145109DA0 |
+| Base character's revive routine; hero override (vtable +0xA68) | 0x1452E4C20; 0x14530B180 |
+| Filter context (0x48): character +0, location +0x10, direction +0x28, transform flag +0x40; constructor with a transform; origin getter | 0x1450F4140; **0x1450CE450** |
+| Filter collection application with pruning, without | 0x1450CC200, 0x1450CC130 |
+| `AddFilter_Distance` exec thunk, filter vtable, apply, one target's test, distance to a character's collision | 0x1450668C0, 0x148CA84C0, 0x1450FE100, 0x1450F4B50, **0x145239ED0** |
+| `AddFilter_LineOfSight` exec thunk, filter vtable, apply; `CRSightSubsystem` class, character test, location test | 0x145067D80, 0x148CA85B0, 0x1450FF250; 0x14505A360, 0x1452C45C0, 0x1452C4FF0 |
+| `AddFilter_CharacterContext` exec thunk, parameter records, filter vtable, one target's test | 0x1450660E0, 0x148CA51D0, 0x148CA8510, **0x1450F49C0** |
+| State getters: dead, in combat, untargetable, untargetable for a team, unhittable, falling, moving | 0x1452EB520, 0x1452EB660, 0x1452EEAE0, 0x1452EEC10, 0x1452EBB40, 0x1452EB5C0, 0x1452EB700 |
+| `Status.Untargetable`, `CharacterStatus.Untargetable`, `CharacterStatus.Unhittable` tag globals | 0x14A3CA9F8, 0x14A3CA190, 0x14A3CA198 |
+| `ECRTargetFilter_BoolState` record, members | 0x149F90838, 0x148AD8070 |
+| `CRAbilityTargetSelectionPolicy_ClosestActorSet`: class registration, vtable, `ActorSet` rule (+0x2C8), least distance picker (+0x2D0) | 0x14506C5C0, 0x148CB5B48, 0x145105040, **0x145103070** |
+| `CrApplyTransformTargetingFilters`, exec thunk 0x145069000, parameter records 0x148CA2200 | **0x14524B910** |
+| Native function table of the targeting library (name, exec thunk) | 0x148CA87E0 onward |
+
+Decoded against **26320967**, the Spirit attributes and the attribute resource log line, written up in
+`docs/hero-threat-targeting-spirit-and-resource-lines.md`:
+
+| What | Where |
+| --- | --- |
+| `CRHeroAttributeSet`: `Spirit` +0x88, `SpiritPoints` +0xA8, `MaxSpiritPoints` +0xB8, `SpiritGenerationDamage` +0xC8, `SpiritGenerationHeal` +0xD8, `SpiritRefundChanceScale` +0xE8, `SpiritRefundChanceFlatIncrease` +0xF8, `SpiritRegenRate` +0x188, `SpiritRegenPeriod` +0x198 | records from 0x148C0F080 |
+| Hero set virtuals (vtable slots from 0x148C11B58): `PreGameplayEffectExecute`, `PostGameplayEffectExecute`, `PreAttributeChange` | 0x1450F1820, **0x1450F0BA0**, 0x1450F1140 |
+| `SpiritPoints` attribute getter; clamp to 0 and `MaxSpiritPoints` | 0x1450EDAC0; 0x1450F0D94 to 0x1450F0DDF |
+| `GetSpiritRefundChance`, exec thunk 0x14509F2A0 | **0x145311670** |
+| Spirit regeneration tick, timer start (handle hero +0x1080) | **0x145309990**, 0x145316BD0 |
+| Hero `OnReviveSpiritPointRetainFactor` +0x1030, `TimerExpiredSpiritBonusFactor` +0x1058, `GenericTriggerEffects` +0xFB0, `CustomSpiritProcBonusEffect` +0x11E0 | records from 0x148CF8EF0 |
+| `CRGameStateDungeon` static class, difficulty test, time test | 0x144FF88F0, 0x1453512D0, 0x145351320 |
+| `CRNpcAttributeSet` (AI character +0xD48): `KillScore` +0x38, `SpiritPointValue` +0x48; static class; kill score getter | 0x14503B970; 0x145155A60 |
+| `GetPrimaryAttributeValue` body: `Strength` +0xB8, `Agility` +0xC8, `Intellect` +0xD8 of the basic set | 0x1453115B0 |
+| `CRBasicAttributeSet` virtuals (vtable 0x148AA4CE8 +0x2D0 to +0x2E8): `PreGameplayEffectExecute`, `PostGameplayEffectExecute`, `PreAttributeChange`, `PostAttributeChange` | 0x140BB4D10, 0x1450C45C0, **0x1450C4C00**, 0x1450C3FB0 |
+| `CRManaGainCalculation` execution; `SetByCallerTags.Mana` | 0x1450DF530; 0x14A3CA5C0 |
+| `RESOURCE_CHANGED` writer for an attribute: `EffectLogic.NoLogging` test, type by attribute (record +0xF0), amounts | **0x145297E00**; 0x145297EC3, 0x145297F56 to 0x14529807C, 0x145298157 to 0x1452981E1 |
+| Combat events of a health change: target's sender (hero vtable +0xB18), source's sender (+0xB20) | 0x1452E4500, 0x1452E4900 |
+| `DAMAGE_ABSORBED` writer's logger tests, amount truncation, queue call; record constructor; reader routine | 0x145295A0F to 0x145295A49, 0x145295CD1, 0x145295D4D; 0x14526F300; 0x1452AB150 |
+| Log queue; logger getter (`CRAdvancedCombatLogServer`, class 0x144F32270) | 0x1452AE960; 0x1450D4DC0 |
+| Stagger hook's `DAMAGE_ABSORBED` lines, one for each `CachedStaggerContributions` entry (weight +0x298) | 0x1452C881A to 0x1452C888B |
+
 ## Traps this build sets
 
 **An omitted asset field is a live C++ constructor default, not zero.** `DA_StatCalculationSettings`
