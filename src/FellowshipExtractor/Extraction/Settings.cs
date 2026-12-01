@@ -117,6 +117,8 @@ public sealed class Settings
 
     public RespawnSettings Respawn { get; }
 
+    public SpiritPointSettings SpiritPoints { get; }
+
     public Settings(
         AbstractFileProvider provider,
         IReadOnlyList<FAssetData> assets,
@@ -143,11 +145,13 @@ public sealed class Settings
         AbilityTooltipTexts abilityTooltip,
         EnemySettings enemies,
         StaggerSettings stagger,
-        RespawnSettings respawn)
+        RespawnSettings respawn,
+        SpiritPointSettings spiritPoints)
     {
         Enemies = enemies;
         Stagger = stagger;
         Respawn = respawn;
+        SpiritPoints = spiritPoints;
         _attunementTrees = attunementTrees;
         ModifierTypes = recipes.Types;
         EmptyModifierSlot = widgetText.EmptySlot;
@@ -268,6 +272,7 @@ public sealed class Settings
         ManaRegeneration = ManaRegeneration,
         Stagger = Stagger,
         Respawn = Respawn,
+        SpiritPoints = SpiritPoints,
         LeagueKinds = LeagueKinds,
         Leagues = Leagues,
         AttunementTrees = _attunementTrees.NamedTrees,

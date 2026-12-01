@@ -291,6 +291,39 @@ public sealed record ManaRegeneration
 }
 
 /// <summary>
+/// A hero's Spirit points: the grant for damage dealt by the shared hero passive, its gain calculation, and the chance
+/// of a Spirit proc (<c>docs/hero-threat-targeting-spirit-and-resource-lines.md</c>).
+/// </summary>
+public sealed record SpiritPointSettings
+{
+    /// <summary>The grant for damage dealt, in words.</summary>
+    public string GrantText { get; init; } = string.Empty;
+
+    /// <summary>The chance of a Spirit proc, in words.</summary>
+    public string RefundChanceText { get; init; } = string.Empty;
+
+    public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
+
+    /// <summary>The shared hero passive with the grant.</summary>
+    public string GrantAbility { get; init; } = string.Empty;
+
+    /// <summary>The share of a creature's Spirit point value a hit of its whole MaxHealth gives.</summary>
+    public double DamageScaler { get; init; }
+
+    public string DamageScalerRow { get; init; } = string.Empty;
+
+    /// <summary>The factor of every gain after the dungeon timer has expired.</summary>
+    public double TimerExpiredMultiplier { get; init; }
+
+    public string TimerExpiredMultiplierRow { get; init; } = string.Empty;
+
+    /// <summary>The effect every grant applies, its magnitude in <see cref="SetByCallerTag"/>.</summary>
+    public string GainEffect { get; init; } = string.Empty;
+
+    public string SetByCallerTag { get; init; } = string.Empty;
+}
+
+/// <summary>
 /// The duration an effect restarts with when its stack refreshes, as the ability system component's refresh routine
 /// computes it (build 26320967: 0x1452D7CD0, <c>mulss</c> 0x1452D7E11 to <c>addss</c> 0x1452D7E22).
 /// </summary>
