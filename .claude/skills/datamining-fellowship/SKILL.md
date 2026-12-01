@@ -678,6 +678,223 @@ Decoded against **26320967**, the death of a character and the alive state of a 
 | Filter context of a target query: the four state bytes of the state filter (+8 to +0xB) as bits 1, 2, 4 and 8, required for 1 and forbidden for 0 | **0x1450C9260**; 0x1450C9402 to 0x1450C9474 |
 | List walk's flag test: required bits (context +0), forbidden bits (context +4), entry flags (+0x30 of a 0x38 byte entry) | 0x1455346E0 to 0x1455346F2 |
 
+Decoded against **26320967**, the pool of an absorption effect at its application, written up in
+`docs/damage-absorption.md`:
+
+| What | Where |
+| --- | --- |
+| `CRAbsorptionEffect` constructor: `Infinite` policy, asset tag component with `EffectType.Absorption`, `AbsorbEffectComponent` subobject | **0x1450E67B0** |
+| `CRAbsorbEffectComponent`: static class (size 0x3F0), constructor, vtable | 0x144F2E4C0, **0x144F2EFF0**, 0x148ADC220 |
+| Component members: `UseAbsorptionMultipliers` +0x28, `UseAscensionScaling` +0x29, `CasualPowerScaling` +0x2A, `AbsorbMagnitude` +0x30, `AbsorbConsumptionScaler` +0x210 | reflection records from 0x148ADA5A0 |
+| Constructor values: both flags true (`mov word ptr [rbx+28h],101h`), `CasualPowerScaling` 0 | 0x144F2F00D, 0x144F2F01A |
+| `ECRHealAndShieldScaling`: `CasterStats` 0, `FixedAmount` 1, `TargetHealth` 2 | 0x148C773D8 |
+| Component `OnActiveGameplayEffectAdded` (vtable +0x2D0): removal handler bind, `AbsorbMagnitude`, `CrAddOnAbsorbValue`, consumption scaler | **0x1450BE9B0**; 0x1450BEA16, 0x1450BEA3C, 0x1450BEA67, 0x1450BEAE2 |
+| Component capture definitions (vtable +0x2F8), called by `SetupAttributeCaptureDefinitions` | 0x1450BBDC0; 0x144A8FC80, call 0x144A8FE9F |
+| Removal handler: pool left to the meters, entry removed | 0x1450BF430; 0x14527BB90, 0x1452E4C10 |
+| `InternalOnActiveGameplayEffectAdded`, component loop; `OnStackCountChange` with no component call | **0x144A80A10**, 0x144A80A72; 0x144A86B80 |
+| `ApplyGameplayEffectSpec` end: stack to `OnStackCountChange`, new effect to `InternalOnActiveGameplayEffectAdded` | 0x144A6B6B8 to 0x144A6B6E2 |
+| Active effect event set: `OnEffectRemoved` +0x348, `OnStackChanged` +0x360 | bind 0x1450BEA16, broadcast 0x144A86C7F |
+| `CrAddOnAbsorbValue(Handle, Value, UseAbsorbMultipliers, UseAscensionScaling, CapToOriginalValue, UpdateOriginalValue)`, exec thunk 0x144F5C810 | **0x14521BE40** |
+| Its ascension term: tag `HeroModifier.ReduceHealingAndAbsorb` (global 0x14A3CA520) among the instigator's owned tags (component +0x1028), `IsInStronghold` 0x14523D200, row getter of `GlobalAscensionReduceAbsorptionScalerKey` (globals +0x360) | 0x14521BF64 to 0x14521BFD8; 0x1450CDB10 |
+| Healing's condition for the row of `GlobalAscensionReduceHealingScalerKey` | 0x145244280 |
+| `IncomingAbsorptionMultiplier` +0x288, `OutgoingAbsorptionMultiplier` +0x298 of `CRBasicAttributeSet`, constructor value 1 | getters 0x1452EC3E0, 0x1452ECAD0; stores 0x1450BBA88, 0x1450BBAA3 |
+| `Expertise` +0x58, `CasualDamageScaling` +0x238, `CasualHealthScaling` +0x248 of `CRHeroAttributeSet` | 0x145310E20; records 0x148C0EFC0, 0x148C0F740, 0x148C0F780 |
+| `SetByCaller.System.EffectOriginalAbsorption` tag global; cap and write in `CrAddOnAbsorbValue` | 0x14A3CA678; 0x14521C0B5, 0x14521C0E1 |
+| Effect's `CRAbsorbEffectComponent` lookup, `CasualPowerScaling` read | 0x145210FA0, 0x14521C05D |
+| Power scale of a heal or an absorb: per character `MaxHealth / CasualHealthScaling / BaseHealth` | **0x145362710**, 0x1453625E0 |
+| `CRGameStateBase`: vtable 0x148BF2B28, `CurrentDungeonDifficulty` +0x458, `DungeonGameMode` +0x45C, `PowerScalingConfig` +0x4E0, `IsPowerScalingActive` (vtable +0x848) false | 0x1411A3840; config lookup 0x1453533F0 |
+| `CRGameStateDungeon` vtable 0x148BF6488, `IsPowerScalingActive`; profile's `HighestDungeonDifficultyToScaleAt` (+0x30) test | **0x1453543D0**, 0x1453632C0 |
+| `EDungeonGameMode`: `Unknown` 0, `Contract` 1, `QuickPlay` 2, `Zone` 3, `Pinnacle` 4, `Casual` 5 | 0x148BEFC30 |
+| `CRPowerScalingSettings` static class, profile by game mode | 0x14504B680, 0x145372F10 |
+| Pool getter and setter by handle (`TMap` at character +0xA88, 0x14 byte elements) | 0x1452EAC00, 0x1452E4DC0 |
+| `CRCharacterBase` natives `AuthRemoveAbsorptionByHandle`, `AuthUpdateAbsorption` (exec thunks) | 0x144F871D0, 0x144F87260 |
+| `CrGetRemainingAbsorbValue`, exec thunk 0x144F61430 | 0x145222400 |
+| `ApplyExternalEffectSpec`, exec thunk 0x144F59CE0 | 0x145216BF0 |
+| SetByCaller magnitude of an active effect by handle: write (component vtable +0x6E8), read | 0x145243230, 0x145232130 |
+| Absorption pass's consumption scaler read from the active effect's spec, default 1 | 0x1450E4E3F, 0x1450E4DB0 |
+
+Decoded against **26320967**, the visual delay of a spec, written up in `docs/effect-stacks.md`:
+
+| What | Where |
+| --- | --- |
+| `FellowshipMakeEffectSpec(EffectClass, VisualDelay, ScaleVisualDelayWithAbilitySpeed, Level, StackCount)`: `MakeOutgoingSpec`, `SetStackCount`, visual delay | 0x1450E0230; 0x1450E02F5, 0x1450E0332, 0x1450E0391 |
+| Visual delay on a spec: `/ ability time factor` under the scale flag | 0x145244120, `divss` 0x14524416C |
+| `ServerVisualizationTime` (`CRGameplayEffectContext` +0x80) = world time (world vtable +0x730) + delay | **0x14522CFC0**, store 0x14522D00E |
+| Context members: `CachedInstigatorLifeIndex` +0x84, `EffectContextID` +0x88, `AbilityActivationID` +0x90, `RootGEDef` +0x98 | records from 0x148BE9728 |
+| `UCRGameplayCueManager`: static class, vtable, cue handling (+0x318), tick over the kept cues | 0x144FF1B20, 0x148BE9150, **0x1450EDB70**, 0x1450F22D0 |
+| Kept `Executed` cues: list at manager +0x2C8, element 0xF0, time +0xEC; engine handling | 0x1450EDC07 to 0x1450EDDC7; 0x144A7D3A0 |
+| Health change routine: Health set, then the event with `VisualizationWorldTime` (+0x80) from the context | 0x1450C4E72, 0x1450C4F70 |
+| Health change event members: `OverHealOrOverKillAmount` +0x6C, `VisualizationWorldTime` +0x80, `TargetHealthPercent` +0x84 | records 0x148AAED90, 0x148AAEDD0 |
+| `GetVisualDelayFromEffectContext`, `GetVisualDelayFromEffectSpec`, `GetRemainingActiveEffectVisualDelay` | 0x14523A170, 0x14523A1D0, 0x145239890 |
+| `CRAbilitySystemComponent::ApplyGameplayEffectSpecToSelf`: `Status.Stasis` test, chance to apply, engine calls | 0x1452D0F50; 0x1452D1042, 0x1452D14C3, 0x1452D156A, 0x1452D159A |
+| Log record time: `FDateTime` clock to Unix seconds (+0) and milliseconds (+8) | **0x145277950**, clock 0x14130C1A0 |
+| Damage writer: record constructor, then the time | 0x145297249, 0x145297252 |
+| Line writer's time text, `%Y-%m-%dT%H:%M:%S` | 0x145284D30, literal 0x148D350C8 |
+
+Decoded against **26320967**, the commit of a hero ability and the order at a cast's end, written up in
+`docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| `FellowshipCommitHeroAbility(out Result, ApplyGlobalCooldown, InvalidatePredictionKey, CancelAbilityOnCommitFail, ApplyPaddingCooldownOnCommit)`, exec thunk 0x144FED5F0, parameter records 0x148BE1650 to 0x148BE1750 | **0x1450E0060** |
+| Its authority test (activation mode at ability +0xDC), `CommitAbility` call, `CancelAbility` call, padding cooldown | 0x1449DE580; 0x1450E00D6, 0x1450E0130, 0x1450DA320 |
+| `ECRInitializeAbilityResult`: `OnServerCommitSuccess` 0, `OnClientActivate` 1, `OnServerCommitFailed` 2 | stores 0x1450E00EF, 0x1450E0180, 0x1450E00FF |
+| `CRGameplayAbility` vtable 0x148BE1FB0: `CommitAbility` +0x370, `CommitAbilityCooldown` +0x378, `CommitAbilityCost` +0x380, `CommitCheck` +0x388, `CommitExecute` +0x390, cost effect getter +0x3A0, `CheckCooldown` +0x3A8, `ApplyCooldown` +0x3B0, `CheckCost` +0x3B8, `ApplyCost` +0x3C0 | 0x1450DC8F0, 0x1449DAED0, 0x1449DAF60, 0x1449DAFF0, **0x1450DCB70**, 0x1449DDDF0, 0x1450DBF50, 0x1450D9990, 0x1450DC4C0, **0x1450D9F60** |
+| Engine `CommitAbility`, `CommitExecute`, `ApplyCost` (`CostGameplayEffectClass` +0x1A8) | 0x1449DAE00, 0x1449DB0E0, 0x1449D9070 |
+| `BypassCostProcs` (+0x418, entry 0xC: tag +0, `ConsumeProcEffectWhenUsed` +8) test over the owner's active effects | 0x1450E1F90 |
+| Cost effect getter for the cost check, vtable +0x4E8; the targeting ability's body reads the main spec's default object | 0x1450EC180 |
+| `CRGameplayAbilityTargeting_HeroSelection` vtable, `CheckCost`, `CommitExecute` with the main ability's activation | 0x148BE54D0, 0x1450EB220, **0x1450EB940** (0x1450EBB38) |
+| `K2_CommitGlobalCooldown` exec thunk into the global cooldown application | 0x144FEE580, 0x1450E2870 |
+| Cast effect's removal handler: finished flag, `EndTask`, then `OnFinished` | **0x14511EFC0**; 0x14511EFDD, 0x14511F001, 0x14511F011 |
+| `UGameplayTask::EndTask` into `OnDestroy` (vtable +0x308) | 0x1443B8770 |
+| Character's cast delegates: cast end +0x6A0, channel end +0x6B8, cast start +0x6D0, channel start +0x6E8; broadcasts 0x1451202B7, 0x14511BF74 | helpers 0x14511D4F0, 0x14511D420 |
+| Logger's binds of them, cast end handler, cast start handler, activation handler (component +0x12D8) | 0x145293DC8 to 0x145293F0E; 0x145295790, 0x145294C90, 0x145294750 |
+| Cast record fill with the source's unit frame (record +0x118: mask +0x28, Resources +0x30, MaxResources +0x40) | 0x14528DC10, call 0x14528DDB4, fill 0x14528E7C0 |
+| Cast record constructors: activated, start, success | 0x14526EDC0, 0x14526EEE0, 0x14526EF70 |
+| Component's `NotifyAbilityActivated` override (vtable 0x148AB98B8 +0x728): listeners at +0x12D8, event with tag global 0x14A3CA6E8 | 0x1452D7E80 |
+| `RESOURCE_CHANGED` writer's `Mana` attribute | 0x145297E00, name load 0x145298519 |
+
+Decoded against **26320967**, `CRLinkedEffectComponent`, written up in `docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| Static class body (size 0x40), constructor, vtable; one override, `OnActiveGameplayEffectAdded` (+0x2D0) | 0x14502F880, **0x145030020**, 0x148C495C0; **0x1450BEF10** |
+| Constructor values: `ShouldChildrenRemoveLinkedOnDestroy` +0x28 and `ShouldParentRemoveLinkedOnDestroy` +0x29 true, `ShouldChildrenUpdateLinkedStackCount` +0x2A and `ShouldParentUpdateLinkedStackCount` +0x2B false | `mov dword ptr [rbx+28h],101h` 0x14503003D; records 0x148C46E40 to 0x148C46F00 |
+| `AdditionalEffectsToApply` +0x30, entry 0x70: `EffectClass` +0x00, `RequiredSourceTags` +0x08, `ApplyTo` +0x28, `RequiredTargetTags` +0x30, `BannedSourceTags` +0x50 | records 0x148C46F40, 0x148C46F80 |
+| Entry's tag test against the parent spec's `CapturedSourceTags` (+0x60) and `CapturedTargetTags` (+0xE8) | 0x1450EB070, called at 0x1450BF0EA |
+| Authority test (container +0x118), linked spec from the parent's spec, apply (+0x6B0) | 0x1450BEF28, 0x144A802C0, 0x1450BF316 |
+| Handles kept on the effect context (+0xA0, count +0xA8) | 0x1450BF01E, 0x1450BF329 |
+| Removal handler on `OnEffectRemoved` of the parent (flag test 0x1450BEFAD) and of each linked effect (0x1450BF374): `RemoveActiveGameplayEffect(handle, 1)` on every handle | **0x1450BF520**, call 0x1450BF5DE |
+| Stack handler on `OnStackChanged` under the two stack flags | 0x1450C3CB0; tests 0x1450BEFFC, 0x1450BF3A3 |
+| `GameplayEffectComponent` vtable and constructor | 0x1489478B8, 0x144AA0090 |
+
+Decoded against **26320967**, a hero's possession and the combat event sender, written up in
+`docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| `APlayerController::OnPossess`: `PossessedBy` (pawn vtable +0x7B8), then `APawn::DispatchRestart` | **0x143DACCF0**; 0x143DACD6F, 0x143DACF04 |
+| `APawn::DispatchRestart`, `PawnClientRestart` (+0x7E0), `Restart` (+0x7D8), `APawn::PossessedBy`, `ACharacter::PossessedBy` | 0x143D0F130, 0x143D267E0, 0x143D2E490, 0x143D26910, 0x14374CB80 |
+| Hero vtable 0x148CFBD20: `BeginPlay` +0x530, `PossessedBy` +0x7B8, `Restart` +0x7D8, alive getter +0xA10, `AddCharacterAbilities` +0xAC0, event sender +0xB20 | 0x145315D90, 0x145315C60, 0x145317420, 0x144F3AC00, 0x14530DF40, 0x1452E4900 |
+| Base character `PossessedBy`: `InitAbilityActorInfo`, `AddCharacterAbilities` under authority | **0x1452F1600**; 0x1452F1624, 0x1452F16D1 |
+| Hero `AddCharacterAbilities`: given flag +0x918, lists +0xE20 and +0xE18 through the give helper, `Abilities` (+0x8E8, record 0x148B4A8F8) with `GiveAbility`; base body with the startup effects | **0x14530DF40**; 0x145311AA0, 0x14530E18A; 0x1452E7BA0 |
+| TalentComponent loadout setter (one caller, 0x1453175AD) into the talent application; one talent's tags and abilities | 0x145446510, call 0x1454465CE; 0x145440CA9, 0x145440F63 |
+| `IsAlive` exec thunk, virtual +0xA10: dead flag (+0x92D) is 0 | 0x144F88820, 0x144F3AC00 |
+| Combat event sender, authority alone: `HandleGameplayEvent` on the character's own component | **0x1452E4900**, call 0x1452E4B40 (0x144A12590) |
+| Health change notification: target's +0xB18, then source's +0xB20; its callers in the damage and healing drivers | **0x1450E3600**; 0x1450E3783, 0x1450E379B; 0x1450DD85F, 0x1450DEE30 |
+| Calculation context: target component +0x370, source component +0x378, source avatar +0x380, target avatar +0x388 | 0x145106953 to 0x1451069A0; getters 0x144AAB560, 0x144AAB420 |
+| Health change info: source +0x00, target +0x08, `TotalHealthChange` +0x10, heal flags +0x14, damage flags +0x15, `HitType` +0x38, `OverHealOrOverKillAmount` +0x6C | fills 0x1450DD69D to 0x1450DD7A3, 0x1450DEBF4 to 0x1450DEC62 |
+| Event tag globals, 8 bytes each from `Event.Damage`: `.Ability`, `.DoT`, `.AutoAttack`, `.CriticalHit.Ability` (0x14A3CA920), `.CriticalHit.DoT`, `.CriticalHit.AutoAttack`, `.Dodged`, `.Missed`, `.Parried`, `Event.Immune` (0x14A3CA950), `Event.Healing`, `.HoT`, `.CriticalHit` (0x14A3CA968), `.CriticalHit.HoT`, `Event.Reflected.Outgoing.Damage`, `Event.Reflected.Outgoing.Healing` (0x14A3CA980) | 0x14A3CA900; literals from 0x148D40360 |
+| Healing driver: periodic flag, roll, `HitType` 4 or 5, heal flag for a heal above 0, `EffectLogic.NoLogging` test, overheal | 0x1450DE36C, 0x1450DE4DF (0x145108350), 0x1450DE4E4 to 0x1450DE515, 0x1450DE72A, 0x1450DEC79, 0x1450DED34 to 0x1450DEE20 |
+| Damage driver's `EffectLogic.NoLogging` test | 0x1450DD5CF |
+| Other callers of the sender: immunity (flag word 0x2000) and one execution | 0x145226FBF, 0x1452EF173; 0x145108EB3 |
+| Current life test: context `CachedInstigatorLifeIndex` (+0x84) against the character's life index (+0xAD8) | 0x145246590 |
+
+Decoded against **26320967**, the Mana regeneration timer and the timer manager, written up in
+`docs/mana-regen-tick.md`:
+
+| What | Where |
+| --- | --- |
+| `CRBasicAttributeSet`: `MaxMana` +0x88, `Mana` +0x98, `ManaRegenRate` +0xA8 (constructor 1), `ManaRegenTickTime` +0x2E8 (constructor 0) | records 0x148AA0B40, 0x148AA0B80, 0x148AA0BC0, 0x148AA14C0; stores 0x1450BB867, 0x1450BBB1D |
+| `CRHeroAttributeSet` (character +0x1010): `OutOfCombatManaRegenRate` +0x168, `OutOfCombatManaRegenTickTime` +0x178 | records 0x148C0F400, 0x148C0F440 |
+| Character's current `Health` (vtable +0xA18), `Mana` (+0xA40), `MaxMana` (+0xA48) | 0x1452EC370, 0x1452EC980, 0x1452EC9B0 |
+| In combat test: count of `CharacterContext.InCombat` (tag global 0x14A3CA108) in the component's tag map | 0x1452EB660 |
+| Start of the Mana regeneration timer (vtable +0xAA0): handle at character +0xA78, no loop, first delay -1, time `ManaRegenTickTime` or `OutOfCombatManaRegenTickTime` | base 0x1452F3090, hero **0x145316A30**; `SetTimer` call 0x145316B3B |
+| Hero's tick: alive, `Mana < MaxMana`, `min(Mana + MaxMana x rate, MaxMana)` as the base value, timer set again | **0x1453096E0** (thunk 0x14530C6F0); `mulss` 0x14530979D, `minss` 0x1453097D6, 0x145309803, 0x145309838 to 0x145309905 |
+| Base character's tick callback | 0x1452E59A0 |
+| Base character `BeginPlay` (vtable +0x3A0) starts the Health (+0xA98) and Mana (+0xAA0) timers; `EndPlay` (+0x3A8) clears them | 0x1452E54B0, calls 0x1452E5630, 0x1452E563C; 0x1452E92E0 |
+| Mana change handler (vtable +0xAA8): Blueprint event, timer start under `ResetManaRegenOnManaUse` (character +0xD04 bit 0) for a change below 0 | **0x1452ED940**; called from `PostGameplayEffectExecute` at 0x1450C4A41 |
+| `ResetManaRegenOnManaUse`, `ResetHealthRegenOnDamageTaken` (bit 1): records, bit setters | 0x148B4B3A0, 0x148B4B3E0; 0x144F85020, 0x144F85030 |
+| `FTimerManager::SetTimer`: rate of 0 or less sets none, first delay below 0 takes the rate, active with `InternalTime + rate` after this frame's tick, else pending with `rate` | **0x144042D80**; 0x144042E20, 0x144042F2F, 0x144042F57 to 0x144042F64, 0x14404300A |
+| `FTimerManager::Tick`: `InternalTime` (+0x140) `+= DeltaTime`, expiry for `ExpireTime < InternalTime`, call count, `LastTickedFrame` (+0x150), pending timers `+= InternalTime` | **0x144057ED0**; 0x144057F43, 0x1440580D6, 0x14405815B to 0x14405818F, 0x1440584A5, 0x144058685 to 0x1440586AD |
+| `UWorld::Tick`: tick groups 0 to 4, timer manager, tick groups 5 and 6 | **0x143B79680**; 0x143B79F7E to 0x143B7A014, 0x143B7A097, 0x143B7A17F, 0x143B7A19F |
+| Item stat application: `ManaRegenTickTime` and `OutOfCombatManaRegenTickTime` base `/ (1 + value)` of `ECRItemStat` `ManaRegen` (7) | 0x14536B54F to 0x14536B58F, 0x14536B6A5 to 0x14536B6E5; conversion 0x14539DE80 |
+| Config: `NetServerMaxTickRate=30` | `Engine/Config/BaseEngine.ini`, `[/Script/OnlineSubsystemUtils.IpNetDriver]` |
+
+Decoded against **26320967**, the state tags of a character, written up in `docs/character-state-tags.md`:
+
+| What | Where |
+| --- | --- |
+| `CRCharacterBase::Tick` (vtable +0x500), called by the hero's `Tick` (0x145318D60) | **0x1452F3F10**; call 0x14531972D |
+| State bytes +0x921 to +0x928 and their tags: `CharacterContext.InCombat` 0x14A3CA108, `.Moving` 0x14A3CA110, `.Dead` 0x14A3CA128, `.LowHealth` 0x14A3CA138, `.Healthy` 0x14A3CA140, `.AboveHalfHealth` 0x14A3CA148 | registrations 0x140FA82A0, 0x140FA87E0, 0x140FA7EE0, 0x140FA85A0, 0x140FA8120, 0x140FA7E20 |
+| `LowHealth`: `MaxHealth x LowHealthFractionTheshold >= Health` | 0x1452F4498 to 0x1452F44BF; `mulss` 0x1452F44AD, `comiss` 0x1452F44BC, `setae` 0x1452F44BF |
+| `Healthy`: `Health >= MaxHealth x HealthyFractionTheshold`; `AboveHalfHealth`: `Health >= MaxHealth x 0.5` | 0x1452F45AC to 0x1452F45BE; 0x1452F46AB to 0x1452F46BD |
+| `LowHealthFractionTheshold` character +0xCFC, `HealthyFractionTheshold` +0xD00; config values 0.3 and 0.8 | record 0x148B4B328; `DefaultGame.ini` `[/Script/fellowship.CRCharacterBase]` |
+| Tag helper: count of the tag in the component's map (+0xF20) changed by 1 | 0x1452F5460 |
+| `ActorTypeTags.NonInteractive` tag global; a character with it leaves the routine | 0x14A3CA6C0; 0x1452F3F3F |
+
+Decoded against **26320967**, the hero threat target acquisition, the targeting filters and the aggro subsystem,
+written up in `docs/hero-threat-targeting-spirit-and-resource-lines.md`:
+
+| What | Where |
+| --- | --- |
+| `AcquireTargets_HeroThreat(TargetingCharacter, SelectionPolicy, FilterCollection)`, exec thunk 0x145072740 | **0x1450FB130** |
+| `CRAggroSubsystem`: static class (size 0xE8), vtable, getter from an object's world; map owner to targets +0x48, map target to owners +0x98 | 0x144F326E0, 0x148AE20D0, 0x1452C6DE0 |
+| Lookup in the target to owners map; relation adder `(subsystem, owner, target)` | 0x1452C7840; **0x1452C25A0** |
+| Relation removers: a character's, an owner's, a component's | 0x1452C5500, 0x1452C5870, 0x1452CE280 |
+| `CRAggroComponent` (AI character +0xDB8): threat list +0x138 (entry 0x10: target, threat +8, time +0xC), threat add, additive wrapper, threat getter | **0x145143870**, 0x145141AA0, 0x145140FD0 |
+| Threat add's tests: hostility table, `CharacterStatus.PauseSuccessiveThreatGeneration` (0x14A3CA228), relation adder call | 0x148D2CB40, 0x1451439FF, 0x145143AC1 |
+| Applied effect threat handler, bound by the base character's `PossessedBy` to component +0x1A0 and +0x170 | **0x1452EFFC0**; 0x1452F1675, 0x1452F16B7 |
+| Its tags: `EffectLogic.NoThreatGeneration`, `EffectType.Beneficial`, `EffectType.Harmful`, `Effect.Buff`, `Effect.Debuff` | 0x14A3C9E98, 0x14A3C9E68, 0x14A3C9E70, 0x14A3C8D20, 0x14A3C8D30 |
+| Threat to nearby AI characters; `CharacterStatus.DoNotReceiveThreadPropagation` | 0x14513CCD0; 0x14A3CA230 |
+| Threat execution (set-by-caller tag global 0x14A3CA5D0); threat multiplier execution (`SetByCaller.ThreatMultiplier` 0x14A3CA5D8); an execution over the same map with the tag global 0x14A3CA5E0 | 0x145108410; 0x145109880; 0x145109DA0 |
+| Base character's revive routine; hero override (vtable +0xA68) | 0x1452E4C20; 0x14530B180 |
+| Filter context (0x48): character +0, location +0x10, direction +0x28, transform flag +0x40; constructor with a transform; origin getter | 0x1450F4140; **0x1450CE450** |
+| Filter collection application with pruning, without | 0x1450CC200, 0x1450CC130 |
+| `AddFilter_Distance` exec thunk, filter vtable, apply, one target's test, distance to a character's collision | 0x1450668C0, 0x148CA84C0, 0x1450FE100, 0x1450F4B50, **0x145239ED0** |
+| `AddFilter_LineOfSight` exec thunk, filter vtable, apply; `CRSightSubsystem` class, character test, location test | 0x145067D80, 0x148CA85B0, 0x1450FF250; 0x14505A360, 0x1452C45C0, 0x1452C4FF0 |
+| `AddFilter_CharacterContext` exec thunk, parameter records, filter vtable, one target's test | 0x1450660E0, 0x148CA51D0, 0x148CA8510, **0x1450F49C0** |
+| State getters: dead, in combat, untargetable, untargetable for a team, unhittable, falling, moving | 0x1452EB520, 0x1452EB660, 0x1452EEAE0, 0x1452EEC10, 0x1452EBB40, 0x1452EB5C0, 0x1452EB700 |
+| `Status.Untargetable`, `CharacterStatus.Untargetable`, `CharacterStatus.Unhittable` tag globals | 0x14A3CA9F8, 0x14A3CA190, 0x14A3CA198 |
+| `ECRTargetFilter_BoolState` record, members | 0x149F90838, 0x148AD8070 |
+| `CRAbilityTargetSelectionPolicy_ClosestActorSet`: class registration, vtable, `ActorSet` rule (+0x2C8), least distance picker (+0x2D0) | 0x14506C5C0, 0x148CB5B48, 0x145105040, **0x145103070** |
+| `CrApplyTransformTargetingFilters`, exec thunk 0x145069000, parameter records 0x148CA2200 | **0x14524B910** |
+| Native function table of the targeting library (name, exec thunk) | 0x148CA87E0 onward |
+
+Decoded against **26320967**, the Spirit attributes and the attribute resource log line, written up in
+`docs/hero-threat-targeting-spirit-and-resource-lines.md`:
+
+| What | Where |
+| --- | --- |
+| `CRHeroAttributeSet`: `Spirit` +0x88, `SpiritPoints` +0xA8, `MaxSpiritPoints` +0xB8, `SpiritGenerationDamage` +0xC8, `SpiritGenerationHeal` +0xD8, `SpiritRefundChanceScale` +0xE8, `SpiritRefundChanceFlatIncrease` +0xF8, `SpiritRegenRate` +0x188, `SpiritRegenPeriod` +0x198 | records from 0x148C0F080 |
+| Hero set virtuals (vtable slots from 0x148C11B58): `PreGameplayEffectExecute`, `PostGameplayEffectExecute`, `PreAttributeChange` | 0x1450F1820, **0x1450F0BA0**, 0x1450F1140 |
+| `SpiritPoints` attribute getter; clamp to 0 and `MaxSpiritPoints` | 0x1450EDAC0; 0x1450F0D94 to 0x1450F0DDF |
+| `GetSpiritRefundChance`, exec thunk 0x14509F2A0 | **0x145311670** |
+| Spirit regeneration tick, timer start (handle hero +0x1080) | **0x145309990**, 0x145316BD0 |
+| Hero `OnReviveSpiritPointRetainFactor` +0x1030, `TimerExpiredSpiritBonusFactor` +0x1058, `GenericTriggerEffects` +0xFB0, `CustomSpiritProcBonusEffect` +0x11E0 | records from 0x148CF8EF0 |
+| `CRGameStateDungeon` static class, difficulty test, time test | 0x144FF88F0, 0x1453512D0, 0x145351320 |
+| `CRNpcAttributeSet` (AI character +0xD48): `KillScore` +0x38, `SpiritPointValue` +0x48; static class; kill score getter | 0x14503B970; 0x145155A60 |
+| `GetPrimaryAttributeValue` body: `Strength` +0xB8, `Agility` +0xC8, `Intellect` +0xD8 of the basic set | 0x1453115B0 |
+| `CRBasicAttributeSet` virtuals (vtable 0x148AA4CE8 +0x2D0 to +0x2E8): `PreGameplayEffectExecute`, `PostGameplayEffectExecute`, `PreAttributeChange`, `PostAttributeChange` | 0x140BB4D10, 0x1450C45C0, **0x1450C4C00**, 0x1450C3FB0 |
+| `CRManaGainCalculation` execution; `SetByCallerTags.Mana` | 0x1450DF530; 0x14A3CA5C0 |
+| `RESOURCE_CHANGED` writer for an attribute: `EffectLogic.NoLogging` test, type by attribute (record +0xF0), amounts | **0x145297E00**; 0x145297EC3, 0x145297F56 to 0x14529807C, 0x145298157 to 0x1452981E1 |
+| Combat events of a health change: target's sender (hero vtable +0xB18), source's sender (+0xB20) | 0x1452E4500, 0x1452E4900 |
+| `DAMAGE_ABSORBED` writer's logger tests, amount truncation, queue call; record constructor; reader routine | 0x145295A0F to 0x145295A49, 0x145295CD1, 0x145295D4D; 0x14526F300; 0x1452AB150 |
+| Log queue; logger getter (`CRAdvancedCombatLogServer`, class 0x144F32270) | 0x1452AE960; 0x1450D4DC0 |
+| Stagger hook's `DAMAGE_ABSORBED` lines, one for each `CachedStaggerContributions` entry (weight +0x298) | 0x1452C881A to 0x1452C888B |
+
+Decoded against **26320967**, the lowest value index, the outgoing effect cache and the delayed effect application,
+written up in `docs/butterfly-tie-order-delayed-effects-and-spirit-point-grants.md`:
+
+| What | Where |
+| --- | --- |
+| `CRBlueprintLibrary::CrGetLowestValueIndex(TArray<float>)`, exec thunk 0x144F60C30, native table entry 0x148B30F10 | **0x1452213B0** |
+| Its compare: `best` from `FLT_MAX` (0x147CCE8D8), index from -1, a strictly lower value alone replaces | `comiss` 0x145221480, `cmovbe` 0x145221489; four-element loop 0x1452213F0 |
+| `CROutgoingEffectCacheComponent`: class registration (size 0xC0), constructor, vtable; handle array +0xA8, delegate handle +0xB8 | 0x14503DCA0, 0x145270960, 0x148C60900 |
+| Its natives `GetAllActiveEffectsOfType`, `GetAllActiveEffectsWithAssetTags`, `GetOutgoingEffects`: exec thunks, native table | 0x14503EFF0, 0x14503F100, 0x14503F320; 0x148C60DF8 |
+| `GetAllActiveEffectsWithAssetTags` body: `EffectTagQuery` (query +0x68), walk of the array from index 0 | **0x145279850**; 0x145279960, 0x145279B6D to 0x145279BE7 |
+| `GetAllActiveEffectsOfType` body | 0x145279770 |
+| Cache `BeginPlay` (vtable +0x3C0): binding to the owner component's `OnGameplayEffectAppliedDelegateToTarget` (+0x188), first fill | **0x145272100**; 0x145272185, 0x14521FE50 |
+| Cache applied handler: `AddUnique` at the end, removal delegate (event set +0x18) bound | **0x14527DBD0**; 0x145261BC0, 0x14527DC7E |
+| Cache removal handler, entries after the removed one moved down in order; unbind (vtable +0x478) | 0x14527DCA0; 0x14527DB30 |
+| Event set of an active effect by handle; character's ability system component getter | 0x144A0D650; 0x1452EBDE0 |
+| `CRAbilitySystemComponent::DelayEffectApplication(Spec, TargetData, Delay)`, exec thunk 0x144F17220, native table entry 0x148ABA460 | **0x1452D3950** |
+| Its authority test, pending map (component +0x1400, entry 0x50, timer handle +0x40), id counter | 0x1452D396D to 0x1452D39AE; 0x1452D3A1B; 0x14A3C845C |
+| Its timer: world timer manager, rate `Delay`, loop false, first delay -1 | 0x1452D3B23, 0x1452D3C09 to 0x1452D3C2E |
+| Timer handler: entry removed, spec applied to each target of the target data | **0x1452D8B80**; 0x1452D8C1E, 0x145216BF0 called at 0x1452D8C3A |
+| `UWorld::GetTimerManager` | 0x1440B8620 |
+| Combat log record time: platform time, seconds since 1970 and milliseconds | 0x145277950, 0x14130C1A0 |
+
 ## Traps this build sets
 
 **An omitted asset field is a live C++ constructor default, not zero.** `DA_StatCalculationSettings`

@@ -133,6 +133,7 @@ public static class DocumentProjection
             CastTimeScalesWithHaste = entity.CastTimeScalesWithHaste,
             ChannelingData = entity.ChannelingData,
             DamageModificationTasks = entity.DamageModificationTasks,
+            Curves = entity.Curves,
             ActivationBlockedTags = entity.ActivationBlockedTags,
             TargetAcquisition = entity.TargetAcquisition,
             TargetSelection = entity.TargetSelection,
@@ -239,6 +240,7 @@ public static class DocumentProjection
             Icon = entity.Icon,
             Duration = entity.Duration,
             DurationScaling = entity.DurationScaling,
+            DurationsByTag = entity.DurationsByTag,
             Period = entity.Period,
             Cooldown = entity.Cooldown,
             Range = entity.Range,
@@ -282,6 +284,7 @@ public static class DocumentProjection
             LogIdClass = entity.LogIdClass,
             LoggedUnder = references.At(entity.LoggedUnder),
             LogsEffectEvents = entity.LogsEffectEvents,
+            AbsorbPool = entity.AbsorbPool,
             LinkedBy = Linked(entity, references),
             AppliedOnCommitOf = Commits(entity, references),
             PartOf = references.Of(EntityType.Ability, roles.PartOf(entity.Name)),
@@ -1333,6 +1336,7 @@ public static class DocumentProjection
                 RequiredSourceTags = talent is null ? link.RequiredSourceTags : null,
                 RequiredTargetTags = link.RequiredTargetTags,
                 BannedSourceTags = link.BannedSourceTags,
+                Flags = link.Flags,
             });
         }
 

@@ -80,6 +80,8 @@ public sealed record EffectRecord : EntityRecord
 
     public bool? LogsEffectEvents { get; init; }
 
+    public AbsorbPool? AbsorbPool { get; init; }
+
     public IReadOnlyList<EffectLinkRecord>? LinkedBy { get; init; }
 
     public IReadOnlyList<CommitTriggerRecord>? AppliedOnCommitOf { get; init; }

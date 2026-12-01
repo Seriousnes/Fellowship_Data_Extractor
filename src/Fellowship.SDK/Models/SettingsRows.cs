@@ -232,6 +232,12 @@ public sealed record DamageAbsorption
     /// <summary>The amount, hit points and absorption of the hit's combat log line.</summary>
     public string LoggedAmountText { get; init; } = string.Empty;
 
+    /// <summary>
+    /// The pool of an effect with a <c>CRAbsorbEffectComponent</c> when the effect becomes active, and on an application
+    /// to its stack. An effect document's <c>absorbPool</c> has the component's flags.
+    /// </summary>
+    public string PoolText { get; init; } = string.Empty;
+
     public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
 
     /// <summary>The tag of an effect the hit is split over.</summary>
@@ -254,4 +260,84 @@ public sealed record DamageAbsorption
 
     /// <summary>The most times one hit goes through the effects.</summary>
     public int MostPasses { get; init; }
+}
+
+/// <summary>
+/// A hero's Mana regeneration: a timer of the tick time, set again after each tick and fired on a server frame.
+/// </summary>
+public sealed record ManaRegeneration
+{
+    public string DisplayText { get; init; } = string.Empty;
+
+    public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
+
+    /// <summary>The tag choosing the in-combat attributes.</summary>
+    public string InCombatTag { get; init; } = string.Empty;
+
+    public string TickTimeAttribute { get; init; } = string.Empty;
+
+    public string RateAttribute { get; init; } = string.Empty;
+
+    public string OutOfCombatTickTimeAttribute { get; init; } = string.Empty;
+
+    public string OutOfCombatRateAttribute { get; init; } = string.Empty;
+
+    /// <summary>Server frames a second (<c>NetServerMaxTickRate</c>).</summary>
+    public double ServerTickRate { get; init; }
+}
+
+/// <summary>
+/// A hero's Spirit points: the grant for damage dealt by the shared hero passive, its gain calculation, and the chance
+/// of a Spirit proc (<c>docs/hero-threat-targeting-spirit-and-resource-lines.md</c>).
+/// </summary>
+public sealed record SpiritPointSettings
+{
+    /// <summary>The grant for damage dealt, in words.</summary>
+    public string GrantText { get; init; } = string.Empty;
+
+    /// <summary>The chance of a Spirit proc, in words.</summary>
+    public string RefundChanceText { get; init; } = string.Empty;
+
+    public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
+
+    /// <summary>The shared hero passive with the grant.</summary>
+    public string GrantAbility { get; init; } = string.Empty;
+
+    /// <summary>The share of a creature's Spirit point value a hit of its whole MaxHealth gives.</summary>
+    public double DamageScaler { get; init; }
+
+    public string DamageScalerRow { get; init; } = string.Empty;
+
+    /// <summary>The factor of every gain after the dungeon timer has expired.</summary>
+    public double TimerExpiredMultiplier { get; init; }
+
+    public string TimerExpiredMultiplierRow { get; init; } = string.Empty;
+
+    /// <summary>The effect every grant applies, its magnitude in <see cref="SetByCallerTag"/>.</summary>
+    public string GainEffect { get; init; } = string.Empty;
+
+    public string SetByCallerTag { get; init; } = string.Empty;
+}
+
+/// <summary>
+/// The duration an effect restarts with when its stack refreshes, as the ability system component's refresh routine
+/// computes it (build 26320967: 0x1452D7CD0, <c>mulss</c> 0x1452D7E11 to <c>addss</c> 0x1452D7E22).
+/// </summary>
+public sealed record EffectDurationRefresh
+{
+    public string DisplayText { get; init; } = string.Empty;
+
+    public IReadOnlyList<FormulaSymbol> Symbols { get; init; } = [];
+
+    /// <summary>The asset tag of an effect that keeps part of its time remaining on a refresh.</summary>
+    public string CarryOverTag { get; init; } = string.Empty;
+
+    /// <summary>The asset tag of an effect that restarts at its duration even with <see cref="CarryOverTag"/>.</summary>
+    public string ExcludedTag { get; init; } = string.Empty;
+
+    /// <summary>
+    /// The most time remaining kept, as a share of the duration
+    /// (<c>CRAbilitySystemGlobals.GameplayEffectRefreshDurationCarryOverLimit</c>).
+    /// </summary>
+    public double CarryOverLimit { get; init; }
 }

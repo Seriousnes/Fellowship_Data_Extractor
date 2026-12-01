@@ -118,6 +118,9 @@ public sealed record Entity
     /// <summary>The <c>CRAbilityTask_DamageModificationTask</c> calls of the ability's graph.</summary>
     public IReadOnlyList<DamageModificationTask>? DamageModificationTasks { get; init; }
 
+    /// <summary>The <c>CurveFloat</c> assets the ability's graph evaluates with <c>GetFloatValue</c>.</summary>
+    public IReadOnlyList<EvaluatedCurve>? Curves { get; init; }
+
     /// <summary>Asset name of the main effect's <c>EffectAppliedToTheInstigatorOfTheMainEffect</c>.</summary>
     [JsonIgnore]
     public string? InstigatorDependencyEffectName { get; init; }
@@ -334,6 +337,9 @@ public sealed record Entity
     [JsonIgnore]
     public IReadOnlyList<string>? DurationGates { get; init; }
 
+    /// <summary>The duration a custom duration calculation answers with each tag of its source that changes it.</summary>
+    public IReadOnlyDictionary<string, double>? DurationsByTag { get; init; }
+
     [JsonIgnore]
     public IReadOnlyDictionary<string, CountRead>? Counts { get; init; }
 
@@ -454,6 +460,9 @@ public sealed record Entity
 
     /// <summary>True for an effect whose application, refresh, stack change and removal each write a combat log line.</summary>
     public bool? LogsEffectEvents { get; init; }
+
+    /// <summary>The pool flags of the effect's <c>CRAbsorbEffectComponent</c>.</summary>
+    public AbsorbPool? AbsorbPool { get; init; }
 
     /// <summary>The ability's <c>LogAsADifferentAbility</c>.</summary>
     public IconSource? LogAsADifferentAbility { get; init; }

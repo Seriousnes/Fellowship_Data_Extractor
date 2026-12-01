@@ -287,7 +287,8 @@ public sealed class EntityResolver
             ModifierRecipes, new TooltipWidgetText(provider, _assets, SlotNames), new AbilityTooltipTexts(provider, _assets),
             new EnemySettings(provider, _assets, _constants, _presets),
             StaggerComponent.Read(provider, _constants),
-            GameModeRespawn.Read(provider, _assets, _constants));
+            GameModeRespawn.Read(provider, _assets, _constants),
+            SpiritPointGains.Read(provider, _constants));
 
         EffectIcons = new EffectIconSources(
             _tags, _effectNames, Presentation, tag => LoadDefaultObject(FindAsset(tag.Name)));
@@ -464,6 +465,7 @@ public sealed class EntityResolver
                 ScaleTimeWithAttackSpeed = AbilityTaskReads.ScalesWithAttackSpeed(cdo, _provider) ? true : null,
                 ChannelingData = AbilityTaskReads.Channeling(cdo, _provider),
                 DamageModificationTasks = Empty(DamageModificationTasks.Of(cdo, _mappings)),
+                Curves = Empty(EvaluatedCurves.Of(cdo)),
                 InheritedAbilityTags = Empty(AbilityTaskReads.AbilityTags(cdo, _provider)),
                 ActivationBlockedTags = Empty(AbilityTaskReads.ActivationBlockedTags(cdo, _provider)),
                 LogAsADifferentAbility = Owned(CombatLogIds.LogAsADifferentAbility(cdo, _provider), AbilityTable),
@@ -498,6 +500,7 @@ public sealed class EntityResolver
                 LogIdClass = hits ? logged.IdClass(policy) : null,
                 LoggedUnder = hits ? LoggedUnder(tag, logged, policy) : null,
                 LogsEffectEvents = CombatLogIds.LogsEffectEvents(cdo, logged, policy, _provider) ? true : null,
+                AbsorbPool = AbsorbPools.Of(cdo, _mappings),
                 InstigatorDependencyEffectName = ActorDependencies.Of(cdo, _provider)?.AppliedToTheInstigator,
                 OwnerDependencyEffectName = ActorDependencies.Of(cdo, _provider)?.AppliedToTheOwner,
                 ActorDependency = ActorDependencies.IsDependent(cdo, _provider) ? true : null,
@@ -861,6 +864,7 @@ public sealed class EntityResolver
                 RequiredSourceTags = Empty(link.RequiredSourceTags),
                 RequiredTargetTags = Empty(link.RequiredTargetTags),
                 BannedSourceTags = Empty(link.BannedSourceTags),
+                Flags = link.Flags,
             });
         }
 
@@ -1786,6 +1790,7 @@ public sealed class EntityResolver
             Coefficients = Stated(reachable, split.Own, taken, tuning, bands, ownBand, [.. scaling]),
             Modifiers = magnitudes.Modifiers.Count == 0 ? null : magnitudes.Modifiers,
             DurationGates = magnitudes.DurationGates.Count == 0 ? null : magnitudes.DurationGates,
+            DurationsByTag = magnitudes.DurationsByTag.Count == 0 ? null : magnitudes.DurationsByTag,
             Placeholders = placeholders.Count == 0 ? null : placeholders,
             Generates = Empty(Gains.Of(cdo, assetName)),
             Thresholds = Empty(_thresholds.Of(cdo)),
@@ -2876,6 +2881,7 @@ public sealed class EntityResolver
         TalentGates = Union(outer.TalentGates, inner.TalentGates),
         GrantedTags = Union(outer.GrantedTags, inner.GrantedTags),
         DurationGates = Union(outer.DurationGates, inner.DurationGates),
+        DurationsByTag = outer.DurationsByTag ?? inner.DurationsByTag,
         Rows = Union(outer.Rows, inner.Rows),
         TagRows = Union(outer.TagRows, inner.TagRows),
         NamespaceRows = Union(outer.NamespaceRows, inner.NamespaceRows),
