@@ -287,7 +287,8 @@ public sealed class EntityResolver
             ModifierRecipes, new TooltipWidgetText(provider, _assets, SlotNames), new AbilityTooltipTexts(provider, _assets),
             new EnemySettings(provider, _assets, _constants, _presets),
             StaggerComponent.Read(provider, _constants),
-            GameModeRespawn.Read(provider, _assets, _constants));
+            GameModeRespawn.Read(provider, _assets, _constants),
+            SpiritPointGains.Read(provider, _constants));
 
         EffectIcons = new EffectIconSources(
             _tags, _effectNames, Presentation, tag => LoadDefaultObject(FindAsset(tag.Name)));

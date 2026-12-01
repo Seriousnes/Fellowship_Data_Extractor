@@ -103,6 +103,8 @@ public sealed record SettingsFile
 
     public RespawnSettings? Respawn { get; init; }
 
+    public SpiritPointSettings? SpiritPoints { get; init; }
+
     public IReadOnlyList<LeagueKindEntry> LeagueKinds { get; init; } = [];
 
     public IReadOnlyList<LeagueEntry> Leagues { get; init; } = [];

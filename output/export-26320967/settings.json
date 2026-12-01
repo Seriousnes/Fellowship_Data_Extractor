@@ -1149,6 +1149,39 @@
     "cooldownTag": "Cooldown.Respawn",
     "displayText": "A dead player revives on that player\u0027s own respawn request. The server accepts the request while the character is dead, no boss fight is in progress and the character has no cooldown tag. A respawn before the match\u0027s end applies the cooldown effect to the character. A team wipe is every player character dead: the game mode counts it, the dungeon reset follows, and each player then revives on a request of their own."
   },
+  "spiritPoints": {
+    "grantText": "Each hit a hero deals to a character, with TotalHealthChange \u003C 0, gives every party member B = V \u00D7 min(M, D) / M \u00D7 S Spirit points, then \u00D7 E when the dungeon timer has expired with the match in progress at a qualifying difficulty. SpiritPoints is then clamped to [0, MaxSpiritPoints] with no rounding. Healing and a death give none.",
+    "refundChanceText": "A Spirit proc\u0027s chance is x / (x \u002B 1) \u002B SpiritRefundChanceFlatIncrease, with x = Spirit \u00D7 SpiritRefundChanceScale of the hero.",
+    "symbols": [
+      {
+        "symbol": "V",
+        "meaning": "the hit target\u0027s SpiritPointValue"
+      },
+      {
+        "symbol": "M",
+        "meaning": "the hit target\u0027s MaxHealth"
+      },
+      {
+        "symbol": "D",
+        "meaning": "the hit\u0027s |TotalHealthChange|, its Health damage and absorbed damage together"
+      },
+      {
+        "symbol": "S",
+        "meaning": "damageScaler"
+      },
+      {
+        "symbol": "E",
+        "meaning": "timerExpiredMultiplier"
+      }
+    ],
+    "grantAbility": "GA_Shared_Passive_SpiritMechanic",
+    "damageScaler": 0.25,
+    "damageScalerRow": "Hero.SpiritPointGain.SpiritPointsFromDamageScaler",
+    "timerExpiredMultiplier": 4,
+    "timerExpiredMultiplierRow": "Hero.SpiritPointGain.DungeonTimerExpiredMultiplier",
+    "gainEffect": "GE_Shared_SpiritPointGain",
+    "setByCallerTag": "SetByCaller.SpiritPoints"
+  },
   "leagueKinds": [
     {
       "name": "Unknown",
