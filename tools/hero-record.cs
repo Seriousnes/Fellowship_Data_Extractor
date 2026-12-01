@@ -57,7 +57,12 @@ foreach (var record in Records(exportFile))
     Console.WriteLine(fields.Length == 0
         ? new JsonArray(record.Select(entry => (JsonNode?)entry.Key).ToArray()).ToJsonString()
         : new JsonObject(record.Where(entry => fields.Contains(entry.Key))
-            .Select(entry => KeyValuePair.Create(entry.Key, entry.Key == "heroes" ? OnlyHero(hero) : entry.Value?.DeepClone()))).ToJsonString());
+            .Select(entry => KeyValuePair.Create(entry.Key, entry.Key switch
+            {
+                "heroes" => OnlyHero(hero),
+                "origins" => OnlyHeroOrigins(entry.Value, hero, exportFile),
+                _ => entry.Value?.DeepClone(),
+            }))).ToJsonString());
     return 0;
 }
 Console.WriteLine($"{type} {id} is not in the export.");
@@ -65,6 +70,31 @@ return 1;
 
 // A shared record's heroes field lists every hero that has it; only the one hero is printed.
 static JsonNode OnlyHero(string hero) => new JsonArray(JsonValue.Create(hero));
+
+// A shared record's origins field lists every owner; only the owners that are the hero's or no hero's are printed.
+static JsonNode? OnlyHeroOrigins(JsonNode? origins, string hero, string exportFile)
+{
+    if (origins is not JsonArray entries) return origins?.DeepClone();
+
+    var wanted = entries
+        .Select(entry => (Type: entry?["type"]?.GetValue<string>(), Id: entry?["id"]?.GetValue<long>()))
+        .Where(key => key.Type is not null && key.Id is not null)
+        .ToHashSet();
+
+    var kept = new HashSet<(string?, long?)>();
+    foreach (var record in Records(exportFile))
+    {
+        var key = (record["$type"]?.GetValue<string>(), record["id"]?.GetValue<long>());
+        if (!wanted.Contains(key)) continue;
+        if (record["heroes"] is JsonArray heroes && heroes.Count > 0 && !NamesHero(record, hero)) continue;
+        kept.Add(key);
+    }
+
+    return new JsonArray(entries
+        .Where(entry => kept.Contains((entry?["type"]?.GetValue<string>(), entry?["id"]?.GetValue<long>())))
+        .Select(entry => entry?.DeepClone())
+        .ToArray());
+}
 
 static bool NamesHero(JsonObject record, string hero) =>
     record["heroes"] is JsonArray heroes
