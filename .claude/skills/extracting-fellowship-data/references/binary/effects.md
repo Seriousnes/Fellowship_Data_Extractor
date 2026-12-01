@@ -126,3 +126,26 @@ Decoded against **26320967**, `CRLinkedEffectComponent`, written up in `docs/com
 | Removal handler on `OnEffectRemoved` of the parent (flag test 0x1450BEFAD) and of each linked effect (0x1450BF374): `RemoveActiveGameplayEffect(handle, 1)` on every handle | **0x1450BF520**, call 0x1450BF5DE |
 | Stack handler on `OnStackChanged` under the two stack flags | 0x1450C3CB0; tests 0x1450BEFFC, 0x1450BF3A3 |
 | `GameplayEffectComponent` vtable and constructor | 0x1489478B8, 0x144AA0090 |
+
+## Lowest value index and delayed effect application
+
+Decoded against **26320967**, the lowest value index, the outgoing effect cache and the delayed effect application,
+written up in `docs/butterfly-tie-order-delayed-effects-and-spirit-point-grants.md`:
+
+| What | Where |
+| --- | --- |
+| `CRBlueprintLibrary::CrGetLowestValueIndex(TArray<float>)`, exec thunk 0x144F60C30, native table entry 0x148B30F10 | **0x1452213B0** |
+| Its compare: `best` from `FLT_MAX` (0x147CCE8D8), index from -1, a strictly lower value alone replaces | `comiss` 0x145221480, `cmovbe` 0x145221489; four-element loop 0x1452213F0 |
+| `CROutgoingEffectCacheComponent`: class registration (size 0xC0), constructor, vtable; handle array +0xA8, delegate handle +0xB8 | 0x14503DCA0, 0x145270960, 0x148C60900 |
+| Its natives `GetAllActiveEffectsOfType`, `GetAllActiveEffectsWithAssetTags`, `GetOutgoingEffects`: exec thunks, native table | 0x14503EFF0, 0x14503F100, 0x14503F320; 0x148C60DF8 |
+| `GetAllActiveEffectsWithAssetTags` body: `EffectTagQuery` (query +0x68), walk of the array from index 0 | **0x145279850**; 0x145279960, 0x145279B6D to 0x145279BE7 |
+| `GetAllActiveEffectsOfType` body | 0x145279770 |
+| Cache `BeginPlay` (vtable +0x3C0): binding to the owner component's `OnGameplayEffectAppliedDelegateToTarget` (+0x188), first fill | **0x145272100**; 0x145272185, 0x14521FE50 |
+| Cache applied handler: `AddUnique` at the end, removal delegate (event set +0x18) bound | **0x14527DBD0**; 0x145261BC0, 0x14527DC7E |
+| Cache removal handler, entries after the removed one moved down in order; unbind (vtable +0x478) | 0x14527DCA0; 0x14527DB30 |
+| Event set of an active effect by handle; character's ability system component getter | 0x144A0D650; 0x1452EBDE0 |
+| `CRAbilitySystemComponent::DelayEffectApplication(Spec, TargetData, Delay)`, exec thunk 0x144F17220, native table entry 0x148ABA460 | **0x1452D3950** |
+| Its authority test, pending map (component +0x1400, entry 0x50, timer handle +0x40), id counter | 0x1452D396D to 0x1452D39AE; 0x1452D3A1B; 0x14A3C845C |
+| Its timer: world timer manager, rate `Delay`, loop false, first delay -1 | 0x1452D3B23, 0x1452D3C09 to 0x1452D3C2E |
+| Timer handler: entry removed, spec applied to each target of the target data | **0x1452D8B80**; 0x1452D8C1E, 0x145216BF0 called at 0x1452D8C3A |
+| `UWorld::GetTimerManager` | 0x1440B8620 |
