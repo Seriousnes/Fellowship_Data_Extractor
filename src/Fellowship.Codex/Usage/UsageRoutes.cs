@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Components.Endpoints;
 using Microsoft.AspNetCore.Routing.Patterns;
 using Microsoft.AspNetCore.StaticAssets;
 
+using Fellowship.SDK.Client;
+
 using Fellowship.Codex.Endpoints;
 
 namespace Fellowship.Codex.Usage;
@@ -10,6 +12,7 @@ public enum UsageArea
 {
     Page,
     Api,
+    Tooltip,
     Card,
     Circuit,
     Static,
@@ -37,6 +40,8 @@ public static class UsageRoutes
     private const string Api = "/api";
 
     private const string SlugValue = "slug";
+
+    private const string IdValue = "id";
 
     /// <summary>The usage route for a request, or null for a request excluded from the counts.</summary>
     public static UsageRoute? Group(HttpContext http)
@@ -88,6 +93,11 @@ public static class UsageRoutes
             return new UsageRoute(UsageArea.Card, template, entity);
         }
 
+        if (template.EndsWith($"/{CodexAddresses.TooltipSegment}", StringComparison.Ordinal))
+        {
+            return new UsageRoute(UsageArea.Tooltip, template, entity);
+        }
+
         return template.StartsWith(Api, StringComparison.Ordinal)
             ? new UsageRoute(UsageArea.Api, template, UsageRoute.None)
             : new UsageRoute(UsageArea.Other, template, UsageRoute.None);
@@ -99,6 +109,13 @@ public static class UsageRoutes
 
         return text.StartsWith('/') ? text : $"/{text}";
     }
+
+    /// <summary>The route's <c>id</c> value, for a route with one.</summary>
+    public static int? Id(HttpContext http) =>
+        http.Request.RouteValues.TryGetValue(IdValue, out var value) &&
+        int.TryParse(value?.ToString(), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id)
+            ? id
+            : null;
 
     // Only a slug the export names is kept, so a request for an arbitrary slug adds no row.
     private static string Entity(HttpContext http) =>

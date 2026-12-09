@@ -1,13 +1,14 @@
 using System.Diagnostics;
 
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Net.Http.Headers;
 
 namespace Fellowship.Codex.Usage;
 
 /// <summary>
-/// Counts each request by area, route template, status and user-agent family. It runs ahead of the
-/// output cache, so a response served from the cache is counted too. A 5xx response is also held in
-/// <see cref="Ring{T}" /> with its address and cause.
+/// Counts each request by area, route template, status and user-agent family, and adds it to the request
+/// log. It runs ahead of the output cache, so a response served from the cache is counted too. A 5xx
+/// response is also held in <see cref="Ring{T}" /> with its address and cause.
 /// </summary>
 public sealed class UsageMiddleware(
     RequestDelegate next,
@@ -32,7 +33,14 @@ public sealed class UsageMiddleware(
     public async Task InvokeAsync(HttpContext http)
     {
         var started = Stopwatch.GetTimestamp();
+        var arrived = time.GetUtcNow();
         Exception? thrown = null;
+
+        // A WebSocket's bytes are frames past the response, so a WebSocket request has no byte count.
+        var original = http.Features.Get<IHttpResponseBodyFeature>();
+        var body = original is not null && !http.WebSockets.IsWebSocketRequest ? new CountingBody(original) : null;
+
+        if (body is not null) http.Features.Set<IHttpResponseBodyFeature>(body);
 
         try
         {
@@ -45,24 +53,31 @@ public sealed class UsageMiddleware(
         }
         finally
         {
+            if (body is not null)
+            {
+                await body.FlushWriterAsync();
+                http.Features.Set(original);
+            }
+
             if (UsageRoutes.Group(http) is { } route)
             {
                 var failed = thrown is not null;
                 var status = failed && !http.Response.HasStarted ? StatusCodes.Status500InternalServerError : http.Response.StatusCode;
                 var method = Method(http.Request.Method);
                 var agent = UserAgents.Classify(http.Request.Headers.UserAgent);
-                var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+                var duration = Stopwatch.GetElapsedTime(started);
+                var elapsed = duration.TotalMilliseconds;
+                var cached = http.Response.Headers.ContainsKey(HeaderNames.Age);
 
                 // A circuit's request lasts as long as the circuit, so its duration is no response time.
-                double? milliseconds = route.Area == UsageArea.Circuit ? null : elapsed;
+                var timed = route.Area != UsageArea.Circuit;
+                double? milliseconds = timed ? elapsed : null;
 
-                counter.Request(
-                    route,
-                    method,
-                    status,
-                    http.Response.Headers.ContainsKey(HeaderNames.Age),
-                    agent,
-                    milliseconds);
+                counter.Request(route, method, status, cached, agent, milliseconds);
+                counter.Log(new LoggedRequest(
+                    arrived.ToUnixTimeMilliseconds(), route.Area, method, route.Route, route.Entity, UsageRoutes.Id(http),
+                    status, cached, timed ? duration.Ticks / TimeSpan.TicksPerMicrosecond : null,
+                    RequestQueue.Microseconds(http), body?.Bytes, agent));
 
                 if (status >= ServerError)
                 {

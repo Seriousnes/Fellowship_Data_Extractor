@@ -62,7 +62,10 @@ public static class CodexAddresses
     /// parameters of its own.
     /// </summary>
     public static string Tooltip(EntityType type, int id) =>
-        $"api/{EntityTypes.Slug(type)}/{Number(id)}/tooltip";
+        $"api/{EntityTypes.Slug(type)}/{Number(id)}/{TooltipSegment}";
+
+    /// <summary>Last segment of every tooltip route.</summary>
+    public const string TooltipSegment = "tooltip";
 
     /// <summary>The <c>/api</c> route answering entities matching <paramref name="query"/> by name.</summary>
     public static string Search(string query, EntityType? type = null, int? limit = null) =>

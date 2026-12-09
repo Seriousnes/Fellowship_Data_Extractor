@@ -10,7 +10,7 @@ namespace Fellowship.Codex.Endpoints;
 public static class WeaponPowerTooltipEndpoint
 {
     public static RouteHandlerBuilder MapWeaponPowerTooltip(this IEndpointRouteBuilder group) =>
-        group.MapMethods("/{id:int}/tooltip", [HttpMethods.Query], (
+        group.MapMethods($"/{{id:int}}/{CodexAddresses.TooltipSegment}", [HttpMethods.Query], (
                 [Description("The id.")] int id,
                 WeaponPowerTooltipRequest? request,
                 HttpContext http,

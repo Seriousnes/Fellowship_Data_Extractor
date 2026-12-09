@@ -67,7 +67,9 @@ public sealed class UsageFlush(
 
         try
         {
-            store.Prune(now - TimeSpan.FromDays(settings.RetentionDays), now - RollupAge, now - MinuteAge);
+            store.Prune(
+                now - TimeSpan.FromDays(settings.RetentionDays), now - RollupAge, now - MinuteAge,
+                now - TimeSpan.FromDays(UsageRanges.LogDays));
         }
         catch (Exception failure)
         {
@@ -92,6 +94,12 @@ public sealed class UsageFlush(
     private void Flush()
     {
         var batch = counter.Drain();
+
+        if (batch.Unlogged > 0)
+        {
+            logger.LogWarning("{Unlogged} requests past the request log's capacity of {Capacity} were counted and not logged.",
+                batch.Unlogged, UsageCounter.LogCapacity);
+        }
 
         try
         {

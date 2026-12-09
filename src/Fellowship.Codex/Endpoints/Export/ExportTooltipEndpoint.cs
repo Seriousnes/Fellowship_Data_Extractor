@@ -25,10 +25,10 @@ public sealed record ExportTooltipRequest
 public static class ExportTooltipEndpoint
 {
     public static string Address(string build, EntityType type, int id) =>
-        $"/{CodexAddresses.Export}/{build}/{EntityTypes.Slug(type)}/{id}/tooltip";
+        $"/{CodexAddresses.Export}/{build}/{EntityTypes.Slug(type)}/{id}/{CodexAddresses.TooltipSegment}";
 
     public static RouteHandlerBuilder MapExportTooltip(this IEndpointRouteBuilder group) =>
-        group.MapMethods("/{build}/{slug}/{id:int}/tooltip", [HttpMethods.Query], (
+        group.MapMethods($"/{{build}}/{{slug}}/{{id:int}}/{CodexAddresses.TooltipSegment}", [HttpMethods.Query], (
                 [Description("The Steam build id.")] string build,
                 [Description("The entity type.")] string slug,
                 [Description("The id.")] int id,

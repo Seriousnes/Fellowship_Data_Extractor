@@ -83,7 +83,7 @@ app.MapOpenApi();
 app.UseCors();
 app.UseOutputCache();
 app.UseResponseCompression();
-app.UseRateLimiter();
+app.UseTimedRateLimiter();
 app.UseRequestTimeouts();
 app.MapStaticAssets();
 

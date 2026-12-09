@@ -146,6 +146,13 @@ else if (Reading is { } reading)
                     <Column Head="Cached" Numeric="true" Format="@Ratio" Value="row => Share(row.Cached, row.Requests)" />
                     <Column Head="4xx" Numeric="true" Total="true" Format="@Count" Value="row => row.ClientErrors" />
                     <Column Head="5xx" Numeric="true" Total="true" Format="@Count" Value="row => row.ServerErrors" />
+                    <Column Head="Mean" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.MeanMilliseconds" />
+                    <Column Head="Uncached p50" Numeric="true" Sort="row => row.Uncached.P50?.Milliseconds" Value="row => row.Uncached.P50?.Label" />
+                    <Column Head="Uncached p95" Numeric="true" Sort="row => row.Uncached.P95?.Milliseconds" Value="row => row.Uncached.P95?.Label" />
+                    <Column Head="Uncached p99" Numeric="true" Sort="row => row.Uncached.P99?.Milliseconds" Value="row => row.Uncached.P99?.Label" />
+                    <Column Head="Mean queue" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.Uncached.MeanQueueMilliseconds" />
+                    <Column Head="Mean size" Numeric="true" Unit="KiB" Format="@Duration" Value="row => Kibibytes(row.Uncached.MeanBytes)" />
+                    <Column Head="Max" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.MaxMilliseconds" />
                 </Columns>
             </Grid>
         </Panel>
@@ -161,6 +168,7 @@ else if (Reading is { } reading)
                     <Column Head="Circuits" Numeric="true" Total="true" Format="@Count" Value="row => row.Circuits" />
                     <Column Head="Cards" Numeric="true" Total="true" Format="@Count" Value="row => row.Cards" />
                     <Column Head="API" Numeric="true" Total="true" Format="@Count" Value="row => row.Api" />
+                    <Column Head="Tooltips" Numeric="true" Total="true" Format="@Count" Value="row => row.Tooltips" />
                     <Column Head="Static" Numeric="true" Total="true" Format="@Count" Value="row => row.Static" />
                     <Column Head="4xx" Numeric="true" Total="true" Format="@Count" Value="row => row.ClientErrors" />
                     <Column Head="5xx" Numeric="true" Total="true" Format="@Count" Value="row => row.ServerErrors" />
@@ -202,10 +210,42 @@ else if (Reading is { } reading)
                     <Column Head="4xx" Numeric="true" Total="true" Format="@Count" Value="row => row.ClientErrors" />
                     <Column Head="5xx" Numeric="true" Total="true" Format="@Count" Value="row => row.ServerErrors" />
                     <Column Head="Mean" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.MeanMilliseconds" />
-                    <Column Head="95th percentile" Numeric="true" Sort="row => row.P95Bucket" Value="row => row.P95Bucket is { } bucket ? Latency.Label(bucket) : null" />
+                    <Column Head="Uncached p50" Numeric="true" Sort="row => row.Uncached.P50?.Milliseconds" Value="row => row.Uncached.P50?.Label" />
+                    <Column Head="Uncached p95" Numeric="true" Sort="row => row.Uncached.P95?.Milliseconds" Value="row => row.Uncached.P95?.Label" />
+                    <Column Head="Uncached p99" Numeric="true" Sort="row => row.Uncached.P99?.Milliseconds" Value="row => row.Uncached.P99?.Label" />
+                    <Column Head="Mean queue" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.Uncached.MeanQueueMilliseconds" />
+                    <Column Head="Mean size" Numeric="true" Unit="KiB" Format="@Duration" Value="row => Kibibytes(row.Uncached.MeanBytes)" />
                     <Column Head="Max" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.MaxMilliseconds" />
                 </Columns>
             </Grid>
+        </Panel>
+
+        <Panel Head="Slowest requests" Badge="@SlowRows.Count.ToString(Count)">
+            @if (SlowRows.Count == 0)
+            {
+                <Empty Message="No requests logged in this range." />
+            }
+            else
+            {
+                <Grid Id="slowest" Label="Slowest requests" Items="SlowRows">
+                    <Columns>
+                        <Column Head="Time" Time="true" Value="row => row.At" />
+                        <Column Head="Area" Value="row => row.Area" />
+                        <Column Head="Method" Value="row => row.Method" />
+                        <Column Head="Route" Value="row => row.Route" Class="cx-mono" />
+                        <Column Head="Type" Value="row => row.Entity" />
+                        <Column Head="Id" Numeric="true" Value="row => row.Id" />
+                        <Column Head="Status" Value="row => row.Status" />
+                        <Column Head="Cached" Value="row => row.Cached" />
+                        <Column Head="Duration" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.Milliseconds" />
+                        <Column Head="Queue" Numeric="true" Unit="ms" Format="@Duration" Value="row => row.QueueMilliseconds" />
+                        <Column Head="Size" Numeric="true" Unit="KiB" Format="@Duration" Value="row => Kibibytes(row.Bytes)" />
+                        <Column Head="Browser" Value="row => row.Browser" />
+                        <Column Head="Version" Numeric="true" Value="row => row.Major == 0 ? null : row.Major" />
+                        <Column Head="System" Value="row => row.Os" />
+                    </Columns>
+                </Grid>
+            }
         </Panel>
 
         <Panel Head="Requests by day">
@@ -260,6 +300,10 @@ else if (Reading is { } reading)
 
     private const double Mebibyte = 1024 * 1024;
 
+    private const double Kibibyte = 1024;
+
+    private const int SlowestCount = 200;
+
     /// <summary>Range in days, one of <see cref="UsageRanges.Days" />.</summary>
     [Parameter] public int Days { get; set; } = UsageRanges.Default;
 
@@ -287,6 +331,16 @@ else if (Reading is { } reading)
     private IReadOnlyList<VersionErrors> Versions = [];
 
     private IReadOnlyList<RouteUsage> RouteRows = [];
+
+    private IReadOnlyList<LogRow> SlowRows = [];
+
+    private static readonly TimeSpan LogInterval = TimeSpan.FromMinutes(1);
+
+    private LogDurations? log;
+
+    private int logRange;
+
+    private DateTimeOffset logRead;
 
     private IReadOnlyList<StatusUsage> Statuses = [];
 
@@ -321,11 +375,20 @@ else if (Reading is { } reading)
         Uptime = (now - Reading.Started).ToString(@"d\d\ hh\:mm\:ss", CultureInfo.InvariantCulture);
         DatabaseBytes = new FileInfo(Store.Path).Length;
         FreeBytes = new DriveInfo(Path.GetDirectoryName(Path.GetFullPath(Store.Path))!).AvailableFreeSpace;
-        Areas = Store.Areas(since);
+        // The request log is read at most once a minute for a range, because a 7-day read scans a week of rows.
+        if (logRange != range || now - logRead >= LogInterval)
+        {
+            logRange = range;
+            logRead = now;
+            log = UsageRanges.Exact(range) ? Store.Durations(since) : null;
+            SlowRows = Store.Slowest(since, SlowestCount);
+        }
+
+        Areas = Store.Areas(since, log);
         Total = Areas.Sum(area => area.Requests);
         Clients = Store.Clients(since);
         Versions = Store.Versions(since);
-        RouteRows = Store.Routes(since);
+        RouteRows = Store.Routes(since, log);
         Statuses = Store.Statuses(since);
         ErrorRows = Store.Errors(since);
         FailureRows = Store.Failures(since);
@@ -351,6 +414,8 @@ else if (Reading is { } reading)
         row.Stopped is not null ? "Stopped"
         : ReferenceEquals(row, StartRows[0]) ? "Running"
         : "Killed";
+
+    private static double? Kibibytes(double? bytes) => bytes / Kibibyte;
 
     private static double? Share(long part, long whole) => whole == 0 ? null : part / (double)whole;
 

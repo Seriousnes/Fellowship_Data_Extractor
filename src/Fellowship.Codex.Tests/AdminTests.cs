@@ -169,4 +169,39 @@ public class AdminTests(AdminHost host)
         Assert.True(response.Headers.CacheControl?.NoStore);
         Assert.Contains("/og/{slug}/{id:int}/{named}.png", page);
     }
+
+    [Fact]
+    public async Task A_request_is_logged_with_its_duration_queue_time_and_size()
+    {
+        var cancellation = TestContext.Current.CancellationToken;
+        var started = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+        using var response = await host.Client().GetAsync("/api/talent/209", cancellation);
+        var body = await response.Content.ReadAsByteArrayAsync(cancellation);
+
+        var logged = host.Factory.Services.GetRequiredService<UsageCounter>().Drain().Log
+            .Single(request => request.Route == "/api/talent/{id:int}");
+
+        Assert.Equal(209, logged.Id);
+        Assert.InRange(logged.At, started, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        Assert.NotNull(logged.Microseconds);
+        Assert.NotNull(logged.QueueMicroseconds);
+        Assert.Equal(body.Length, logged.Bytes);
+    }
+
+    [Fact]
+    public async Task A_tooltip_request_is_counted_in_the_tooltip_area()
+    {
+        var cancellation = TestContext.Current.CancellationToken;
+        using var request = new HttpRequestMessage(new HttpMethod(Microsoft.AspNetCore.Http.HttpMethods.Query), "/api/talent/209/tooltip")
+        {
+            Content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json"),
+        };
+
+        (await host.Client().SendAsync(request, cancellation)).Dispose();
+
+        var counted = host.Factory.Services.GetRequiredService<UsageCounter>().Drain().Requests.Keys;
+
+        Assert.Contains(counted, key => key.Area == UsageArea.Tooltip && key.Route == "/api/talent/{id:int}/tooltip");
+    }
 }

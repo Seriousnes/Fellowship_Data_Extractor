@@ -10,7 +10,7 @@ const cellPadding = 24;
 
 const count = new Intl.NumberFormat();
 const stamp = new Intl.DateTimeFormat(undefined, {
-    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit',
+    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3,
 });
 
 function element(tag, properties, ...children) {

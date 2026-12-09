@@ -10,7 +10,7 @@ namespace Fellowship.Codex.Endpoints;
 public static class DungeonAffixTooltipEndpoint
 {
     public static RouteHandlerBuilder MapDungeonAffixTooltip(this IEndpointRouteBuilder group) =>
-        group.MapMethods("/{id:int}/tooltip", [HttpMethods.Query], (
+        group.MapMethods($"/{{id:int}}/{CodexAddresses.TooltipSegment}", [HttpMethods.Query], (
                 [Description("The id.")] int id,
                 DungeonAffixTooltipRequest? request,
                 HttpContext http,

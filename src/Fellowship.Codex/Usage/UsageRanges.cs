@@ -9,6 +9,11 @@ public static class UsageRanges
 
     public const int Default = 7;
 
+    /// <summary>Days the request log is kept. A range no longer than it reads exact durations.</summary>
+    public const int LogDays = 14;
+
+    public static bool Exact(int days) => days <= LogDays;
+
     public const string ClientErrors = "4xx";
 
     public const string ServerErrors = "5xx";

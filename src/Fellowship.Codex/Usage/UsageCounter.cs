@@ -5,7 +5,12 @@ namespace Fellowship.Codex.Usage;
 public static class Latency
 {
     /// <summary>Upper bound in milliseconds of each duration bucket. A duration above the last is in one more bucket.</summary>
-    public static readonly double[] Bounds = [10, 50, 200, 1000];
+    public static readonly double[] Bounds = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
+
+    /// <summary>
+    /// Bucket bounds of a database written before <see cref="Bounds" />. Each is also in <see cref="Bounds" />.
+    /// </summary>
+    public static readonly double[] LegacyBounds = [10, 50, 200, 1000];
 
     public static int Count => Bounds.Length + 1;
 
@@ -74,16 +79,26 @@ public sealed record UsageBatch(
     IReadOnlyDictionary<ErrorKey, long> Errors,
     IReadOnlyDictionary<MinuteKey, long> Minutes,
     IReadOnlyDictionary<FailureKey, long> Failures,
-    IReadOnlyDictionary<FailureMinuteKey, long> FailureMinutes)
+    IReadOnlyDictionary<FailureMinuteKey, long> FailureMinutes,
+    IReadOnlyList<LoggedRequest> Log,
+    long Unlogged)
 {
     public bool Empty =>
-        Requests.Count == 0 && Agents.Count == 0 && Errors.Count == 0 && Minutes.Count == 0 && Failures.Count == 0 && FailureMinutes.Count == 0;
+        Requests.Count == 0 && Agents.Count == 0 && Errors.Count == 0 && Minutes.Count == 0 && Failures.Count == 0 &&
+        FailureMinutes.Count == 0 && Log.Count == 0;
 }
 
-/// <summary>Request, agent and error counts held in memory until the next flush.</summary>
+/// <summary>Request, agent and error counts and the request log, held in memory until the next flush.</summary>
 public sealed class UsageCounter(TimeProvider time)
 {
+    /// <summary>Most requests logged between two flushes. A request past it is counted and not logged.</summary>
+    public const int LogCapacity = 100_000;
+
     private readonly Lock gate = new();
+
+    private List<LoggedRequest> log = [];
+
+    private long unlogged;
 
     private Dictionary<RequestKey, RequestTally> requests = [];
 
@@ -141,6 +156,15 @@ public sealed class UsageCounter(TimeProvider time)
         }
     }
 
+    public void Log(LoggedRequest request)
+    {
+        lock (gate)
+        {
+            if (log.Count < LogCapacity) log.Add(request);
+            else unlogged++;
+        }
+    }
+
     public void Error(string category, string exception) =>
         errors.AddOrUpdate(new ErrorKey(Hour(time.GetUtcNow()), category, exception), 1, (_, count) => count + 1);
 
@@ -151,9 +175,13 @@ public sealed class UsageCounter(TimeProvider time)
         Dictionary<MinuteKey, long> drainedMinutes;
         Dictionary<FailureKey, long> drainedFailures;
         Dictionary<FailureMinuteKey, long> drainedFailureMinutes;
+        List<LoggedRequest> drainedLog;
+        long drainedUnlogged;
 
         lock (gate)
         {
+            (drainedLog, log) = (log, []);
+            (drainedUnlogged, unlogged) = (unlogged, 0);
             (drainedRequests, requests) = (requests, []);
             (drainedAgents, agents) = (agents, []);
             (drainedMinutes, minutes) = (minutes, []);
@@ -163,6 +191,6 @@ public sealed class UsageCounter(TimeProvider time)
 
         var drainedErrors = Interlocked.Exchange(ref errors, new ConcurrentDictionary<ErrorKey, long>());
 
-        return new UsageBatch(drainedRequests, drainedAgents, drainedErrors, drainedMinutes, drainedFailures, drainedFailureMinutes);
+        return new UsageBatch(drainedRequests, drainedAgents, drainedErrors, drainedMinutes, drainedFailures, drainedFailureMinutes, drainedLog, drainedUnlogged);
     }
 }

@@ -10,7 +10,7 @@ namespace Fellowship.Codex.Endpoints;
 public static class AbilityTooltipEndpoint
 {
     public static RouteHandlerBuilder MapAbilityTooltip(this IEndpointRouteBuilder group) =>
-        group.MapMethods("/{id:int}/tooltip", [HttpMethods.Query], (
+        group.MapMethods($"/{{id:int}}/{CodexAddresses.TooltipSegment}", [HttpMethods.Query], (
                 [Description("The id.")] int id,
                 AbilityTooltipRequest? request,
                 HttpContext http,

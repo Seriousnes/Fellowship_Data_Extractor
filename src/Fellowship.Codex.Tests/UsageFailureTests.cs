@@ -64,12 +64,12 @@ public sealed class FailureStoreTests : IDisposable
             store.Write(counter.Drain());
         }
 
-        store.Prune(day.AddDays(-1), day.AddDays(2), day.AddDays(2));
+        store.Prune(day.AddDays(-1), day.AddDays(2), day.AddDays(2), DateTimeOffset.MinValue);
 
         Assert.Equal(3, Assert.Single(store.Failures(day.AddDays(-1))).Count);
         Assert.Empty(store.FailureMinutes(day.AddDays(-1)));
 
-        store.Prune(day.AddDays(1), day.AddDays(2), day.AddDays(2));
+        store.Prune(day.AddDays(1), day.AddDays(2), day.AddDays(2), DateTimeOffset.MinValue);
 
         Assert.Empty(store.Failures(day.AddDays(-1)));
     }
