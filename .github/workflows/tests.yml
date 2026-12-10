@@ -37,10 +37,11 @@ jobs:
       - name: Run the SDK tests
         run: dotnet test src/Fellowship.SDK.Tests
 
-      # The checkout is shallow and has no origin/master, the commit the check compares with.
+      # The checkout is shallow and has no merge-base, so the check compares with origin/master. That ref names the
+      # pull request's own base commit, and a rerun after master moves compares with the same commit.
       - name: Check for new 'not in the build' text
         run: |
-          git fetch --depth=1 origin +refs/heads/master:refs/remotes/origin/master
+          git fetch --depth=1 origin "+${{ github.event.pull_request.base.sha }}:refs/remotes/origin/master"
           dotnet run tools/check-not-in-the-build.cs
 
   browser:
