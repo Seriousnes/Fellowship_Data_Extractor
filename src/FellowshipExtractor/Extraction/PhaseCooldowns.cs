@@ -14,6 +14,8 @@ public sealed record PhaseTiming
 
     public double? DifficultyUnlocked { get; init; }
 
+    public string? RequiredPinnacleTier { get; init; }
+
     public bool? Interruptible { get; init; }
 
     public string? ActivationTag { get; init; }
@@ -35,6 +37,9 @@ public sealed record PhaseTiming
 
 public static class PhaseCooldowns
 {
+    public const string PinnacleTierEnum = "ECRAIBCPinnacleTier";
+    public const string PinnacleTierField = "RequiredPinnacleTier";
+
     private const string ValueTypeEnum = "ECRComplexValueType";
     private const string ActivationEnum = "ECRPhaseAbilityActivationType";
 
@@ -67,6 +72,7 @@ public static class PhaseCooldowns
                              Scalable(unlocked, constants, provider) is { } difficulty and > 0
             ? difficulty
             : null,
+        RequiredPinnacleTier = PinnacleTier(slot, mappings),
         Interruptible = PropertyWalk.Get(slot, InterruptibleField)?.GenericValue as bool?,
         ActivationTag = PropertyWalk.GetString(slot, ActivationTagField),
         EnabledByDefault = PropertyWalk.Get(slot, EnabledField)?.GenericValue is false ? false : null,
@@ -77,6 +83,18 @@ public static class PhaseCooldowns
         CCCooldown = Cooldown(slot, "CCCooldown", mappings, constants, provider),
         PostAbilityPadding = Cooldown(slot, "PostAbilityPadding", mappings, constants, provider),
     };
+
+    public static string? PinnacleTier(IPropertyHolder slot, TypeMappings mappings)
+    {
+        if (PropertyWalk.GetString(slot, PinnacleTierField) is not { } text) return null;
+
+        var members = EnumOrdinals.Members(mappings, PinnacleTierEnum);
+        var tier = EnumOrdinals.Member(mappings, PinnacleTierEnum, text)
+            ?? throw new InvalidOperationException(
+                $"A slot's {PinnacleTierField} reads {text}, which is no member of {PinnacleTierEnum}.");
+
+        return tier == members[members.Keys.Min()] ? null : tier;
+    }
 
     private static PhaseCooldown? Cooldown(
         IPropertyHolder slot, string field, TypeMappings mappings, ConstantsTable constants, AbstractFileProvider provider)

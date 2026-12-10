@@ -19,6 +19,8 @@ public sealed record CreatureAbility(EntityReference Ability, string Phase, bool
     /// <summary>The slot's <c>DifficultyUnlocked</c>: the lowest difficulty the slot activates at.</summary>
     public double? DifficultyUnlocked { get; init; }
 
+    public string? RequiredPinnacleTier { get; init; }
+
     /// <summary>The slot's <c>IsAbilityInterruptable</c>.</summary>
     public bool? Interruptible { get; init; }
 

@@ -8,13 +8,13 @@ namespace FellowshipExtractor.Tests;
 
 /// <summary>
 /// The channel flags and tag containers of an ability, and the granted tags and executions of an effect, against
-/// Zeraleth's Hunger (<c>GA_Weapon_CastedHealAndDamageChannel</c>) and Raging Stomp's stun
-/// (<c>GE_Gunde_AoeDamageAndStun_Stun</c>). <c>docs/casting-and-channeling.md</c> has the routines reading them.
+/// Zeraleth's Hunger (<c>GA_Weapon_CastedHealAndDamageChannel</c>) and Stone Stomp's stun
+/// (<c>GE_Meiko_FrontalAoeDebuff_Stun</c>). <c>docs/casting-and-channeling.md</c> has the routines reading them.
 /// </summary>
 public sealed class CastingAndChannelingTests
 {
     private const int ZeralethsHunger = 162;
-    private const int RagingStompStun = 1802;
+    private const int StoneStompStun = 1538;
     private const string CancelExecution = "CRCancelAbilitiesBlockedByThisEffectsParentExecution";
 
     private static T Document<T>(EntityType type, int id) where T : EntityDocument =>
@@ -48,9 +48,9 @@ public sealed class CastingAndChannelingTests
     }
 
     [Fact]
-    public void RagingStompsStunGrantsTheFourStatusTagsAndAppliesTheCancelExecution()
+    public void StoneStompsStunGrantsTheFourStatusTagsAndAppliesTheCancelExecution()
     {
-        var stun = Document<EffectDocument>(EntityType.Effect, RagingStompStun);
+        var stun = Document<EffectDocument>(EntityType.Effect, StoneStompStun);
 
         Assert.Equal(
             [

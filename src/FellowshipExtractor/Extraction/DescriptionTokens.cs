@@ -7,10 +7,12 @@ namespace FellowshipExtractor.Extraction;
 public static class DescriptionTokens
 {
     private const string TokenMagnitude = "Magnitude.ScalableFloatMagnitude";
-    private const string Seconds = "seconds";
+    public const string Seconds = "seconds";
     private const string TypeField = "Type";
     private const string AbilityFloatType = "::AbilityDynamicTextFloat";
     private const string DataTableType = "::DataTable";
+    private const string AttributeCalculationType = "::AttributeCalculation";
+    private const string CalculationClassType = "::ModMagnitudeCalc";
     private const string TableRowField = "TableRow";
     private const string RowNameField = "RowName";
 
@@ -22,7 +24,8 @@ public static class DescriptionTokens
         string? tuning,
         string? ownAsset,
         ICollection<string> unbindableSpreadRows,
-        HeroNames heroes)
+        HeroNames heroes,
+        bool attributeModifierAlone = false)
     {
         var resolved = new Dictionary<string, Placeholder>(StringComparer.Ordinal);
 
@@ -35,7 +38,16 @@ public static class DescriptionTokens
             if (PropertyWalk.GetString(token, "TokenName") is not { } name) continue;
 
             resolved[name] = ResolveOne(
-                name, token, provider, constants, presets, tuning, ownAsset, unbindableSpreadRows, heroes);
+                name,
+                token,
+                provider,
+                constants,
+                presets,
+                tuning,
+                ownAsset,
+                unbindableSpreadRows,
+                heroes,
+                attributeModifierAlone);
         }
 
         return resolved;
@@ -131,7 +143,8 @@ public static class DescriptionTokens
         string? tuning,
         string? ownAsset,
         ICollection<string> unbindableSpreadRows,
-        HeroNames heroes)
+        HeroNames heroes,
+        bool attributeModifierAlone)
     {
         var direct = PropertyWalk.GetStruct(token, "Attribute") is { } attribute
             ? PropertyWalk.GetString(attribute, "AttributeName")
@@ -149,6 +162,7 @@ public static class DescriptionTokens
             Percent = Flag(token, "ShowPercent") ? true : null,
             Multiplies = Multiplied(token) ? true : null,
             ShowDamageType = Flag(token, "ShowDamageType") ? true : null,
+            FromCalculationClass = OfType(token, CalculationClassType),
 
             Unit = Flag(token, "ShowUnit") && quantity is TokenQuantity.Period or TokenQuantity.Duration
                 ? Seconds
@@ -191,9 +205,17 @@ public static class DescriptionTokens
             ? TokenCalculations.Select(effect.Constants ?? [], quantity)
             : effect.Constants ?? [];
 
+        var captured = effect.CapturedAttributes;
+
+        if (attributeModifierAlone && OfType(token, AttributeCalculationType) && direct is { Length: > 0 } read)
+        {
+            selected = OnAttribute(name, objectPath, effect, read, selected);
+            captured = null;
+        }
+
         if (selected.Any(binding => binding.Multiplies)) declared = declared with { Multiplies = true };
 
-        var applied = Made(declared, direct, effect.CapturedAttributes, selected, tuning, heroes);
+        var applied = Made(declared, direct, captured, selected, tuning, heroes);
 
         return ResolvedByAbility(token)
             ? applied with { DynamicTextAbility = objectPath, DynamicTextFloatIdentifier = Identifier(token) }
@@ -221,6 +243,25 @@ public static class DescriptionTokens
         PropertyWalk.GetStruct(token, TableRowField) is { } tableRow
             ? PropertyWalk.GetString(tableRow, RowNameField)
             : null;
+
+    private static bool OfType(IPropertyHolder token, string named) =>
+        PropertyWalk.AsString(PropertyWalk.Get(token, TypeField)?.GenericValue) is { } type &&
+        type.EndsWith(named, StringComparison.Ordinal);
+
+    private static IReadOnlyList<CurveBinding> OnAttribute(
+        string name, string objectPath, EffectRef effect, string attribute, IReadOnlyList<CurveBinding> bindings)
+    {
+        var scopes = effect.Default is { } held ? GameplayEffects.ModifierScopesOn(held, attribute) : [];
+
+        if (scopes is not [var scope])
+        {
+            throw new InvalidOperationException(
+                $"The description token {name} reads {attribute} on {objectPath}, and the effect has {scopes.Count} " +
+                "modifiers on that attribute. One modifier is read.");
+        }
+
+        return [.. bindings.Where(binding => binding.Property.StartsWith(scope, StringComparison.Ordinal))];
+    }
 
     private static bool ResolvedByAbility(IPropertyHolder token) =>
         PropertyWalk.AsString(PropertyWalk.Get(token, TypeField)?.GenericValue) is { } type &&

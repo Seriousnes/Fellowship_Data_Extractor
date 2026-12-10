@@ -50,6 +50,8 @@ public sealed class Settings
 
     public IReadOnlyDictionary<int, DifficultyLevel> DifficultyScaling { get; }
 
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<int, DungeonDifficultyScaling>> DungeonDifficultyScaling { get; }
+
     public int ModifierAbilityUnlock { get; }
 
     public static readonly MultiTargetDamageFalloff MultiTargetDamageFalloff = new()
@@ -147,6 +149,14 @@ public sealed class Settings
         var scoring = new DungeonScoring(provider, [.. creatures.Scaling.Health.Keys]);
 
         DifficultyScaling = DifficultyLevels.Named(creatures, scoring, leagues.All);
+        DungeonDifficultyScaling = creatures.ByGameMode.ToDictionary(
+            gameMode => gameMode.Key,
+            gameMode => (IReadOnlyDictionary<int, DungeonDifficultyScaling>)gameMode.Value.Health.Keys.Order()
+                .ToDictionary(
+                    difficulty => difficulty,
+                    difficulty => new DungeonDifficultyScaling(
+                        gameMode.Value.Health[difficulty], gameMode.Value.Damage[difficulty])),
+            StringComparer.Ordinal);
         ModifierAbilityUnlock = scoring.ModifierAbilityUnlock;
         Leagues = leagues.All;
         LeagueKinds = leagues.Kinds;
@@ -235,6 +245,7 @@ public sealed class Settings
         DropItemLevels = DropItemLevels,
         Glyphs = Glyphs,
         DifficultyScaling = DifficultyScaling,
+        DungeonDifficultyScaling = DungeonDifficultyScaling,
         ModifierAbilityUnlock = ModifierAbilityUnlock,
         MultiTargetDamageFalloff = MultiTargetDamageFalloff,
         ProcPerMinuteRoll = ProcPerMinuteRoll,

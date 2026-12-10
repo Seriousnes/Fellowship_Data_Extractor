@@ -64,7 +64,7 @@ public sealed class TooltipAuditTests
     [Fact]
     public void InspiredAllegianceRatesAreNotItsHasteRating()
     {
-        var rate = Assert.Single(Audited.Value, number => number is { Type: "sigil", Id: 2, Number: "1.2" });
+        var rate = Assert.Single(Audited.Value, number => number is { Type: "sigil", Id: 2, Number: "1.5" });
 
         Assert.NotEqual(TooltipNumberStatus.Contradicted, rate.Status);
         Assert.All(

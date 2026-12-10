@@ -338,8 +338,18 @@ public static class DocumentProjection
             LevelType = entity.LevelType,
             SeasonalPinnacle = entity.SeasonalPinnacle,
             AvailableForCasual = entity.AvailableForCasual,
-            MinimumDifficulty = entity.MinimumDifficulty,
             Difficulties = entity.Difficulties,
+            EternalDungeons = entity.EternalDungeons?.Select(listing => listing with
+                {
+                    ActiveModifiers = listing.ActiveModifiers?
+                        .Select(modifier => references.Of(modifier.Type, modifier.Id))
+                        .OfType<EntityReference>()
+                        .ToArray() is { Length: > 0 } modifiers
+                        ? modifiers
+                        : null,
+                })
+                .ToArray(),
+            LeagueDifficulties = entity.LeagueDifficulties,
             Floors = entity.Floors,
             Placements = entity.Placements?.Select(placed => references.At(placed.Creature) is { } creature
                     ? new DungeonPlacement(creature, placed.Position)
@@ -908,6 +918,7 @@ public static class DocumentProjection
                     Priority = slot.Priority,
                     Activation = slot.Activation,
                     DifficultyUnlocked = slot.DifficultyUnlocked,
+                    RequiredPinnacleTier = slot.RequiredPinnacleTier,
                     Interruptible = slot.Interruptible,
                     ActivationTag = slot.ActivationTag,
                     EnabledByDefault = slot.EnabledByDefault,
@@ -936,7 +947,8 @@ public static class DocumentProjection
     {
         for (var at = 0; at < name.Length; at++)
         {
-            if (name[at] is '.' or '_' or '[' or ']') return false;
+            if (name[at] is '_' or '[' or ']') return false;
+            if (name[at] is '.' && !EndsAnAbbreviation(name, at)) return false;
 
             if (at > 0 && char.IsUpper(name[at]) &&
                 (char.IsLower(name[at - 1]) || char.IsDigit(name[at - 1])))
@@ -947,6 +959,9 @@ public static class DocumentProjection
 
         return true;
     }
+
+    private static bool EndsAnAbbreviation(string name, int at) =>
+        at > 0 && char.IsLetter(name[at - 1]) && (at + 1 == name.Length || char.IsWhiteSpace(name[at + 1]));
 
     private static IReadOnlyList<string>? Schools(IReadOnlyList<string>? tags) =>
         (tags ?? [])

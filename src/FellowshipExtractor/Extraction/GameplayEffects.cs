@@ -207,7 +207,18 @@ public static class GameplayEffects
         ];
     }
 
-    private static IReadOnlyList<string> Multiplied(UObject effect)
+    private const string ModifiedAttributeField = "Attribute";
+
+    private static IReadOnlyList<string> Multiplied(UObject effect) =>
+        Scopes(effect, modifier =>
+            Multiplies(PropertyWalk.AsOrdinal(PropertyWalk.Get(modifier, ModifierOpField)?.GenericValue)));
+
+    public static IReadOnlyList<string> ModifierScopesOn(UObject effect, string attribute) =>
+        Scopes(effect, modifier =>
+            PropertyWalk.GetStruct(modifier, ModifiedAttributeField) is { } modified &&
+            PropertyWalk.GetString(modified, AttributeField) == attribute);
+
+    private static IReadOnlyList<string> Scopes(UObject effect, Func<IPropertyHolder, bool> kept)
     {
         if (PropertyWalk.Get(effect, ModifiersField)?.GenericValue is not UScriptArray modifiers) return [];
 
@@ -220,10 +231,7 @@ public static class GameplayEffects
                 continue;
             }
 
-            if (Multiplies(PropertyWalk.AsOrdinal(PropertyWalk.Get(modifier, ModifierOpField)?.GenericValue)))
-            {
-                scopes.Add($"{ModifiersField}[{at}].");
-            }
+            if (kept(modifier)) scopes.Add($"{ModifiersField}[{at}].");
         }
 
         return scopes;

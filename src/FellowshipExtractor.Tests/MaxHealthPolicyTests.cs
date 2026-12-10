@@ -7,7 +7,7 @@ namespace FellowshipExtractor.Tests;
 public sealed class MaxHealthPolicyTests
 {
     private const int StoneSkin = 29;
-    private const int ReignInBlood = 2035;
+    private const int IllusoryEnemyBuff = 3376;
     private const int AnimatedVitality = 3038;
 
     private const string RuneOfRenewalMaxHealthClass =
@@ -38,7 +38,7 @@ public sealed class MaxHealthPolicyTests
 
     [Theory]
     [InlineData(StoneSkin, KeepHealthPercentage, null)]
-    [InlineData(ReignInBlood, HealMaxHealthDelta, null)]
+    [InlineData(IllusoryEnemyBuff, HealMaxHealthDelta, KeepHealthPercentageOnRemoved)]
     [InlineData(AnimatedVitality, KeepHealthPercentage, KeepHealthPercentageOnRemoved)]
     public void An_effect_has_the_policies_its_component_states(int id, string onModification, string? onRemoved)
     {

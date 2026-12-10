@@ -60,6 +60,8 @@ public sealed class StatEnchants
         foreach (var row in augmentations.All)
         {
             if (!row.NameFromAugmentation) continue;
+            if (row.CategoryTag is not { } category) continue;
+            if (!AugmentationTypes.ByCategory.TryGetValue(category, out var type) || type != EntityType.Enchant) continue;
 
             if (row is not { AugmentationPath: { } path, Augmentation: { } netId } ||
                 !provider.TryLoadPackageObject<UObject>(AbilityPresentationIndex.PackagePath(path), out var augmentation))

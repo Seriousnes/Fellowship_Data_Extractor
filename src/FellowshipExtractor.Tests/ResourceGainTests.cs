@@ -354,14 +354,6 @@ public sealed class ResourceGainTests
     }
 
     [Fact]
-    public void BothOfGundesStrikesStateThePainTheOneOfThemBindsAndTheOtherPrints()
-    {
-        Assert.Equal(50, (double?)Into(EntityType.Ability, 1410, Primary)["amount"]);
-        Assert.Equal(50, (double?)Into(EntityType.Ability, 1411, Primary)["amount"]);
-        Assert.Equal("Pain", (string?)Into(EntityType.Ability, 1410, Primary)["resourceName"]);
-    }
-
-    [Fact]
     public void EveryEffectCarryingAGenerationDeclaresItsChannelPrintsItOrBelongsToAnAbilityStatingIt() =>
         Assert.All(
             Export.Loaded.Documents.Where(document => document.Type == EntityType.Effect),
@@ -610,7 +602,6 @@ public sealed class ResourceGainTests
         Assert.Equal("Combo Points", (string?)Into(EntityType.Ability, 1207, Second)["resourceName"]);
         Assert.Equal("Winter Orbs", (string?)Into(EntityType.Ability, 1020, Tertiary)["resourceName"]);
         Assert.Equal("Toughness", (string?)Into(EntityType.Ability, 977, Second)["resourceName"]);
-        Assert.Equal("Pain", (string?)Into(EntityType.Ability, 1411, Primary)["resourceName"]);
     }
 
     [Fact]

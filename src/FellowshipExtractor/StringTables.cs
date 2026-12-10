@@ -14,19 +14,25 @@ public static class StringTables
 
     public static void Read(AbstractFileProvider provider)
     {
-        var byEntry = new Dictionary<(string Table, string Key), string>();
+        var byEntry = new Dictionary<(string Table, string Key), LocalizedString>();
 
         foreach (var entry in StringTableSources.Read(provider))
         {
-            byEntry[(entry.Namespace, entry.Key)] = entry.Text;
+            byEntry[(entry.Namespace, entry.Key)] = entry;
         }
 
         foreach (var entry in LocalizedText.Read(provider, LocalizedText.DefaultCulture))
         {
-            byEntry[(entry.Namespace, entry.Key)] = entry.Text;
+            if (byEntry.TryGetValue((entry.Namespace, entry.Key), out var source) &&
+                source.SourceStringHash != entry.SourceStringHash)
+            {
+                continue;
+            }
+
+            byEntry[(entry.Namespace, entry.Key)] = entry;
         }
 
-        _byEntry = byEntry;
+        _byEntry = byEntry.ToDictionary(entry => entry.Key, entry => entry.Value.Text);
     }
 
     public static string? Find(string table, string key) =>

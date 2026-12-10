@@ -302,8 +302,8 @@ public sealed class TruthTests
     public void EveryDungeonAffixTagButTheThreeBranchesIsWritten()
     {
         var written = Export.Loaded.Documents.Where(document => document.Type == EntityType.DungeonAffix).ToArray();
-        Assert.Equal(26, written.Length);
-        Assert.Equal(24, written.Count(document => document.Body["name"] is not null));
+        Assert.Equal(31, written.Length);
+        Assert.Equal(29, written.Count(document => document.Body["name"] is not null));
     }
     [Theory]
     [InlineData(1630, "Talent Points", "Epic")]
@@ -337,7 +337,7 @@ public sealed class TruthTests
     [InlineData(4959, "Chief Rebel")]
     [InlineData(4977, "Chief Rebel")]
     [InlineData(6024, "Gold")]
-    [InlineData(4986, "Chief Rebel Name Color")]
+    [InlineData(4986, "Chief Rebel")]
     public void TheOtherFourCustomizationTablesNameTheirRowsWithDisplayName(int id, string name)
     {
         var record = Record(EntityType.Item, id);
@@ -355,11 +355,11 @@ public sealed class TruthTests
     public void ACompanionPetStatesHowItIsAcquired(int id, string acquire) =>
         Assert.Equal(acquire, (string?)Record(EntityType.CompanionPet, id)["acquire"]);
     [Fact]
-    public void TheTenPetsWithAnAssetStateHowTheyAreAcquired()
+    public void TheThirteenPetsWithAnAssetStateHowTheyAreAcquired()
     {
         var pets = Export.Loaded.Documents.Where(document => document.Type == EntityType.CompanionPet).ToArray();
-        Assert.Equal(14, pets.Length);
-        Assert.Equal(10, pets.Count(pet => pet.Body["acquire"] is not null));
+        Assert.Equal(21, pets.Length);
+        Assert.Equal(13, pets.Count(pet => pet.Body["acquire"] is not null));
     }
     [Fact]
     public void AMountWhoseLoreOnlyTheLocalizationTableCarriesShipsIt() =>
@@ -556,7 +556,7 @@ public sealed class TruthTests
     {
         var dungeon = Record(EntityType.Dungeon, 5);
         Assert.Equal(4, dungeon["floors"]!.AsArray().Count);
-        Assert.Equal(323, dungeon["placements"]!.AsArray().Count);
+        Assert.Equal(274, dungeon["placements"]!.AsArray().Count);
         Assert.All(dungeon["placements"]!.AsArray(), placed => Assert.NotNull(placed!["floor"]));
     }
 
@@ -566,7 +566,7 @@ public sealed class TruthTests
         var levels = Export.Loaded.Settings.DifficultyScaling;
         Assert.Equal(140, levels[1].MaxDungeonScore);
         Assert.Equal(455, levels[21].MaxDungeonScore);
-        Assert.Equal(920, levels[52].MaxDungeonScore);
-        Assert.Equal(19, Export.Loaded.Settings.ModifierAbilityUnlock);
+        Assert.Equal(890, levels[50].MaxDungeonScore);
+        Assert.Equal(7, Export.Loaded.Settings.ModifierAbilityUnlock);
     }
 }

@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using System.IO.Hashing;
 using System.Text;
 
 using CUE4Parse.FileProvider;
@@ -40,8 +42,22 @@ public static class StringTableSources
         {
             if (row.Length <= Math.Max(key, source) || row[key].Length == 0) continue;
 
-            yield return new LocalizedString(table, Unescape(row[key]), Unescape(row[source]));
+            var text = Unescape(row[source]);
+
+            yield return new LocalizedString(table, Unescape(row[key]), text, HashString(text));
         }
+    }
+
+    public static uint HashString(string source)
+    {
+        var units = new byte[source.Length * sizeof(uint)];
+
+        for (var i = 0; i < source.Length; i++)
+        {
+            BinaryPrimitives.WriteUInt32LittleEndian(units.AsSpan(i * sizeof(uint)), source[i]);
+        }
+
+        return Crc32.HashToUInt32(units);
     }
 
     public static IEnumerable<string[]> Rows(string text)

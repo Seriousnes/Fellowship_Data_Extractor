@@ -19,8 +19,8 @@ public sealed class ReachabilityTests
 
     [Theory]
     [InlineData("Journey To Stronghold")]
-    [InlineData("Wyrmheart")]
-    [InlineData("Sailor's Abyss")]
+    [InlineData("Wraithtide Vault")]
+    [InlineData("Ruins of Regath")]
     public void A_map_the_game_disables_or_rotates_out_is_disabled(string name) =>
         Assert.False(Enabled(Rows.Single(row => row.Type == EntityType.Dungeon &&
                                                  row.Body["name"]?.GetValue<string>() == name).Body));
@@ -29,6 +29,8 @@ public sealed class ReachabilityTests
     [InlineData("Stormwatch")]
     [InlineData("Cithrel's Fall")]
     [InlineData("The Stronghold")]
+    [InlineData("Wyrmheart")]
+    [InlineData("Sailor's Abyss")]
     public void A_map_in_rotation_is_enabled(string name) =>
         Assert.True(Enabled(Rows.Single(row => row.Type == EntityType.Dungeon &&
                                                 row.Body["name"]?.GetValue<string>() == name).Body));

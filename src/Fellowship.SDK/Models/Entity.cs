@@ -524,9 +524,11 @@ public sealed record Entity
 
     public bool? AvailableForCasual { get; init; }
 
-    public int? MinimumDifficulty { get; init; }
-
     public IReadOnlyList<int>? Difficulties { get; init; }
+
+    public IReadOnlyList<EternalDungeon>? EternalDungeons { get; init; }
+
+    public IReadOnlyList<LeagueDifficulties>? LeagueDifficulties { get; init; }
 
     public IReadOnlyList<DungeonFloor>? Floors { get; init; }
 
@@ -577,6 +579,8 @@ public sealed record PhaseAbility(IconSource Ability, string Phase, bool Shown)
     public string? Activation { get; init; }
 
     public double? DifficultyUnlocked { get; init; }
+
+    public string? RequiredPinnacleTier { get; init; }
 
     public bool? Interruptible { get; init; }
 
@@ -686,6 +690,9 @@ public sealed record Placeholder
 
     [JsonIgnore]
     public bool FromTable { get; init; }
+
+    [JsonIgnore]
+    public bool FromCalculationClass { get; init; }
 }
 
 public sealed record ForeignRead(string Tag, string Owner, string Property);

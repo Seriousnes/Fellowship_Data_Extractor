@@ -105,6 +105,8 @@ public sealed record CreatureAbilityRecord(RecordReference Ability, string Phase
 
     public double? DifficultyUnlocked { get; init; }
 
+    public string? RequiredPinnacleTier { get; init; }
+
     public bool? Interruptible { get; init; }
 
     public string? ActivationTag { get; init; }
@@ -134,6 +136,8 @@ public sealed record GemOverflowRecord(string Description)
 public sealed record ItemSourceRecord(SourceKind Kind, string Name)
 {
     public RecordReference? Dungeon { get; init; }
+
+    public string? Category { get; init; }
 }
 
 public sealed record StatSlotRecord(string Stat, int Weight, string Kind);

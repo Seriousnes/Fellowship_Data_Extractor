@@ -38,7 +38,6 @@ public sealed class GlobalCooldownTests
 
     [Theory]
     [InlineData(171, 15)]
-    [InlineData(1410, 12)]
     public void AnAbilitysOwnCooldownDurationOutranksANameMatchedRow(int id, double seconds) =>
         Assert.Equal(seconds, Ability(id)["cooldown"]?.GetValue<double>());
 

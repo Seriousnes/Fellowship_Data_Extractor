@@ -18,13 +18,8 @@ public static class Difficulties
     {
         var ladder = Ladder(settings);
 
-        if (dungeons.All(dungeon => dungeon.Difficulties is not { Count: > 0 } && dungeon.AvailableForCasual is not true))
-        {
-            return ladder;
-        }
-
         var casual = settings.Leagues
-            .Where(league => league.Kind == LeagueKind.Casual)
+            .Where(league => league.Kind == LeagueKind.Casual && !HasDungeonDifficultyScaling(settings, league))
             .SelectMany(league => league.Difficulties)
             .ToArray();
 
@@ -32,8 +27,13 @@ public static class Difficulties
             .SelectMany(dungeon => (dungeon.Difficulties ?? []).Concat(dungeon.AvailableForCasual is true ? casual : []))
             .ToHashSet();
 
-        return [.. ladder.Where(step => run.Contains(step.Difficulty))];
+        return run.Count > 0 ? [.. ladder.Where(step => run.Contains(step.Difficulty))] : ladder;
     }
+
+    private static bool HasDungeonDifficultyScaling(SettingsFile settings, LeagueEntry league) =>
+        league.GameMode is { } gameMode &&
+        settings.DungeonDifficultyScaling.TryGetValue(gameMode, out var scaling) &&
+        scaling.Count > 0;
 
     public static DifficultyStep? At(SettingsFile settings, int difficulty) =>
         settings.DifficultyScaling.ContainsKey(difficulty) ? Step(settings, difficulty) : null;

@@ -8,9 +8,6 @@ namespace FellowshipExtractor.Extraction;
 public static class HeroTextFloats
 {
     private const string Function = "ResolveDynamicTextFloat";
-    private const string IdentifierField = "AbilityDynamicTextFloatIdentifier";
-    private const string NotEqual = "NotEqual_IntInt";
-    private const string Equal = "EqualEqual_IntInt";
     private const string ScalableRead = "GetScalableFloat";
     private const string Multiply = "Multiply_";
     private const string Divide = "Divide_";
@@ -19,79 +16,14 @@ public static class HeroTextFloats
     private const string ValueField = "Value";
     private const string CurveField = "Curve";
     private const string RowField = "RowName";
-    private const int MaxSteps = 512;
     private const int MaxDepth = 16;
 
     public static double? Read(UObject ability, int identifier, string heroTag, ConstantsTable constants)
     {
         if (BareStateWalk.Compiled(ability, Function)?.ScriptBytecode is not { Length: > 0 } bytecode) return null;
-        if (Returned(bytecode, identifier) is not var (returned, assigned)) return null;
+        if (DynamicTextFloats.Branch(bytecode, identifier) is not { } branch) return null;
 
-        return Evaluated(returned, assigned, ability, heroTag, constants, 0);
-    }
-
-    /// <summary>
-    /// The expression a <c>ResolveDynamicTextFloat</c> returns for one identifier, following the jumps its switch on
-    /// <c>AbilityDynamicTextFloatIdentifier</c> compiles to, with every local assigned on the way.
-    /// </summary>
-    internal static (KismetExpression Returned, Dictionary<string, KismetExpression> Assigned)? Returned(
-        KismetExpression[] bytecode, int identifier)
-    {
-        var at = new Dictionary<int, int>();
-        for (var index = 0; index < bytecode.Length; index++) at[bytecode[index].StatementIndex] = index;
-
-        var assigned = new Dictionary<string, KismetExpression>(StringComparer.Ordinal);
-        var booleans = new Dictionary<string, bool>(StringComparer.Ordinal);
-
-        for (int pc = 0, steps = 0; pc >= 0 && pc < bytecode.Length && steps < MaxSteps; steps++)
-        {
-            switch (bytecode[pc])
-            {
-                case EX_LetBool { Variable: var variable } let when Name(variable) is { } name:
-                    if (Compared(let.Assignment, identifier) is { } outcome) booleans[name] = outcome;
-                    pc++;
-                    break;
-                case EX_Let { Variable: var variable } let when Name(variable) is { } name:
-                    assigned[name] = let.Assignment;
-                    pc++;
-                    break;
-                case EX_JumpIfNot jump:
-                    pc = Name(jump.BooleanExpression) is { } condition &&
-                         booleans.TryGetValue(condition, out var holds) && !holds
-                        ? at.GetValueOrDefault((int)jump.CodeOffset, -1)
-                        : pc + 1;
-                    break;
-                case EX_Jump jump:
-                    pc = at.GetValueOrDefault((int)jump.CodeOffset, -1);
-                    break;
-                case EX_Return returned:
-                    return (returned.ReturnExpression, assigned);
-                default:
-                    pc++;
-                    break;
-            }
-        }
-
-        return null;
-    }
-
-    private static bool? Compared(KismetExpression expression, int identifier)
-    {
-        if (expression is not EX_CallMath call) return null;
-
-        var negated = call.StackNode.Name switch
-        {
-            NotEqual => true,
-            Equal => false,
-            _ => (bool?)null,
-        };
-
-        if (negated is null) return null;
-        if (call.Parameters.ElementAtOrDefault(0) is not EX_StructMemberContext member) return null;
-        if (Leaf(member.Property) != IdentifierField) return null;
-        if (call.Parameters.ElementAtOrDefault(1) is not EX_IntConst compared) return null;
-
-        return (compared.Value == identifier) != negated.Value;
+        return Evaluated(branch.Returned, branch.Locals, ability, heroTag, constants, 0);
     }
 
     private static double? Evaluated(

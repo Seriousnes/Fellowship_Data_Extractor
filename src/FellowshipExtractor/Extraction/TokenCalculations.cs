@@ -45,6 +45,9 @@ public static class TokenCalculations
         return selected.Length == 0 ? bindings : selected;
     }
 
+    public static IReadOnlyList<CurveBinding> Holding(IReadOnlyList<CurveBinding> bindings, TokenQuantity quantity) =>
+        [.. bindings.Where(binding => Holds(binding.Property, quantity))];
+
     private static bool Holds(string path, TokenQuantity quantity) => quantity switch
     {
         TokenQuantity.Period => path.Equals(PeriodPath, StringComparison.Ordinal),

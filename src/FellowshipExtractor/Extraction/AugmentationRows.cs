@@ -1,5 +1,6 @@
 using CUE4Parse.FileProvider;
 using CUE4Parse.UE4.AssetRegistry.Objects;
+using CUE4Parse.UE4.Assets.Exports;
 using CUE4Parse.UE4.Assets.Exports.Engine;
 using CUE4Parse.UE4.Assets.Objects;
 
@@ -26,6 +27,8 @@ public sealed record AugmentationRow(string DisplayName)
     public string? IconPath { get; init; }
 
     public IReadOnlyList<RankRun>? Runs { get; init; }
+
+    public IReadOnlyDictionary<string, Placeholder>? Placeholders { get; init; }
 }
 
 public sealed class AugmentationRows
@@ -69,7 +72,7 @@ public sealed class AugmentationRows
             foreach (var (_, row) in table.RowMap)
             {
                 if (PropertyWalk.GetString(row, TagField) is not { } tag) continue;
-                if (PropertyWalk.GetString(row, DisplayNameField) is null) continue;
+                if (!NamedByAugmentation(row) && PropertyWalk.GetString(row, DisplayNameField) is null) continue;
 
                 rows.Add((tag, row, PropertyWalk.GetString(row, AugmentationField)));
             }
@@ -79,8 +82,24 @@ public sealed class AugmentationRows
 
         foreach (var (tag, row, augmentation) in rows)
         {
-            var description = PropertyWalk.GetText(row, DescriptionField);
-            var runs = RankRuns.For(description, scopes.TryGetValue(tag, out var scope) ? scope : []);
+            var fromAugmentation = NamedByAugmentation(row);
+            var granted = fromAugmentation ? Granted(provider, tag, augmentation) : null;
+            var maxRank = PropertyWalk.AsOrdinal(PropertyWalk.Get(row, MaxRankField)?.GenericValue);
+            var dynamic = fromAugmentation ? null : TraitDescriptions.Of(tag, row, maxRank, constants);
+
+            var displayName = granted?.Name ?? PropertyWalk.GetString(row, DisplayNameField)
+                ?? throw new InvalidOperationException(
+                    $"{tag} sets {NameFromAugmentationField}, and neither {augmentation} nor the row has a " +
+                    $"{DisplayNameField}.");
+
+            var description = fromAugmentation
+                ? granted!.Description
+                : dynamic?.Text ?? PropertyWalk.GetText(row, DescriptionField);
+
+            var runs = dynamic is null
+                ? RankRuns.For(description, scopes.TryGetValue(tag, out var scope) ? scope : [])
+                : dynamic.Runs;
+
             var categoryTag = PropertyWalk.GetString(row, CategoryField) is { Length: > 0 } category ? category : null;
 
             TotalRuns += runs?.Count ?? 0;
@@ -88,18 +107,19 @@ public sealed class AugmentationRows
 
             var augmentationId = augmentations.For(augmentation);
 
-            _byTag[tag] = new AugmentationRow(PropertyWalk.GetString(row, DisplayNameField)!)
+            _byTag[tag] = new AugmentationRow(displayName)
             {
                 Description = description,
                 CategoryTag = categoryTag,
                 Category = categories.Label(categoryTag),
-                MaxRank = PropertyWalk.AsOrdinal(PropertyWalk.Get(row, MaxRankField)?.GenericValue),
+                MaxRank = maxRank,
                 RandomChance = PropertyWalk.AsOrdinal(PropertyWalk.Get(row, RandomChanceField)?.GenericValue),
                 Augmentation = augmentationId,
                 AugmentationPath = augmentation,
-                NameFromAugmentation = PropertyWalk.Get(row, NameFromAugmentationField)?.GenericValue is true,
+                NameFromAugmentation = fromAugmentation,
                 IconPath = PropertyWalk.GetString(row, IconField),
                 Runs = runs,
+                Placeholders = dynamic?.Placeholders,
             };
         }
 
@@ -127,6 +147,21 @@ public sealed class AugmentationRows
     public IReadOnlyDictionary<string, AugmentationRow> ByTag => _byTag;
 
     public AugmentationRow? ForAugmentation(int netId) => _byAugmentation.GetValueOrDefault(netId);
+
+    private static bool NamedByAugmentation(FStructFallback row) =>
+        PropertyWalk.Get(row, NameFromAugmentationField)?.GenericValue is true;
+
+    private static Display Granted(AbstractFileProvider provider, string tag, string? augmentation)
+    {
+        if (augmentation is null ||
+            !provider.TryLoadPackageObject<UObject>(AbilityPresentationIndex.PackagePath(augmentation), out var asset))
+        {
+            throw new InvalidOperationException(
+                $"{tag} sets {NameFromAugmentationField}, and its {AugmentationField} {augmentation} does not load.");
+        }
+
+        return Display.From(null, asset);
+    }
 
     private static Dictionary<string, IReadOnlyList<ConstantRecord>> Scopes(
         IReadOnlyList<(string Tag, FStructFallback Row, string? Augmentation)> rows, ConstantsTable constants)

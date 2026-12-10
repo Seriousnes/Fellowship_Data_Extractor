@@ -213,6 +213,6 @@ public sealed class DynamicTextRows
         return _loaded[objectPath] = DungeonNames.Load(_provider, objectPath);
     }
 
-    private static string Printed(double value) =>
+    public static string Printed(double value) =>
         Math.Round(value, 4).ToString("0.####", CultureInfo.InvariantCulture);
 }
