@@ -8,6 +8,13 @@ public sealed class EffectStackTests
 {
     private const int EntropicBurst = 2819;
     private const int EntropysClaim = 2603;
+    private const int EverlastingSpirit = 1510;
+    private const int SerenityStacks = 1566;
+    private const int ForbiddenTechniqueBuff = 3140;
+    private const int ForbiddenTechniqueDebuff = 1508;
+    private const int HarvestersToll = 3219;
+    private const int SpiritedVortex = 1570;
+    private const int Massacre = 3211;
 
     private const string EntropicBurstClass =
         "/Game/Abilities/Heroes/Lisa/Talents/SingleTargetDot_DotAoe/" +
@@ -85,6 +92,30 @@ public sealed class EffectStackTests
         Assert.All(StackFields, field => Assert.Null(effect[field]));
         Assert.True(True(effect, "recaptureSourceAttributesBeforeEveryExecution"));
     }
+
+    [Theory]
+    [InlineData(EverlastingSpirit, SerenityStacks, "Meiko.InstantSelfDefensive.Heal.MaxStacks")]
+    [InlineData(ForbiddenTechniqueBuff, ForbiddenTechniqueDebuff, "Meiko.MeleeDamageImmediateSelfBuff.Talent.DamageBuilder.MaxStackCount")]
+    public void An_effect_with_a_value_for_one_stack_of_another_effect_has_that_effects_cap(int id, int counted, string row)
+    {
+        var effect = Effect(id);
+
+        Assert.Equal(1, effect["maxStacks"]!.GetValue<int>());
+        Assert.Equal(Effect(counted)["maxStacks"]!.GetValue<int>(), effect["countedMaxStacks"]!.GetValue<int>());
+        Assert.Equal(new ConstantsTable(Export.Provider).Lookup(row).Record!.Value.Value!.Value, effect["countedMaxStacks"]!.GetValue<int>());
+        Assert.Equal(row, effect["fieldSources"]!["countedMaxStacks"]!["rows"]![0]!.GetValue<string>());
+    }
+
+    /// <summary>
+    /// Harvester's Toll multiplies its set-by-caller value by a constants row, Spirited Vortex by a function parameter,
+    /// and Massacre by its own stack count.
+    /// </summary>
+    [Theory]
+    [InlineData(HarvestersToll)]
+    [InlineData(SpiritedVortex)]
+    [InlineData(Massacre)]
+    public void An_effect_with_no_value_for_one_stack_of_another_effect_has_no_other_cap(int id) =>
+        Assert.Null(Effect(id)["countedMaxStacks"]);
 
     [Fact]
     public void The_reader_has_the_members_of_the_cooked_class()

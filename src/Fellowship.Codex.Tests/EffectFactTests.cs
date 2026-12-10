@@ -8,6 +8,9 @@ public class EffectFactTests(Export export)
 {
     private const int CooldownRecoveryBonus = 106;
     private const int InvictusSelfBuff = 2719;
+    private const int EverlastingSpirit = 1510;
+    private const int ForbiddenTechnique = 3140;
+    private const int Massacre = 3211;
 
     private EffectDocument Effect(int id) => Assert.IsType<EffectDocument>(export.Store.All(EntityType.Effect, id)[0]);
 
@@ -17,6 +20,17 @@ public class EffectFactTests(Export export)
         var duration = Assert.Single(export.View.Facts(Effect(CooldownRecoveryBonus)), fact => fact.Label == "Duration");
 
         Assert.Equal("10% / 12% / 14% / 16% of WeaponAbilityCooldown", duration.Value);
+    }
+
+    [Theory]
+    [InlineData(EverlastingSpirit, "50")]
+    [InlineData(ForbiddenTechnique, "50")]
+    [InlineData(Massacre, "100")]
+    public void The_max_stacks_row_is_the_cap_of_the_stacks_the_value_is_for(int id, string stacks)
+    {
+        var facts = export.View.Facts(Effect(id)).Where(fact => fact.Label.Contains("Max Stacks", StringComparison.Ordinal)).ToArray();
+
+        Assert.Equal(("Max Stacks", stacks), Assert.Single(facts.Select(fact => (fact.Label, fact.Value))));
     }
 
     [Fact]

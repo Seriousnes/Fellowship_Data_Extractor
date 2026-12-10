@@ -9,6 +9,7 @@ one period timer. Every address is of build 26320967.
 | --- | --- | --- |
 | `stackingType` | `StackingType` | `AggregateBySource` or `AggregateByTarget`. An effect with `None` has no field. |
 | `maxStacks` | `StackCountMax` | The count's cap, 1 or more. A stacking effect with no cap has no field. |
+| `countedMaxStacks` | `StackCountMax` of another effect | That effect's cap, where the description's value is for one stack of it. |
 | `stackDurationRefreshPolicy` | `StackDurationRefreshPolicy` | `RefreshOnSuccessfulApplication` or `NeverRefresh` |
 | `stackPeriodResetPolicy` | `StackPeriodResetPolicy` | `ResetOnSuccessfulApplication` or `NeverReset` |
 | `stackExpirationPolicy` | `StackExpirationPolicy` | `ClearEntireStack`, `RemoveSingleStackAndRefreshDuration` or `RefreshDuration` |

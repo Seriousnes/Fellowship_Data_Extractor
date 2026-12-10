@@ -302,7 +302,9 @@ public sealed class CodexViewService(
         {
             if (Excluded.Contains(property.Name) || Hidden(document, property.Name)) continue;
 
-            var value = property.GetValue(document);
+            var value = document is EffectDocument { CountedMaxStacks: { } counted } && property.Name == nameof(EffectDocument.MaxStacks)
+                ? counted
+                : property.GetValue(document);
             if (value is null) continue;
 
             var text = value switch
@@ -457,7 +459,7 @@ public sealed class CodexViewService(
     {
         nameof(EntityDocument.Id), nameof(EntityDocument.Name), nameof(EntityDocument.NoKnownSource),
         nameof(AbilityDocument.Description), nameof(ItemDocument.Icon), nameof(RadianceDocument.OverflowDescription),
-        nameof(DungeonDocument.Background),
+        nameof(DungeonDocument.Background), nameof(EffectDocument.CountedMaxStacks),
     };
 
     private static bool Hidden(EntityDocument document, string property) => document switch

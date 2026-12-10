@@ -251,6 +251,7 @@ public static class DocumentProjection
             CalculationPreset = entity.CalculationPreset,
             ExpertiseScaling = Expertise(entity, references),
             MaxStacks = entity.MaxStacks,
+            CountedMaxStacks = entity.CountedMaxStacks,
             StackingType = entity.StackingType,
             StackDurationRefreshPolicy = entity.StackDurationRefreshPolicy,
             StackPeriodResetPolicy = entity.StackPeriodResetPolicy,

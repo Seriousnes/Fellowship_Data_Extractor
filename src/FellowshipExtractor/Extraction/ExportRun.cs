@@ -245,7 +245,7 @@ public static class ExportRun
         var modifiers = new ModifierIndex(shared, entity => roles.PartOf(entity.Name));
         var changes = new ChangeIndex(shared, modifiers, unchanged);
         var linked = unchanged.With(changes);
-        var marked = SpiritAbilityReferences.Mark(SlottedNames.Mark(powered.Entities, resolver.Owners.Slotted));
+        var marked = SpiritAbilityReferences.Mark(SlottedNames.Mark(CountedStacks.Mark(powered.Entities), resolver.Owners.Slotted));
         var references = linked.With(DocumentProjection.Links(marked, linked, roles));
 
         var projected = marked

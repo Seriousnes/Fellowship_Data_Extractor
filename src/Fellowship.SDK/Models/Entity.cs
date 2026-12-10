@@ -187,6 +187,9 @@ public sealed record Entity
 
     public int? MaxStacks { get; init; }
 
+    /// <summary>The <see cref="MaxStacks"/> of another effect, where a description value is for one stack of it.</summary>
+    public int? CountedMaxStacks { get; init; }
+
     /// <summary>The effect's <c>StackingType</c>, for a member other than <c>None</c>.</summary>
     public string? StackingType { get; init; }
 
@@ -704,7 +707,16 @@ public sealed record Placeholder
 
     [JsonIgnore]
     public DynamicTextToken? Token { get; init; }
+
+    /// <summary>The other effect's stack, where the value is for one stack of it.</summary>
+    [JsonIgnore]
+    public CountedStack? CountedStack { get; init; }
 }
+
+/// <summary>
+/// An active effect with a stack count a Blueprint reads: one with the asset tag, or the one granting the ability.
+/// </summary>
+public sealed record CountedStack(string? AssetTag, string? GrantedAbility);
 
 public sealed record DynamicTextToken(string Type)
 {

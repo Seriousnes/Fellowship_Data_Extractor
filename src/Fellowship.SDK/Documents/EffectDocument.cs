@@ -36,6 +36,12 @@ public sealed class EffectDocument : EntityDocument
     public int? MaxStacks { get; init; }
 
     /// <summary>
+    /// The <see cref="MaxStacks"/> of another effect, where a value of this effect's description is for one stack of
+    /// it. The applying ability multiplies the value by that stack count.
+    /// </summary>
+    public int? CountedMaxStacks { get; init; }
+
+    /// <summary>
     /// The effect's <c>StackingType</c>, a member of <c>EGameplayEffectStackingType</c> other than <c>None</c>.
     /// <c>AggregateByTarget</c>: a target has one stack of the effect. <c>AggregateBySource</c>: a target has one
     /// stack for each instigator. An application on a stack adds the applied spec's stack count up to

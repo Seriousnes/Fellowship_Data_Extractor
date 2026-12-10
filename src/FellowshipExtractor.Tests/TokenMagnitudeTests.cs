@@ -73,8 +73,8 @@ public sealed class TokenMagnitudeTests
     }
 
     [Fact]
-    public void APercentOfAnAttributeHasTheShareAtEachRank() =>
-        Assert.Equal("5% / 8% / 12.5% / 20% of Spirit", Placeholder(EntityType.Effect, 3189, "increase")["text"]!.GetValue<string>());
+    public void APercentOfAnAttributeHasTheShareAtEachRankAndTheMostOfTheAttribute() =>
+        Assert.Equal("5% / 8% / 12.5% / 20% of Spirit, up to 50% Spirit", Placeholder(EntityType.Effect, 3189, "increase")["text"]!.GetValue<string>());
 
     [Fact]
     public void APercentMagnitudeHasAValueAndNoAttribute()

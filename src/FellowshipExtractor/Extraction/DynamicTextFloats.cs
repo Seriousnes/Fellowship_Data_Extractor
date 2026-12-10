@@ -22,6 +22,9 @@ public sealed record DynamicTextReading
 
     public bool ScalesWithHaste { get; init; }
 
+    /// <summary>The most of <see cref="Attribute"/> the coefficient multiplies.</summary>
+    public double? Ceiling { get; init; }
+
     public bool IsNumber => Attribute is null && Terms is null && !ScalesWithExpertise;
 }
 
@@ -112,7 +115,11 @@ public static class DynamicTextRanges
 
 internal sealed record DynamicTextBracket(double Constant, IReadOnlyDictionary<string, double> Parts);
 
-internal sealed record DynamicTextValue(double Scale, string? Attribute, DynamicTextBracket? Bracket);
+internal sealed record DynamicTextValue(double Scale, string? Attribute, DynamicTextBracket? Bracket)
+{
+    /// <summary>The most of the attribute the scale multiplies, from an <c>FMin</c>.</summary>
+    public double? Ceiling { get; init; }
+}
 
 internal sealed class DynamicTextArithmetic(
     IReadOnlyDictionary<string, KismetExpression> locals,
@@ -253,6 +260,7 @@ internal sealed class DynamicTextArithmetic(
         {
             Coefficient = Math.Round(value.Scale, Digits),
             Attribute = value.Attribute,
+            Ceiling = value.Ceiling is { } ceiling ? Math.Round(ceiling, Digits) : null,
         };
 
         if (value.Bracket is not { } bracket) return reading;
@@ -338,7 +346,10 @@ internal sealed class DynamicTextArithmetic(
 
         if (function.Equals(Minimum, StringComparison.Ordinal))
         {
-            return Of(call.Parameters.ElementAtOrDefault(0), depth + 1) is { Attribute: not null } uncapped ? uncapped : null;
+            return Of(call.Parameters.ElementAtOrDefault(0), depth + 1) is { Attribute: not null, Scale: > 0 } scaled &&
+                   Of(call.Parameters.ElementAtOrDefault(1), depth + 1) is { Attribute: null, Bracket: null } cap
+                ? scaled with { Ceiling = Math.Min(scaled.Ceiling ?? double.PositiveInfinity, cap.Scale / scaled.Scale) }
+                : null;
         }
 
         if (function.Equals(Power, StringComparison.Ordinal))
@@ -470,7 +481,7 @@ internal sealed class DynamicTextArithmetic(
     {
         if (value.Attribute is not null)
         {
-            return value.Bracket is not null
+            return value.Bracket is not null || value.Ceiling is not null
                 ? null
                 : new DynamicTextBracket(
                     0,
@@ -530,7 +541,10 @@ internal sealed class DynamicTextArithmetic(
         if (a.Attribute is not null && b.Attribute is not null) return null;
         if (a.Bracket is not null && b.Bracket is not null) return null;
 
-        return new DynamicTextValue(a.Scale * b.Scale, a.Attribute ?? b.Attribute, a.Bracket ?? b.Bracket);
+        return new DynamicTextValue(a.Scale * b.Scale, a.Attribute ?? b.Attribute, a.Bracket ?? b.Bracket)
+        {
+            Ceiling = a.Ceiling ?? b.Ceiling,
+        };
     }
 
     private static DynamicTextValue? Divided(DynamicTextValue? first, DynamicTextValue? second) =>

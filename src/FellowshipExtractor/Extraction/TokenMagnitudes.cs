@@ -83,7 +83,11 @@ public sealed class TokenMagnitudes(
     {
         var effect = token.Object is { } path ? ClassDefaults.Load(path, provider) : owner;
 
-        return effect is null ? null : Printed(placeholder, token, Single(effect, attribute));
+        if (effect is null || Printed(placeholder, token, Single(effect, attribute)) is not { } printed) return null;
+
+        return owner is not null && ClassName(effect) == ClassName(owner)
+            ? printed with { CountedStack = Counted(owner, [attribute]) }
+            : printed;
     }
 
     private Placeholder? Renamed(Placeholder placeholder, DynamicTextToken token, string row, UObject owner)
@@ -157,12 +161,34 @@ public sealed class TokenMagnitudes(
             .FirstOrDefault(value => value is not null);
     }
 
+    /// <summary>
+    /// The stack with the count in the set-by-caller modifiers of <paramref name="effect"/> on
+    /// <paramref name="attributes"/>.
+    /// </summary>
+    private CountedStack? Counted(UObject? effect, IReadOnlyCollection<string> attributes)
+    {
+        if (effect is null || ClassName(effect) is not { } name) return null;
+
+        var counted = attributes
+            .Distinct(StringComparer.Ordinal)
+            .Select(attribute => Single(effect, attribute)?.SetByCaller)
+            .OfType<string>()
+            .SelectMany(tag => appliers(name)
+                .Select(ability => SetByCallerScalings.StackCounted(ability, tag, name, constants, provider)))
+            .OfType<CountedStack>()
+            .Distinct()
+            .ToArray();
+
+        return counted is [var only] ? only : null;
+    }
+
     private Placeholder? Calculated(Placeholder placeholder, string path, UObject? owner)
     {
         if (ClassDefaults.Load(path, provider) is not { } calculation) return null;
         if (BareStateWalk.Compiled(calculation, CalculateBaseMagnitude) is not { ScriptBytecode.Length: > 0 } body) return null;
 
-        var walk = new BareStateWalk(body, calculation, constants, null) { Effect = Context(owner) };
+        var read = new List<string>();
+        var walk = new BareStateWalk(body, calculation, constants, null) { Effect = Context(owner, read) };
 
         if (walk.Answer() is not { } value) return null;
 
@@ -174,6 +200,7 @@ public sealed class TokenMagnitudes(
             Ranks = walk.Read is [var row] && constants.Lookup(row).Record?.Ranks is { Length: > 1 } ranks && ranks[0] == answer
                 ? ranks
                 : null,
+            CountedStack = Counted(owner, read),
         };
     }
 
@@ -182,17 +209,20 @@ public sealed class TokenMagnitudes(
         if (ClassDefaults.Load(path, provider) is not { } source) return null;
         if (BareStateWalk.Compiled(source, function) is not { ScriptBytecode.Length: > 0 } body) return null;
 
-        var walk = new BareStateWalk(body, source, constants, null) { Effect = Context(owner) };
+        var read = new List<string>();
+        var walk = new BareStateWalk(body, source, constants, null) { Effect = Context(owner, read) };
 
         foreach (var _ in walk.Statements()) { }
 
         if (placeholder.Percent is true)
         {
-            return walk.Held(FormattedNumber) is { } share ? placeholder with { Value = Math.Round(share / 100, 10) } : null;
+            return walk.Held(FormattedNumber) is { } share
+                ? placeholder with { Value = Math.Round(share / 100, 10), CountedStack = Counted(owner, read) }
+                : null;
         }
 
         return (walk.Held(FormattedNumber) ?? walk.Held(Returned)) is { } value
-            ? placeholder with { Value = Math.Round(value, 10) }
+            ? placeholder with { Value = Math.Round(value, 10), CountedStack = Counted(owner, read) }
             : null;
     }
 
@@ -203,11 +233,19 @@ public sealed class TokenMagnitudes(
             ? placeholder with { Text = text }
             : null;
 
-    private EffectContext? Context(UObject? effect) =>
+    private EffectContext? Context(UObject? effect, ICollection<string> read) =>
         effect is null
             ? null
             : EffectContext.For(effect, null) is { } context
-                ? context with { Modifier = attribute => Single(effect, attribute)?.Value }
+                ? context with
+                {
+                    Modifier = attribute =>
+                    {
+                        read.Add(attribute);
+
+                        return Single(effect, attribute)?.Value;
+                    },
+                }
                 : null;
 
     private static string? ClassName(UObject asset) =>

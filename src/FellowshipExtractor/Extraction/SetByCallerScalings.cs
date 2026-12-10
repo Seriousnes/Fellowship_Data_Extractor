@@ -27,6 +27,11 @@ public static class SetByCallerScalings
     private const string TagStruct = "GameplayTag";
     private const string OutPrefix = "CallFunc_";
     private const string MaximumPrefix = "Max";
+    private const string StackCountRead = "GetActiveGameplayEffectStackCount";
+    private const string TaggedEffectRead = "GetActiveEffectFromOwnerByAssetTag";
+    private const string GrantingEffectRead = "GetGrantedByActiveEffectHandle";
+    private const string DefaultPrefix = "Default__";
+    private const string ClassSuffix = "_C";
     private const int MagnitudeParameter = 2;
     private const int MaxDepth = 24;
     private const int MostCounted = 20;
@@ -149,7 +154,35 @@ public static class SetByCallerScalings
     public static double? Supplied(
         UObject ability, string tag, string effect, ConstantsTable constants, AbstractFileProvider provider)
     {
-        if (ability.Owner is not { } package) return null;
+        var values = new HashSet<double>();
+
+        foreach (var (_, linear) in Assignments(ability, tag, effect, constants, provider))
+        {
+            if (linear is { Constant: 0, Slope: 1, Every: 1 }) continue;
+
+            values.Add(Math.Round(linear.Constant + linear.Slope / linear.Every, 10));
+        }
+
+        return values.Count == 1 ? values.First() : null;
+    }
+
+    /// <summary>
+    /// The stack with the count in every assignment of <paramref name="tag"/> on specs of <paramref name="effect"/>.
+    /// <c>GA_Meiko_InstantSelfDefensive</c> assigns <c>1 - DamageReductionPerStack × Heal Bonus Stack Counter</c>.
+    /// </summary>
+    public static CountedStack? StackCounted(
+        UObject ability, string tag, string effect, ConstantsTable constants, AbstractFileProvider provider) =>
+        Assignments(ability, tag, effect, constants, provider)
+            .Select(assigned => assigned.Linear is { Slope: not 0, Unknown: { } unknown }
+                ? assigned.Scope.Stack(unknown.Body, unknown.Expression, 0)
+                : null)
+            .Distinct()
+            .ToArray() is [{ } only] ? only : null;
+
+    private static IEnumerable<(Scope Scope, Linear Linear)> Assignments(
+        UObject ability, string tag, string effect, ConstantsTable constants, AbstractFileProvider provider)
+    {
+        if (ability.Owner is not { } package) yield break;
 
         var bodies = package.GetExports()
             .OfType<UStruct>()
@@ -157,7 +190,6 @@ public static class SetByCallerScalings
             .ToArray();
 
         var scope = new Scope(ability, bodies, constants, provider) { ReadsLocals = true };
-        var values = new HashSet<double>();
 
         foreach (var body in bodies)
         {
@@ -170,13 +202,10 @@ public static class SetByCallerScalings
                 if (SetByCallerDurations.Tag(parameters.ElementAtOrDefault(1), ability) != tag) continue;
                 if (!effect.Equals(scope.Applied(body, parameters.FirstOrDefault()), StringComparison.OrdinalIgnoreCase)) continue;
                 if (scope.Evaluate(body, parameters.ElementAtOrDefault(MagnitudeParameter), 0) is not { } linear) continue;
-                if (linear is { Constant: 0, Slope: 1, Every: 1 }) continue;
 
-                values.Add(Math.Round(linear.Constant + linear.Slope / linear.Every, 10));
+                yield return (scope, linear);
             }
         }
-
-        return values.Count == 1 ? values.First() : null;
     }
 
     private static readonly ScalingComparer Comparer = new();
@@ -401,6 +430,54 @@ public static class SetByCallerScalings
             }
 
             return called.StartsWith("Conv_", StringComparison.Ordinal) ? Counted(body, parameters.FirstOrDefault(), depth + 1) : null;
+        }
+
+        /// <summary>The stack with the count an expression reads.</summary>
+        public CountedStack? Stack(UStruct body, KismetExpression? expression, int depth) =>
+            Followed(body, expression, depth, (holder, call, called, next) =>
+                called.StartsWith("Conv_", StringComparison.Ordinal) ? Stack(holder, RowSinks.Parameters(call).FirstOrDefault(), next)
+                : called == StackCountRead ? Active(holder, RowSinks.Parameters(call).FirstOrDefault(), next)
+                : null);
+
+        /// <summary>The effect of an active effect handle.</summary>
+        private CountedStack? Active(UStruct body, KismetExpression? handle, int depth) =>
+            Followed(body, handle, depth, (_, call, called, _) => called switch
+            {
+                TaggedEffectRead when SetByCallerDurations.Tag(RowSinks.Parameters(call).FirstOrDefault(), cdo) is { } tag =>
+                    new CountedStack(tag, null),
+                GrantingEffectRead => new CountedStack(null, cdo.Name[DefaultPrefix.Length..^ClassSuffix.Length]),
+                _ => null,
+            });
+
+        /// <summary>
+        /// The stack <paramref name="read"/> returns for the calls an expression is assigned from, following instance
+        /// variables and locals to their writes. Writes with different stacks return none.
+        /// </summary>
+        private CountedStack? Followed(
+            UStruct body,
+            KismetExpression? expression,
+            int depth,
+            Func<UStruct, KismetExpression, string, int, CountedStack?> read)
+        {
+            if (expression is null || depth > MaxDepth) return null;
+            if (expression is EX_Cast cast) return Followed(body, cast.Target, depth + 1, read);
+
+            if (RowSinks.Invoking(expression) is { } call)
+            {
+                return RowSinks.Calling(call) is { } called ? read(body, call, called, depth + 1) : null;
+            }
+
+            if (DynamicTextFloats.Name(expression) is not { } name) return null;
+
+            IEnumerable<(UStruct Body, KismetExpression Value)> writes = expression is EX_InstanceVariable
+                ? _members.GetValueOrDefault(name) ?? []
+                : (Locals(body).GetValueOrDefault(name) ?? []).Select(value => (body, value));
+
+            return writes
+                .Select(written => Followed(written.Body, written.Value, depth + 1, read))
+                .OfType<CountedStack>()
+                .Distinct()
+                .ToArray() is [var only] ? only : null;
         }
 
         private string? Local(UStruct body, string local, int depth)

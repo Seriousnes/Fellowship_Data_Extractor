@@ -2457,9 +2457,17 @@ public sealed class EntityResolver
 
         if (placeholder.Percent is true)
         {
-            var shares = (ranks.Count > 1 ? ranks : [reading.Coefficient]).Select(rank => DynamicTextRows.Printed(rank * 100) + "%");
+            var readings = Enumerable.Range(0, Math.Max(ranks.Count, 1))
+                .Select(rank => Answer(ability, identifier, [], rank) ?? reading)
+                .ToArray();
 
-            return placeholder with { Text = $"{string.Join(TraitDescriptions.RankSeparator, shares)} of {attribute}" };
+            var text = $"{Shares(readings.Select(rank => rank.Coefficient))} of {attribute}";
+            var caps = readings.Select(rank => rank.Ceiling).OfType<double>().Distinct().ToArray();
+
+            return placeholder with
+            {
+                Text = caps.Length == 0 ? text : $"{text}, up to {Shares(caps)} {attribute}",
+            };
         }
 
         if (!attribute.StartsWith(ResourcePools.CeilingPrefix, StringComparison.Ordinal) ||
@@ -2494,6 +2502,9 @@ public sealed class EntityResolver
             ScalesOff = [.. new[] { scaled }.Concat(bracket?.Terms.Select(term => term.Attribute) ?? []).Distinct().Order(StringComparer.Ordinal)],
         };
     }
+
+    private static string Shares(IEnumerable<double> shares) =>
+        string.Join(TraitDescriptions.RankSeparator, shares.Select(share => DynamicTextRows.Printed(share * 100) + "%"));
 
     /// <summary>
     /// The ability's <c>ResolveDynamicTextFloat</c> for one identifier. A body branching on the identifier is read

@@ -23,6 +23,8 @@ public sealed record EffectRecord : EntityRecord
 
     public int? MaxStacks { get; init; }
 
+    public int? CountedMaxStacks { get; init; }
+
     public string? StackingType { get; init; }
 
     public string? StackDurationRefreshPolicy { get; init; }
