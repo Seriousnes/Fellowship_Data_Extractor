@@ -144,6 +144,12 @@ public sealed class EffectDocument : EntityDocument
     /// </summary>
     public string? CalculationPreset { get; init; }
 
+    /// <summary>
+    /// The quantities multiplied by the source's <c>Expertise</c>: <c>Damage</c>, <c>Healing</c> or <c>Absorb</c>.
+    /// Empty on a hero's damage, healing or absorb effect with no such multiplier.
+    /// </summary>
+    public IReadOnlyList<string>? ExpertiseScaling { get; init; }
+
     public IReadOnlyList<ResourceGain>? Generates { get; init; }
 
     public IReadOnlyList<Threshold>? Thresholds { get; init; }

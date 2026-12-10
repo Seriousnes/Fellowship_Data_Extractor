@@ -1,0 +1,63 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/extraction-gate.sh\"; if [ ! -f \"$f\" ]; then exit 0; elif [ -n \"$BASH_VERSION\" ]; then . \"$f\" before; else bash \"$f\" before; fi || exit 1",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/extraction-gate.sh\"; if [ ! -f \"$f\" ]; then exit 0; elif [ -n \"$BASH_VERSION\" ]; then . \"$f\" ask; else bash \"$f\" ask; fi || exit 1",
+            "timeout": 1260,
+            "statusMessage": "Checking the extraction"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/extraction-gate.sh\"; if [ ! -f \"$f\" ]; then exit 0; elif [ -n \"$BASH_VERSION\" ]; then . \"$f\" after; else bash \"$f\" after; fi || exit 1",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/extraction-gate.sh\"; if [ ! -f \"$f\" ]; then exit 0; elif [ -n \"$BASH_VERSION\" ]; then . \"$f\" failed; else bash \"$f\" failed; fi || exit 1",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/extraction-gate.sh\"; if [ ! -f \"$f\" ]; then exit 0; elif [ -n \"$BASH_VERSION\" ]; then . \"$f\" stop; else bash \"$f\" stop; fi || exit 1",
+            "timeout": 1260,
+            "statusMessage": "Checking the extraction"
+          }
+        ]
+      }
+    ]
+  }
+}

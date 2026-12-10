@@ -14,6 +14,8 @@ public interface IExportHistoryService
     IReadOnlyList<VersionValue> Of(EntityDocument document);
 
     EntityDocument? At(string build, EntityDocument document);
+
+    IReadOnlyList<EntityDocument> At(string build, DocumentKey key);
 }
 
 public sealed class ExportHistoryService : IExportHistoryService
@@ -59,9 +61,28 @@ public sealed class ExportHistoryService : IExportHistoryService
         var live = JsonSerializer.SerializeToNode(document, EntityDocuments.Options);
         var key = new DocumentKey(EntityTypes.Slug(EntityTypes.TypeOf(document)), document.Id);
 
+        return Read(Matching(version, key, live));
+    }
+
+    public IReadOnlyList<EntityDocument> At(string build, DocumentKey key)
+    {
+        if (build == history.Latest)
+        {
+            return EntityTypes.TryParse(key.Slug, out var type)
+                ? [.. history.Snapshot.Entities.Where(document => document.Id == key.Id && EntityTypes.TypeOf(document) == type)]
+                : [];
+        }
+
+        return history.Older.TryGetValue(build, out var version) && version.Documents.TryGetValue(key, out var lines)
+            ? [.. lines.Select(line => Read(JsonNode.Parse(line.Span))).OfType<EntityDocument>()]
+            : [];
+    }
+
+    private static EntityDocument? Read(JsonNode? document)
+    {
         try
         {
-            return Matching(version, key, live)?.Deserialize<EntityDocument>(EntityDocuments.Options);
+            return document?.Deserialize<EntityDocument>(EntityDocuments.Options);
         }
         catch (Exception failure) when (failure is JsonException or NotSupportedException)
         {

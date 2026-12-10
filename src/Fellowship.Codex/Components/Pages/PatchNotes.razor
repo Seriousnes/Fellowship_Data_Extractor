@@ -6,7 +6,6 @@
 @inject ICodexViewService Ui
 @inject IEntityStoreService Store
 @inject ITextureSource Textures
-@inject IRichTextService Text
 @inject NavigationManager Nav
 
 <PageTitle>@Heading - Fellowship Codex</PageTitle>
@@ -379,6 +378,9 @@ else
                 .Select(member => member.Value).FirstOrDefault());
     }
 
+    private static bool Unresolved(string text) =>
+        text.Contains(Substitution.Missing.Text, StringComparison.Ordinal);
+
     private static string Change(PatchNoteField field) =>
         field.Older is null ? "added" : field.Newer is null ? "removed" : "changed";
 
@@ -387,10 +389,9 @@ else
 
     private void Value(StringBuilder html, PatchNoteField field)
     {
-        var older = field.Older is null ? null : Text.Plain(field.Older);
-        var newer = field.Newer is null ? null : Text.Plain(field.Newer);
+        var (older, newer) = (field.Older, field.Newer);
 
-        if (older is null)
+        if (older is null || (newer is not null && Unresolved(older) && !Unresolved(newer)))
         {
             html.Append($"<span class=\"cx-pn-value\"><ins>{Encoded(newer)}</ins></span>");
         }

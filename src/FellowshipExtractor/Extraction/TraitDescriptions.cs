@@ -6,6 +6,8 @@ namespace FellowshipExtractor.Extraction;
 
 public sealed record TraitDescription(string Text)
 {
+    public string? Template { get; init; }
+
     public IReadOnlyDictionary<string, Placeholder>? Placeholders { get; init; }
 
     public IReadOnlyList<RankRun>? Runs { get; init; }
@@ -45,6 +47,7 @@ public static class TraitDescriptions
         if (PropertyWalk.GetStruct(row, Field) is not { } dynamic) return null;
         if (PropertyWalk.GetText(dynamic, TextField) is not { } text) return null;
 
+        var template = text;
         var ranks = maxRank ?? 1;
         var placeholders = new Dictionary<string, Placeholder>(StringComparer.Ordinal);
         var runs = new List<RankRun>();
@@ -79,6 +82,7 @@ public static class TraitDescriptions
 
         return new TraitDescription(text)
         {
+            Template = template,
             Placeholders = placeholders.Count == 0 ? null : placeholders,
             Runs = runs.Count == 0 ? null : runs,
         };

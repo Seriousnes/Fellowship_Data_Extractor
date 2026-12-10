@@ -153,6 +153,9 @@ public sealed class AbilityDocument : EntityDocument
     /// </summary>
     public IReadOnlyList<StaggerDelta>? StaggerDeltas { get; init; }
 
+    /// <summary>The magnitudes the ability's graphs compute from the owner's <c>Expertise</c>.</summary>
+    public IReadOnlyList<string>? ExpertiseScaling { get; init; }
+
     /// <summary>Proc-per-minute rolls the ability makes, each with the rate it is made at.</summary>
     public IReadOnlyList<ProcRoll>? ProcRolls { get; init; }
 

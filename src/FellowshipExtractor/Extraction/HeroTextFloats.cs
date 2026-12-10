@@ -26,6 +26,18 @@ public static class HeroTextFloats
         return Evaluated(branch.Returned, branch.Locals, ability, heroTag, constants, 0);
     }
 
+    public static IReadOnlyList<string> Heroes(UObject ability) =>
+    [
+        .. ability.Properties
+            .Select(property => property.Tag?.GenericValue)
+            .OfType<UScriptMap>()
+            .SelectMany(map => map.Properties.Keys)
+            .Select(key => PropertyWalk.AsString(key?.GenericValue))
+            .OfType<string>()
+            .Where(tag => tag.StartsWith(HeroVariants.HeroTagPrefix, StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase),
+    ];
+
     private static double? Evaluated(
         KismetExpression expression,
         IReadOnlyDictionary<string, KismetExpression> assigned,

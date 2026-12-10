@@ -165,6 +165,8 @@ public sealed record Entity
 
     public string? CalculationPreset { get; init; }
 
+    public IReadOnlyList<string>? ExpertiseScaling { get; init; }
+
     public double? GlobalCooldown { get; init; }
 
     public bool? GlobalCooldownScalesWithHaste { get; init; }
@@ -641,6 +643,10 @@ public sealed record Placeholder
 
     public double? Value { get; init; }
 
+    public IReadOnlyDictionary<string, double>? ValueByHero { get; init; }
+
+    public IReadOnlyList<double>? Ranks { get; init; }
+
     public bool? PerRank { get; init; }
 
     public string? Text { get; init; }
@@ -650,6 +656,8 @@ public sealed record Placeholder
     public bool? Multiplies { get; init; }
 
     public string? Format { get; init; }
+
+    public string? ModDescriptor { get; init; }
 
     public string? Unit { get; init; }
 
@@ -693,6 +701,30 @@ public sealed record Placeholder
 
     [JsonIgnore]
     public bool FromCalculationClass { get; init; }
+
+    [JsonIgnore]
+    public DynamicTextToken? Token { get; init; }
+}
+
+public sealed record DynamicTextToken(string Type)
+{
+    public string? Calculation { get; init; }
+
+    public string? Attribute { get; init; }
+
+    public string? Object { get; init; }
+
+    public string? CalculationClass { get; init; }
+
+    public string? SourceFunction { get; init; }
+
+    public string? TableRow { get; init; }
+
+    public string? MagnitudeRow { get; init; }
+
+    public bool InvertValue { get; init; }
+
+    public bool ShowModDescriptor { get; init; }
 }
 
 public sealed record ForeignRead(string Tag, string Owner, string Property);

@@ -101,8 +101,8 @@ public sealed class CustomizationItems
                     tag,
                     new CustomizationItem(displayName ?? titleText)
                     {
-                        Description = PropertyWalk.GetText(row, DescriptionField),
-                        Acquire = Acquired(row, heroes, dungeons),
+                        Description = Filled(row, DescriptionField, heroes, dungeons),
+                        Acquire = Filled(row, AcquireField, heroes, dungeons),
                         TitleText = titleText,
                         IconPath = PropertyWalk.GetString(row, IconField),
                         Rarity = rarities.Label(tier),
@@ -125,9 +125,9 @@ public sealed class CustomizationItems
 
     public int UnfilledArguments { get; private set; }
 
-    private string? Acquired(IPropertyHolder row, HeroNames heroes, DungeonNames dungeons)
+    private string? Filled(IPropertyHolder row, string field, HeroNames heroes, DungeonNames dungeons)
     {
-        if (PropertyWalk.GetText(row, AcquireField) is not { } text) return null;
+        if (PropertyWalk.GetText(row, field) is not { } text) return null;
         if (PropertyWalk.GetStruct(row, ConditionField) is not { } condition) return text;
         if (PropertyWalk.Get(condition, ArgsField)?.GenericValue is not UScriptArray args) return text;
 

@@ -59,6 +59,8 @@ public sealed record EffectRecord : EntityRecord
 
     public string? CalculationPreset { get; init; }
 
+    public IReadOnlyList<string>? ExpertiseScaling { get; init; }
+
     public IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>>? Talents { get; init; }
 
     public RecordReference? NameBorrowedFrom { get; init; }

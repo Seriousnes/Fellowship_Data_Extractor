@@ -81,6 +81,17 @@ A running `Fellowship.Codex`, `testhost` or `FellowshipExtractor` holds its `bin
 MSB3027). Stop the one you started before a build or an export. An export that ends in `user-mapped section
 open` on an `output/ui` texture has a process holding that file: close it and run the export again.
 
+## Extraction scripts
+
+- `dotnet run tools/check-not-in-the-build.cs`: run it after every change to the extractor, the codex or the export.
+- `dotnet run tools/compare-builds.cs -- <previous> <build>`: run it when a new build's export exists, to find entities
+  and fields lost against the build before.
+- `dotnet run tools/trace.cs -- <type> <id>`: run it when a value is missing or wrong, to see where the game holds it.
+
+A turn that changes extraction ends with the check passing. The agent fixes a failure itself and does not ask the user.
+
+A value is absent from the build only after `tools/trace.cs` has run and each candidate it lists has been followed.
+
 ## No explanatory filler in the UI
 
 Do not add a `<Note>` or any paragraph that explains how the data works under a panel ("One id,

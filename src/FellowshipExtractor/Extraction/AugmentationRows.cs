@@ -10,6 +10,8 @@ public sealed record AugmentationRow(string DisplayName)
 {
     public string? Description { get; init; }
 
+    public string? DynamicText { get; init; }
+
     public string? CategoryTag { get; init; }
 
     public string? Category { get; init; }
@@ -110,6 +112,7 @@ public sealed class AugmentationRows
             _byTag[tag] = new AugmentationRow(displayName)
             {
                 Description = description,
+                DynamicText = dynamic?.Template,
                 CategoryTag = categoryTag,
                 Category = categories.Label(categoryTag),
                 MaxRank = maxRank,
@@ -139,6 +142,8 @@ public sealed class AugmentationRows
     }
 
     public AugmentationRow? ForTag(string tagName) => _byTag.GetValueOrDefault(tagName);
+
+    public AugmentationRow? ForDynamicText(string text) => _byTag.Values.FirstOrDefault(row => row.DynamicText == text);
 
     public int MaxRank => _byTag.Values.Max(augmentation => augmentation.MaxRank ?? 0);
 

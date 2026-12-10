@@ -92,6 +92,8 @@ public sealed class EntityResolver
     public EffectNameSources EffectNames { get; }
     public GrantedAbilityMappings Mappings { get; }
     public HeroNames Heroes { get; }
+    public TokenMagnitudes Magnitudes { get; }
+    public TagRequirementTexts TagRequirements { get; }
     public ItemSlots Slots { get; }
     public StatCalculation StatCalculation { get; }
 
@@ -238,12 +240,14 @@ public sealed class EntityResolver
         Collections = new VisualCollections(provider, _assets);
         HeroItems = new HeroItemTable(provider, _assets, Armor, SlotNames, Collections, rarities);
         Heroes = new HeroNames(provider, _assets, Armor, HeroItems.PrimaryStatByHero);
+        Magnitudes = new TokenMagnitudes(provider, _constants, mappings, Heroes, Appliers, NameOf);
 
         var heroes = Heroes;
         var owners = Task.Run(() => new AbilityOwners(provider, _assets, _tags, heroes, _constants));
         Enchants = new StatEnchants(provider, AugmentationRows, _constants, Heroes);
         HeroAttributes = new HeroAttributes(provider, Heroes);
-        DynamicText = new DynamicTextRows(provider, _assets, _constants, Heroes);
+        TagRequirements = new TagRequirementTexts(provider, _assets, _constants);
+        DynamicText = new DynamicTextRows(provider, _assets, _constants, Heroes, NameOf);
 
         DynamicVisuals = new DynamicItemVisuals(provider, _assets, Collections, rarities, RarityDrops);
 
@@ -504,6 +508,7 @@ public sealed class EntityResolver
                 OwnerDependencyEffectName = ActorDependencies.Of(cdo, _provider)?.AppliedToTheOwner,
                 ActorDependency = ActorDependencies.IsDependent(cdo, _provider) ? true : null,
                 CalculationPreset = _presets.Executed(cdo),
+                ExpertiseScaling = ExpertiseScalings.OfEffect(cdo, _presets.Executed(cdo), _presets.Rows, _provider),
                 TargetTags = Empty(AbilityTaskReads.GrantedTags(cdo, _provider)),
                 Executions = Empty(AbilityTaskReads.Executions(cdo, _provider)),
                 DurationPolicy = policy,
@@ -516,6 +521,7 @@ public sealed class EntityResolver
         entity = WithSpentResource(entity, display, tag, cdo);
         entity = WithGeneratedResources(entity);
         entity = WithSuppliedDuration(entity, cdo, tag);
+        entity = WithOwnTimings(entity);
         entity = WithAssignedModifiers(entity, cdo, tag);
         entity = WithTicks(entity, cdo, tag);
         entity = WithSetByCallerScaling(entity, cdo, tag);
@@ -971,6 +977,61 @@ public sealed class EntityResolver
         };
     }
 
+    private static Entity WithOwnTimings(Entity entity) =>
+        entity.Placeholders is { } placeholders && placeholders.Values.Any(placeholder => OwnTiming(entity, placeholder) is not null)
+            ? entity with
+            {
+                Placeholders = placeholders.ToDictionary(
+                    entry => entry.Key,
+                    entry => OwnTiming(entity, entry.Value) is { } seconds ? entry.Value with { Value = seconds } : entry.Value,
+                    StringComparer.Ordinal),
+            }
+            : entity;
+
+    private static double? OwnTiming(Entity entity, Placeholder placeholder) =>
+        placeholder is
+        {
+            Value: null, Coefficient: null, Text: null,
+            Token: { Type: TokenMagnitudes.PresetCalculation, Object: null } token,
+        }
+            ? token.Calculation switch
+            {
+                TokenMagnitudes.Duration or TokenMagnitudes.RemainingDuration => entity.Duration,
+                TokenMagnitudes.Period => entity.Period,
+                _ => null,
+            }
+            : null;
+
+    private const string AbilityPrefix = "GA_";
+    private const string EffectPrefix = "GE_";
+
+    private IEnumerable<UObject> Appliers(string effect)
+    {
+        string?[] named = [Owners.ApplierOf(effect), PrefixAbility(effect)];
+
+        foreach (var name in named.OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (name != AbilityOwners.Contested && LoadDefaultObject(FindAsset(name)) is { } ability) yield return ability;
+        }
+    }
+
+    private string? PrefixAbility(string effect)
+    {
+        if (!effect.StartsWith(EffectPrefix, StringComparison.Ordinal)) return null;
+
+        var core = effect[EffectPrefix.Length..];
+
+        for (var at = core.LastIndexOf('_'); at > 0; at = core.LastIndexOf('_', at - 1))
+        {
+            if (_abilityNames.Contains(AbilityPrefix + core[..at])) return AbilityPrefix + core[..at];
+        }
+
+        return null;
+    }
+
+    private string? NameOf(string name, UObject asset) =>
+        Display.From((IPropertyHolder?)Presentation.Find(name)?.Row ?? EffectUiData.Find(asset), asset).Name;
+
     public int ModifiersFromSetByCaller { get; private set; }
 
     /// <summary>
@@ -1243,6 +1304,19 @@ public sealed class EntityResolver
                 attributeModifierAlone: true),
             modifier.Description);
 
+        foreach (var (name, placeholder) in resolved.ToArray())
+        {
+            if (Magnitudes.Of(placeholder, null) is { } magnitude) resolved[name] = magnitude;
+            else if (placeholder.Constants is { } constants && Single(constants) is { } value)
+            {
+                resolved[name] = placeholder with
+                {
+                    Value = value,
+                    Format = placeholder.Token?.InvertValue is true ? Reductions.Format : null,
+                };
+            }
+        }
+
         return resolved.Count == 0 ? null : resolved;
     }
 
@@ -1464,6 +1538,19 @@ public sealed class EntityResolver
                     tokenHolder, _provider, _constants, _presets, tuning, assetName, _unbindableSpreadRows, Heroes),
                 display.Description);
 
+        if (display.Description is { } written &&
+            DescriptionTokens.Tokens(written).Any(token => !placeholders.ContainsKey(token)) &&
+            AugmentationRows.ForDynamicText(written) is { } trait)
+        {
+            display = display with { Description = trait.Description };
+            placeholders.Clear();
+
+            foreach (var token in DescriptionTokens.Tokens(trait.Description))
+            {
+                if (trait.Placeholders?.GetValueOrDefault(token) is { } placeholder) placeholders[token] = placeholder;
+            }
+        }
+
         var split = Numbers.Split(bindings, tuning);
         var scaling = new SortedSet<string>(StringComparer.Ordinal);
 
@@ -1626,7 +1713,30 @@ public sealed class EntityResolver
         foreach (var name in placeholders.Keys.ToArray())
         {
             var placeholder = placeholders[name];
-            if (placeholder.FromTable) continue;
+            if (placeholder.FromTable)
+            {
+                if (placeholder.Token?.TableRow is { } tableRow && TagRequirements.ForRow(tableRow) is { } sentence)
+                {
+                    display = display with
+                    {
+                        Description = display.Description?.Replace($"{{{name}}}", sentence, StringComparison.Ordinal),
+                    };
+                    placeholders.Remove(name);
+                }
+
+                continue;
+            }
+
+            if (placeholder.Value is not null) continue;
+
+            if (Magnitudes.Of(placeholder, cdo) is { } magnitude)
+            {
+                foreach (var key in placeholder.Constants?.Keys ?? []) Printed(printed, name, key);
+
+                placeholders[name] = magnitude;
+                StatedByToken++;
+                continue;
+            }
 
             var own = placeholder.Constants is not null;
 
@@ -1648,7 +1758,16 @@ public sealed class EntityResolver
                 continue;
             }
 
-            if (Foreign(placeholder, assetName) is { } answered)
+            if (cdo is not null &&
+                placeholder is { FromOwnConstants: true, DynamicTextFloatIdentifier: { } identifier } &&
+                MappedTextFloats.Read(cdo, identifier, _constants) is [var first, ..] mapped)
+            {
+                placeholders[name] = placeholder with { Value = first, Ranks = mapped.Count > 1 ? mapped : null };
+                DeclaredByBlueprint++;
+                continue;
+            }
+
+            if (Foreign(placeholder, assetName, cdo) is { } answered)
             {
                 placeholders[name] = answered;
                 AnsweredByOtherAbility++;
@@ -1678,6 +1797,13 @@ public sealed class EntityResolver
                 {
                     taken.Add(resolved.Key);
                     Printed(printed, name, resolved.Key);
+
+                    if (placeholder is { Percent: true, Token.Type: TokenMagnitudes.Magnitude })
+                    {
+                        placeholders[name] = placeholder with { Value = resolved.Value };
+                        continue;
+                    }
+
                     placeholders[name] = placeholder with
                     {
                         Attribute = resolved.Attribute,
@@ -1812,6 +1938,7 @@ public sealed class EntityResolver
             ChargesByLevelType = charges.ByLevelType,
             TargetCountFalloff = Falloffs.Of(cdo),
             StaggerDeltas = Deltas.Of(cdo),
+            ExpertiseScaling = Empty(ExpertiseScalings.OfGraph(cdo)),
             MaxTargets = maxTargets,
             CooldownDurationScalesOff = timing?.DurationScalesOff,
             CooldownTimeRateScalesOff = timing?.TimeRateScalesOff,
@@ -2301,33 +2428,53 @@ public sealed class EntityResolver
     /// <c>{MaxToughness}</c> names <c>GA_Warmaster_ToughnessMonitor</c>, which returns Helena's
     /// <c>MaxResourcesSecond</c>, so a maximum reads as the calculation of the effect overriding it on the owning hero.
     /// </summary>
-    private Placeholder? Foreign(Placeholder placeholder, string? assetName)
+    private Placeholder? Foreign(Placeholder placeholder, string? assetName, UObject? cdo)
     {
         if (placeholder.DynamicTextAbility is not { } objectPath) return null;
         if (placeholder.DynamicTextFloatIdentifier is not { } identifier) return null;
         if (DefaultOf(objectPath) is not { } ability) return null;
 
-        if (Answer(ability, identifier) is not { } reading) return null;
+        var read = new List<string>();
+
+        if (Answer(ability, identifier, read) is not { } reading)
+        {
+            return Magnitudes.ByHero(placeholder, ability, identifier, cdo);
+        }
+
+        var ranks = Ranked(ability, identifier, read);
 
         if (reading.IsNumber)
         {
             return placeholder with
             {
                 Value = reading.Coefficient,
+                Ranks = ranks.Count > 1 ? ranks : null,
                 Tickrate = reading.ScalesWithHaste ? true : null,
             };
         }
 
-        if (reading.Attribute is not { } attribute || reading.Terms is not null || reading.ScalesWithExpertise)
+        if (reading.Attribute is not { } attribute) return null;
+
+        if (placeholder.Percent is true)
         {
-            return null;
+            var shares = (ranks.Count > 1 ? ranks : [reading.Coefficient]).Select(rank => DynamicTextRows.Printed(rank * 100) + "%");
+
+            return placeholder with { Text = $"{string.Join(TraitDescriptions.RankSeparator, shares)} of {attribute}" };
         }
 
         if (!attribute.StartsWith(ResourcePools.CeilingPrefix, StringComparison.Ordinal) ||
             !Pools.Channels.Contains(attribute[ResourcePools.CeilingPrefix.Length..]))
         {
-            return placeholder with { Attribute = attribute, Coefficient = reading.Coefficient };
+            return placeholder with
+            {
+                Attribute = attribute,
+                Coefficient = reading.Coefficient,
+                ScalesWithExpertise = reading.ScalesWithExpertise ? true : null,
+                Bracket = ToBracket(reading),
+            };
         }
+
+        if (reading.Terms is not null || reading.ScalesWithExpertise) return null;
 
         var channel = attribute[ResourcePools.CeilingPrefix.Length..];
         var ceilings = (assetName is null ? [] : Owners.HeroesOf(assetName))
@@ -2353,12 +2500,27 @@ public sealed class EntityResolver
     /// along the branch the identifier takes, because <c>GA_Perk_Passive_DamageToHeal</c> assigns its return once per
     /// identifier and the last assignment is the duration, not the percentage its identifier 0 returns.
     /// </summary>
-    private DynamicTextReading? Answer(UObject ability, int identifier)
+    private IReadOnlyList<double> Ranked(UObject ability, int identifier, IReadOnlyList<string> read)
+    {
+        var count = read.Select(row => _constants.Lookup(row).Record?.Ranks?.Length ?? 1).DefaultIfEmpty(1).Max();
+
+        var answers = Enumerable.Range(0, count)
+            .Select(rank => Answer(ability, identifier, [], rank)?.Coefficient)
+            .OfType<double>()
+            .ToArray();
+
+        return answers.Length == count && answers.Distinct().Count() > 1 ? answers : [];
+    }
+
+    private DynamicTextReading? Answer(UObject ability, int identifier, ICollection<string> read, int rank = 0)
     {
         var bindings = CurveBindings.Collect(ability, _constants);
 
-        return DynamicTextFloats.Of(ability).Read(identifier, Reader(bindings, []), Borrowed(ability));
+        return DynamicTextFloats.Of(ability).Read(
+            identifier, Reader(bindings, read, rank), Borrowed(ability), Row);
     }
+
+    private double? Row(string name) => _constants.Lookup(name).Record?.Value;
 
     private UObject? DefaultOf(string objectPath)
     {
@@ -2370,6 +2532,8 @@ public sealed class EntityResolver
     public int NamedByToken { get; private set; }
 
     public int StatedByNativeLink { get; private set; }
+
+    public int StatedByToken { get; private set; }
 
     public int PrintedAsReduction { get; private set; }
 
@@ -2395,7 +2559,7 @@ public sealed class EntityResolver
         var read = new List<string>();
         var borrowed = Borrowed(cdo);
 
-        if (declared.Read(identifier, Reader(bindings, read), borrowed) is { } reading)
+        if (declared.Read(identifier, Reader(bindings, read), borrowed, Row) is { } reading)
         {
             foreach (var row in read) spent.Add(row);
 
@@ -2461,21 +2625,25 @@ public sealed class EntityResolver
                 [.. terms.Select(term => new PlaceholderTerm(term.Attribute, term.Coefficient))],
                 reading.Addend ?? 0);
 
-    private static Func<string, double?> Reader(IReadOnlyList<CurveBinding> bindings, ICollection<string> read) =>
+    private static Func<string, double?> Reader(
+        IReadOnlyList<CurveBinding> bindings, ICollection<string> read, int? rank = null) =>
         property =>
         {
-            if (Scalable(bindings, property) is not { } binding) return null;
+            if ((Scalable(bindings, property) ?? (rank is null ? null : Scalable(bindings, property, ranked: true))) is not { } binding)
+            {
+                return null;
+            }
 
             read.Add(binding.RowName);
-            return binding.Value;
+            return (rank is { } at && binding.Values is { } values && at < values.Length ? values[at] : binding.Value) * binding.Multiplier;
         };
 
-    private static CurveBinding? Scalable(IReadOnlyList<CurveBinding> bindings, string property)
+    private static CurveBinding? Scalable(IReadOnlyList<CurveBinding> bindings, string property, bool ranked = false)
     {
         var wanted = Numbers.Normalize(property);
 
         var matched = bindings
-            .Where(b => b.Value is not null && b.Values is null)
+            .Where(b => b.Value is not null && (ranked || b.Values is null))
             .Where(b => Numbers.Normalize(Leaf(b.Property)) == wanted)
             .ToArray();
 
@@ -2886,6 +3054,7 @@ public sealed class EntityResolver
         ChargesByLevelType = outer.ChargesByLevelType ?? inner.ChargesByLevelType,
         TargetCountFalloff = Union(outer.TargetCountFalloff, inner.TargetCountFalloff),
         StaggerDeltas = Union(outer.StaggerDeltas, inner.StaggerDeltas),
+        ExpertiseScaling = outer.ExpertiseScaling ?? inner.ExpertiseScaling,
         MaxTargets = outer.MaxTargets ?? inner.MaxTargets,
         Resource = outer.Resource ?? inner.Resource,
         CastTimeScalesWithHaste = outer.CastTimeScalesWithHaste ?? inner.CastTimeScalesWithHaste,

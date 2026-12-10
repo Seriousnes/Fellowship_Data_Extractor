@@ -1,9 +1,27 @@
 param(
-    [Parameter(Mandatory)]
     [string]$Destination
 )
 
 $ErrorActionPreference = 'Stop'
+
+if (-not $Destination) {
+    $config = Join-Path ($env:CLAUDE_CONFIG_DIR ? $env:CLAUDE_CONFIG_DIR : $HOME) '.claude.json'
+    $command = if (Test-Path -LiteralPath $config) {
+        (Get-Content -LiteralPath $config -Raw | ConvertFrom-Json -AsHashtable)['mcpServers']?['fellowship-codex']?['command']
+    }
+
+    if (-not $command) {
+        Write-Host "$config names no user-scope fellowship-codex server. Nothing to publish."
+        exit 0
+    }
+
+    if (-not [IO.Path]::IsPathFullyQualified($command) -or [IO.Path]::GetFileNameWithoutExtension($command) -ne 'Fellowship.Codex.Mcp') {
+        throw "The user-scope fellowship-codex server runs '$command', which is not a published Fellowship.Codex.Mcp binary. Pass -Destination."
+    }
+
+    $Destination = Split-Path $command
+    Write-Host "Publishing to $Destination."
+}
 
 $repository = Resolve-Path (Join-Path $PSScriptRoot '../..')
 $staging = Join-Path ([IO.Path]::GetTempPath()) "fellowship-codex-mcp-$PID"

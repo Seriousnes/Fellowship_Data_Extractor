@@ -19,7 +19,9 @@ public static class CodexServices
         services.AddSingleton<IExportHistoryService>(s =>
             new ExportHistoryService(s.GetRequiredService<ExportHistoryHolder>().History));
         services.AddSingleton<IPatchNotesService>(s => new PatchNotesService(
-            s.GetRequiredService<ExportHistoryHolder>().History, s.GetRequiredService<IExportHistoryService>()));
+            s.GetRequiredService<ExportHistoryHolder>().History,
+            s.GetRequiredService<IExportHistoryService>(),
+            s.GetRequiredService<ICodexViewService>()));
         services.AddSingleton<IDesignTokenService>(s =>
             new DesignTokenService(s.GetRequiredService<IEntityStoreService>().Settings));
         services.AddSingleton<IRichTextService>(s =>

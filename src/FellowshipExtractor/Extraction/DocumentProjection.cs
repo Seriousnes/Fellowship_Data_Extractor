@@ -154,6 +154,7 @@ public static class DocumentProjection
             Coefficients = entity.Coefficients,
             SetByCallerScaling = entity.SetByCallerScaling,
             StaggerDeltas = Deltas(entity, references),
+            ExpertiseScaling = entity.ExpertiseScaling,
             Placeholders = Spent(Spends(entity), entity.Placeholders),
             Tuning = tuned.Value.Tuning,
             Schools = Schools(entity.Tags),
@@ -248,6 +249,7 @@ public static class DocumentProjection
             CalculationModifiers = entity.CalculationModifiers,
             SetByCallerModifiers = entity.SetByCallerModifiers,
             CalculationPreset = entity.CalculationPreset,
+            ExpertiseScaling = Expertise(entity, references),
             MaxStacks = entity.MaxStacks,
             StackingType = entity.StackingType,
             StackDurationRefreshPolicy = entity.StackDurationRefreshPolicy,
@@ -1363,6 +1365,19 @@ public static class DocumentProjection
             })
             .Distinct()
             .ToArray();
+
+    private const string CreaturePreset = "Enemy";
+
+    /// <summary><c>Expertise</c> is an attribute of heroes alone, so a creature's effect has no scaling with it.</summary>
+    private static IReadOnlyList<string>? Expertise(Entity entity, References references)
+    {
+        if (entity.Heroes is { Count: > 0 }) return entity.ExpertiseScaling;
+        if (entity.CalculationPreset?.StartsWith(CreaturePreset, StringComparison.Ordinal) is true) return null;
+
+        return references.Origins(entity) is { Count: > 0 } origins && origins.All(origin => origin.Type == EntityType.Creature)
+            ? null
+            : entity.ExpertiseScaling;
+    }
 
     private static IReadOnlyList<StaggerDelta>? Deltas(Entity entity, References references) =>
         entity.StaggerDeltas?

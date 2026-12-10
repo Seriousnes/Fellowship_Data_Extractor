@@ -146,6 +146,39 @@ public static class SetByCallerScalings
         return agreed;
     }
 
+    public static double? Supplied(
+        UObject ability, string tag, string effect, ConstantsTable constants, AbstractFileProvider provider)
+    {
+        if (ability.Owner is not { } package) return null;
+
+        var bodies = package.GetExports()
+            .OfType<UStruct>()
+            .Where(export => export.ScriptBytecode is { Length: > 0 })
+            .ToArray();
+
+        var scope = new Scope(ability, bodies, constants, provider) { ReadsLocals = true };
+        var values = new HashSet<double>();
+
+        foreach (var body in bodies)
+        {
+            foreach (var call in body.ScriptBytecode!.SelectMany(statement => Calls(statement, 0)))
+            {
+                if (RowSinks.Calling(call) != Assignment) continue;
+
+                var parameters = RowSinks.Parameters(call);
+
+                if (SetByCallerDurations.Tag(parameters.ElementAtOrDefault(1), ability) != tag) continue;
+                if (!effect.Equals(scope.Applied(body, parameters.FirstOrDefault()), StringComparison.OrdinalIgnoreCase)) continue;
+                if (scope.Evaluate(body, parameters.ElementAtOrDefault(MagnitudeParameter), 0) is not { } linear) continue;
+                if (linear is { Constant: 0, Slope: 1, Every: 1 }) continue;
+
+                values.Add(Math.Round(linear.Constant + linear.Slope / linear.Every, 10));
+            }
+        }
+
+        return values.Count == 1 ? values.First() : null;
+    }
+
     private static readonly ScalingComparer Comparer = new();
 
     private sealed class ScalingComparer : IEqualityComparer<SetByCallerScaling>
@@ -190,6 +223,8 @@ public static class SetByCallerScalings
 
         private int _ranks;
 
+        public bool ReadsLocals { get; init; }
+
         public string? Applied(UStruct body, KismetExpression? spec) =>
             SetByCallerDurations.Spec(spec, Locals(body), cdo, 0, []);
 
@@ -228,7 +263,17 @@ public static class SetByCallerScalings
                 return ranks[Math.Min(rank, ranks.Count - 1)];
             }
 
-            return new BareStateWalk(body, cdo, constants, null).Reading(reading);
+            var walk = new BareStateWalk(body, cdo, constants, null);
+
+            if (ReadsLocals)
+            {
+                foreach (var (local, values) in Locals(body))
+                {
+                    if (values is [var value]) walk.Holds(local, value);
+                }
+            }
+
+            return walk.Reading(reading);
         }
 
         public Linear? Evaluate(UStruct body, KismetExpression? expression, int depth)
@@ -275,6 +320,11 @@ public static class SetByCallerScalings
             }
 
             if (called.StartsWith("Conv_", StringComparison.Ordinal)) return Evaluate(body, parameters.FirstOrDefault(), depth + 1);
+
+            if (ReadsLocals && called is "FTrunc" && Evaluate(body, parameters.FirstOrDefault(), depth + 1) is { Slope: 0 } whole)
+            {
+                return Constant(Math.Truncate(whole.Constant));
+            }
 
             if (parameters.Count != 2) return null;
 

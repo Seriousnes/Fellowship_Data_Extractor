@@ -41,6 +41,49 @@ public class PlaceholderReadingTests(Export export)
         Assert.Equal("5", Readings.Reading(perRank, new TooltipQuery { ItemLevel = 200 }, null).Text);
     }
 
+    [Theory]
+    [InlineData("ModDescMultiplyAdditive", 1.2, true, null, "20% increased")]
+    [InlineData("ModDescMultiplyAdditive", 0.85, true, "reduction", "15% reduced")]
+    [InlineData("ModDescMultiplyCompound", 1.05, true, null, "5% more")]
+    [InlineData("ModDescMultiplyCompound", 0.01, true, "reduction", "99% less")]
+    [InlineData("ModDescAddBase", 0.006, null, null, "+0.6%")]
+    public void A_modifier_with_a_descriptor_reads_in_its_print_format(
+        string descriptor, double value, bool? multiplies, string? format, string expected)
+    {
+        Assert.Equal(expected, Read(new Placeholder
+        {
+            Value = value, Percent = true, Multiplies = multiplies, Format = format, ModDescriptor = descriptor,
+        }).Text);
+    }
+
+    [Fact]
+    public void A_ranked_value_reads_at_every_rank()
+    {
+        Assert.Equal(
+            "2.5% / 4% / 6.4% / 10%",
+            Read(new Placeholder { Value = 0.025, Ranks = [0.025, 0.04, 0.064, 0.1], Percent = true }).Text);
+    }
+
+    [Fact]
+    public void A_value_by_hero_reads_for_the_hero_or_as_the_range_across_them()
+    {
+        var heroes = export.Store.Settings.Heroes;
+        var placeholder = new Placeholder
+        {
+            Percent = true,
+            ValueByHero = new Dictionary<string, double> { [heroes[0].Name] = 0.06, [heroes[1].Name] = 0.15 },
+        };
+
+        Assert.Equal("6% - 15%", Read(placeholder).Text);
+        Assert.Equal("15%", Readings.Reading(placeholder, new TooltipQuery(), heroes[1]).Text);
+    }
+
+    [Fact]
+    public void A_multiplier_without_a_percent_reads_whole()
+    {
+        Assert.Equal("1.25", Read(new Placeholder { Value = 1.25, Multiplies = true }).Text);
+    }
+
     [Fact]
     public void A_delta_constant_below_1_reads_as_the_reduction_it_carries()
     {

@@ -25,6 +25,13 @@ public sealed class DynamicTextRows
     private const string AbilityFloatType = "::AbilityDynamicTextFloat";
     private const string SourceFunctionType = "::CustomSourceFunction";
     private const string EffectNameFunction = "GetGameplayEffectName";
+    private const string PresetType = "::PresetCalculation";
+    private const string CalculationField = "Calculation";
+    private const string NameCalculation = "::DisplayName";
+    private const string DurationCalculation = "::Duration";
+    private const string DurationField = "DurationMagnitude";
+    private const string ScalableField = "ScalableFloatMagnitude";
+    private const string UnitField = "ShowUnit";
 
     private readonly Dictionary<string, SortedDictionary<string, string>> _byRowKey =
         new(StringComparer.OrdinalIgnoreCase);
@@ -32,6 +39,7 @@ public sealed class DynamicTextRows
     private readonly Dictionary<string, int> _literal = new(StringComparer.Ordinal);
     private readonly Dictionary<string, UObject?> _loaded = new(StringComparer.OrdinalIgnoreCase);
     private readonly AbstractFileProvider _provider;
+    private readonly Func<string, UObject, string?> _printed;
 
     public int RowCount => _byRowKey.Count;
 
@@ -47,9 +55,11 @@ public sealed class DynamicTextRows
         AbstractFileProvider provider,
         IReadOnlyList<FAssetData> assets,
         ConstantsTable constants,
-        HeroNames heroes)
+        HeroNames heroes,
+        Func<string, UObject, string?> printed)
     {
         _provider = provider;
+        _printed = printed;
 
         foreach (var objectPath in TableFinder.ByRowStructure(assets, RowStructure))
         {
@@ -169,7 +179,7 @@ public sealed class DynamicTextRows
         var magnitude = CurveBindings.Collect(token, constants)
             .FirstOrDefault(binding => binding.Property.Equals(MagnitudeProperty, StringComparison.Ordinal));
 
-        if ((magnitude?.Value ?? Floated(token, constants, heroTag)) is not { } value) return Named(token);
+        if ((magnitude?.Value ?? Floated(token, constants, heroTag)) is not { } value) return Named(token) ?? Timed(token, constants);
 
         return PropertyWalk.Get(token, PercentField)?.GenericValue is true
             ? Printed(value * 100) + "%"
@@ -193,17 +203,35 @@ public sealed class DynamicTextRows
 
     private string? Named(IPropertyHolder token)
     {
-        if (PropertyWalk.AsString(PropertyWalk.Get(token, TypeField)?.GenericValue) is not { } type ||
-            !type.EndsWith(SourceFunctionType, StringComparison.Ordinal) ||
-            PropertyWalk.GetString(token, SourceFunctionField) != EffectNameFunction)
-        {
-            return null;
-        }
+        if (PropertyWalk.GetString(token, TypeField) is not { } type) return null;
 
-        return Loaded(PropertyWalk.GetString(token, ObjectField)) is { } effect
-            ? Display.From(EffectUiData.Find(effect), effect).Name
-            : null;
+        var named = type.EndsWith(SourceFunctionType, StringComparison.Ordinal)
+            ? PropertyWalk.GetString(token, SourceFunctionField) == EffectNameFunction
+            : Presets(token, type, NameCalculation);
+
+        if (!named || PropertyWalk.GetString(token, ObjectField) is not { } path || Loaded(path) is not { } asset) return null;
+
+        var name = AbilityPresentationIndex.AssetName(path);
+
+        return _printed(name.EndsWith("_C", StringComparison.Ordinal) ? name[..^2] : name, asset);
     }
+
+    private string? Timed(IPropertyHolder token, ConstantsTable constants)
+    {
+        if (PropertyWalk.GetString(token, TypeField) is not { } type || !Presets(token, type, DurationCalculation)) return null;
+        if (Loaded(PropertyWalk.GetString(token, ObjectField)) is not { } effect) return null;
+        if (PropertyWalk.GetStruct(effect, DurationField) is not { } duration) return null;
+        if (PropertyWalk.GetStruct(duration, ScalableField) is not { } scalable) return null;
+        if (MagnitudeCalculations.Scalable(scalable, constants) is not { } seconds) return null;
+
+        return PropertyWalk.Get(token, UnitField)?.GenericValue is true
+            ? $"{Printed(seconds)} {DescriptionTokens.Seconds}"
+            : Printed(seconds);
+    }
+
+    private static bool Presets(IPropertyHolder token, string type, string calculation) =>
+        type.EndsWith(PresetType, StringComparison.Ordinal) &&
+        PropertyWalk.GetString(token, CalculationField)?.EndsWith(calculation, StringComparison.Ordinal) is true;
 
     private UObject? Loaded(string? objectPath)
     {

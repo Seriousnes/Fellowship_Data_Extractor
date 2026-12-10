@@ -25,8 +25,15 @@ public sealed class BareStateWalk(
     private const string TagCountRead = "GetTagCountIncludingStackingEffects";
     private const string ElementRead = "Array_Get";
     private const string EntryRead = "Map_Find";
+    private const string StackCountRead = "GetGameplayEffectStackCount";
+    private const string PinnacleTierTest = "CheckPinnacleTier";
     private const string CaptureField = "AttributeToCapture";
     private const string AttributeNameField = "AttributeName";
+    private static readonly string[] ModifierReads =
+        ["GetAttributeModifiedValue", "GetGameplayEffectModifierValue", "GetGameplayEffectMagnitude"];
+
+    private static readonly string[] EmptyReads = ["GetAverageItemLevel", "GetStagger"];
+
     private const int Budget = 1024;
     private const int MaxDepth = 32;
 
@@ -283,6 +290,8 @@ public sealed class BareStateWalk(
 
     public void Holds(string name, KismetExpression value) => _locals[name] = value;
 
+    public double? Held(string name) => _locals.TryGetValue(name, out var value) ? Number(value) : null;
+
     private int At(uint offset)
     {
         for (var index = 0; index < _bytecode.Length; index++)
@@ -379,6 +388,7 @@ public sealed class BareStateWalk(
         var invoked = call.StackNode.Name;
 
         if (invoked.Equals("IsValid", StringComparison.Ordinal)) return true;
+        if (invoked.Equals(PinnacleTierTest, StringComparison.Ordinal)) return false;
         if (TagBoolean(invoked, call.Parameters) is { } known) return known;
 
         if (invoked.Equals("Not_PreBool", StringComparison.Ordinal))
@@ -439,7 +449,10 @@ public sealed class BareStateWalk(
             case EX_IntZero: return 0;
 
             case EX_Cast cast: return Number(cast.Target, depth + 1);
+            case EX_Context context: return Number(context.ContextExpression, depth + 1);
             case EX_CallMath call: return Called(call, depth);
+            case EX_FinalFunction call: return Reached(call.StackNode.Name, call.Parameters);
+            case EX_VirtualFunction call: return Reached(call.VirtualFunctionName.Text, call.Parameters);
             case EX_SwitchValue chosen: return Switched(chosen, depth);
         }
 
@@ -457,6 +470,22 @@ public sealed class BareStateWalk(
         }
 
         return Bound(expression) is { } assigned ? Number(assigned, depth + 1) : null;
+    }
+
+    private double? Reached(string invoked, IReadOnlyList<KismetExpression> parameters)
+    {
+        if (EmptyReads.Contains(invoked, StringComparer.Ordinal)) return 0;
+        if (Effect?.Modifier is not { } modifier) return null;
+        if (invoked.Equals(StackCountRead, StringComparison.Ordinal)) return 1;
+        if (!ModifierReads.Contains(invoked, StringComparer.Ordinal)) return null;
+
+        return parameters
+            .OfType<EX_StructConst>()
+            .SelectMany(attribute => attribute.Properties.OfType<EX_StringConst>())
+            .Select(name => name.Value)
+            .FirstOrDefault(name => name.Length > 0) is { } named
+            ? modifier(named)
+            : null;
     }
 
     public double? Reading(KismetExpression? expression) => Scalable(expression, 0);
@@ -525,6 +554,8 @@ public sealed class BareStateWalk(
 
         double? Argument(int index) => Number(call.Parameters.ElementAtOrDefault(index), depth + 1);
 
+        if (Reached(invoked, call.Parameters) is { } reached) return reached;
+
         if (invoked.StartsWith(ScalableRead, StringComparison.Ordinal))
         {
             return Scalable(call.Parameters.FirstOrDefault(), depth + 1);
@@ -558,7 +589,7 @@ public sealed class BareStateWalk(
             return Argument(0) is { } left && Argument(1) is { } right ? left - right : null;
         }
 
-        if (invoked.StartsWith("Divide_", StringComparison.Ordinal))
+        if (invoked.StartsWith("Divide_", StringComparison.Ordinal) || invoked.Equals("SafeDivide", StringComparison.Ordinal))
         {
             var divisor = Argument(1);
             if (divisor is 0) return null;

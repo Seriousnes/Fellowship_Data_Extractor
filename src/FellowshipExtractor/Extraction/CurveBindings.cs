@@ -9,6 +9,9 @@ public sealed record CurveBinding(string Property, string RowName)
 
     public string? RegistryType { get; init; }
 
+    /// <summary>The scalable float's <c>Value</c>, by which its row's number is multiplied.</summary>
+    public double Multiplier { get; init; } = 1;
+
     public double? Value { get; init; }
     public double?[]? Values { get; init; }
     public string[]? Columns { get; init; }
@@ -85,6 +88,10 @@ public static class CurveBindings
                 RegistryType = owner is not null && structs.TryGetValue(owner, out var scalable)
                     ? RegistryName(scalable)
                     : null,
+                Multiplier = owner is not null && structs.TryGetValue(owner, out var multiplied) &&
+                             PropertyWalk.AsNumber(PropertyWalk.Get(multiplied, "Value")?.GenericValue) is { } multiplier
+                    ? multiplier
+                    : 1,
                 Value = record?.Value,
                 Values = record is { Values.Length: > 1 } r ? r.Values : null,
                 Columns = record is { Values.Length: > 1 } c ? c.Columns : null,

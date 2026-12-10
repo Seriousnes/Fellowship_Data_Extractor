@@ -14,6 +14,9 @@ public sealed class EffectDetailsTests(Site site)
     [InlineData("/effect/106", "Weapon abilities")]
     [InlineData("/ability/171", "Internal cooldown")]
     [InlineData("/ability/171", "Excludes")]
+    [InlineData("/legendary-power/411", "Expertise Multiplier")]
+    [InlineData("/ability/1500", "Expertise Multiplier")]
+    [InlineData("/effect/2172", "Expertise Multiplier")]
     public async Task The_details_panel_prints(string address, string text)
     {
         await using var context = await site.NewContextAsync();

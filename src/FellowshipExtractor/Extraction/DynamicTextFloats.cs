@@ -37,16 +37,24 @@ public sealed class DynamicTextFloatBody
 
     private readonly KismetExpression[] _bytecode;
 
-    internal DynamicTextFloatBody(KismetExpression[] bytecode) => _bytecode = bytecode;
+    private readonly UObject? _ability;
+
+    internal DynamicTextFloatBody(KismetExpression[] bytecode, UObject? ability = null) =>
+        (_bytecode, _ability) = (bytecode, ability);
 
     public DynamicTextReading? Read(
-        int identifier, Func<string, double?> scalable, Func<string, string, double?>? referenced = null)
+        int identifier,
+        Func<string, double?> scalable,
+        Func<string, string, double?>? referenced = null,
+        Func<string, double?>? rows = null)
     {
         if (DynamicTextFloats.Branch(_bytecode, identifier) is not { } branch) return null;
 
         var reader = new DynamicTextArithmetic(branch.Locals, identifier, scalable, referenced)
         {
             Unity = branch.Unity,
+            Rows = rows,
+            Ability = _ability,
         };
 
         return reader.Of(branch.Returned) is not { } value
@@ -139,7 +147,20 @@ internal sealed class DynamicTextArithmetic(
     /// </summary>
     public Func<string, double?>? Rows { get; init; }
 
+    public UObject? Ability { get; init; }
+
     private const string CaptureRead = "GetCapturedAttribute";
+    private const string SafeDivide = "SafeDivide";
+    private const string Power = "MultiplyMultiply_FloatFloat";
+    private const string Minimum = "FMin";
+    private const string OutputPrefix = "CallFunc_";
+
+    private static readonly Dictionary<string, DynamicTextValue> CharacterReads = new(StringComparer.Ordinal)
+    {
+        ["GetMaxHealth"] = new(1, "MaxHealth", null),
+        ["GetPrimaryAttributeValue"] = new(1, "PrimaryAttribute", null),
+        ["GetCurrentDungeonDifficulty"] = new(0, null, null),
+    };
 
     public DynamicTextValue? Of(KismetExpression? expression, int depth = 0)
     {
@@ -161,13 +182,56 @@ internal sealed class DynamicTextArithmetic(
                 when DynamicTextFloats.Name(expression) is { } name && locals.TryGetValue(name, out var bound):
                 return Of(bound, depth + 1);
 
+            case EX_LocalVariable when DynamicTextFloats.Name(expression) is { } output &&
+                                       output.StartsWith(OutputPrefix, StringComparison.Ordinal):
+                return Output(output, depth);
+
             case EX_SwitchValue chosen: return Of(Case(chosen), depth + 1);
 
             case EX_CallMath call: return Called(call, depth);
         }
 
+        if (DynamicTextFloats.FunctionName(expression) is not { } invoked) return null;
+        if (CharacterReads.TryGetValue(invoked, out var read)) return read;
+
+        return Ability is { } ability &&
+               DynamicTextFloats.Body(ability, invoked) is { Length: > 0 } body &&
+               DynamicTextFloats.Branch(body, identifier) is { } branch
+            ? Inside(branch.Locals).Of(branch.Returned, depth + 1)
+            : null;
+    }
+
+    private DynamicTextValue? Output(string local, int depth)
+    {
+        foreach (var export in Ability?.Owner?.GetExports() ?? [])
+        {
+            if (export is not UStruct { ScriptBytecode: { Length: > 0 } bytecode }) continue;
+
+            var prefix = $"{OutputPrefix}{export.Name.Replace(' ', '_')}_";
+            if (!local.StartsWith(prefix, StringComparison.Ordinal)) continue;
+
+            var assigned = new Dictionary<string, KismetExpression>(StringComparer.Ordinal);
+
+            foreach (var statement in bytecode)
+            {
+                if (DynamicTextFloats.Assigned(statement) is var (variable, value) &&
+                    DynamicTextFloats.Name(variable) is { } name)
+                {
+                    assigned[name] = value;
+                }
+            }
+
+            var output = assigned.Keys.FirstOrDefault(
+                name => name.Replace(' ', '_').Equals(local[prefix.Length..], StringComparison.Ordinal));
+
+            if (output is not null) return Inside(assigned).Of(assigned[output], depth + 1);
+        }
+
         return null;
     }
+
+    private DynamicTextArithmetic Inside(IReadOnlyDictionary<string, KismetExpression> assigned) =>
+        new(assigned, identifier, scalable, referenced) { Rows = Rows, Ability = Ability };
 
     public static bool Same(DynamicTextBracket? first, DynamicTextBracket? second)
     {
@@ -272,7 +336,20 @@ internal sealed class DynamicTextArithmetic(
                               Of(call.Parameters.ElementAtOrDefault(1), depth + 1));
         }
 
-        if (function.StartsWith(Divide, StringComparison.Ordinal))
+        if (function.Equals(Minimum, StringComparison.Ordinal))
+        {
+            return Of(call.Parameters.ElementAtOrDefault(0), depth + 1) is { Attribute: not null } uncapped ? uncapped : null;
+        }
+
+        if (function.Equals(Power, StringComparison.Ordinal))
+        {
+            return Of(call.Parameters.ElementAtOrDefault(0), depth + 1) is { Attribute: null, Bracket: null } value &&
+                   Of(call.Parameters.ElementAtOrDefault(1), depth + 1) is { Attribute: null, Bracket: null } exponent
+                ? Number(Math.Pow(value.Scale, exponent.Scale))
+                : null;
+        }
+
+        if (function.StartsWith(Divide, StringComparison.Ordinal) || function.Equals(SafeDivide, StringComparison.Ordinal))
         {
             return Divided(Of(call.Parameters.ElementAtOrDefault(0), depth + 1),
                            Of(call.Parameters.ElementAtOrDefault(1), depth + 1));
@@ -475,10 +552,11 @@ public static class DynamicTextFloats
     private const string NotEqual = "NotEqual_IntInt";
     private const string Equal = "EqualEqual_IntInt";
     private const string Negation = "Not_PreBool";
+    private const string PinnacleTierTest = "CheckPinnacleTier";
     private const int MaxSteps = 512;
 
     public static DynamicTextFloatBody Of(UObject cdo) =>
-        Body(cdo) is { Length: > 0 } bytecode ? new DynamicTextFloatBody(bytecode) : DynamicTextFloatBody.Empty;
+        Body(cdo) is { Length: > 0 } bytecode ? new DynamicTextFloatBody(bytecode, cdo) : DynamicTextFloatBody.Empty;
 
     internal static DynamicTextBranch? Branch(KismetExpression[] bytecode, int identifier)
     {
@@ -578,7 +656,9 @@ public static class DynamicTextFloats
 
         if (Compared(expression, identifier) is { } outcome) return outcome;
 
-        return FunctionName(expression) is { } invoked && BareStateWalk.TestsATag(invoked) ? false : null;
+        return FunctionName(expression) is { } invoked && (BareStateWalk.TestsATag(invoked) || invoked == PinnacleTierTest)
+            ? false
+            : null;
     }
 
     private static bool? Compared(KismetExpression? expression, int identifier)
@@ -631,7 +711,7 @@ public static class DynamicTextFloats
         return null;
     }
 
-    private static string? FunctionName(KismetExpression? expression) => expression switch
+    internal static string? FunctionName(KismetExpression? expression) => expression switch
     {
         EX_Context context => FunctionName(context.ContextExpression),
         EX_VirtualFunction call => call.VirtualFunctionName.Text,

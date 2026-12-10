@@ -19,6 +19,8 @@ public sealed class PlaceholderService(IEntityStoreService store, IRichTextServi
 {
     private const string Relative = "PrimaryAttribute";
 
+    private const string RankSeparator = " / ";
+
     public Dictionary<string, Substitution> Resolve(
         IReadOnlyDictionary<string, Placeholder> placeholders,
         TooltipQuery query,
@@ -87,9 +89,28 @@ public sealed class PlaceholderService(IEntityStoreService store, IRichTextServi
                 $"{Round((decimal)perRank)} per rank at equipped rank {rank}");
         }
 
+        if (placeholder.ValueByHero is { Count: > 0 } byHero) return ByHero(placeholder, byHero, hero, haste);
+
+        if (placeholder.Ranks is { Count: > 0 } ranks)
+        {
+            return new Substitution(string.Join(
+                RankSeparator, ranks.Select(rank => Number(placeholder, rank, haste).Text).Distinct()));
+        }
+
         if (placeholder.Value is { } number) return Number(placeholder, number, haste);
 
         return Unresolved(placeholder);
+    }
+
+    private Substitution ByHero(
+        Placeholder placeholder, IReadOnlyDictionary<string, double> byHero, HeroEntry? hero, decimal? haste)
+    {
+        if (hero is not null && byHero.TryGetValue(hero.Name, out var own)) return Number(placeholder, own, haste);
+
+        var low = Number(placeholder, byHero.Values.Min(), haste).Text;
+        var high = Number(placeholder, byHero.Values.Max(), haste).Text;
+
+        return new Substitution(low == high ? low : $"{low} - {high}");
     }
 
     private string? Attribute(string? attribute, TooltipQuery query, HeroEntry? hero)
@@ -144,6 +165,11 @@ public sealed class PlaceholderService(IEntityStoreService store, IRichTextServi
 
     private Substitution Number(Placeholder placeholder, double value, decimal? haste)
     {
+        if (placeholder.ModDescriptor is { } descriptor && Described(placeholder, descriptor, (decimal)value) is { } described)
+        {
+            return new Substitution(described);
+        }
+
         if (placeholder.Format == "delta")
         {
             var excess = (decimal)value - 1m;
@@ -171,7 +197,7 @@ public sealed class PlaceholderService(IEntityStoreService store, IRichTextServi
 
         var (quickened, title) = Quickened(placeholder, (decimal)value, haste);
 
-        var number = title is null ? Round(quickened) : Round(quickened, 2);
+        var number = Round(quickened, placeholder.Multiplies is true ? 4 : title is null ? 1 : 2);
 
         if (placeholder.Unit is null) return new Substitution(number, title);
 
@@ -182,6 +208,15 @@ public sealed class PlaceholderService(IEntityStoreService store, IRichTextServi
             Strip(printed) ?? $"{number} seconds",
             title,
             printed is null ? null : renderer.Render(printed));
+    }
+
+    private string? Described(Placeholder placeholder, string descriptor, decimal value)
+    {
+        var change = placeholder.Multiplies is true ? value - 1m : value;
+        var size = Math.Abs(change);
+        var amount = placeholder.Percent is true ? Print("UnitPercent", Share(size)) : Round(size, 4);
+
+        return amount is null ? null : Print(descriptor + (change < 0 ? "Negative" : "Positive"), amount);
     }
 
     private static (decimal Value, string Title) Sharpened(

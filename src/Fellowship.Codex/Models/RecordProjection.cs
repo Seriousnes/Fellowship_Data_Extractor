@@ -279,6 +279,7 @@ public static class RecordProjection
             Modifiers = Some(document.Modifiers),
             CalculationModifiers = Some(document.CalculationModifiers),
             CalculationPreset = document.CalculationPreset,
+            ExpertiseScaling = document.ExpertiseScaling,
             Talents = document.Talents,
             NameBorrowedFrom = Reference(document.NameBorrowedFrom, view, origin),
             TextureBorrowedFrom = Reference(document.TextureBorrowedFrom, view, origin),

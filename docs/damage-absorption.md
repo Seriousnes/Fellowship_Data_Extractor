@@ -88,6 +88,11 @@ magnitude (tag global 0x14A3CA668) and sets `CurrentAbsorption` to the sum of th
 multiplied by the target's `IncomingAbsorptionMultiplier` (0x14521BFEA), the instigator's
 `OutgoingAbsorptionMultiplier` (0x14521BFFA) and, for a hero, 1 plus Expertise (0x14521C02F).
 
+An absorb effect's first pool goes through the same routine. `CRAbsorbEffectComponent`'s active-effect hook evaluates
+`AbsorbMagnitude` and passes it to `CrAddOnAbsorbValue` with the component's `UseAbsorptionMultipliers`. The
+constructor stores true, so an absorb effect multiplies by 1 plus Expertise unless its asset has the member false. In
+build 27271866 the hook is 0x1450704A0, `CrAddOnAbsorbValue` 0x1451D8770 and the constructor 0x144ED86F0.
+
 ## The hooks
 
 Each character has a map of listeners for outgoing damage (+0xC78) and one for incoming damage

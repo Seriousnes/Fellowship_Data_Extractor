@@ -163,11 +163,17 @@ public static class DescriptionTokens
             Multiplies = Multiplied(token) ? true : null,
             ShowDamageType = Flag(token, "ShowDamageType") ? true : null,
             FromCalculationClass = OfType(token, CalculationClassType),
+            Token = Declaration(token, direct, self ? null : objectPath),
 
             Unit = Flag(token, "ShowUnit") && quantity is TokenQuantity.Period or TokenQuantity.Duration
                 ? Seconds
                 : null,
         };
+
+        if (declared.Token is { Type: TokenMagnitudes.PresetCalculation, Calculation: TokenMagnitudes.RemainingDuration })
+        {
+            declared = declared with { FromOwnConstants = true, Unit = Flag(token, "ShowUnit") ? Seconds : null };
+        }
 
         var bare = declared with { ScalesOff = direct is null ? null : [direct] };
 
@@ -177,9 +183,11 @@ public static class DescriptionTokens
         {
             var made = Made(declared, direct, null, [own], tuning, heroes);
 
-            return self && ResolvedByAbility(token)
+            if (objectPath is null || !ResolvedByAbility(token)) return made;
+
+            return self
                 ? made with { FromOwnConstants = true, DynamicTextFloatIdentifier = Identifier(token) }
-                : made;
+                : made with { DynamicTextAbility = objectPath, DynamicTextFloatIdentifier = Identifier(token) };
         }
 
         if (objectPath is null) return bare;
@@ -279,7 +287,32 @@ public static class DescriptionTokens
     private static int? Identifier(IPropertyHolder token) =>
         PropertyWalk.AsNumber(PropertyWalk.Get(token, "AbilityDynamicTextFloatIdentifier")?.GenericValue) is { } value
             ? (int)value
+            : ResolvedByAbility(token) ? 0 : null;
+
+    private static DynamicTextToken? Declaration(IPropertyHolder token, string? attribute, string? objectPath) =>
+        PropertyWalk.GetString(token, TypeField) is { } type
+            ? new DynamicTextToken(Member(type))
+            {
+                Calculation = PropertyWalk.GetString(token, "Calculation") is { } calculation ? Member(calculation) : null,
+                Attribute = attribute,
+                Object = objectPath,
+                CalculationClass = PropertyWalk.GetString(token, "ModMagnitudeCalc"),
+                SourceFunction = PropertyWalk.GetString(token, "CustomSourceFunction"),
+                TableRow = TableRowOf(token),
+                MagnitudeRow = OwnConstantRow(token),
+                InvertValue = Flag(token, "InvertValue"),
+                ShowModDescriptor = Flag(token, "ShowModDescriptor"),
+            }
             : null;
+
+    private static string? OwnConstantRow(IPropertyHolder token) =>
+        PropertyWalk.GetStruct(token, "Magnitude") is { } magnitude &&
+        PropertyWalk.GetStruct(magnitude, "ScalableFloatMagnitude") is { } scalable &&
+        PropertyWalk.GetStruct(scalable, "Curve") is { } curve
+            ? PropertyWalk.GetString(curve, RowNameField)
+            : null;
+
+    private static string Member(string qualified) => qualified[(qualified.LastIndexOf(':') + 1)..];
 
     private static CurveBinding? OwnConstant(IPropertyHolder token, ConstantsTable constants) =>
         CurveBindings.Collect(token, constants)

@@ -1,7 +1,8 @@
 @inject ITooltipViewService Ui
+@inject IEntityStoreService Store
 
 <div class="grp">
-    @if (DocumentFields.Text(Entity, nameof(AbilityDocument.Description)) is { } description)
+    @if (Description is { } description)
     {
         <p class="desc">@Ui.Text(description, Tokens, Query, Hero, Schools)</p>
     }
@@ -17,6 +18,12 @@
     [Parameter] public TooltipQuery Query { get; set; } = new();
 
     [Parameter] public HeroEntry? Hero { get; set; }
+
+    private string? Description =>
+        Entity is AbilityDocument { DescriptionsByHero: { } byHero } &&
+        AugmentationRanks.HeroRead(Store.Settings, byHero, Hero?.Name ?? Query.Hero) is { } read
+            ? byHero[read]
+            : DocumentFields.Text(Entity, nameof(AbilityDocument.Description));
 
     private IReadOnlyList<Placeholder> Tokens => CodexView.PlaceholdersOf(Entity);
 

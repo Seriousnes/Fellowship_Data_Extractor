@@ -330,7 +330,60 @@ public sealed class CodexViewService(
             facts.Add(("Duration", $"{shares} of {scaling.Attribute}", null, null, null));
         }
 
+        if (Expertise(document) is { } scaled)
+        {
+            facts.Add(("Expertise Multiplier",
+                scaled.Count == 0 ? "None" : string.Join(", ", scaled.Select(Models.FellowshipCodex.Spaced)), null, null, null));
+        }
+
         return facts;
+    }
+
+    private static readonly string[] ScaledThrough =
+        [nameof(AbilityDocument.Grants), nameof(AbilityDocument.Applies), nameof(AbilityDocument.Parts)];
+
+    /// <summary>
+    /// The quantities of the document, and of each ability and effect it grants or applies, with an Expertise multiplier.
+    /// Null where none of them states one.
+    /// </summary>
+    private IReadOnlyList<string>? Expertise(EntityDocument document)
+    {
+        var seen = new HashSet<(EntityType, int)> { (EntityTypes.TypeOf(document), document.Id) };
+        var scaled = new List<string>();
+        var stated = false;
+
+        void Visit(EntityDocument held)
+        {
+            var own = held switch
+            {
+                EffectDocument effect => effect.ExpertiseScaling,
+                AbilityDocument ability => ability.ExpertiseScaling,
+                _ => null,
+            };
+
+            stated |= own is not null;
+            scaled.AddRange(own ?? []);
+
+            if (held is EffectDocument) return;
+
+            foreach (var target in ScaledThrough
+                .Select(name => held.GetType().GetProperty(name)?.GetValue(held))
+                .SelectMany(value => value switch
+                {
+                    Fellowship.SDK.Models.EntityReference one => [one],
+                    IReadOnlyList<Fellowship.SDK.Models.EntityReference> many => many,
+                    _ => (IReadOnlyList<Fellowship.SDK.Models.EntityReference>)[],
+                }))
+            {
+                if (!seen.Add((target.Type, target.Id))) continue;
+
+                foreach (var reading in store.All(target.Type, target.Id)) Visit(reading);
+            }
+        }
+
+        Visit(document);
+
+        return stated ? [.. scaled.Distinct(StringComparer.Ordinal)] : null;
     }
 
     private string Selected(Fellowship.SDK.Models.TargetSelection selection)

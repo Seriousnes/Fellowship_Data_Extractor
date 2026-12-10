@@ -1,0 +1,256 @@
+{"slug":"ability","id":1122,"label":"Placeholders 3 \u203A Attribute","older":"Agility"}
+{"slug":"ability","id":1122,"label":"Placeholders 3 \u203A Coefficient","older":"8.624"}
+{"slug":"ability","id":2074,"label":"Descriptions By Hero \u203A Gunde","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E grants you an absorb equal to \u003Crt.heal\u003E10% of your maximum health\u003C/\u003E that lasts for up to \u003Crt.bold\u003E12 seconds\u003C/\u003E.\r\n\r\nDamage dealt to the shield is reduced by \u003Crt.bold\u003E50%\u003C/\u003E."}
+{"slug":"ability","id":2294,"label":"Placeholders 2 \u203A Coefficient","older":"0.3"}
+{"slug":"ability","id":2333,"label":"Description","older":"Instantly replenish \u003Crt.heal\u003E{percentage} of your maximum health\u003C/\u003E. \r\n{NoneTankText}\r\n\r\n\u003Crt.meikoability2\u003ECan be used during Global Cooldown\u003C/\u003E"}
+{"slug":"ability","id":2333,"label":"Placeholders 2 \u203A Key","older":"NoneTankText"}
+{"slug":"effect","id":2108,"label":"Description","older":"\u003Crt.warning\u003ETaking damage\u003C/\u003E has a \u003Crt.bold\u003Echance\u003C/\u003E to increase your \u003Crt.bold\u003EArmor\u003C/\u003E by {Armor} for \u003Crt.bold\u003E{Duration} seconds\u003C/\u003E. While this is active, you deal {Damage} \u003Crt.warning\u003EMain Stat physical damage\u003C/\u003E to enemies who deal damage to you.\n\n\u003Crt.bold\u003E({PPM} PPM)\u003C/\u003E"}
+{"slug":"effect","id":2108,"label":"Placeholders 1 \u203A Constants \u203A Flat Armor Value","older":"1.1, 1.17, 1.24, 1.32"}
+{"slug":"effect","id":2108,"label":"Placeholders 1 \u203A Constants \u203A Flat Damage Value","older":"0.16, 0.29, 0.42, 0.55"}
+{"slug":"effect","id":2108,"label":"Placeholders 1 \u203A Key","older":"Damage"}
+{"slug":"effect","id":2108,"label":"Placeholders 1 \u203A Show Damage Type","older":"true"}
+{"slug":"effect","id":2108,"label":"Placeholders 2 \u203A Constants \u203A Flat Armor Value","older":"1.1, 1.17, 1.24, 1.32"}
+{"slug":"effect","id":2108,"label":"Placeholders 2 \u203A Constants \u203A Flat Damage Value","older":"0.16, 0.29, 0.42, 0.55"}
+{"slug":"effect","id":2108,"label":"Placeholders 2 \u203A Key","older":"armorIncrease"}
+{"slug":"effect","id":2108,"label":"Placeholders 2 \u203A Scales Off","older":"Armor"}
+{"slug":"effect","id":2108,"label":"Placeholders 3 \u203A Attribute","older":"PrimaryAttribute"}
+{"slug":"effect","id":2108,"label":"Placeholders 3 \u203A Coefficient","older":"0.16"}
+{"slug":"effect","id":2108,"label":"Placeholders 3 \u203A Constants \u203A Flat Armor Value","older":"1.1, 1.17, 1.24, 1.32"}
+{"slug":"effect","id":2108,"label":"Placeholders 3 \u203A Constants \u203A Flat Damage Value","older":"0.16, 0.29, 0.42, 0.55"}
+{"slug":"effect","id":2108,"label":"Placeholders 3 \u203A Key","older":"Damage"}
+{"slug":"effect","id":2108,"label":"Placeholders 3 \u203A Show Damage Type","older":"true"}
+{"slug":"effect","id":2108,"label":"Placeholders 4 \u203A Attribute","older":"Armor"}
+{"slug":"effect","id":2108,"label":"Placeholders 4 \u203A Coefficient","older":"0.1"}
+{"slug":"effect","id":2108,"label":"Placeholders 4 \u203A Constants \u203A Flat Armor Value","older":"1.1, 1.17, 1.24, 1.32"}
+{"slug":"effect","id":2108,"label":"Placeholders 4 \u203A Constants \u203A Flat Damage Value","older":"0.16, 0.29, 0.42, 0.55"}
+{"slug":"effect","id":2108,"label":"Placeholders 4 \u203A Key","older":"armorIncrease"}
+{"slug":"effect","id":2108,"label":"Placeholders 4 \u203A Scales Off","older":"Armor"}
+{"slug":"effect","id":2108,"label":"Placeholders \u203A Attribute"}
+{"slug":"effect","id":2108,"label":"Placeholders \u203A Coefficient"}
+{"slug":"effect","id":2108,"label":"Placeholders \u203A Constants \u203A Flat Armor Value"}
+{"slug":"effect","id":2108,"label":"Placeholders \u203A Constants \u203A Flat Damage Value"}
+{"slug":"effect","id":2108,"label":"Placeholders \u203A Key"}
+{"slug":"effect","id":2108,"label":"Placeholders \u203A Scales Off"}
+{"slug":"effect","id":2108,"label":"Placeholders \u203A Show Damage Type"}
+{"slug":"effect","id":2894,"label":"Placeholders 1 \u203A Coefficient","older":"10"}
+{"slug":"effect","id":2904,"label":"Tuning \u203A ST_BossGatekeeper.TankCone.DestroyConduitBuff.ConduitDamageScalePerStack","older":"ConduitDamageScalePerStack"}
+{"slug":"effect","id":3033,"label":"Placeholders 1 \u203A Attribute","older":"PrimaryAttribute"}
+{"slug":"effect","id":3033,"label":"Placeholders 1 \u203A Coefficient","older":"45"}
+{"slug":"effect","id":3189,"label":"Placeholders 1 \u203A Attribute","older":"Spirit"}
+{"slug":"effect","id":3189,"label":"Placeholders 1 \u203A Coefficient","older":"0.05"}
+{"slug":"effect","id":3329,"label":"Placeholders 1 \u203A Attribute","older":"PrimaryAttribute"}
+{"slug":"effect","id":3329,"label":"Placeholders 1 \u203A Coefficient","older":"3.176"}
+{"slug":"effect","id":3329,"label":"Placeholders 1 \u203A Spread","older":"0.2"}
+{"slug":"glyph","id":703,"label":"Placeholders 2 \u203A Value","older":"14"}
+{"slug":"item","id":5415,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5420,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5421,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5424,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5427,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5440,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5443,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5444,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5446,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5447,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5448,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5449,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5450,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5451,"label":"Description","older":"A memento of your time in {dungeonName}."}
+{"slug":"item","id":5454,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5455,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5459,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5460,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5463,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5464,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5469,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5470,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5472,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5473,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5475,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5476,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5479,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5480,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5484,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5485,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5488,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5489,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5493,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5495,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5498,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5499,"label":"Description","older":"Show your mastery of {heroName} by using one of his signature abilities as your avatar."}
+{"slug":"item","id":5502,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5503,"label":"Description","older":"Show your mastery of {heroName} by using one of her signature abilities as your avatar."}
+{"slug":"item","id":5508,"label":"Description","older":"Show off that you managed to unlock the {dungeonScore} Dungeon Score mount in Season {seasonNumber} on your profile."}
+{"slug":"item","id":5526,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5528,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5530,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5532,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5534,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5536,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5538,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5540,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5542,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5544,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5546,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5548,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5550,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5552,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5554,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":5557,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from his select screen."}
+{"slug":"item","id":5559,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from his select screen."}
+{"slug":"item","id":5561,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from his select screen."}
+{"slug":"item","id":5563,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from his select screen."}
+{"slug":"item","id":5565,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from her select screen."}
+{"slug":"item","id":5567,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from her select screen."}
+{"slug":"item","id":5569,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from her select screen."}
+{"slug":"item","id":5571,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from her select screen."}
+{"slug":"item","id":5573,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from her select screen."}
+{"slug":"item","id":5575,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from his select screen."}
+{"slug":"item","id":5577,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from his select screen."}
+{"slug":"item","id":5579,"label":"Description","older":"Show your mastery of {heroName} with this banner, featuring art from her select screen."}
+{"slug":"item","id":5602,"label":"Description","older":"Show your mastery of {heroName} by wearing his title as your own."}
+{"slug":"item","id":5604,"label":"Description","older":"Show your mastery of {heroName} by wearing his title as your own."}
+{"slug":"item","id":5606,"label":"Description","older":"Show your mastery of {heroName} by wearing his title as your own."}
+{"slug":"item","id":5608,"label":"Description","older":"Show your mastery of {heroName} by wearing his title as your own."}
+{"slug":"item","id":5610,"label":"Description","older":"Show your mastery of {heroName} by wearing her title as your own."}
+{"slug":"item","id":5612,"label":"Description","older":"Show your mastery of {heroName} by wearing her title as your own."}
+{"slug":"item","id":5614,"label":"Description","older":"Show your mastery of {heroName} by wearing her title as your own."}
+{"slug":"item","id":5616,"label":"Description","older":"Show your mastery of {heroName} by wearing her title as your own."}
+{"slug":"item","id":5618,"label":"Description","older":"Show your mastery of {heroName} by wearing her title as your own."}
+{"slug":"item","id":5620,"label":"Description","older":"Show your mastery of {heroName} by wearing his title as your own."}
+{"slug":"item","id":5622,"label":"Description","older":"Show your mastery of {heroName} by wearing his title as your own."}
+{"slug":"item","id":5624,"label":"Description","older":"Show your mastery of {heroName} by wearing her title as your own."}
+{"slug":"item","id":6013,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6014,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6015,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6031,"label":"Description","older":"Show your mastery of {dungeonName} with this banner, featuring art from its loading screen."}
+{"slug":"item","id":6034,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6035,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6036,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6037,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6038,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6039,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6040,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6041,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6042,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6043,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6044,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6045,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6046,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6047,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6048,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6049,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6050,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6051,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6052,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6053,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6054,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6055,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6056,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6057,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6058,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6059,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6060,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6061,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6062,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6063,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6064,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6065,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6066,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6067,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6068,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6069,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6070,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6071,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6072,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6073,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6074,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6075,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6076,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6077,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6078,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6079,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6080,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6081,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6082,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6083,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6084,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6085,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6086,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6087,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6088,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6089,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6090,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6091,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6092,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6093,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6094,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6095,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6096,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6097,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6098,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6099,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6100,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6101,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6102,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6103,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6104,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6105,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6106,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6107,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6108,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6109,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6110,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6111,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6112,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6113,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6114,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6115,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6116,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6117,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6118,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6119,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6120,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6121,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6122,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6123,"label":"Description","older":"Show your respect of {heroName} by wearing a title from his past as your own."}
+{"slug":"item","id":6124,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6125,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6126,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6127,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6128,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6129,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6130,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6131,"label":"Description","older":"Show your respect of {heroName} by wearing a title from her past as your own."}
+{"slug":"item","id":6132,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6133,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6134,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6135,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6136,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6137,"label":"Description","older":"Show the softer side of {heroName} by wearing this silly title."}
+{"slug":"item","id":6140,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6141,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6142,"label":"Description","older":"Show you were not afraid during the Haunting of Stronghold {year} Event."}
+{"slug":"item","id":6220,"label":"Description","older":"Show you were warm and thankfull during the Hearthwarming {year} Event."}
+{"slug":"item","id":6222,"label":"Description","older":"Show you were warm and thankfull during the Hearthwarming {year} Event."}
+{"slug":"item","id":6235,"label":"Description","older":"Show you were warm and thankfull during the Hearthwarming {year} Event."}
+{"slug":"protective-enchant","id":55,"label":"Descriptions By Hero \u203A Aeona","older":"While your \u003Crt.absorb\u003E{effectName}\u003C/\u003E is active, you gain \u003Crt.bold\u003E20% Magic Damage Reduction\u003C/\u003E."}
+{"slug":"protective-enchant","id":55,"label":"Descriptions By Hero \u203A Gunde","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E further reduces \u003Crt.bold\u003EMagic Damage taken by 40%\u003C/\u003E while active."}
+{"slug":"protective-enchant","id":55,"label":"Descriptions By Hero \u203A Meiko","older":"While your \u003Crt.absorb\u003E{effectName}\u003C/\u003E is active you gain \u003Crt.bold\u003E15% Magic Damage Reduction\u003C/\u003E."}
+{"slug":"protective-enchant","id":57,"label":"Descriptions By Hero \u203A Aeona","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E causes you to heal for \u003Crt.heal\u003E30% of all damage you deal\u003C/\u003E for \u003Cbold\u003E8 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":57,"label":"Descriptions By Hero \u203A Gunde","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E causes you to heal for \u003Crt.heal\u003E30% of all damage you deal\u003C/\u003E for \u003Cbold\u003E8 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":57,"label":"Descriptions By Hero \u203A Sylvie","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E causes you to heal for \u003Crt.heal\u003E30% of all damage you deal\u003C/\u003E for \u003Cbold\u003E8 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":57,"label":"Descriptions By Hero \u203A Vigour","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E causes you to heal for \u003Crt.heal\u003E30% of all damage you deal\u003C/\u003E for \u003Cbold\u003E8 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":58,"label":"Descriptions By Hero \u203A Gunde","older":"While \u003Crt.absorb\u003E{effectName}\u003C/\u003E is active, you gain \u003Cbold\u003E\u002B130% movement speed\u003C/\u003E and \u003Cbold\u003E\u002B20% damage reduction\u003C/\u003E."}
+{"slug":"protective-enchant","id":58,"label":"Descriptions By Hero \u203A Helena","older":"Your \u003Crt.absorb\u003EShields Up\u003C/\u003E grants you \u003Cbold\u003E\u002B130% movement speed\u003C/\u003E and \u003Cbold\u003E\u002B12% damage reduction\u003C/\u003E for {duration}."}
+{"slug":"protective-enchant","id":58,"label":"Descriptions By Hero \u203A Meiko","older":"Your \u003Crt.absorb\u003EStone Shield\u003C/\u003E grants you \u003Cbold\u003E\u002B130% movement speed\u003C/\u003E and \u003Cbold\u003E\u002B12% damage reduction\u003C/\u003E for {duration}."}
+{"slug":"protective-enchant","id":58,"label":"Descriptions By Hero \u203A Rime","older":"While \u003Crt.absorb\u003E{effectName}\u003C/\u003E is active, you gain \u003Cbold\u003E\u002B130% movement speed\u003C/\u003E and \u003Cbold\u003E\u002B20% damage reduction\u003C/\u003E."}
+{"slug":"protective-enchant","id":58,"label":"Descriptions By Hero \u203A Xavian","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E grants you \u003Cbold\u003E\u002B130% movement speed\u003C/\u003E and \u003Cbold\u003E\u002B12% damage reduction\u003C/\u003E for {duration}."}
+{"slug":"protective-enchant","id":59,"label":"Descriptions By Hero \u203A Aeona","older":"The cooldown of your \u003Crt.absorb\u003EUnfolding Doom\u003C/\u003E is reduced by \u003Cbold\u003E5 seconds\u003C/\u003E and the cooldown of your \u003Crt.absorb\u003E{dispelName}\u003C/\u003E is reduced by \u003Cbold\u003E1 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":59,"label":"Descriptions By Hero \u203A Gunde","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E duration is increased by \u003Cbold\u003E4 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":59,"label":"Descriptions By Hero \u203A Sylvie","older":"The cooldown of your \u003Crt.absorb\u003EIronleaf Ward\u003C/\u003E is reduced by \u003Cbold\u003E6 seconds\u003C/\u003E and the cooldown of your \u003Crt.absorb\u003E{dispelName}\u003C/\u003E is reduced by \u003Cbold\u003E1 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":59,"label":"Descriptions By Hero \u203A Vigour","older":"The cooldown of your \u003Crt.absorb\u003ELightshaper\u0027s Ward\u003C/\u003E is reduced by \u003Cbold\u003E6 seconds\u003C/\u003E and the cooldown of your \u003Crt.absorb\u003E{dispelName}\u003C/\u003E is reduced by \u003Cbold\u003E1 seconds\u003C/\u003E."}
+{"slug":"protective-enchant","id":61,"label":"Descriptions By Hero \u203A Gunde","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E grants you an absorb equal to \u003Crt.heal\u003E10% of your maximum health\u003C/\u003E that lasts for up to \u003Crt.bold\u003E12 seconds\u003C/\u003E.\r\n\r\nDamage dealt to the shield is reduced by \u003Crt.bold\u003E50%\u003C/\u003E."}
+{"slug":"protective-enchant","id":63,"label":"Descriptions By Hero \u203A Aeona","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E instantly heals you for \u003Crt.heal\u003E15% of your maximum health\u003C/\u003E and grants you \u003Crt.bold\u003E6% Damage Reduction\u003C/\u003E for \u003Crt.bold\u003E12 seconds\u003C/\u003E"}
+{"slug":"protective-enchant","id":63,"label":"Descriptions By Hero \u203A Gunde","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E instantly heals you for \u003Crt.heal\u003E25% of your maximum health\u003C/\u003E and grants you \u003Crt.bold\u003E12% Damage Reduction\u003C/\u003E for \u003Crt.bold\u003E12 seconds\u003C/\u003E"}
+{"slug":"protective-enchant","id":63,"label":"Descriptions By Hero \u203A Mara","older":"Your \u003Crt.absorb\u003E{effectName}\u003C/\u003E instantly heals you for \u003Crt.heal\u003E25% of your maximum health\u003C/\u003E and grants you \u003Crt.bold\u003E12% Damage Reduction\u003C/\u003E for \u003Crt.bold\u003E12 seconds\u003C/\u003E"}

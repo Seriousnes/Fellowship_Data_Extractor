@@ -37,6 +37,12 @@ jobs:
       - name: Run the SDK tests
         run: dotnet test src/Fellowship.SDK.Tests
 
+      # The checkout is shallow and has no origin/master, the commit the check compares with.
+      - name: Check for new 'not in the build' text
+        run: |
+          git fetch --depth=1 origin +refs/heads/master:refs/remotes/origin/master
+          dotnet run tools/check-not-in-the-build.cs
+
   browser:
     runs-on: ubuntu-latest
     steps:

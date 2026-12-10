@@ -133,7 +133,10 @@ public static class AugmentationRanks
             "The settings state no augmentation card text for the category " + augmentation.CategoryTag + " and no default.");
 
     public static string? HeroRead(SettingsFile settings, AugmentationDocument augmentation, string? hero) =>
-        augmentation.DescriptionsByHero is { Count: > 0 } byHero
+        HeroRead(settings, augmentation.DescriptionsByHero, hero);
+
+    public static string? HeroRead(SettingsFile settings, IReadOnlyDictionary<string, string>? descriptionsByHero, string? hero) =>
+        descriptionsByHero is { Count: > 0 } byHero
             ? hero is not null && byHero.ContainsKey(hero)
                 ? hero
                 : settings.Heroes.Select(entry => entry.Name).FirstOrDefault(byHero.ContainsKey)

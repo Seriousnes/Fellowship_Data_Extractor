@@ -2,7 +2,8 @@ using System.Text;
 
 namespace Fellowship.Codex.Tests;
 
-public class PatchNotesFileTests
+[Collection(Corpus.Name)]
+public class PatchNotesFileTests(Export export)
 {
     private const string Settings = """{"gemTypes":["Ruby"]}""";
 
@@ -24,7 +25,7 @@ public class PatchNotesFileTests
             },
             notes);
 
-    private static PatchNotesService Service(ExportHistory history) => new(history, new ExportHistoryService(history));
+    private PatchNotesService Service(ExportHistory history) => new(history, new ExportHistoryService(history), export.View);
 
     [Fact]
     public void A_note_reads_back_as_written()
@@ -61,6 +62,46 @@ public class PatchNotesFileTests
         Assert.Equal("1000", notes.Previous);
         Assert.True(notes.Has(Note.Key));
         Assert.False(notes.Has(new DocumentKey("item", 1)));
+    }
+
+    private const string Text = "Increases haste by {value}.";
+
+    private static ExportHistory Described(string older, string newer, PatchNoteField field)
+    {
+        static string Line(string value) =>
+            $$"""{"$type":"effect","id":1869,"name":"Skystrider's Grace","description":"{{Text}}","placeholders":[{"key":"value","value":{{value}},"percent":true}]}""";
+
+        return new ExportHistory(
+            "1001",
+            new ExportSnapshot(
+                new SettingsFile(),
+                [System.Text.Json.JsonSerializer.Deserialize<EntityDocument>(Line(newer), EntityDocuments.Options)!]),
+            new ExportFiles(ReadOnlyMemory<byte>.Empty, ReadOnlyMemory<byte>.Empty),
+            new Dictionary<string, ExportVersion> { ["1000"] = new("1000", ExportText.Group([Line(older)]), "{}") },
+            new Dictionary<string, IReadOnlyList<PatchNote>>
+            {
+                ["1001"] = [new PatchNote(new DocumentKey("effect", 1869), "Skystrider's Grace", null, false, [field])],
+            });
+    }
+
+    [Fact]
+    public void A_note_reads_each_text_with_its_own_builds_values()
+    {
+        var notes = Service(Described("0.4", "0.3", new PatchNoteField("Description", Text, Text))).Of("1001");
+
+        var field = Assert.Single(Assert.Single(notes!.Notes).Fields);
+
+        Assert.Equal("Increases haste by 40%.", field.Older);
+        Assert.Equal("Increases haste by 30%.", field.Newer);
+    }
+
+    [Fact]
+    public void A_note_leaves_out_a_field_whose_texts_read_the_same()
+    {
+        var notes = Service(Described("0.3", "0.3", new PatchNoteField("Description", "Increases <rt.bold>haste</>\r\nby 30%.", "Increases haste\nby {value}."))).Of("1001");
+
+        Assert.Empty(notes!.Notes);
+        Assert.False(notes.Has(new DocumentKey("effect", 1869)));
     }
 
     [Fact]
