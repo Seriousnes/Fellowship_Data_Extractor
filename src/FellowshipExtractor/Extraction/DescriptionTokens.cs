@@ -215,6 +215,9 @@ public static class DescriptionTokens
 
         var captured = effect.CapturedAttributes;
 
+        // The class's return is the token's number, so a row of the effect it reads is another quantity.
+        if (declared.FromCalculationClass) selected = [];
+
         if (attributeModifierAlone && OfType(token, AttributeCalculationType) && direct is { Length: > 0 } read)
         {
             selected = OnAttribute(name, objectPath, effect, read, selected);

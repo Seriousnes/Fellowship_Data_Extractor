@@ -25,6 +25,8 @@ public sealed record EffectRecord : EntityRecord
 
     public int? CountedMaxStacks { get; init; }
 
+    public IReadOnlyList<AttributeCap>? AttributeCaps { get; init; }
+
     public string? StackingType { get; init; }
 
     public string? StackDurationRefreshPolicy { get; init; }

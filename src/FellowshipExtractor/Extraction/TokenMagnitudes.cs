@@ -42,7 +42,7 @@ public sealed class TokenMagnitudes(
     {
         { Type: AttributeCalculation, Attribute: { Length: > 0 } attribute } token =>
             Modified(placeholder, token, attribute, owner),
-        { Type: CalculationClass, CalculationClass: { } path } => Calculated(placeholder, path, owner),
+        { Type: CalculationClass, CalculationClass: { } path } token => Calculated(placeholder, token, path, owner),
         { Type: SourceFunction, SourceFunction: { } function, Object: { } path } =>
             Sourced(placeholder, function, path, owner),
         { Type: PresetCalculation, Calculation: DisplayName, Object: { } path } => Named(placeholder, path),
@@ -182,13 +182,20 @@ public sealed class TokenMagnitudes(
         return counted is [var only] ? only : null;
     }
 
-    private Placeholder? Calculated(Placeholder placeholder, string path, UObject? owner)
+    /// <summary>
+    /// The calculation class's magnitude for the spec of the token's <c>Object</c>, or of <paramref name="owner"/> where
+    /// the token names no object.
+    /// </summary>
+    private Placeholder? Calculated(Placeholder placeholder, DynamicTextToken token, string path, UObject? owner)
     {
         if (ClassDefaults.Load(path, provider) is not { } calculation) return null;
+
+        var effect = token.Object is { } named ? ClassDefaults.Load(named, provider) : owner;
+
         if (BareStateWalk.Compiled(calculation, CalculateBaseMagnitude) is not { ScriptBytecode.Length: > 0 } body) return null;
 
         var read = new List<string>();
-        var walk = new BareStateWalk(body, calculation, constants, null) { Effect = Context(owner, read) };
+        var walk = new BareStateWalk(body, calculation, constants, null) { Effect = Context(effect, read) };
 
         if (walk.Answer() is not { } value) return null;
 
@@ -200,7 +207,7 @@ public sealed class TokenMagnitudes(
             Ranks = walk.Read is [var row] && constants.Lookup(row).Record?.Ranks is { Length: > 1 } ranks && ranks[0] == answer
                 ? ranks
                 : null,
-            CountedStack = Counted(owner, read),
+            CountedStack = token.Object is null ? Counted(owner, read) : null,
         };
     }
 

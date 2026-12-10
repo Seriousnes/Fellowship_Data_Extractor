@@ -1963,6 +1963,13 @@ public sealed class EntityResolver
             Modifiers = magnitudes.Modifiers.Count == 0 ? null : magnitudes.Modifiers,
             DurationGates = magnitudes.DurationGates.Count == 0 ? null : magnitudes.DurationGates,
             Placeholders = placeholders.Count == 0 ? null : placeholders,
+            AttributeCaps = placeholders.Values
+                .Select(placeholder => placeholder.AttributeCap)
+                .OfType<AttributeCap>()
+                .DistinctBy(cap => (cap.Attribute, string.Join(',', cap.Values)))
+                .ToArray() is { Length: > 0 } attributeCaps
+                    ? attributeCaps
+                    : null,
             Generates = Empty(Gains.Of(cdo, assetName)),
             Thresholds = Empty(_thresholds.Of(cdo)),
             ProcRolls = cdo is null ? null : Empty(Rolls.Of(cdo, cooldown)),
@@ -2461,12 +2468,10 @@ public sealed class EntityResolver
                 .Select(rank => Answer(ability, identifier, [], rank) ?? reading)
                 .ToArray();
 
-            var text = $"{Shares(readings.Select(rank => rank.Coefficient))} of {attribute}";
-            var caps = readings.Select(rank => rank.Ceiling).OfType<double>().Distinct().ToArray();
-
             return placeholder with
             {
-                Text = caps.Length == 0 ? text : $"{text}, up to {Shares(caps)} {attribute}",
+                Text = $"{Shares(readings.Select(rank => rank.Coefficient))} of {attribute}",
+                AttributeCap = Capped(attribute, readings),
             };
         }
 
@@ -2479,6 +2484,7 @@ public sealed class EntityResolver
                 Coefficient = reading.Coefficient,
                 ScalesWithExpertise = reading.ScalesWithExpertise ? true : null,
                 Bracket = ToBracket(reading),
+                AttributeCap = Capped(attribute, [reading]),
             };
         }
 
@@ -2502,6 +2508,12 @@ public sealed class EntityResolver
             ScalesOff = [.. new[] { scaled }.Concat(bracket?.Terms.Select(term => term.Attribute) ?? []).Distinct().Order(StringComparer.Ordinal)],
         };
     }
+
+    private static AttributeCap? Capped(string? attribute, IEnumerable<DynamicTextReading> readings) =>
+        attribute is not null &&
+        readings.Select(reading => reading.Ceiling).OfType<double>().Distinct().ToArray() is { Length: > 0 } caps
+            ? new AttributeCap(attribute, caps)
+            : null;
 
     private static string Shares(IEnumerable<double> shares) =>
         string.Join(TraitDescriptions.RankSeparator, shares.Select(share => DynamicTextRows.Printed(share * 100) + "%"));
@@ -2586,6 +2598,7 @@ public sealed class EntityResolver
                     Attribute = reading.Attribute ?? placeholder.Attribute,
                     ScalesWithExpertise = reading.ScalesWithExpertise ? true : null,
                     Bracket = ToBracket(reading),
+                    AttributeCap = Capped(reading.Attribute, [reading]),
                     Tickrate = reading.ScalesWithHaste ? true : null,
                 };
         }
@@ -2605,6 +2618,7 @@ public sealed class EntityResolver
             Spread = range.Spread,
             ScalesWithExpertise = range.ScalesWithExpertise ? true : null,
             Bracket = ToBracket(range),
+            AttributeCap = Capped(range.Attribute, [range]),
         };
     }
 

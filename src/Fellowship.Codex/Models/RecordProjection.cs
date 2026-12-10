@@ -261,6 +261,7 @@ public static class RecordProjection
             TickrateIgnoresHaste = document.TickrateIgnoresHaste,
             MaxStacks = document.MaxStacks,
             CountedMaxStacks = document.CountedMaxStacks,
+            AttributeCaps = document.AttributeCaps,
             StackingType = document.StackingType,
             StackDurationRefreshPolicy = document.StackDurationRefreshPolicy,
             StackPeriodResetPolicy = document.StackPeriodResetPolicy,

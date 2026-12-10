@@ -22,6 +22,7 @@ public sealed class TokenMagnitudeTests
     [InlineData(2873, "Duration", 4)]
     [InlineData(2904, "DamageScale", 1.2)]
     [InlineData(2904, "ConduitDamageScale", 1.25)]
+    [InlineData(3218, "DamageScale", 1.075)]
     [InlineData(3329, "slow", 0.7)]
     [InlineData(3339, "x", 5)]
     public void AnEffectTokenHasTheMagnitudeOfItsSource(int effect, string token, double value) =>
@@ -73,8 +74,32 @@ public sealed class TokenMagnitudeTests
     }
 
     [Fact]
-    public void APercentOfAnAttributeHasTheShareAtEachRankAndTheMostOfTheAttribute() =>
-        Assert.Equal("5% / 8% / 12.5% / 20% of Spirit, up to 50% Spirit", Placeholder(EntityType.Effect, 3189, "increase")["text"]!.GetValue<string>());
+    public void APercentOfAnAttributeHasTheShareAtEachRank() =>
+        Assert.Equal("5% / 8% / 12.5% / 20% of Spirit", Placeholder(EntityType.Effect, 3189, "increase")["text"]!.GetValue<string>());
+
+    [Fact]
+    public void AnEffectHasTheMostOfTheAttributeItsTextMultiplies()
+    {
+        var caps = Export.Loaded.Documents.First(row => row.Type == EntityType.Effect && row.Id == 3189).Body["attributeCaps"]!.AsArray();
+        var cap = Assert.Single(caps)!;
+
+        Assert.Equal("Spirit", cap["attribute"]!.GetValue<string>());
+        Assert.Equal([Constant("Finesse.CurrentSpiritToBuff.SpiritThreshold")], cap["values"]!.AsArray().Select(value => value!.GetValue<double>()));
+    }
+
+    /// <summary>
+    /// The return of a calculation class is the number of its token. Effect 3218 names the effect of 3219. A duration is
+    /// the one row of 3219, and the class returns the set-by-caller <c>DamageScale</c> of 3219.
+    /// </summary>
+    [Fact]
+    public void ATokenOfACalculationClassHasNoRowOfTheEffectItNames()
+    {
+        var scale = Placeholder(EntityType.Effect, 3218, "DamageScale");
+
+        Assert.Null(scale["constants"]);
+        Assert.Equal(1 + Constant("Gunde.HeavyMeleeDotBoost.Talent.IncreasedDamageOnSelf.DamageScale"), scale["value"]!.GetValue<double>(), 10);
+        Assert.Equal(Placeholder(EntityType.Effect, 3219, "DamageScale")["value"]!.GetValue<double>(), scale["value"]!.GetValue<double>());
+    }
 
     [Fact]
     public void APercentMagnitudeHasAValueAndNoAttribute()

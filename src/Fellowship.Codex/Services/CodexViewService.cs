@@ -332,6 +332,13 @@ public sealed class CodexViewService(
             facts.Add(("Duration", $"{shares} of {scaling.Attribute}", null, null, null));
         }
 
+        foreach (var cap in (document as EffectDocument)?.AttributeCaps ?? [])
+        {
+            var most = string.Join(" / ", cap.Values.Select(share => $"{Number(Math.Round(share * 100, 10))}%"));
+
+            facts.Add(($"Max {Models.FellowshipCodex.Spaced(cap.Attribute)}", most, null, null, null));
+        }
+
         if (Expertise(document) is { } scaled)
         {
             facts.Add(("Expertise Multiplier",

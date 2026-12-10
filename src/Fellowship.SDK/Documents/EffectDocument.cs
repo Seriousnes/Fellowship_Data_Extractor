@@ -42,6 +42,12 @@ public sealed class EffectDocument : EntityDocument
     public int? CountedMaxStacks { get; init; }
 
     /// <summary>
+    /// The most of each attribute a value of the description multiplies: the constant in an <c>FMin</c> with the
+    /// attribute, in the <c>ResolveDynamicTextFloat</c> of the ability with the value.
+    /// </summary>
+    public IReadOnlyList<AttributeCap>? AttributeCaps { get; init; }
+
+    /// <summary>
     /// The effect's <c>StackingType</c>, a member of <c>EGameplayEffectStackingType</c> other than <c>None</c>.
     /// <c>AggregateByTarget</c>: a target has one stack of the effect. <c>AggregateBySource</c>: a target has one
     /// stack for each instigator. An application on a stack adds the applied spec's stack count up to

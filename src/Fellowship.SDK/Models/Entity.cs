@@ -190,6 +190,9 @@ public sealed record Entity
     /// <summary>The <see cref="MaxStacks"/> of another effect, where a description value is for one stack of it.</summary>
     public int? CountedMaxStacks { get; init; }
 
+    /// <summary>The most of each attribute a description value multiplies.</summary>
+    public IReadOnlyList<AttributeCap>? AttributeCaps { get; init; }
+
     /// <summary>The effect's <c>StackingType</c>, for a member other than <c>None</c>.</summary>
     public string? StackingType { get; init; }
 
@@ -711,6 +714,10 @@ public sealed record Placeholder
     /// <summary>The other effect's stack, where the value is for one stack of it.</summary>
     [JsonIgnore]
     public CountedStack? CountedStack { get; init; }
+
+    /// <summary>The most of an attribute the value multiplies.</summary>
+    [JsonIgnore]
+    public AttributeCap? AttributeCap { get; init; }
 }
 
 /// <summary>

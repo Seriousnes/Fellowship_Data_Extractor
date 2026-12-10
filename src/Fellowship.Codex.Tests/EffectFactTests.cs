@@ -11,6 +11,7 @@ public class EffectFactTests(Export export)
     private const int EverlastingSpirit = 1510;
     private const int ForbiddenTechnique = 3140;
     private const int Massacre = 3211;
+    private const int ThePhilosopher = 3189;
 
     private EffectDocument Effect(int id) => Assert.IsType<EffectDocument>(export.Store.All(EntityType.Effect, id)[0]);
 
@@ -31,6 +32,14 @@ public class EffectFactTests(Export export)
         var facts = export.View.Facts(Effect(id)).Where(fact => fact.Label.Contains("Max Stacks", StringComparison.Ordinal)).ToArray();
 
         Assert.Equal(("Max Stacks", stacks), Assert.Single(facts.Select(fact => (fact.Label, fact.Value))));
+    }
+
+    [Fact]
+    public void A_capped_attribute_prints_its_most()
+    {
+        var most = Assert.Single(export.View.Facts(Effect(ThePhilosopher)), fact => fact.Label == "Max Spirit");
+
+        Assert.Equal("50%", most.Value);
     }
 
     [Fact]
