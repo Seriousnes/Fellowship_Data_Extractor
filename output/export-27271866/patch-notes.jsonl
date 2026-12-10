@@ -319,7 +319,6 @@
 {"key":{"slug":"ability","id":1791},"added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"ability","id":1792},"added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"ability","id":1793},"icon":"T_Nhance_RPG_Shadow_03","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
-{"key":{"slug":"ability","id":1864},"name":"Time Skip","icon":"T_Lisa_Blink","added":false,"fields":[{"label":"Placeholders 1 \u203A Constants \u203A Buff.Duration","older":"4"}]}
 {"key":{"slug":"ability","id":1953},"name":"Shackle Chuck","icon":"T_Nhance_RPG_Icons_GhostChain","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"ability","id":2138},"name":"Truesight Corruption","icon":"T_BloodSphere","added":false,"fields":[{"label":"Tuning \u203A Hard","older":"Hard"},{"label":"Tuning \u203A Ultimate","older":"Ultimate"}]}
 {"key":{"slug":"ability","id":2160},"name":"Blood Boil","icon":"T_BloodFog","added":false,"fields":[{"label":"Coefficients 1 \u203A Value","older":"1.25","newer":"1.125"},{"label":"Tuning \u203A Strength Coefficient \u203A Value","older":"1.25","newer":"1.125"}]}

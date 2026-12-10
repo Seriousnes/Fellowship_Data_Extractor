@@ -8,7 +8,7 @@ using FellowshipExtractor.Extraction;
 
 namespace FellowshipExtractor.Tests;
 
-public sealed class AttributeCalculationTokenTests
+public sealed class AffixTokenTests
 {
     private const string ModifierTable = "fellowship/Content/Modifiers/DT_ModifierInfo.DT_ModifierInfo";
     private const string AttributeCalculationType = "::AttributeCalculation";
@@ -27,8 +27,7 @@ public sealed class AttributeCalculationTokenTests
     private const string RowNameField = "RowName";
     private const string DefaultObjectPrefix = "Default__";
 
-    private sealed record Token(
-        int Affix, string Name, string Attribute, IReadOnlyList<string> Attributes, IReadOnlyList<string> Rows);
+    private sealed record Token(int Affix, string Name, string Attribute, IReadOnlyList<IPropertyHolder> Modifiers);
 
     private static IEnumerable<IPropertyHolder> Structs(IPropertyHolder holder, string field) =>
         PropertyWalk.Get(holder, field)?.GenericValue is UScriptArray entries
@@ -79,24 +78,11 @@ public sealed class AttributeCalculationTokenTests
                 var effect = Export.Provider.LoadPackage(AbilityPresentationIndex.PackagePath(effectPath)).GetExports()
                     .First(export => export.Name.StartsWith(DefaultObjectPrefix, StringComparison.Ordinal));
 
-                var modifiers = Structs(effect, ModifiersField).Where(modifier => Attribute(modifier) == attribute).ToArray();
-                if (modifiers.Length == 0) continue;
-
                 read.Add(new Token(
                     affix,
                     PropertyWalk.GetString(token, TokenNameField)!,
                     attribute,
-                    [
-                        .. modifiers
-                            .SelectMany(PropertyWalk.Walk)
-                            .Where(property => property.Name == AttributeNameField)
-                            .Select(property => PropertyWalk.AsString(property.Value))
-                            .OfType<string>()
-                            .Append(attribute)
-                            .Distinct(StringComparer.Ordinal)
-                            .Order(StringComparer.Ordinal),
-                    ],
-                    [.. modifiers.Select(Row).OfType<string>().Order(StringComparer.Ordinal)]));
+                    [.. Structs(effect, ModifiersField).Where(modifier => Attribute(modifier) == attribute)]));
             }
         }
 
@@ -111,7 +97,16 @@ public sealed class AttributeCalculationTokenTests
             .AsObject();
 
     [Fact]
-    public void ADungeonAffixTokenOnAnAttributeHasTheModifiersOnThatAttribute()
+    public void TheEffectOfADungeonAffixTokenOnAnAttributeHasOneModifierOnThatAttribute()
+    {
+        var tokens = Tokens();
+
+        Assert.NotEmpty(tokens);
+        Assert.All(tokens, token => Assert.Single(token.Modifiers));
+    }
+
+    [Fact]
+    public void ADungeonAffixTokenOnAnAttributeHasThatAttributeAndTheRowOfItsModifier()
     {
         var tokens = Tokens();
 
@@ -120,9 +115,9 @@ public sealed class AttributeCalculationTokenTests
         {
             var placeholder = Placeholder(token.Affix, token.Name);
 
-            Assert.Equal(token.Attributes, placeholder["scalesOff"]!.AsArray().Select(attribute => attribute!.GetValue<string>()));
+            Assert.Equal([token.Attribute], placeholder["scalesOff"]!.AsArray().Select(attribute => attribute!.GetValue<string>()));
             Assert.Equal(
-                token.Rows,
+                token.Modifiers.Select(Row).OfType<string>().Order(StringComparer.Ordinal),
                 (placeholder["constants"]?.AsObject().Select(constant => constant.Key) ?? []).Order(StringComparer.Ordinal));
         });
     }
@@ -137,6 +132,18 @@ public sealed class AttributeCalculationTokenTests
         var constant = Assert.Single(placeholder["constants"]!.AsObject());
 
         Assert.Equal([attribute], placeholder["scalesOff"]!.AsArray().Select(scaled => scaled!.GetValue<string>()));
+        Assert.Equal(row, constant.Key);
+        Assert.Equal(value, constant.Value!.GetValue<double>());
+    }
+
+    [Theory]
+    [InlineData(35, "duration", "Warpstones.Cooldown", 90)]
+    public void ADungeonAffixTokenWithNoAttributeHasTheRowOfItsEffect(int affix, string token, string row, double value)
+    {
+        var placeholder = Placeholder(affix, token);
+        var constant = Assert.Single(placeholder["constants"]!.AsObject());
+
+        Assert.Null(placeholder["scalesOff"]);
         Assert.Equal(row, constant.Key);
         Assert.Equal(value, constant.Value!.GetValue<double>());
     }

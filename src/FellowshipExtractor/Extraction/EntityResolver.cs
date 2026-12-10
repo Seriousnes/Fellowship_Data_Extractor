@@ -1232,7 +1232,15 @@ public sealed class EntityResolver
 
         var resolved = DescriptionTokens.Align(
             DescriptionTokens.Resolve(
-                modifier.Row, _provider, _constants, _presets, null, null, _unbindableSpreadRows, Heroes),
+                modifier.Row,
+                _provider,
+                _constants,
+                _presets,
+                null,
+                null,
+                _unbindableSpreadRows,
+                Heroes,
+                attributeModifierAlone: true),
             modifier.Description);
 
         return resolved.Count == 0 ? null : resolved;
