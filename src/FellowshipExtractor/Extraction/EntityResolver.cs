@@ -247,7 +247,9 @@ public sealed class EntityResolver
 
         DynamicVisuals = new DynamicItemVisuals(provider, _assets, Collections, rarities, RarityDrops);
 
-        Talents = new TalentTrees(provider, _assets, _tags, Heroes);
+        Talents = new TalentTrees(
+            provider, _assets, _tags, Heroes,
+            new TalentDescriptions(provider, _constants, _presets, mappings, _unbindableSpreadRows));
 
         Dungeons = new DungeonNames(provider, _assets);
         Customizations = new CustomizationItems(provider, _assets, rarities, Heroes, Dungeons);
@@ -257,7 +259,7 @@ public sealed class EntityResolver
         Sources = new ItemSources(provider, _assets, Dungeons, Vendors, Challenges, HeroItems, Drops, Heroes);
 
         Leagues = new Leagues(provider, _assets);
-        CreatureStats = new CreatureStats(provider, Leagues.Listed);
+        CreatureStats = new CreatureStats(provider, Leagues);
 
         string[] creatures =
         [
@@ -274,7 +276,7 @@ public sealed class EntityResolver
                 Locations: new CreatureLocations(provider, loads, dungeons, creatures),
                 Layouts: new DungeonLayouts(provider, loads, dungeons, creatures));
         });
-        DungeonDifficulties = new DungeonDifficulties(provider, _assets, Leagues.Matched);
+        DungeonDifficulties = new DungeonDifficulties(provider, _assets, Leagues.Of(LeagueKind.Eternal));
 
         Categories = new AbilityCategories(provider);
 
@@ -721,7 +723,7 @@ public sealed class EntityResolver
             {
                 DisplayName = entity.DisplayName ?? enchant?.Name ?? augmentation.DisplayName,
                 Description = entity.Description ?? enchant?.Description ?? augmentation.Description,
-                Placeholders = entity.Placeholders ?? enchant?.Placeholders,
+                Placeholders = entity.Placeholders ?? enchant?.Placeholders ?? augmentation.Placeholders,
                 AugmentationCategoryTag = augmentation.CategoryTag,
                 AugmentationCategory = augmentation.Category,
                 MaxRank = augmentation.MaxRank,
@@ -1108,6 +1110,7 @@ public sealed class EntityResolver
                 Priority = slot.Timing?.Priority,
                 Activation = slot.Timing?.Activation,
                 DifficultyUnlocked = slot.Timing?.DifficultyUnlocked,
+                RequiredPinnacleTier = slot.Timing?.RequiredPinnacleTier,
                 Interruptible = slot.Timing?.Interruptible,
                 ActivationTag = slot.Timing?.ActivationTag,
                 EnabledByDefault = slot.Timing?.EnabledByDefault,
@@ -1158,9 +1161,10 @@ public sealed class EntityResolver
             LevelType = dungeon.LevelType,
             SeasonalPinnacle = dungeon.SeasonalPinnacle,
             AvailableForCasual = dungeon.AvailableForCasual,
-            MinimumDifficulty = dungeon.MinimumDifficulty,
             EnabledInGame = Playable(dungeon) ? entity.EnabledInGame : false,
             Difficulties = DungeonDifficulties.For(dungeon.Tag),
+            EternalDungeons = Empty([.. DungeonDifficulties.Rows(dungeon.Tag).Select(Listed)]),
+            LeagueDifficulties = Empty(LeaguesReaching(dungeon)),
             Floors = layout is null
                 ? null
                 : Empty([.. layout.Floors.Select(floor => new DungeonFloor(
@@ -1319,6 +1323,41 @@ public sealed class EntityResolver
         };
     }
 
+    private EternalDungeon Listed(EternalDungeonRow row) => new(row.Key, row.Difficulty)
+    {
+        ActiveModifiers = Empty(
+        [
+            .. row.ActiveModifiers.Select(modifier => FindTag(ModifierInfo.Table, modifier) is { } tag
+                ? new EntityReference(EntityType.DungeonAffix, tag.NetId, Modifiers.ForTag(modifier)?.DisplayName)
+                : throw new InvalidOperationException(
+                    $"{DungeonDifficulties.RowStructure} row {row.Key} names the modifier {modifier}, and the " +
+                    $"{ModifierInfo.Table} tag table has no such tag.")),
+        ]),
+    };
+
+    private List<LeagueDifficulties> LeaguesReaching(Dungeon dungeon)
+    {
+        var reaching = new List<LeagueDifficulties>();
+
+        if (!dungeon.EnabledInGame) return reaching;
+
+        foreach (var league in Leagues.All)
+        {
+            IReadOnlyList<int> difficulties = league.Kind switch
+            {
+                LeagueKind.Eternal =>
+                    [.. (DungeonDifficulties.For(dungeon.Tag) ?? []).Where(league.Difficulties.Contains)],
+                LeagueKind.Pinnacle when dungeon.SeasonalPinnacle is true => Leagues.Buckets(league),
+                LeagueKind.Casual when dungeon.AvailableForCasual is true => league.Difficulties,
+                _ => [],
+            };
+
+            if (difficulties.Count > 0) reaching.Add(new LeagueDifficulties(league.Tag, difficulties));
+        }
+
+        return reaching;
+    }
+
     private bool Playable(Dungeon dungeon) =>
         dungeon.EnabledInGame &&
         (dungeon.LevelType is not (DungeonLevelType or AdventureLevelType) ||
@@ -1356,6 +1395,7 @@ public sealed class EntityResolver
     {
         DisplayName = talent.DisplayName ?? entity.DisplayName,
         Description = talent.Description ?? entity.Description,
+        Placeholders = talent.Placeholders is { } bound ? Overlaid(entity.Placeholders, bound) : entity.Placeholders,
         Icon = IconName(talent.IconPath, icons) ?? entity.Icon,
         Heroes = [talent.HeroName],
         TalentSlot = talent.Slot,

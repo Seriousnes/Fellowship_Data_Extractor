@@ -246,7 +246,7 @@ destroyed before the expiry therefore broadcasts no remaining tick, no partial t
 
 A stun cancels a channel through an effect the stun applies, and the rule is each effect's own.
 
-1. A stun effect such as `GE_Gunde_AoeDamageAndStun_Stun` grants `CharacterStatus.BlockAllSkills`,
+1. A stun effect such as `GE_Meiko_FrontalAoeDebuff_Stun` grants `CharacterStatus.BlockAllSkills`,
    `CharacterStatus.IgnoreActionInput`, `CharacterStatus.IgnoreMoveInput` and `CharacterStatus.IgnoreRotationInput`.
    Its `AdditionalEffectsGameplayEffectComponent.OnApplicationGameplayEffects` has
    `GE_Default_CancelAllAbilitiesBlockedByParentEffect`.

@@ -11,14 +11,19 @@ public static class DifficultyLevels
 
         foreach (var difficulty in creatures.Scaling.Health.Keys.Order())
         {
-            var label = Label(difficulty, leagues);
+            var league = Covering(difficulty, leagues);
+            var label = Label(difficulty, league);
+
+            var scaling = league?.GameMode is { } gameMode && creatures.ByGameMode.TryGetValue(gameMode, out var held)
+                ? held
+                : creatures.Scaling;
 
             named[difficulty] = new DifficultyLevel
             {
                 Name = label.ToLowerInvariant(),
                 Label = label,
-                Health = creatures.Scaling.Health[difficulty],
-                Damage = creatures.Scaling.Damage[difficulty],
+                Health = scaling.Health[difficulty],
+                Damage = scaling.Damage[difficulty],
                 MaxDungeonScore = scoring.MaxDungeonScore.TryGetValue(difficulty, out var score) ? score : null,
             };
         }
@@ -35,7 +40,7 @@ public static class DifficultyLevels
         return named;
     }
 
-    private static string Label(int difficulty, IReadOnlyList<LeagueEntry> leagues)
+    private static LeagueEntry? Covering(int difficulty, IReadOnlyList<LeagueEntry> leagues)
     {
         LeagueEntry? found = null;
 
@@ -48,8 +53,11 @@ public static class DifficultyLevels
             found = league;
         }
 
-        return found is null
-            ? Base
-            : $"{found.Name} {found.Difficulties.TakeWhile(listed => listed != difficulty).Count() + 1}";
+        return found;
     }
+
+    private static string Label(int difficulty, LeagueEntry? league) =>
+        league is null
+            ? Base
+            : $"{league.Name} {league.Difficulties.TakeWhile(listed => listed != difficulty).Count() + 1}";
 }

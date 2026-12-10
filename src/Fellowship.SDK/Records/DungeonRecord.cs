@@ -15,12 +15,19 @@ public sealed record DungeonRecord : EntityRecord
     public bool? SeasonalPinnacle { get; init; }
     public int? MinimumDifficulty { get; init; }
     public IReadOnlyList<int>? Difficulties { get; init; }
+    public IReadOnlyList<EternalDungeonRecord>? EternalDungeons { get; init; }
+    public IReadOnlyList<LeagueDifficulties>? LeagueDifficulties { get; init; }
 
     public IReadOnlyList<RecordReference>? Creatures { get; init; }
 
     public IReadOnlyList<DungeonFloor>? Floors { get; init; }
     public IReadOnlyList<DungeonPlacementRecord>? Placements { get; init; }
     public IReadOnlyList<IReadOnlyList<WorldPoint>>? Patrols { get; init; }
+}
+
+public sealed record EternalDungeonRecord(string Key, int Difficulty)
+{
+    public IReadOnlyList<RecordReference>? ActiveModifiers { get; init; }
 }
 
 public sealed record DungeonPlacementRecord(RecordReference Creature, WorldPoint Position)

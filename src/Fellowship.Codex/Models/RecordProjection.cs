@@ -214,6 +214,15 @@ public static class RecordProjection
         SeasonalPinnacle = document.SeasonalPinnacle,
         MinimumDifficulty = document.MinimumDifficulty,
         Difficulties = document.Difficulties,
+        EternalDungeons = document.EternalDungeons?.Select(listing =>
+                new EternalDungeonRecord(listing.Key, listing.Difficulty)
+                {
+                    ActiveModifiers = listing.ActiveModifiers?
+                        .Select(modifier => Referenced(modifier.Type, modifier.Id, view, origin))
+                        .ToArray(),
+                })
+            .ToArray(),
+        LeagueDifficulties = document.LeagueDifficulties,
         Creatures = Dwelling(document, view, origin),
         Floors = document.Floors?.Select(floor => floor with { Map = Texture(floor.Map, view) }).ToArray(),
         Placements = document.Placements?.Select(placed => new DungeonPlacementRecord(
@@ -765,6 +774,7 @@ public static class RecordProjection
                 Priority = slot.Priority,
                 Activation = slot.Activation,
                 DifficultyUnlocked = slot.DifficultyUnlocked,
+                RequiredPinnacleTier = slot.RequiredPinnacleTier,
                 Interruptible = slot.Interruptible,
                 ActivationTag = slot.ActivationTag,
                 EnabledByDefault = slot.EnabledByDefault,
@@ -794,6 +804,7 @@ public static class RecordProjection
         sources?.Select(source => new ItemSourceRecord(source.Kind, source.Name)
             {
                 Dungeon = Reference(source.Dungeon, view, origin),
+                Category = source.Category,
             })
             .ToArray() is { Length: > 0 } dropped
             ? dropped

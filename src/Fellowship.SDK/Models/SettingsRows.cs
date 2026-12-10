@@ -105,7 +105,11 @@ public sealed record LeagueEntry(
     public int MaximumDifficulty { get; init; }
 
     public IReadOnlyList<int> Difficulties { get; init; } = [];
+
+    public string? GameMode { get; init; }
 }
+
+public sealed record DungeonDifficultyScaling(double HealthMultiplier, double DamageMultiplier);
 
 public sealed record MultiTargetDamageFalloff
 {

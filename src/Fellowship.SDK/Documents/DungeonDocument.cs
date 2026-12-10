@@ -16,6 +16,8 @@ public sealed class DungeonDocument : EntityDocument
     public bool? AvailableForCasual { get; init; }
     public int? MinimumDifficulty { get; init; }
     public IReadOnlyList<int>? Difficulties { get; init; }
+    public IReadOnlyList<EternalDungeon>? EternalDungeons { get; init; }
+    public IReadOnlyList<LeagueDifficulties>? LeagueDifficulties { get; init; }
     public IReadOnlyList<DungeonFloor>? Floors { get; init; }
     public IReadOnlyList<DungeonPlacement>? Placements { get; init; }
     public IReadOnlyList<IReadOnlyList<WorldPoint>>? Patrols { get; init; }

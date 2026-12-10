@@ -47,7 +47,7 @@ public sealed class DifficultyTests(Export export)
     {
         var eternal = Eternal;
 
-        Assert.Equal(("base", "Base"), (Settings.DifficultyScaling[1].Name, Settings.DifficultyScaling[1].Label));
+        Assert.Equal(("eternal 1", "Eternal 1"), (Settings.DifficultyScaling[1].Name, Settings.DifficultyScaling[1].Label));
         Assert.Equal("eternal 1", Settings.DifficultyScaling[eternal.MinimumDifficulty].Name);
         Assert.Equal(
             $"Eternal {eternal.Difficulties.Count}",
@@ -67,22 +67,22 @@ public sealed class DifficultyTests(Export export)
     }
 
     [Fact]
-    public void Deathless_katrine_at_eternal_27_has_the_health_fellowshiplogs_reports()
+    public void Ancient_koros_at_eternal_2_has_the_health_fellowshiplogs_reports()
     {
-        var katrine = export.Store.Entities.OfType<CreatureDocument>().Single(row => row.Name == "Deathless Katrine");
-        var difficulty = Settings.DifficultyScaling.Single(entry => entry.Value.Name == "eternal 27").Key;
+        var koros = export.Store.Entities.OfType<CreatureDocument>().Single(row => row.Name == "Ancient Koros");
+        var difficulty = Settings.DifficultyScaling.Single(entry => entry.Value.Name == "eternal 2").Key;
 
-        Assert.Equal(6581643, Difficulties.Health(katrine, Settings, difficulty)!.Value, 6581643 * 0.0001);
+        Assert.Equal(298375, Difficulties.Health(koros, Settings, difficulty)!.Value, 298375 * 0.0001);
     }
 
     [Fact]
     public void A_creature_picks_only_the_difficulties_its_dungeon_runs_at()
     {
-        var katrine = export.Store.Entities.OfType<CreatureDocument>().Single(row => row.Name == "Deathless Katrine");
-        var dungeon = export.Store.All(katrine.FoundIn![0].Type, katrine.FoundIn[0].Id).OfType<DungeonDocument>().Single();
+        var koros = export.Store.Entities.OfType<CreatureDocument>().Single(row => row.Name == "Ancient Koros");
+        var dungeon = export.Store.All(koros.FoundIn![0].Type, koros.FoundIn[0].Id).OfType<DungeonDocument>().Single();
 
-        Assert.Equal(dungeon.Difficulties, export.Store.Ladder(katrine).Select(step => step.Difficulty));
-        Assert.Equal(dungeon.Difficulties![0], export.Store.Difficulty(null, katrine));
+        Assert.Equal(dungeon.Difficulties, export.Store.Ladder(koros).Select(step => step.Difficulty));
+        Assert.Equal(dungeon.Difficulties![0], export.Store.Difficulty(null, koros));
     }
 
     [Fact]

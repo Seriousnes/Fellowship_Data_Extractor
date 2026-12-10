@@ -9,6 +9,7 @@ public sealed record Talent(string HeroName, string Slot, int Row, int Column, i
 {
     public string? DisplayName { get; init; }
     public string? Description { get; init; }
+    public IReadOnlyDictionary<string, Placeholder>? Placeholders { get; init; }
     public string? IconPath { get; init; }
 
     public int? Augmentation { get; init; }
@@ -36,7 +37,8 @@ public sealed class TalentTrees
         AbstractFileProvider provider,
         IReadOnlyList<FAssetData> assets,
         IReadOnlyList<TagRecord> tags,
-        HeroNames heroes)
+        HeroNames heroes,
+        TalentDescriptions descriptions)
     {
         var slots = LiveSlots(tags);
         var augmentations = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -71,7 +73,7 @@ public sealed class TalentTrees
             }
 
             HeroCount++;
-            Count += Read(provider, asset.ObjectPath, hero, slots, augmentations);
+            Count += Read(provider, asset.ObjectPath, hero, slots, augmentations, descriptions);
         }
 
         if (Count == 0)
@@ -95,6 +97,7 @@ public sealed class TalentTrees
             {
                 DisplayName = talent.Augmentation is null ? talent.DisplayName : slot.DisplayName,
                 Description = talent.Augmentation is null ? talent.Description : slot.Description,
+                Placeholders = talent.Augmentation is null ? talent.Placeholders ?? slot.Placeholders : slot.Placeholders,
                 Icon = talent.Augmentation is null && talent.IconPath is { } path
                     ? icons?.Invoke(path, null)
                     : slot.Icon,
@@ -136,7 +139,8 @@ public sealed class TalentTrees
         string objectPath,
         HeroProfile hero,
         IReadOnlyDictionary<string, int> slots,
-        IReadOnlyDictionary<string, int> augmentations)
+        IReadOnlyDictionary<string, int> augmentations,
+        TalentDescriptions descriptions)
     {
         if (!provider.TryLoadPackage(AbilityPresentationIndex.PackagePath(objectPath), out var package))
         {
@@ -186,10 +190,13 @@ public sealed class TalentTrees
                 ? tagged
                 : null;
 
+            var dynamic = descriptions.Of($"{hero.ShippedName}'s talent in {slot}", row);
+
             var talent = new Talent(hero.ShippedName, slot, gridRow, column, Cost(row, hero, slot))
             {
                 DisplayName = PropertyWalk.GetText(row, "Name"),
-                Description = PropertyWalk.GetText(row, "DetailedDescription"),
+                Description = dynamic?.Text ?? PropertyWalk.GetText(row, "DetailedDescription"),
+                Placeholders = dynamic?.Placeholders,
                 IconPath = PropertyWalk.GetStruct(row, "UIIconTexture") is { } brush
                     ? PropertyWalk.GetString(brush, "ResourceObject")
                     : null,

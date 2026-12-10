@@ -4,7 +4,7 @@ using CUE4Parse.UE4.Readers;
 
 namespace FellowshipExtractor.Extraction;
 
-public sealed record LocalizedString(string Namespace, string Key, string Text);
+public sealed record LocalizedString(string Namespace, string Key, string Text, uint SourceStringHash);
 
 public sealed class LocalizedText
 {
@@ -51,7 +51,7 @@ public sealed class LocalizedText
             {
                 if (entry.LocalizedString is not { } text) continue;
 
-                yield return new LocalizedString(ns.Str, key.Str, text);
+                yield return new LocalizedString(ns.Str, key.Str, text, entry.SourceStringHash);
             }
         }
     }

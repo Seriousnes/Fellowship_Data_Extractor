@@ -20,12 +20,15 @@ public sealed class Leagues
     private const string ModeEnum = "ECRGameFinderMode";
     private const string BucketDifficultyField = "Difficulty";
 
+    public const string DungeonGameModeEnum = "EDungeonGameMode";
+
     private static readonly string[] BucketFields = ["RankedBuckets", "EternalBuckets", "PinnacleBuckets"];
 
     private readonly List<LeagueEntry> _entries = [];
     private readonly List<string> _unreached = [];
     private readonly SortedSet<int> _listed = [];
     private readonly SortedSet<int> _matched = [];
+    private readonly Dictionary<string, IReadOnlyList<int>> _buckets = new(StringComparer.Ordinal);
 
     public IReadOnlySet<int> Listed => _listed;
 
@@ -36,6 +39,8 @@ public sealed class Leagues
     public IReadOnlyList<string> Unreached => _unreached;
 
     public IReadOnlyList<LeagueKindEntry> Kinds { get; }
+
+    public IReadOnlyList<string> GameModes { get; }
 
     public int Count => _entries.Count;
 
@@ -83,6 +88,14 @@ public sealed class Leagues
         var members = EnumOrdinals.Members(mappings, enumName);
         var modes = new HashSet<string>(EnumOrdinals.Members(mappings, ModeEnum).Values, StringComparer.Ordinal);
 
+        GameModes =
+        [
+            .. EnumOrdinals.Members(mappings, DungeonGameModeEnum).OrderBy(member => member.Key)
+                .Select(member => member.Value),
+        ];
+
+        var gameModes = new HashSet<string>(GameModes, StringComparer.Ordinal);
+
         Kinds =
         [
             .. members.OrderBy(member => member.Key)
@@ -99,18 +112,30 @@ public sealed class Leagues
                 continue;
             }
 
-            if (Read(rowName, row, members, enumName) is not { } league) continue;
+            if (Read(rowName, row, members, enumName, gameModes) is not { } league) continue;
+
+            int[] buckets = [.. Buckets(row, league).Distinct()];
 
             _entries.Add(league);
             _listed.UnionWith(league.Difficulties);
-            _matched.UnionWith(Buckets(row, league));
+            _matched.UnionWith(buckets);
+            _buckets[league.Row] = buckets;
         }
 
         _entries.Sort((left, right) => left.MinimumDifficulty.CompareTo(right.MinimumDifficulty));
     }
 
+    public IReadOnlySet<int> Of(LeagueKind kind) =>
+        _entries.Where(league => league.Kind == kind).SelectMany(league => league.Difficulties).ToHashSet();
+
+    public IReadOnlyList<int> Buckets(LeagueEntry league) => _buckets.GetValueOrDefault(league.Row, []);
+
     private static LeagueEntry? Read(
-        string row, IPropertyHolder table, IReadOnlyDictionary<long, string> members, string enumName)
+        string row,
+        IPropertyHolder table,
+        IReadOnlyDictionary<long, string> members,
+        string enumName,
+        IReadOnlySet<string> gameModes)
     {
         if (PropertyWalk.GetString(table, NameField) is not { Length: > 0 } named) return null;
         if (PropertyWalk.GetString(table, TagField) is not { Length: > 0 } tag) return null;
@@ -129,6 +154,7 @@ public sealed class Leagues
             MinimumDifficulty = PropertyWalk.AsOrdinal(PropertyWalk.Get(table, MinimumField)?.GenericValue) ?? 0,
             MaximumDifficulty = PropertyWalk.AsOrdinal(PropertyWalk.Get(table, MaximumField)?.GenericValue) ?? 0,
             Difficulties = Steps(table),
+            GameMode = gameModes.Contains(members[kind.Value]) ? members[kind.Value] : null,
         };
     }
 

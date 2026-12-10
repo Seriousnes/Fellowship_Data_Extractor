@@ -24,7 +24,6 @@ legendary-power	389	0	40%	Missing	Razor Crash	ers explosion of metal, dealing da
 legendary-power	389	1	11	Missing	Razor Crash	e hit that triggered it to the target and up to 11 additional nearby enemies.    Razor Shrapnel ap	
 talent	415	2	3	Missing	Shattering Obelisk	takes and pulses it out to nearby enemies up to 3 times, when reaching 65% Health, 30% Health, an	
 talent	446	1	3	Missing	Stone Guard	one Shield's health.    When you have less than 3 stones active, fully replenishing a Stone will	
-legendary-power	447	3	10%	Missing	Everlasting Spirit	you, dealing 35% Agility damage. An additional 10% Agility damage is added for each stack of Seren	
 talent	537	3	25%	Missing	Synchronicity	.    When you are below 50% Chrona you generate 25% more Chrona.	
 legendary-power	579	0	20%	Missing	Fortress in the Sands	lar Shield now also reduces all damage taken by 20%.    Fortress in the Sands  When you take damage	
 talent	580	0	116%	Missing	Vanguard of Vengeance	you automatically counter-attack that enemy for 116% Strength physical damage and gain 0.5% Mana.	
@@ -53,8 +52,9 @@ talent	672	0	+65%	Missing	The Motherload	Your Chain Lightning deals +65% increas
 glyph	703	4	0.2	Missing	The Wayfarer	the time to {}'s next application is reduced by 0.2 to 8 seconds, relative to the cooldown of the [	
 glyph	703	5	8	Missing	The Wayfarer	e to {}'s next application is reduced by 0.2 to 8 seconds, relative to the cooldown of the [CORE]	
 glyph	703	6	0.2	Missing	The Wayfarer	bility used. Abilities with no cooldown provide 0.2 seconds reduction.	
-talent	761	3	6	Missing	Bloodcraze	in a 700 radius around you every 3 seconds for 6 seconds.    The damage of Bloodcraze is increas	
+talent	761	3	6	Missing	Bloodcraze	in a 700 radius around you every 3 seconds for 6 seconds. Additionally, your Owed in Blood stack	
 relic-passive	778	0	0.9	Missing	Dragonbone Dice	Your critical strikes have a chance (0.9 PPM) to increase your Primary Stat by 18% for 1	
+legendary-power	793	5	8	Missing	Carrion Onslaught	s, and then up to 10 again every 2 seconds over 8 seconds.    The total number of Blood Feathers	
 ability	9	0	5	Missing	Binding Ice: Curse	one player is afflicted by an icy curse. After 5 seconds the curse erupts, dealing frost magic d	
 ability	135	1	20%	Missing	Sentinel's Bastion	Every 60 seconds, you gain an absorb equal to 20% Max Health that lasts for 60 seconds.	
 ability	136	1	40%	Missing	Sentinel's Bastion - II	Every 60 seconds, you gain an absorb equal to 40% Max Health that lasts for 60 seconds.	
@@ -76,7 +76,6 @@ ability	952	0	6	Missing	Coldbrine Curse	andom hero to receive the healing as dam
 ability	979	5	6	Missing	Shockwave	uces the cooldown of your Shields Up ability by 6 seconds.	
 ability	985	1	3.0	Missing	Shield Throw	duces the cooldown of your Shockwave ability by 3.0 seconds.	
 ability	994	2	4	Missing	Soulbrand	bar is displayed to cast this ability on up to 4 targets at 60% power. Requires 2 Radiant Runes.	
-ability	995	1	35%	Missing	Rune of Renewal	effects on that ally to echo for an additional 35% of the initial heal's value.    The bonus heali	
 ability	996	3	4	Missing	Luminous Barrier	bar is displayed to cast this ability on up to 4 targets at 60% power. Requires 2 Radiant Runes.	
 ability	1000	5	+600%	Missing	Avatar of Light	ain  Spirit of Heroism, granting +30% Haste and +600% Mana Recovery for 20 sec.	
 ability	1011	0	2	Missing	Frost Ward (Tundra Guard)	Your Frost Ward duration is increased by 2 seconds and while it is active, you heal for 50	
@@ -111,7 +110,7 @@ ability	1115	0	6	Missing	Shatter Earth	e area and leaving an area of quaking ear
 ability	1116	0	4	Missing	Stagger	's spellcasting and prevent it from casting for 4 sec.   Must interrupt a spell, or it will have	
 ability	1122	1	4	Elsewhere	Stone Shield	in in a wide circle, dealing {} physical damage 4 times to all nearby enemies.    Your armor is i	effect 1565: 4; effect 1566: 4
 ability	1130	0	6	Elsewhere	Brooding Shadows	:  Instantly deal {} poison damage and generate 6 Combo Points. Caustic Poison has +100% Critical	effect 1731: 6
-ability	1130	2	60	Elsewhere	Brooding Shadows	, dealing {} poison damage every {} seconds for 60 seconds. While Seething Poison is active on any	effect 1716: 60
+ability	1130	2	60	Elsewhere	Brooding Shadows	, dealing {} poison damage every {} seconds for 60 seconds. While Seething Poison is active on any	effect 1716: 60; effect 1715: 60
 ability	1130	5	6	Elsewhere	Brooding Shadows	kittering Blades, dealing {} poison damage over 6 seconds. Upon expiration, Volatile Poison erupt	effect 1731: 6
 ability	1130	6	0.5%	Elsewhere	Brooding Shadows	son, Seething Poisons, and Volatile Poison deal 0.5% increased Poison damage for every 1% Haste you	effect 1585: 0.5; effect 1716: 0.5; effect 1731: 0.5; effect 3144: 0.5; effect 1730: 0.5
 ability	1206	2	6	Missing	Maiden of Death	d all combo point generating abilities generate 6 Combo Points.    Additionally, your Energy Gene	
@@ -119,7 +118,6 @@ ability	1214	0	6	Missing	Taunt	aunt target enemy, forcing it to attack you for 6
 ability	1219	1	6	Missing	Face Breaker (old)	r and deal +400% increased damage.    Generates 6 Fury plus an amount based on the total damage i	
 ability	1228	1	400%	Missing	Culling Strike	0 Fury, increasing the damage it deals by up to 400%. The more Fury it consumes, the higher the dama	
 ability	1242	0	3	Missing	Hammer Storm	Spin with your Hammer up to 3 times, dealing {} physical damage to all nearby	
-ability	1250	0	360	Missing	Furious Cleave	Jumps and spins in air a full 360 degree, striking all enemies in 1000 radius for	
 ability	1254	0	3	Missing	Frog Squad	Your Fire Frogs ability conjures 3 additional frogs.	
 ability	1255	0	4%	Missing	Spontaneous Combustion	tick of Searing Blaze & Engulfing Flames has a 4% chance to have +100% critical strike chance.	
 ability	1257	0	16%	Missing	Flare Up	earing Blaze active on them to flare up, taking 16% of the damage that Infernal Wave dealt to the i	
@@ -132,11 +130,6 @@ ability	1388	1	35%	Missing	Torment of Bael'Aurum	below 20% Health, you are insta
 ability	1388	2	90	Missing	Torment of Bael'Aurum	your maximum health. This can occur once every 90 seconds.	
 ability	1399	3	211%	Missing	Event Horizon (old)	n combat with you every 2 seconds, each dealing 211% Agility arcane damage.    SPIRIT ABILITY  When	
 ability	1399	5	20	Missing	Event Horizon (old)	ain  Spirit of Heroism, granting +30% Haste for 20 sec.	
-ability	1409	0	112%	Missing	Sanguine Cleave	Striking all enemies in a radius around you for 112% Strength Physical damage.    You are healed for	
-ability	1412	0	210%	Missing	Sanguine Arc	Strike target enemy, dealing 210% Strength Physical damage.    You are healed for	
-ability	1417	0	112%	Missing	Chain Pull	Throw a chained axe at target enemy, dealing 112% Strength Physical damage and pulling them to yo	
-ability	1430	0	128%	Missing	Relentless Rush	elentless Rush are afflicted by a bleed dealing 128% Strength damage over 12 seconds.	
-ability	1433	0	12	Missing	Bloodletter Onslaught	For the next 12 seconds, your health can not drop below 1.    W	
 ability	1515	3	+30%	Missing	Siegebreaker	t ability you gain  Spirit of Heroism, granting +30% Haste for 20 sec.	
 ability	1547	0	30%	Missing	Peacefield	Your Serenity applies a Heal over Time for 30% of the healing done over 9 seconds	
 ability	1555	0	3	Missing	Talon's Edict	Your Cold Snap critical strikes conjure 3 Frost Swalllows to instantly attack your enemie	
@@ -171,9 +164,10 @@ ability	2061	0	30%	Missing	Sledgehammer	Your Skull Crusher causes 30% of the dam
 ability	2064	2	2	Missing	Apocalypse: Explosivo	t dealt over 12 seconds.    Your Apocalypse has 2 Charges, and each time you cast Fire Ball the c	
 ability	2064	3	8	Missing	Apocalypse: Explosivo	oldown of your Apocalypse ability is reduced by 8 seconds.	
 ability	2241	0	25%	Missing	Face Breaker	When Face Breaker deals critical strike damage, 25% of the damage dealt is also dealt to enemies ne	
-ability	2243	0	360	Missing	Furious Cleave	Jumps and spins in air a full 360 degree, striking all enemies in 1000 radius for	
 ability	2296	1	6	Missing	Bloodbound Spirit	enemies as it emerges and every 1.5 seconds for 6 seconds, applying Rend to the targets for {} of	
 ability	2296	3	+30%	Missing	Bloodbound Spirit	t ability you gain  Spirit of Heroism, granting +30% Haste for 20 seconds.	
+ability	2298	0	30	Elsewhere	Owed in Blood	an pick up to gain 1 stack of Owed in Blood for 30 seconds, up to maximum of 150 stacks.    Enemie	ability 2286: 30; effect 3231: 30
+ability	2310	0	50%	Missing	Lashing Stormkick	rby enemies.    Lashing Stormkick heals you for 50% of the damage it deals.    AFFECTED BY STORMFAL	
 effect	29	1	15%	Missing	Stone Skin	reased Max Health and explodes on death dealing 15% of their max health in Physical Damage to all o	
 effect	47	0	4	Missing	Binding Ice	take frost magic damage and you are rooted for 4 seconds.	
 effect	53	0	3	Missing	Curse: Carnage	ng damage equal to 1% of their max health every 3 seconds.	
@@ -197,25 +191,18 @@ effect	1177	0	5%	Missing	Enraged	Damage Dealt is increased by 5% for each stack.
 effect	1178	0	5%	Missing	Enraged	Damage Dealt is increased by 5% for each stack. Stacks are now increasing over	
 effect	1185	0	3	Missing	Seethe	o the corrupted magic deals damage to you every 3 seconds.	
 effect	1214	0	30%	Missing	Second Wind: Build up	ghness has reduced an amount of damage equal to 30% of your maximum health, you gain 20% increased	
-effect	1214	2	8	Missing	Second Wind: Build up	mum health, you gain 20% increased Strength for 8 sec.	
 effect	1289	0	50%	Missing	Divine Justice	Your next Righteous Blast deals 50% Increased damage.	
 effect	1296	1	25%	Missing	Ruptured Soul	was remaining and trigger an explosion dealing 25% of the damage that was remaining to all nearby	
-effect	1316	0	25%	Missing	Rune of Renewal	ect healing effects on you echo for an addional 25% of the initial heal's value.	
 effect	1439	0	2	Missing	Fluttercall: Jubilee	s evenly distributed throughout the group every 2 seconds.	
-effect	1510	0	0.7%	Missing	Everlasting Spirit	You take 0.7% less damage per stack	
 effect	1731	0	22%	Missing	Volatile Poison	Deals 22% Agility poison damage every 2s over 6 seconds a	
 effect	1731	2	55%	Missing	Volatile Poison	very 2s over 6 seconds and then erupts, dealing 55% Agility damage to the target and nearby enemies	
 effect	1746	0	+150%	Missing	Schism - Skull Crusher	Your next Skull Crusher deals +150% increased damage.	
 effect	1747	0	+150%	Missing	Schism - Hammer Storm	Your next Hammer Storm deals +150% increased damage.	
 effect	1867	0	3	Missing	Celestial Impetus	Your next Celestial Shot applies 3 stacks of Lunarlight Mark to the target.	
-effect	1869	0	40%	Contradicted	Skystrider's Grace	Increases haste by 40% for 20 seconds.	Haste Additive 0.3
 effect	1930	0	12%	Missing	Reaper's Reprieve	Healing for 12% of your maximum health over 18 seconds.	
 effect	1931	0	36%	Missing	Reaper's Reprieve - II	Healing for 36% of your maximum health over 18 seconds.	
 effect	2073	0	50%	Missing	Lingering Heartseeker	Taking 50% increased damage from Multishot and Celestial S	
 effect	2079	0	1.5	Missing	Grounded Spirit	Every 1.5 seconds you stand still, you gain 1 stack of Gr	
-effect	2088	0	103%	Missing	Primed Serrated Blades	r next Double Strike applies a bleed that deals 103% Strength damage every 2 seconds over 12 seconds	
-effect	2088	1	2	Missing	Primed Serrated Blades	s a bleed that deals 103% Strength damage every 2 seconds over 12 seconds.	
-effect	2088	2	12	Missing	Primed Serrated Blades	deals 103% Strength damage every 2 seconds over 12 seconds.	
 effect	2114	0	10%	Missing	Stone Skin	Applies 10% of exploded enemy health over 6 seconds. Does n	
 effect	2240	0	20%	Missing	Natural Protector	ge.    Damage dealt to the absorb is reduced by 20%.	
 effect	2241	1	308%	Missing	Bloomin' Boomshrooms	to detonate on them, instantly healing them for 308% Intellect each.    When targeting allies in thi	
@@ -223,7 +210,6 @@ effect	2258	0	20%	Missing	Freezing Aura	t moving. Slows movement speed of all he
 effect	2262	0	+25%	Contradicted	Drenched in Blood	Your Expertise is increased by +25%	Expertise Additive 0.24
 effect	2267	0	20	Missing	Executioner's Grin	has no cost and deals damage as if it consumed 20 fury.	
 effect	2277	1	600%	Missing	Spirit of Heroism	ed by 30%.    Mana regeneration is increased by 600%.	
-effect	2308	0	+25%	Missing	Icy Flow	Your next Glacial Blast or Ice Comet has +25% increased critical strike chance and 0.5 second	
 effect	2402	0	50%	Missing	Strength of Isilagður	r permanently reduces [Freezing Aura] damage by 50%, but increases Fodir Kaldur's damage dealt by a	
 effect	2402	1	5%	Missing	Strength of Isilagður	Kaldur's damage dealt by all other abilities by 5%.	
 effect	2403	0	50%	Missing	Strength of Eldsupptok	ok permanently reduces [Burning Aura] damage by 50%, but increases Fodir Kaldur's damage dealt by a	
@@ -257,7 +243,6 @@ effect	3138	0	85%	Missing	Harmonic Residual	Your Stone Shield diminishes at 85% 
 effect	3158	1	4	Missing	Square Hammer	rusher or Hammer Storm grants you +5% Expertise 4 seconds.    All stacks are consumed and the coo	
 effect	3160	1	+60%	Contradicted	Kill Em All	eals 150% more damage.    Your Heavy Strike has +60% Cooldown Acceleration.	cooldownAcceleration Additive 1.6
 effect	3275	0	1.5	Missing	Grounded Spirit	Every 1.5 seconds you stand still, you gain 1 stack of Gr	
-sigil	5	10	6	Missing	Vengeful Soul	0% / 630% / 890% / 1150% of your Main Stat over 6 seconds.    (3.0 PPM)	
 dungeon-affix	2	0	30%	Missing	Sahril's Madness	Enemies receive 30% Increased Threat from Damage Dealers and Healer	
 dungeon-affix	3	0	20%	Missing	Elheryn's Exile	ruptable abilities and Dispellable effects deal 20% more damage.	
 dungeon-affix	13	1	20%	Missing	Malevolent Shade	by enemies by 50% and increasing their Haste by 20% until the shade is killed.    BONUS  Heroes ins	
@@ -274,6 +259,7 @@ dungeon-affix	22	1	120	Missing	Eira the White Witch	e Witch's Boon  Eira will ap
 dungeon-affix	22	2	30	Missing	Eira the White Witch	nter Rune on the ground that persists for up to 30 seconds. When a player steps on the rune, they	
 dungeon-affix	24	1	+480	Missing	Anomalous Orbs	ONUS  Each Anomalous Orb players destroy grants +480 Gem Power to the corresponding color of the Orb	
 dungeon-affix	24	2	45	Missing	Anomalous Orbs	ponding color of the Orb that was destroyed for 45 seconds.	
+dungeon-affix	34	0	60	Missing	Storm Surge	Once every 60 seconds, trigger a lightning storm which causes	
+dungeon-affix	34	1	800	Missing	Storm Surge	storm which causes lightning to strike within a 800 radius of each player for 4 seconds. Spawns eve	
 talent	8	0	10	Missing	Macabre Stratagem	agem.    Upon use, Macabre Stratagem grants you 10 seconds of Matriarch Macabre.    If used while	
 talent	8	1	10	Missing	Macabre Stratagem	is already active, its duration is extended by 10 seconds.	
-ability	2310	0	50%	Missing	Lashing Stormkick	rby enemies.    Lashing Stormkick heals you for 50% of the damage it deals.    AFFECTED BY STORMFAL	

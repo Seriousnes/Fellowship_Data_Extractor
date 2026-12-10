@@ -120,7 +120,7 @@ public static partial class RankRuns
         return attempts;
     }
 
-    private static double Apply(string transform, double value, int ticks) => transform switch
+    public static double Apply(string transform, double value, int ticks) => transform switch
     {
         "raw" => value * 100,
         "delta" => (value - 1) * 100,

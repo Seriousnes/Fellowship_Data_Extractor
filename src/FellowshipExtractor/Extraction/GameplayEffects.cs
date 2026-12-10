@@ -192,6 +192,7 @@ public static class GameplayEffects
 
     private const string ModifiersField = "Modifiers";
     private const string ModifierOpField = "ModifierOp";
+    private const string ModifiedAttributeField = "Attribute";
 
     private static IReadOnlyList<CurveBinding>? Collected(UObject effect, ConstantsTable constants)
     {
@@ -207,26 +208,32 @@ public static class GameplayEffects
         ];
     }
 
-    private static IReadOnlyList<string> Multiplied(UObject effect)
-    {
-        if (PropertyWalk.Get(effect, ModifiersField)?.GenericValue is not UScriptArray modifiers) return [];
+    private static IReadOnlyList<string> Multiplied(UObject effect) =>
+    [
+        .. Modifiers(effect)
+            .Where(entry => Multiplies(
+                PropertyWalk.AsOrdinal(PropertyWalk.Get(entry.Modifier, ModifierOpField)?.GenericValue)))
+            .Select(entry => entry.Scope),
+    ];
 
-        var scopes = new List<string>();
+    public static IReadOnlyList<(string Scope, IPropertyHolder Modifier)> ModifiersOn(UObject effect, string attribute) =>
+    [
+        .. Modifiers(effect).Where(entry =>
+            PropertyWalk.GetStruct(entry.Modifier, ModifiedAttributeField) is { } modified &&
+            PropertyWalk.GetString(modified, AttributeField) == attribute),
+    ];
+
+    private static IEnumerable<(string Scope, IPropertyHolder Modifier)> Modifiers(UObject effect)
+    {
+        if (PropertyWalk.Get(effect, ModifiersField)?.GenericValue is not UScriptArray modifiers) yield break;
 
         for (var at = 0; at < modifiers.Properties.Count; at++)
         {
-            if (modifiers.Properties[at]?.GenericValue is not FScriptStruct { StructType: IPropertyHolder modifier })
+            if (modifiers.Properties[at]?.GenericValue is FScriptStruct { StructType: IPropertyHolder modifier })
             {
-                continue;
-            }
-
-            if (Multiplies(PropertyWalk.AsOrdinal(PropertyWalk.Get(modifier, ModifierOpField)?.GenericValue)))
-            {
-                scopes.Add($"{ModifiersField}[{at}].");
+                yield return ($"{ModifiersField}[{at}].", modifier);
             }
         }
-
-        return scopes;
     }
 
     private const string HasteExemptTag = "EffectLogic.TickrateNotAffectedByHasteExclusively";
@@ -239,7 +246,7 @@ public static class GameplayEffects
             .OfType<string[]>()
             .Any(tags => tags.Any(t => t.Equals(tag, StringComparison.OrdinalIgnoreCase)));
 
-    public static IReadOnlyList<string>? Captures(UObject effect)
+    public static IReadOnlyList<string>? Captures(IPropertyHolder effect)
     {
         var attributes = PropertyWalk.Walk(effect)
             .Where(p => p.Name == AttributeField)

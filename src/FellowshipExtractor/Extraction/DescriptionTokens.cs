@@ -7,10 +7,11 @@ namespace FellowshipExtractor.Extraction;
 public static class DescriptionTokens
 {
     private const string TokenMagnitude = "Magnitude.ScalableFloatMagnitude";
-    private const string Seconds = "seconds";
+    public const string Seconds = "seconds";
     private const string TypeField = "Type";
     private const string AbilityFloatType = "::AbilityDynamicTextFloat";
     private const string DataTableType = "::DataTable";
+    private const string AttributeCalculationType = "::AttributeCalculation";
     private const string TableRowField = "TableRow";
     private const string RowNameField = "RowName";
 
@@ -191,9 +192,24 @@ public static class DescriptionTokens
             ? TokenCalculations.Select(effect.Constants ?? [], quantity)
             : effect.Constants ?? [];
 
+        var captured = effect.CapturedAttributes;
+
+        if (direct is not null &&
+            OfType(token, AttributeCalculationType) &&
+            effect.Default is { } held &&
+            GameplayEffects.ModifiersOn(held, direct) is { Count: > 0 } modifiers)
+        {
+            selected =
+            [
+                .. selected.Where(binding => modifiers.Any(modifier =>
+                    binding.Property.StartsWith(modifier.Scope, StringComparison.Ordinal))),
+            ];
+            captured = [.. modifiers.SelectMany(modifier => GameplayEffects.Captures(modifier.Modifier) ?? [])];
+        }
+
         if (selected.Any(binding => binding.Multiplies)) declared = declared with { Multiplies = true };
 
-        var applied = Made(declared, direct, effect.CapturedAttributes, selected, tuning, heroes);
+        var applied = Made(declared, direct, captured, selected, tuning, heroes);
 
         return ResolvedByAbility(token)
             ? applied with { DynamicTextAbility = objectPath, DynamicTextFloatIdentifier = Identifier(token) }
@@ -221,6 +237,10 @@ public static class DescriptionTokens
         PropertyWalk.GetStruct(token, TableRowField) is { } tableRow
             ? PropertyWalk.GetString(tableRow, RowNameField)
             : null;
+
+    private static bool OfType(IPropertyHolder token, string named) =>
+        PropertyWalk.AsString(PropertyWalk.Get(token, TypeField)?.GenericValue) is { } type &&
+        type.EndsWith(named, StringComparison.Ordinal);
 
     private static bool ResolvedByAbility(IPropertyHolder token) =>
         PropertyWalk.AsString(PropertyWalk.Get(token, TypeField)?.GenericValue) is { } type &&

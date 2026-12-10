@@ -144,7 +144,7 @@ public sealed class ReferenceTests
             .Distinct(StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(["Any dungeon"], unnamed);
+        Assert.Empty(unnamed);
 
         Assert.All(
             sources.Where(source => source.Dungeon is { } dungeon &&

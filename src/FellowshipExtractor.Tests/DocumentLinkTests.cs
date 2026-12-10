@@ -16,8 +16,8 @@ public sealed class DocumentLinkTests
     private const int StormShield = 25;
     private const int StormShieldStrike = 1946;
     private const int StormShieldReduction = 2698;
-    private const int BloodStrike = 1410;
-    private const int RebelliousStrike = 1411;
+    private const int DerivedBackstab = 2308;
+    private const int Backstab = 1129;
     private const int SweepingStrike = 981;
     private const int SpiritedVortex = 1091;
     private const int DebilitatingVortex = 97;
@@ -70,9 +70,12 @@ public sealed class DocumentLinkTests
     {
         Assert.Contains(SpiritedVortexSlow, Ids(Document(EntityType.Effect, SpiritedVortexEffect)["siblings"]));
 
-        var slowed = Audited("effect", SpiritedVortexEffect, "35%");
+        var slow = Assert.Single(Document(EntityType.Effect, SpiritedVortexSlow)["modifiers"]!.AsArray())!;
+        var printed = Assert.Single(
+            Document(EntityType.Effect, SpiritedVortexEffect)["placeholders"]!.AsArray(),
+            placeholder => placeholder!["key"]!.GetValue<string>() == "moveSpeed")!;
 
-        Assert.Equal(TooltipNumberStatus.Linked, slowed.Status);
+        Assert.Equal(1 - slow["value"]!.GetValue<double>(), printed["value"]!.GetValue<double>(), 9);
     }
 
     /// <summary>
@@ -127,16 +130,16 @@ public sealed class DocumentLinkTests
     }
 
     [Fact]
-    public void BloodStrikeHasTheStrengthCoefficientOfTheAbilityItsClassDerivesFrom()
+    public void BackstabHasTheDamageFromBehindOfTheAbilityItsClassDerivesFrom()
     {
-        var parent = Document(EntityType.Ability, BloodStrike)["parentClass"]!;
+        var parent = Document(EntityType.Ability, DerivedBackstab)["parentClass"]!;
 
-        Assert.Equal(RebelliousStrike, parent["id"]!.GetValue<int>());
+        Assert.Equal(Backstab, parent["id"]!.GetValue<int>());
 
-        var strength = Audited("ability", BloodStrike, "315%");
+        var behind = Audited("ability", DerivedBackstab, "40%");
 
-        Assert.Equal(TooltipNumberStatus.Linked, strength.Status);
-        Assert.Contains($"ability {RebelliousStrike}: 3.15", strength.Evidence, StringComparison.Ordinal);
+        Assert.Equal(TooltipNumberStatus.Linked, behind.Status);
+        Assert.Contains($"ability {Backstab}: 1.4", behind.Evidence, StringComparison.Ordinal);
     }
 
     /// <summary>

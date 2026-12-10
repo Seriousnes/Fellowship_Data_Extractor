@@ -3,6 +3,7 @@ using System.Globalization;
 using CUE4Parse.FileProvider;
 using CUE4Parse.UE4.AssetRegistry.Objects;
 using CUE4Parse.UE4.Assets.Exports;
+using CUE4Parse.UE4.Assets.Exports.Engine;
 using CUE4Parse.UE4.Assets.Objects;
 
 using Fellowship.SDK;
@@ -44,10 +45,9 @@ public sealed class EnemySettings
         "StormShield.BaseDamage",
         "MeteorRain.Meteor.FlatDamage",
         "AnomalousOrbs.Orb.Detonate.Damage",
-        "AbilityUnlock.Level",
-        "AbilityUnlock.Pinnacle.Hard",
-        "AbilityUnlock.Pinnacle.Ultimate",
     ];
+
+    public const string AbilityUnlockRows = "AbilityUnlock.";
 
     public IReadOnlyDictionary<string, EffectCalculationPresetEntry> Presets { get; }
 
@@ -118,10 +118,27 @@ public sealed class EnemySettings
             HolyTrinityNerf = Scalables(provider, assets, constants, HolyTrinityNerf),
         };
 
-        var modifiers = CurveRows.Load(provider, DungeonScoring.ModifierTable, "the damage and scale of the dungeon modifiers");
+        DungeonModifiers = DungeonModifiersOf(
+            CurveRows.Load(provider, DungeonScoring.ModifierTable, "the damage and scale of the dungeon modifiers"));
+    }
+
+    public static IReadOnlyDictionary<string, double> DungeonModifiersOf(UCurveTable modifiers)
+    {
+        var unlocks = modifiers.RowMap.Keys
+            .Select(key => key.Text)
+            .Where(name => name.StartsWith(AbilityUnlockRows, StringComparison.Ordinal))
+            .ToArray();
+
+        if (unlocks.Length == 0)
+        {
+            throw new InvalidOperationException(
+                $"{DungeonScoring.ModifierTable} has no {AbilityUnlockRows}* row, so no difficulty unlocks a dungeon " +
+                "modifier's ability.");
+        }
+
         var rows = new Dictionary<string, double>(StringComparer.Ordinal);
 
-        foreach (var name in DungeonModifierRows)
+        foreach (var name in DungeonModifierRows.Concat(unlocks))
         {
             var row = modifiers.RowMap.FirstOrDefault(entry => entry.Key.Text.Equals(name, StringComparison.Ordinal)).Value
                 ?? throw new InvalidOperationException($"{DungeonScoring.ModifierTable} has no {name} row.");
@@ -134,7 +151,7 @@ public sealed class EnemySettings
             };
         }
 
-        DungeonModifiers = rows;
+        return rows;
     }
 
     private static double Number(ConfigIni config, string key) =>

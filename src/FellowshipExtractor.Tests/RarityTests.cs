@@ -76,7 +76,7 @@ public sealed class RarityTests
             .Where(item => item.Body["rarity"] is not null && item.Body["ruleSet"] is null)
             .ToArray();
 
-        Assert.Equal(226, stated.Length);
+        Assert.Equal(239, stated.Length);
 
         Assert.All(stated, item => Assert.Empty(Rungs(item.Body)));
         Assert.All(stated, item => Assert.Null(item.Body["stats"]));
@@ -131,10 +131,10 @@ public sealed class RarityTests
     public void TheDropLadderTopsAt315AndALegendaryDropAt360()
     {
         Assert.Equal(
-            new DropItemLevel(FellowshipExtractor.Extraction.DropItemLevels.DefaultRow, 21, 315),
+            new DropItemLevel(FellowshipExtractor.Extraction.DropItemLevels.DefaultRow, 7, 315),
             Level(FellowshipExtractor.Extraction.DropItemLevels.DefaultRow));
 
-        Assert.Equal(new DropItemLevel("Legendary", 21, 360), Level("Legendary"));
+        Assert.Equal(new DropItemLevel("Legendary", 7, 360), Level("Legendary"));
     }
 
     [Fact]

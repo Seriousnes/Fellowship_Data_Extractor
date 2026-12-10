@@ -73,6 +73,9 @@ public sealed record SettingsFile
     public IReadOnlyDictionary<int, DifficultyLevel> DifficultyScaling { get; init; } =
         new Dictionary<int, DifficultyLevel>();
 
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<int, DungeonDifficultyScaling>> DungeonDifficultyScaling { get; init; } =
+        new Dictionary<string, IReadOnlyDictionary<int, DungeonDifficultyScaling>>(StringComparer.Ordinal);
+
     public int? ModifierAbilityUnlock { get; init; }
 
     public MultiTargetDamageFalloff MultiTargetDamageFalloff { get; init; } = new();

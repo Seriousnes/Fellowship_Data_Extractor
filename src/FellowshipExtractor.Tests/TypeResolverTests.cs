@@ -14,14 +14,14 @@ public sealed class TypeResolverTests
         Assert.Equal(slug, EntityTypes.Slug(type));
 
     [Theory]
-    [InlineData(EntityType.Item, 6316)]
-    [InlineData(EntityType.Effect, 3376)]
-    [InlineData(EntityType.Ability, 2385)]
-    [InlineData(EntityType.Creature, 244)]
+    [InlineData(EntityType.Item, 6329)]
+    [InlineData(EntityType.Effect, 3388)]
+    [InlineData(EntityType.Ability, 2392)]
+    [InlineData(EntityType.Creature, 245)]
     [InlineData(EntityType.Dungeon, 20)]
     [InlineData(EntityType.Talent, 216)]
     [InlineData(EntityType.TalentSlot, 216)]
-    [InlineData(EntityType.Mount, 111)]
+    [InlineData(EntityType.Mount, 112)]
     [InlineData(EntityType.Sigil, 8)]
     [InlineData(EntityType.Aspect, 8)]
     [InlineData(EntityType.ProtectiveEnchant, 11)]
@@ -29,15 +29,15 @@ public sealed class TypeResolverTests
     [InlineData(EntityType.GemAbility, 60)]
     [InlineData(EntityType.MountPower, 54)]
     [InlineData(EntityType.LegendaryPower, 36)]
-    [InlineData(EntityType.Currency, 33)]
-    [InlineData(EntityType.DungeonAffix, 26)]
+    [InlineData(EntityType.Currency, 34)]
+    [InlineData(EntityType.DungeonAffix, 31)]
     [InlineData(EntityType.Gem, 24)]
     [InlineData(EntityType.Glyph, 8)]
     [InlineData(EntityType.WeaponPower, 12)]
     [InlineData(EntityType.Hero, 12)]
     [InlineData(EntityType.RelicPower, 9)]
     [InlineData(EntityType.RelicPassive, 5)]
-    [InlineData(EntityType.CompanionPet, 14)]
+    [InlineData(EntityType.CompanionPet, 21)]
     [InlineData(EntityType.Radiance, 6)]
     [InlineData(EntityType.LegendaryStat, 3)]
     [InlineData(EntityType.ItemTrait, 4)]
@@ -104,9 +104,9 @@ public sealed class TypeResolverTests
 
         var rows = stated.Except(legendary).ToArray();
 
-        Assert.Equal(226, rows.Length);
+        Assert.Equal(239, rows.Length);
         Assert.All(rows, item => Assert.Null(item.Body["ruleSet"]));
 
-        Assert.Equal(262, stated.Length);
+        Assert.Equal(275, stated.Length);
     }
 }

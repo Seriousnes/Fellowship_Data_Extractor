@@ -38,7 +38,7 @@ public sealed class CreatureAbilitySlotTests
     }
 
     [Fact]
-    public void BarbarousLashersCrushArmorUnlocksAtDifficulty19WithAnUninterruptibleCast()
+    public void BarbarousLashersCrushArmorUnlocksAtDifficulty7WithAnUninterruptibleCast()
     {
         var slot = Slot(128, 609);
 
@@ -46,7 +46,7 @@ public sealed class CreatureAbilitySlotTests
         Assert.Equal(new PhaseCooldown("FixedValue") { Seconds = 18 }, slot.Cooldown);
         Assert.Equal(new PhaseCooldown("FixedValue") { Seconds = 1.5 }, slot.PostAbilityPadding);
         Assert.Equal(2, slot.Priority);
-        Assert.Equal(19, slot.DifficultyUnlocked);
+        Assert.Equal(7, slot.DifficultyUnlocked);
 
         Assert.False(Document<AbilityDocument>(EntityType.Ability, 609).CastInterruptible);
     }
@@ -72,7 +72,7 @@ public sealed class CreatureAbilitySlotTests
         Assert.Equal(new PhaseCooldown("RandomRange") { MinSeconds = 15, MaxSeconds = 15 }, keelhaul.InitialCooldown);
         Assert.Equal(new PhaseCooldown("RandomRange") { MinSeconds = 40, MaxSeconds = 40 }, keelhaul.Cooldown);
         Assert.Equal(9, keelhaul.Priority);
-        Assert.Equal(19, keelhaul.DifficultyUnlocked);
+        Assert.Equal(7, keelhaul.DifficultyUnlocked);
 
         var highTide = Slot(125, 1786);
 
@@ -158,13 +158,13 @@ public sealed class CreatureAbilitySlotTests
             .Where(slot => slot!["ability"]!["type"]!.GetValue<string>() == "ability")
             .ToArray();
 
-        Assert.Equal(738, slots.Length);
+        Assert.Equal(737, slots.Length);
         Assert.All(slots, slot => Assert.NotNull(slot!["activation"]));
         Assert.All(slots, slot => Assert.NotNull(slot!["priority"]));
     }
 
     [Fact]
-    public void OfTheDungeonCreaturesAbilities190HaveNoTargetPolicy()
+    public void OfTheDungeonCreaturesAbilities189HaveNoTargetPolicy()
     {
         var slotted = Export.Loaded.Documents
             .Where(row => row.Type == EntityType.Creature && row.Body["foundIn"] is JsonArray { Count: > 0 })
@@ -177,11 +177,11 @@ public sealed class CreatureAbilitySlotTests
             .Where(row => row.Type == EntityType.Ability && slotted.Contains(row.Id))
             .ToArray();
 
-        Assert.Equal(682, abilities.Length);
-        Assert.Equal(4, abilities.Count(row => row.Body["targetSelection"]?["preferredRole"] is not null));
+        Assert.Equal(681, abilities.Length);
+        Assert.Equal(3, abilities.Count(row => row.Body["targetSelection"]?["preferredRole"] is not null));
         Assert.Equal(6, abilities.Count(row => row.Body["targetSelection"]?["healthOrder"] is not null));
-        Assert.Equal(190, abilities.Count(row => row.Body["targetAcquisition"] is null));
-        Assert.Equal(306, abilities.Count(row =>
+        Assert.Equal(189, abilities.Count(row => row.Body["targetAcquisition"] is null));
+        Assert.Equal(307, abilities.Count(row =>
             row.Body["targetAcquisition"]?.GetValue<string>() == "AIThreat" &&
             row.Body["targetSelection"]?["type"]?.GetValue<string>() == "Threat"));
     }
@@ -208,7 +208,7 @@ public sealed class CreatureAbilitySlotTests
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToArray();
 
-        Assert.Equal(682, names.Length);
+        Assert.Equal(681, names.Length);
 
         var read = names
             .Select(name => assets.TryGetValue(name, out var asset) ? ClassDefaults.Load(asset.ObjectPath, provider) : null)
@@ -216,7 +216,7 @@ public sealed class CreatureAbilitySlotTests
             .Select(reads.ArchetypeHeld)
             .ToArray();
 
-        Assert.Equal(682, read.Length);
+        Assert.Equal(681, read.Length);
         Assert.Equal(0, read.Count(entry => entry.Inherited));
         Assert.Empty(read.SelectMany(entry => entry.Fields));
     }
@@ -226,7 +226,7 @@ public sealed class CreatureAbilitySlotTests
     {
         var settings = Export.Loaded.Settings;
 
-        Assert.Equal(27, settings.EffectCalculationPresets.Count);
+        Assert.Equal(28, settings.EffectCalculationPresets.Count);
         Assert.Equal(0.2, settings.EffectCalculationPresets["HeroPhysicalAutoAttack"].DefaultSpread);
         Assert.True(settings.EffectCalculationPresets["HeroPhysicalAutoAttack"].Flags["CanMiss"]);
 
@@ -246,6 +246,9 @@ public sealed class CreatureAbilitySlotTests
 
         Assert.Equal(1728, settings.DungeonModifiers["StormShield.BaseDamage"]);
         Assert.Equal(1.05, settings.DungeonModifiers["Ultimatum.BossBoost.DamageScaler"]);
-        Assert.Equal(41, settings.DungeonModifiers["AbilityUnlock.Pinnacle.Ultimate"]);
+        Assert.Equal(7, settings.DungeonModifiers["AbilityUnlock.Level"]);
+        Assert.DoesNotContain(
+            settings.DungeonModifiers.Keys,
+            key => key.StartsWith("AbilityUnlock.Pinnacle.", StringComparison.Ordinal));
     }
 }
