@@ -25,38 +25,33 @@ public sealed record DynamicTextReading
     public bool IsNumber => Attribute is null && Terms is null && !ScalesWithExpertise;
 }
 
+internal sealed record DynamicTextBranch(
+    KismetExpression Returned,
+    IReadOnlyDictionary<string, KismetExpression> Locals,
+    IReadOnlySet<string> Unity,
+    bool Haste);
+
 public sealed class DynamicTextFloatBody
 {
-    public static readonly DynamicTextFloatBody Empty =
-        new(null, new Dictionary<string, KismetExpression>(), new HashSet<string>(), false);
+    public static readonly DynamicTextFloatBody Empty = new([]);
 
-    private readonly KismetExpression? _returned;
-    private readonly IReadOnlyDictionary<string, KismetExpression> _locals;
-    private readonly IReadOnlySet<string> _unity;
-    private readonly bool _haste;
+    private readonly KismetExpression[] _bytecode;
 
-    internal DynamicTextFloatBody(
-        KismetExpression? returned,
-        IReadOnlyDictionary<string, KismetExpression> locals,
-        IReadOnlySet<string> unity,
-        bool haste)
-    {
-        _returned = returned;
-        _locals = locals;
-        _unity = unity;
-        _haste = haste;
-    }
+    internal DynamicTextFloatBody(KismetExpression[] bytecode) => _bytecode = bytecode;
 
     public DynamicTextReading? Read(
         int identifier, Func<string, double?> scalable, Func<string, string, double?>? referenced = null)
     {
-        if (_returned is null) return null;
+        if (DynamicTextFloats.Branch(_bytecode, identifier) is not { } branch) return null;
 
-        var reader = new DynamicTextArithmetic(_locals, identifier, scalable, referenced) { Unity = _unity };
+        var reader = new DynamicTextArithmetic(branch.Locals, identifier, scalable, referenced)
+        {
+            Unity = branch.Unity,
+        };
 
-        return reader.Of(_returned) is not { } value
+        return reader.Of(branch.Returned) is not { } value
             ? null
-            : DynamicTextArithmetic.Published(value) with { ScalesWithHaste = _haste };
+            : DynamicTextArithmetic.Published(value) with { ScalesWithHaste = branch.Haste };
     }
 }
 
@@ -476,40 +471,133 @@ public static class DynamicTextFloats
     private const string HasteScaler = "GetDefaultTimingScalerBasedOnHaste";
     private const string ScalerOutput = $"CallFunc_{HasteScaler}";
     private const string Returned = "ReturnValue";
+    private const string IdentifierField = "AbilityDynamicTextFloatIdentifier";
+    private const string NotEqual = "NotEqual_IntInt";
+    private const string Equal = "EqualEqual_IntInt";
+    private const string Negation = "Not_PreBool";
+    private const int MaxSteps = 512;
 
-    public static DynamicTextFloatBody Of(UObject cdo)
+    public static DynamicTextFloatBody Of(UObject cdo) =>
+        Body(cdo) is { Length: > 0 } bytecode ? new DynamicTextFloatBody(bytecode) : DynamicTextFloatBody.Empty;
+
+    internal static DynamicTextBranch? Branch(KismetExpression[] bytecode, int identifier)
     {
-        if (Body(cdo) is not { Length: > 0 } bytecode) return DynamicTextFloatBody.Empty;
+        var at = new Dictionary<int, int>();
+        for (var index = 0; index < bytecode.Length; index++) at[bytecode[index].StatementIndex] = index;
 
         var locals = new Dictionary<string, KismetExpression>(StringComparer.Ordinal);
+        var booleans = new Dictionary<string, bool>(StringComparer.Ordinal);
         var unity = new HashSet<string>(StringComparer.Ordinal);
+        var resumed = new Stack<uint>();
         var haste = false;
 
-        foreach (var statement in bytecode)
+        for (int pc = 0, steps = 0; pc >= 0 && pc < bytecode.Length && steps < MaxSteps; steps++)
         {
-            if (FunctionName(statement) == HasteScaler)
+            var statement = bytecode[pc];
+
+            switch (statement)
             {
-                haste = true;
+                case EX_Return or EX_EndOfScript:
+                    return locals.TryGetValue(Returned, out var returned)
+                        ? new DynamicTextBranch(returned, locals, unity, haste)
+                        : null;
 
-                foreach (var parameter in Parameters(statement))
-                {
-                    if (Name(parameter) is { } output &&
-                        output.StartsWith(ScalerOutput, StringComparison.Ordinal))
+                case EX_LetBool { Variable: var variable } let when Name(variable) is { } name:
+                    if (Held(let.Assignment, identifier, booleans) is { } outcome) booleans[name] = outcome;
+                    else booleans.Remove(name);
+
+                    pc++;
+                    break;
+
+                case EX_JumpIfNot jump:
+                    pc = Held(jump.BooleanExpression, identifier, booleans) is false
+                        ? at.GetValueOrDefault((int)jump.CodeOffset, -1)
+                        : pc + 1;
+                    break;
+
+                case EX_Jump jump:
+                    pc = at.GetValueOrDefault((int)jump.CodeOffset, -1);
+                    break;
+
+                case EX_PushExecutionFlow push:
+                    resumed.Push(push.PushingAddress);
+                    pc++;
+                    break;
+
+                case EX_PopExecutionFlowIfNot pop when Held(pop.BooleanExpression, identifier, booleans) is not false:
+                    pc++;
+                    break;
+
+                case EX_PopExecutionFlowIfNot or EX_PopExecutionFlow:
+                    pc = resumed.TryPop(out var address) ? at.GetValueOrDefault((int)address, -1) : -1;
+                    break;
+
+                case EX_ComputedJump:
+                    return null;
+
+                default:
+                    if (FunctionName(statement) == HasteScaler)
                     {
-                        unity.Add(output);
+                        haste = true;
+
+                        foreach (var parameter in Parameters(statement))
+                        {
+                            if (Name(parameter) is { } output &&
+                                output.StartsWith(ScalerOutput, StringComparison.Ordinal))
+                            {
+                                unity.Add(output);
+                            }
+                        }
                     }
-                }
+
+                    if (Assigned(statement) is var (assignee, assignment) && Name(assignee) is { } local)
+                    {
+                        locals[local] = assignment;
+                    }
+
+                    pc++;
+                    break;
             }
-
-            if (Assigned(statement) is not var (variable, assignment)) continue;
-            if (Name(variable) is not { } local) continue;
-
-            locals[local] = assignment;
         }
 
-        return locals.TryGetValue(Returned, out var returned)
-            ? new DynamicTextFloatBody(returned, locals, unity, haste)
-            : DynamicTextFloatBody.Empty;
+        return null;
+    }
+
+    private static bool? Held(
+        KismetExpression? expression, int identifier, IReadOnlyDictionary<string, bool> booleans)
+    {
+        if (expression is EX_LocalVariable or EX_LocalOutVariable)
+        {
+            return Name(expression) is { } local && booleans.TryGetValue(local, out var held) ? held : null;
+        }
+
+        if (expression is EX_CallMath { StackNode.Name: Negation } negated)
+        {
+            return Held(negated.Parameters.FirstOrDefault(), identifier, booleans) is { } inner ? !inner : null;
+        }
+
+        if (Compared(expression, identifier) is { } outcome) return outcome;
+
+        return FunctionName(expression) is { } invoked && BareStateWalk.TestsATag(invoked) ? false : null;
+    }
+
+    private static bool? Compared(KismetExpression? expression, int identifier)
+    {
+        if (expression is not EX_CallMath call) return null;
+
+        var negated = call.StackNode.Name switch
+        {
+            NotEqual => true,
+            Equal => false,
+            _ => (bool?)null,
+        };
+
+        if (negated is null) return null;
+        if (call.Parameters.ElementAtOrDefault(0) is not EX_StructMemberContext member) return null;
+        if (Leaf(member.Property) != IdentifierField) return null;
+        if (call.Parameters.ElementAtOrDefault(1) is not EX_IntConst compared) return null;
+
+        return (compared.Value == identifier) != negated.Value;
     }
 
     internal static (KismetExpression Variable, KismetExpression Assignment)? Assigned(
@@ -523,9 +611,8 @@ public static class DynamicTextFloats
     private static KismetExpression[] Parameters(KismetExpression expression) => expression switch
     {
         EX_Context context => Parameters(context.ContextExpression),
-        EX_LocalVirtualFunction call => call.Parameters,
-        EX_LocalFinalFunction call => call.Parameters,
-        EX_CallMath call => call.Parameters,
+        EX_VirtualFunction call => call.Parameters,
+        EX_FinalFunction call => call.Parameters,
         _ => [],
     };
 
@@ -544,12 +631,11 @@ public static class DynamicTextFloats
         return null;
     }
 
-    private static string? FunctionName(KismetExpression expression) => expression switch
+    private static string? FunctionName(KismetExpression? expression) => expression switch
     {
         EX_Context context => FunctionName(context.ContextExpression),
-        EX_LocalVirtualFunction call => call.VirtualFunctionName.Text,
-        EX_LocalFinalFunction call => call.StackNode.Name,
-        EX_CallMath call => call.StackNode.Name,
+        EX_VirtualFunction call => call.VirtualFunctionName.Text,
+        EX_FinalFunction call => call.StackNode.Name,
         _ => null,
     };
 

@@ -1673,7 +1673,8 @@ public sealed class EntityResolver
 
             if (wanted is null)
             {
-                if (Coefficients.From(source, own ? null : taken, placeholder.ScalesOff) is { } resolved)
+                if (!placeholder.FromCalculationClass &&
+                    Coefficients.From(source, own ? null : taken, placeholder.ScalesOff) is { } resolved)
                 {
                     taken.Add(resolved.Key);
                     Printed(printed, name, resolved.Key);
@@ -2354,24 +2355,9 @@ public sealed class EntityResolver
     /// </summary>
     private DynamicTextReading? Answer(UObject ability, int identifier)
     {
-        const string function = "ResolveDynamicTextFloat";
-
         var bindings = CurveBindings.Collect(ability, _constants);
-        var scalable = Reader(bindings, []);
-        var borrowed = Borrowed(ability);
 
-        if (BareStateWalk.Compiled(ability, function)?.ScriptBytecode is not { Length: > 0 } bytecode) return null;
-
-        if (!bytecode.Any(statement => statement is EX_JumpIfNot or EX_Jump or EX_ComputedJump))
-        {
-            return DynamicTextFloats.Of(ability).Read(identifier, scalable, borrowed);
-        }
-
-        if (HeroTextFloats.Returned(bytecode, identifier) is not var (returned, assigned)) return null;
-
-        return new DynamicTextArithmetic(assigned, identifier, scalable, borrowed).Of(returned) is { } value
-            ? DynamicTextArithmetic.Published(value)
-            : null;
+        return DynamicTextFloats.Of(ability).Read(identifier, Reader(bindings, []), Borrowed(ability));
     }
 
     private UObject? DefaultOf(string objectPath)

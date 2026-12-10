@@ -12,6 +12,7 @@ public static class DescriptionTokens
     private const string AbilityFloatType = "::AbilityDynamicTextFloat";
     private const string DataTableType = "::DataTable";
     private const string AttributeCalculationType = "::AttributeCalculation";
+    private const string CalculationClassType = "::ModMagnitudeCalc";
     private const string TableRowField = "TableRow";
     private const string RowNameField = "RowName";
 
@@ -161,6 +162,7 @@ public static class DescriptionTokens
             Percent = Flag(token, "ShowPercent") ? true : null,
             Multiplies = Multiplied(token) ? true : null,
             ShowDamageType = Flag(token, "ShowDamageType") ? true : null,
+            FromCalculationClass = OfType(token, CalculationClassType),
 
             Unit = Flag(token, "ShowUnit") && quantity is TokenQuantity.Period or TokenQuantity.Duration
                 ? Seconds

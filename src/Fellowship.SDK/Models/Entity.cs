@@ -690,6 +690,9 @@ public sealed record Placeholder
 
     [JsonIgnore]
     public bool FromTable { get; init; }
+
+    [JsonIgnore]
+    public bool FromCalculationClass { get; init; }
 }
 
 public sealed record ForeignRead(string Tag, string Owner, string Property);

@@ -337,9 +337,11 @@ public sealed class BareStateWalk(
         "HasAllTags",
     ];
 
+    internal static bool TestsATag(string invoked) => TagTests.Contains(invoked, StringComparer.Ordinal);
+
     private bool? TagBoolean(string invoked, IReadOnlyList<KismetExpression> parameters)
     {
-        if (!TagTests.Contains(invoked, StringComparer.Ordinal)) return null;
+        if (!TestsATag(invoked)) return null;
 
         if (Effect is { } effect && Calls(parameters.FirstOrDefault(), AssetTagsRead))
         {
