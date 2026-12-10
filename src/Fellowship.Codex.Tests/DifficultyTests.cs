@@ -10,6 +10,15 @@ public sealed class DifficultyTests(Export export)
     private LeagueEntry Eternal =>
         Settings.Leagues.Single(league => league.Kind == LeagueKind.Eternal);
 
+    private IReadOnlyList<LeagueEntry> Casual =>
+        [.. Settings.Leagues.Where(league => league.Kind == LeagueKind.Casual)];
+
+    private IReadOnlyList<DungeonDocument> AvailableForCasual =>
+        [.. export.Store.Entities.OfType<DungeonDocument>().Where(dungeon => dungeon.AvailableForCasual is true)];
+
+    private IReadOnlyList<DungeonDocument> Dungeons(CreatureDocument creature) =>
+        [.. (creature.FoundIn ?? []).SelectMany(found => export.Store.All(found.Type, found.Id)).OfType<DungeonDocument>()];
+
     [Fact]
     public void The_ladder_labels_every_difficulty_by_the_league_that_covers_it()
     {
@@ -83,6 +92,53 @@ public sealed class DifficultyTests(Export export)
 
         Assert.Equal(dungeon.Difficulties, export.Store.Ladder(koros).Select(step => step.Difficulty));
         Assert.Equal(dungeon.Difficulties![0], export.Store.Difficulty(null, koros));
+    }
+
+    [Fact]
+    public void A_dungeon_available_for_casual_picks_only_its_own_difficulties()
+    {
+        Assert.NotEmpty(Casual);
+        Assert.All(Casual, league => Assert.NotEmpty(Settings.DungeonDifficultyScaling[league.GameMode!]));
+
+        Assert.NotEmpty(AvailableForCasual);
+        Assert.All(AvailableForCasual, dungeon =>
+            Assert.Equal(dungeon.Difficulties, export.Store.Ladder(dungeon).Select(step => step.Difficulty)));
+    }
+
+    [Fact]
+    public void A_creature_of_a_dungeon_available_for_casual_reads_at_the_lowest_difficulty_of_its_dungeons()
+    {
+        var creatures = export.Store.Entities.OfType<CreatureDocument>()
+            .Select(creature => (Creature: creature, Dungeons: Dungeons(creature)))
+            .Where(found => found.Dungeons.Any(dungeon => dungeon.AvailableForCasual is true))
+            .ToArray();
+
+        Assert.NotEmpty(creatures);
+        Assert.All(creatures, found => Assert.Equal(
+            found.Dungeons.SelectMany(dungeon => dungeon.Difficulties ?? []).Min(),
+            export.Store.Difficulty(null, found.Creature)));
+    }
+
+    [Fact]
+    public void Sinthara_at_eternal_3_has_the_health_fellowshiplogs_reports()
+    {
+        var sinthara = export.Store.Entities.OfType<CreatureDocument>().Single(row => row.Name == "Sinthara");
+        var difficulty = Settings.DifficultyScaling.Single(entry => entry.Value.Name == "eternal 3").Key;
+
+        Assert.Equal(662443, Difficulties.Health(sinthara, Settings, difficulty)!.Value, 662443 * 0.0001);
+    }
+
+    [Fact]
+    public void A_casual_league_adds_its_difficulties_where_the_settings_have_no_scaling_for_its_game_mode()
+    {
+        var older = Settings with { DungeonDifficultyScaling = new SettingsFile().DungeonDifficultyScaling };
+        var casual = Casual.SelectMany(league => league.Difficulties).ToArray();
+
+        Assert.NotEmpty(casual);
+        Assert.NotEmpty(AvailableForCasual);
+        Assert.All(AvailableForCasual, dungeon => Assert.Equal(
+            (dungeon.Difficulties ?? []).Concat(casual).Distinct().Order(),
+            Difficulties.Ladder(older, [dungeon]).Select(step => step.Difficulty)));
     }
 
     [Fact]

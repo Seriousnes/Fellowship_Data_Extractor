@@ -62,6 +62,10 @@
                                 {
                                     <Chip>from difficulty @FellowshipCodex.Number(unlocked)</Chip>
                                 }
+                                @if (slot.RequiredPinnacleTier is { } tier)
+                                {
+                                    <Chip>Pinnacle @tier</Chip>
+                                }
                                 @if (slot.Interruptible is true)
                                 {
                                     <Chip>interruptible</Chip>
