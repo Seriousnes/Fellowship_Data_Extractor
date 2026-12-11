@@ -1,5 +1,3 @@
-const SHOW = 150;
-const HIDE = 100;
 const LINGER = 260;
 const DESKTOP = '(min-width: 900px)';
 const HOVER = '(hover: hover)';
@@ -45,8 +43,6 @@ function lock(held) {
     document.documentElement.style.overflow = held ? 'hidden' : '';
 }
 
-let waiting = 0;
-let clearing = 0;
 let sequence = 0;
 let anchored = null;
 let pointer = null;
@@ -76,50 +72,29 @@ function place(link) {
     box.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
 }
 
-function draw(link) {
+async function draw(link) {
     const url = link.dataset.tip;
-    if (!url || modal) return;
+    if (!url || modal || anchored === link) return;
 
-    window.clearTimeout(clearing);
-    if (anchored === link) return;
+    const mine = ++sequence;
+    const response = await fragment(url, link.dataset.tipRequest);
 
-    window.clearTimeout(waiting);
-    waiting = window.setTimeout(async () => {
-        const mine = ++sequence;
-        const response = await fragment(url, link.dataset.tipRequest);
+    if (mine !== sequence || !response?.ok || modal) return;
 
-        if (mine !== sequence || !response?.ok || modal) return;
+    const box = layer();
+    if (!box) return;
 
-        const box = layer();
-        if (!box) return;
-
-        paint(box, response.body);
-        box.hidden = false;
-        anchored = link;
-        place(link);
-    }, SHOW);
+    paint(box, response.body);
+    box.hidden = false;
+    anchored = link;
+    place(link);
 }
 
 function undraw() {
-    if (modal) return;
-
-    window.clearTimeout(waiting);
-    sequence++;
-
-    window.clearTimeout(clearing);
-    clearing = window.setTimeout(() => {
-        const box = layer();
-        if (box) {
-            box.hidden = true;
-            wipe(box);
-        }
-        anchored = null;
-    }, HIDE);
+    if (!modal) hide();
 }
 
 function hide() {
-    window.clearTimeout(waiting);
-    window.clearTimeout(clearing);
     sequence++;
 
     const box = layer();
@@ -379,7 +354,10 @@ document.addEventListener('pointerover', event => {
     }
 
     const link = event.target.closest?.('[data-tip]');
-    if (link) draw(link);
+    if (link) {
+        pointer = { link, x: event.clientX, y: event.clientY };
+        draw(link);
+    }
 });
 
 document.addEventListener('pointermove', event => {
@@ -401,7 +379,8 @@ document.addEventListener('pointermove', event => {
 document.addEventListener('pointerout', event => {
     if (event.pointerType && event.pointerType !== 'mouse') return;
 
-    if (event.target.closest?.('[data-tip]')) undraw();
+    const link = event.target.closest?.('[data-tip]');
+    if (link && event.relatedTarget?.closest?.('[data-tip]') !== link) undraw();
 
     const nav = event.target.closest?.('.cx-menus');
 
