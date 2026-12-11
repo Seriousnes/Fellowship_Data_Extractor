@@ -26,7 +26,7 @@ public static class GameplayEffects
     private const string ScriptRoot = "/Script/";
 
     public static IEnumerable<(string Name, string Path)> ReferencedIn(
-        UObject asset, IReadOnlySet<string> effectNames)
+        UObject asset, IReadOnlySet<string> effectNames, IReadOnlySet<string>? shown = null)
     {
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -40,15 +40,20 @@ public static class GameplayEffects
             if (name.EndsWith(ClassSuffix, StringComparison.Ordinal)) name = name[..^ClassSuffix.Length];
 
             if (!effectNames.Contains(name)) continue;
+            if (shown?.Contains(name) is not true && UnreadVariables.Holds(asset, RowSinks.Head(property.Path))) continue;
             if (!seen.Add(path)) continue;
 
             yield return (name, path);
         }
     }
 
+    /// <summary>
+    /// Effects the asset's properties and graphs name. An effect in a variable no graph reads is among them where a
+    /// description token names it: Prickly Vine's ability prints the damage, and the ability spawning its turret deals it.
+    /// </summary>
     public static IEnumerable<(string Name, string Path, bool Widened)> Reached(
-        UObject asset, IReadOnlySet<string> effectNames) =>
-        Union(asset, effectNames, AppliedEffects.Referenced);
+        UObject asset, IReadOnlySet<string> effectNames, IReadOnlySet<string>? shown = null) =>
+        Union(asset, effectNames, AppliedEffects.Referenced, shown);
 
     public static IEnumerable<(string Name, string Path, bool Widened)> Applying(
         UObject asset, IReadOnlySet<string> effectNames) =>
@@ -57,11 +62,12 @@ public static class GameplayEffects
     private static IEnumerable<(string Name, string Path, bool Widened)> Union(
         UObject asset,
         IReadOnlySet<string> effectNames,
-        Func<IPackage, IReadOnlySet<string>, IReadOnlyList<(string Name, string Path)>> wider)
+        Func<IPackage, IReadOnlySet<string>, IReadOnlyList<(string Name, string Path)>> wider,
+        IReadOnlySet<string>? shown = null)
     {
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var (name, path) in ReferencedIn(asset, effectNames))
+        foreach (var (name, path) in ReferencedIn(asset, effectNames, shown))
         {
             seen.Add(name);
 

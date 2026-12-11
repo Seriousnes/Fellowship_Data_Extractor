@@ -74,9 +74,12 @@ public static class ExtractionChanges
 
             if (absent.Contains(key)) continue;
 
-            foreach (var field in note.Fields)
+            // A list gives one field for each of its elements, all under the list's label.
+            var unrecorded = note.Fields.Where(field => !labels.Contains((note.Key.Slug, note.Key.Id, field.Label))).ToArray();
+
+            foreach (var field in unrecorded)
             {
-                if (!labels.Add((note.Key.Slug, note.Key.Id, field.Label))) continue;
+                labels.Add((note.Key.Slug, note.Key.Id, field.Label));
 
                 recorded.Add(key);
                 entries.Add(new ExtractionChange(note.Key.Slug, note.Key.Id, field.Label, field.Older, Absent: false));
@@ -112,7 +115,7 @@ public static class ExtractionChanges
         var absent = changes.Where(entry => entry.Absent).Select(entry => (entry.Slug, entry.Id)).ToHashSet();
         var first = changes
             .Where(entry => entry.Label is not null)
-            .ToDictionary(entry => (entry.Slug, entry.Id, entry.Label!), entry => entry.Older);
+            .ToLookup(entry => (entry.Slug, entry.Id, entry.Label!), entry => entry.Older);
 
         var kept = new List<PatchNote>(notes.Count);
 
@@ -125,8 +128,7 @@ public static class ExtractionChanges
             }
 
             var fields = note.Fields
-                .Where(field => !first.TryGetValue((note.Key.Slug, note.Key.Id, field.Label), out var older) ||
-                                older != field.Older)
+                .Where(field => !first[(note.Key.Slug, note.Key.Id, field.Label)].Contains(field.Older))
                 .ToArray();
 
             if (fields.Length == note.Fields.Count) kept.Add(note);

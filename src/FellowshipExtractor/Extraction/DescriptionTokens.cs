@@ -90,24 +90,36 @@ public static class DescriptionTokens
         return description;
     }
 
+    /// <summary>The assets the tokens name, or none where a token names the asset they are on.</summary>
     public static IReadOnlySet<string>? Effects(IPropertyHolder row, string? ownAsset)
     {
-        if (PropertyWalk.GetStruct(row, "DynamicDescription") is not { } dynamic) return null;
-        if (PropertyWalk.Get(dynamic, "Tokens")?.GenericValue is not UScriptArray tokens) return null;
+        var named = Objects(row);
 
+        return named.Count == 0 || ownAsset is not null && named.Contains(Named(ownAsset)) ? null : named;
+    }
+
+    /// <summary>Every asset the tokens name.</summary>
+    public static IReadOnlySet<string> Objects(IPropertyHolder row)
+    {
         var named = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        if (PropertyWalk.GetStruct(row, "DynamicDescription") is not { } dynamic) return named;
+        if (PropertyWalk.Get(dynamic, "Tokens")?.GenericValue is not UScriptArray tokens) return named;
 
         foreach (var entry in tokens.Properties)
         {
             if (entry?.GenericValue is not FScriptStruct { StructType: IPropertyHolder token }) continue;
-            if (PropertyWalk.GetString(token, "Object") is not { Length: > 0 } objectPath) continue;
-            if (IsSelf(objectPath, ownAsset)) return null;
-
-            var effect = AbilityPresentationIndex.AssetName(objectPath);
-            named.Add(effect.EndsWith("_C", StringComparison.Ordinal) ? effect[..^2] : effect);
+            if (PropertyWalk.GetString(token, "Object") is { Length: > 0 } objectPath) named.Add(Named(objectPath));
         }
 
-        return named.Count == 0 ? null : named;
+        return named;
+    }
+
+    private static string Named(string objectPath)
+    {
+        var name = AbilityPresentationIndex.AssetName(objectPath);
+
+        return name.EndsWith("_C", StringComparison.Ordinal) ? name[..^2] : name;
     }
 
     private static bool IsSelf(string objectPath, string? ownAsset)
@@ -146,7 +158,7 @@ public static class DescriptionTokens
         HeroNames heroes,
         bool attributeModifierAlone)
     {
-        var direct = PropertyWalk.GetStruct(token, "Attribute") is { } attribute
+        var direct = ReadsAttribute(token) && PropertyWalk.GetStruct(token, "Attribute") is { } attribute
             ? PropertyWalk.GetString(attribute, "AttributeName")
             : null;
 
@@ -277,6 +289,12 @@ public static class DescriptionTokens
     private static bool ResolvedByAbility(IPropertyHolder token) =>
         PropertyWalk.AsString(PropertyWalk.Get(token, TypeField)?.GenericValue) is { } type &&
         type.Contains(AbilityFloatType, StringComparison.Ordinal);
+
+    /// <summary>
+    /// An ability's function answers the token, so its <c>Attribute</c> is unread. The Wolf's Guile names
+    /// <c>PhysicalDamageReduction</c> on one, and its ability answers with <c>IncomingDamageMultiplier</c> rows.
+    /// </summary>
+    private static bool ReadsAttribute(IPropertyHolder token) => !ResolvedByAbility(token);
 
     private static bool Flag(IPropertyHolder token, string name) =>
         PropertyWalk.Get(token, name)?.GenericValue is true;

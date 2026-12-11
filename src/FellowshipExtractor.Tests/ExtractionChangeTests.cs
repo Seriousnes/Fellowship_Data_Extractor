@@ -22,6 +22,15 @@ public sealed class ExtractionChangeTests
     }
 
     [Fact]
+    public async Task Every_element_the_extractor_removes_from_a_list_is_absent_from_the_patch_notes()
+    {
+        const string two = """{"$type":"ability","id":9,"name":"Charge","applies":[{"type":"effect","id":1,"name":"Stunned"},{"type":"effect","id":2,"name":"Bleeding"}]}""";
+        const string none = """{"$type":"ability","id":9,"name":"Charge"}""";
+
+        Assert.Empty(await NotesAsync(older: two, firstExport: two, reExport: none));
+    }
+
+    [Fact]
     public async Task A_field_the_game_changed_is_in_the_patch_notes()
     {
         var notes = await NotesAsync(older: SwordAt30, firstExport: Sword, reExport: SwordWithout);

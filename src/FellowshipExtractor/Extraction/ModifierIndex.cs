@@ -2559,6 +2559,10 @@ public sealed partial class ModifierIndex
         return Walk(scope) ?? (scope.Length < row.Length ? Walk(row) : null);
     }
 
+    /// <summary>Whether a property of the ability or effect binds the row.</summary>
+    public bool Binds(EntityReference holder, string row) =>
+        _binders.TryGetValue(row, out var binders) && binders.Contains(new Key(holder.Type, holder.Id));
+
     private Key? Walk(string scope)
     {
         while (true)

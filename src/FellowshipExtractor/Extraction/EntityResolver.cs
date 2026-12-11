@@ -80,6 +80,15 @@ public sealed class EntityResolver
     private readonly HashSet<string> _effectNames = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _abilityNames = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Namespaces an ability is named for.</summary>
+    private readonly HashSet<string> _ownNamespaces = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Rows an effect binds as its own duration or period.</summary>
+    private readonly HashSet<string> _timingRows = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Rows an ability or effect binds.</summary>
+    private readonly HashSet<string> _boundRows = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Ability properties holding the effect classes for its cost, cooldowns and charges.</summary>
     private static readonly string[] TimingEffectFields =
     [
@@ -207,6 +216,13 @@ public sealed class EntityResolver
             if (tag.Table.Equals(EffectTable, StringComparison.OrdinalIgnoreCase)) _effectNames.Add(tag.Name);
             if (tag.Table.Equals(AbilityTable, StringComparison.OrdinalIgnoreCase)) _abilityNames.Add(tag.Name);
         }
+
+        foreach (var name in _abilityNames)
+        {
+            if (TuningNamespace.For(name, _constants) is { } scope) _ownNamespaces.Add(scope);
+        }
+
+        _constants.Hide(UnreadRows());
 
         _augmentationIds = new AugmentationIds(_tags);
         var rarities = _rarities = new RarityNames(provider, _assets);
@@ -510,6 +526,7 @@ public sealed class EntityResolver
                 CalculationPreset = _presets.Executed(cdo),
                 ExpertiseScaling = ExpertiseScalings.OfEffect(cdo, _presets.Executed(cdo), _presets.Rows, _provider),
                 TargetTags = Empty(AbilityTaskReads.GrantedTags(cdo, _provider)),
+                ApplierTags = hits || EffectAssetTags.Of(cdo, _provider).Any(EffectAssetTags.IsSchool) ? entity.ApplierTags : null,
                 Executions = Empty(AbilityTaskReads.Executions(cdo, _provider)),
                 DurationPolicy = policy,
                 Infinite = policy == DurationPolicies.Infinite ? true : null,
@@ -522,6 +539,7 @@ public sealed class EntityResolver
         entity = WithGeneratedResources(entity);
         entity = WithSuppliedDuration(entity, cdo, tag);
         entity = WithOwnTimings(entity);
+        entity = WithStatedTimings(entity, cdo, tag);
         entity = WithAssignedModifiers(entity, cdo, tag);
         entity = WithTicks(entity, cdo, tag);
         entity = WithSetByCallerScaling(entity, cdo, tag);
@@ -976,6 +994,41 @@ public sealed class EntityResolver
             FieldSources = FieldSources.Set(entity.FieldSources, nameof(Entity.Duration), recovered.Source),
         };
     }
+
+    /// <summary>
+    /// An effect's duration and period are its own: a duration under the <c>HasDuration</c> policy alone, and a period
+    /// where it or a Blueprint parent states a <c>Period</c>. A row of either name under the effect's namespace is
+    /// another asset's otherwise. Carrion Onslaught's proc states the 12 seconds and its dropper the period of 2.
+    /// An <c>Instant</c> effect has neither of its own, and its record has those of the ability or the actor applying it.
+    /// </summary>
+    private Entity WithStatedTimings(Entity entity, UObject? cdo, TagRecord tag)
+    {
+        if (cdo is null || !tag.Table.Equals(EffectTable, StringComparison.OrdinalIgnoreCase)) return entity;
+        if (entity.DurationPolicy == DurationPolicies.Instant) return entity;
+
+        if (entity.Duration is not null && entity.DurationPolicy != DurationPolicies.HasDuration)
+        {
+            entity = entity with
+            {
+                Duration = null,
+                FieldSources = FieldSources.Set(entity.FieldSources, nameof(Entity.Duration), null),
+            };
+        }
+
+        if (entity.Period is not null && ClassDefaults.Inherited(cdo, PeriodField, _provider) is null)
+        {
+            entity = entity with
+            {
+                Period = null,
+                FieldSources = FieldSources.Set(entity.FieldSources, nameof(Entity.Period), null),
+            };
+        }
+
+        return entity;
+    }
+
+    private const string PeriodField = "Period";
+    private const string DurationRowField = "DurationMagnitude.ScalableFloatMagnitude";
 
     private static Entity WithOwnTimings(Entity entity) =>
         entity.Placeholders is { } placeholders && placeholders.Values.Any(placeholder => OwnTiming(entity, placeholder) is not null)
@@ -1521,12 +1574,33 @@ public sealed class EntityResolver
 
         var tuning = TuningNamespace.For(assetName, _constants);
         var costing = false;
+        var others = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         if (tuning is null && TuningNamespace.FromBindings(bindings, _constants) is { } shared)
         {
             tuning = shared;
             costing = cdo is not null && ClassDefaults.NativeParent(cdo, _provider) == CostEffectClass;
             NamespaceFromBindings++;
+
+            if (cdo is not null && assetName is not null && _abilityNames.Contains(assetName))
+            {
+                if (_ownNamespaces.Contains(shared)) others.UnionWith(_boundRows);
+                else if (!shared.Split('.')[^1].Equals(assetName.Split('_')[^1], StringComparison.OrdinalIgnoreCase))
+                {
+                    others.UnionWith(_timingRows.Where(row => Numbers.Field(row[(row.LastIndexOf('.') + 1)..]) is Numbers.Duration or Numbers.Period));
+                }
+
+                others.ExceptWith(ReachedRows(cdo));
+            }
+        }
+
+        if (cdo is not null)
+        {
+            var unread = bindings.Where(binding => UnreadVariables.Holds(cdo, RowSinks.Head(binding.Property))).ToArray();
+            bindings.RemoveAll(unread.Contains);
+
+            // A row a read property of the asset also binds is the asset's, whichever property names it.
+            bindings.AddRange(unread.Where(binding => bindings.Any(read => read.RowName == binding.RowName && read.RowName != "None")).ToArray());
         }
 
         var tokenHolder = tokenSource ?? cdo;
@@ -1595,7 +1669,7 @@ public sealed class EntityResolver
 
             var shown = tokenHolder is null ? null : DescriptionTokens.Effects(tokenHolder, assetName);
 
-            foreach (var effect in Effects(cdo))
+            foreach (var effect in Effects(cdo, tokenHolder is null ? null : DescriptionTokens.Objects(tokenHolder)))
             {
                 Gate(effect.Default, tested, added, shown is null || Shown(effect.Default, shown) ? gated : null);
                 Use(effect.Default, effect.Constants ?? [], uses, foreign, supplied);
@@ -1664,7 +1738,7 @@ public sealed class EntityResolver
             if (cost.ReadsPool) _pooledCosts.Add(cdo!);
         }
 
-        if (!costing) Supplement(split, tuning, boundByEffect);
+        if (!costing) Supplement(split, tuning, boundByEffect, others);
 
         var sources = split.Won
             .Where(won => won.Key != Numbers.Cost && FieldSources.Of(won.Value) is not null)
@@ -2890,7 +2964,13 @@ public sealed class EntityResolver
         return beside;
     }
 
-    private void Supplement(SplitNumbers split, string? tuning, IReadOnlyDictionary<string, double> bound)
+    /// <summary>
+    /// Rows directly under the entity's namespace that it does not bind. An ability with none of its own name
+    /// has the namespace of a row it binds. It takes no row <paramref name="others"/> has: where another ability is
+    /// named for the namespace, the rows another ability or effect binds, and otherwise, unless its last
+    /// segment is the ability's, the <c>Duration</c> and <c>Period</c> rows an effect binds as its own. A row of its Blueprint parent or of an actor it spawns is its own.
+    /// </summary>
+    private void Supplement(SplitNumbers split, string? tuning, IReadOnlyDictionary<string, double> bound, IReadOnlySet<string> others)
     {
         if (tuning is null) return;
 
@@ -2899,7 +2979,7 @@ public sealed class EntityResolver
             var leaf = record.Key[(tuning.Length + 1)..];
 
             var claimed = split.Rows.Contains(record.Key);
-            if (claimed && !Corroborates(bound, record, leaf)) continue;
+            if (claimed ? !Corroborates(bound, record, leaf) : others.Contains(record.Key)) continue;
             var binding = new CurveBinding(leaf, record.Key)
             {
                 Value = record.Value,
@@ -2934,6 +3014,20 @@ public sealed class EntityResolver
                 NamespaceSupplied++;
             }
         }
+    }
+
+    private HashSet<string> ReachedRows(UObject ability)
+    {
+        var parents = ClassDefaults.Chain(ability, _provider).Skip(1).ToArray();
+
+        return RowSinks.SpawnedPaths(ability)
+            .Select(LoadClassDefault)
+            .OfType<UObject>()
+            .Concat(parents)
+            .SelectMany(holder => CurveBindings.Collect(holder, _constants))
+            .Concat(parents.SelectMany(parent => Effects(parent, null)).SelectMany(effect => effect.Constants ?? []))
+            .Select(binding => binding.RowName)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
     private static double? Shown(double? cooldown, GlobalCooldown? globalCooldown) =>
@@ -3257,8 +3351,8 @@ public sealed class EntityResolver
         return (null, null);
     }
 
-    private List<EffectRef> Effects(UObject asset) =>
-        [.. GameplayEffects.Reached(asset, _effectNames)
+    private List<EffectRef> Effects(UObject asset, IReadOnlySet<string>? shown) =>
+        [.. GameplayEffects.Reached(asset, _effectNames, shown)
             .Select(reference => GameplayEffects.Resolve(
                 _provider, _constants, _presets, Locate(reference.Name, reference.Path), _unbindableSpreadRows))];
 
@@ -3416,6 +3510,56 @@ public sealed class EntityResolver
     /// Each asset's default object, loaded once. The constructor's name, icon, gain and falloff
     /// readers and <see cref="Resolve"/> each ask for the same effect and ability defaults.
     /// </summary>
+    /// <summary>
+    /// Rows unread Blueprint variables alone bind. A row a property or another variable binds is read, and so is a row
+    /// any other Blueprint or table names.
+    /// </summary>
+    private IReadOnlyCollection<string> UnreadRows()
+    {
+        var unread = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var name in _abilityNames.Concat(_effectNames))
+        {
+            if (FindAsset(name) is not { } asset || LoadDefaultObject(asset) is not { } cdo) continue;
+
+            foreach (var binding in CurveBindings.Collect(cdo, _constants))
+            {
+                if (!UnreadVariables.Holds(cdo, RowSinks.Head(binding.Property)))
+                {
+                    _boundRows.Add(binding.RowName);
+                    if (binding.Property is PeriodField or DurationRowField && _effectNames.Contains(name)) _timingRows.Add(binding.RowName);
+                    continue;
+                }
+
+                if (!unread.TryGetValue(binding.RowName, out var packages)) unread[binding.RowName] = packages = new(StringComparer.OrdinalIgnoreCase);
+                packages.Add(asset.PackageName.Text);
+            }
+        }
+
+        foreach (var row in _boundRows) unread.Remove(row);
+
+        var named = new ConcurrentDictionary<string, byte>(StringComparer.OrdinalIgnoreCase);
+
+        var naming = _assets
+            .Where(asset => NamingClasses.Any(kind => asset.AssetClass.Text.Contains(kind, StringComparison.Ordinal)))
+            .Select(asset => asset.PackageName.Text)
+            .Distinct(StringComparer.OrdinalIgnoreCase);
+
+        Parallel.ForEach(naming, path =>
+        {
+            if (!_provider.TryLoadPackage(path, out var package)) return;
+
+            foreach (var entry in package.NameMap)
+            {
+                if (entry.Name is { } name && unread.TryGetValue(name, out var binding) && !binding.Contains(path)) named.TryAdd(name, 0);
+            }
+        });
+
+        return [.. unread.Keys.Where(row => !named.ContainsKey(row))];
+    }
+
+    private static readonly string[] NamingClasses = ["Blueprint", "DataTable", "DataRegistry"];
+
     private readonly ConcurrentDictionary<FAssetData, UObject?> _defaultObjects = new(ReferenceEqualityComparer.Instance);
 
     private UObject? LoadDefaultObject(FAssetData? asset) =>

@@ -2,7 +2,7 @@
 
 `settings.json` has `damageAbsorption`: the split of one hit between the target's absorption effects
 and its Health, and the amount the combat log writes for the hit. The rule is native. Every address
-is from the build 26320967 shipping executable.
+is from the build 26320967 shipping executable, except where a section names another build.
 
 - **`displayText`**: the split, in words.
 - **`loggedAmountText`**: the amount, hit points and absorption of the hit's combat log line.
@@ -20,29 +20,47 @@ is from the build 26320967 shipping executable.
 
 ## The damage driver
 
-`CRDamageCalculationBase`'s execution is 0x1450DCF40. It rolls the attack table, runs the source
-formula once (0x1451079A0, called at 0x1450DD1EF) and then loops:
+The loop's and `round1`'s addresses are from the build 27271866 shipping executable.
+
+`CRDamageCalculationBase`'s execution is 0x14508F330. It rolls the attack table, runs the source
+formula once (0x1450B9EF0, called at 0x14508F5D9) and then loops:
 
 ```
-taken = []; crits = {}; T = 0; A = 0
+taken = []; crits = {}; T = 0; A = 0; AbsorbedDamage = 0
 for pass in 0..29:
-    D = target formula(Raw)                              # 0x145107A70, called at 0x1450DD293
-    if D <= 0: break
-    rest = D
-    AbsorptionPass(taken, crits, &rest, &any, &ranOut)   # 0x1450E4BE0, called at 0x1450DD2ED
-    if not any: T += D; break                            # 0x1450DD381
-    A += D - rest; T += D - rest                         # 0x1450DD30D to 0x1450DD31E
-    if not ranOut: T += rest; break                      # 0x1450DD37B
-    Raw = Raw / PreBlock * rest                          # 0x1450DD326 to 0x1450DD34F
-    gather the target's attributes again                 # vtable +0x2D8, 0x1450DD354
-    block flat = 0; block multiplier = 1                 # 0x1450DD35C, 0x1450DD366
-Total = round(T * DamageMitigationScale)                 # 0x1451078C0, called at 0x1450DD3DE
-H = max(Total - A, 0)                                    # 0x1450DD3E9 to 0x1450DD3FA
-the source's hooks, then the target's, each on H         # 0x1450D4920 at 0x1450DD441 and 0x1450DD475
-AbsorbedDamage = A + the hooks' reductions of H          # 0x1450DD48D
-event amount = -(H + A)                                  # 0x1450DD4C8, 0x1450DD6E2
-Damage attribute += H                                    # 0x1450DD501 to 0x1450DD56F
+    D = target formula(Raw)                              # 0x1450BA020, called at 0x14508F680
+    if D <= 0: break                                     # 0x14508F698
+    scale = max(DamageMitigationScale, 0)                # 0x14508F6A2 to 0x14508F6AF
+    S = D * scale                                        # 0x14508F6B4
+    if S <= 0: T += D; break                             # 0x14508F6B9, 0x14508F797
+    rest = S
+    AbsorptionPass(taken, crits, &rest, &any, &ranOut)   # 0x145096C30, called at 0x14508F6FD
+    if not any: T += D; break                            # 0x14508F702, 0x14508F797
+    A += S - rest; AbsorbedDamage += S - rest            # 0x14508F716 to 0x14508F73A
+    T += (S - rest) / scale                              # 0x14508F720 to 0x14508F73F
+    if not ranOut: T += rest / scale; break              # 0x14508F743, 0x14508F791
+    Raw = Raw / PreBlock * (rest / scale)                # 0x14508F745 to 0x14508F76B
+    gather the target's attributes again                 # vtable +0x2D8, 0x14508F770
+    block flat = 0; block multiplier = 1                 # 0x14508F778, 0x14508F77F
+Total = round1(T * DamageMitigationScale)                # 0x1450B9DE0, called at 0x14508F80D
+H = max(Total - A, 0)                                    # 0x14508F818 to 0x14508F825
+the source's hooks, then the target's, each on H         # 0x145086EF0 at 0x14508F873 and 0x14508F8A7
+if a hook changed H: H = round1(H)                       # 0x14508F8B2, 0x1450BEA90 at 0x14508F8BA
+AbsorbedDamage += the hooks' reduction of H              # 0x14508F8C8 to 0x14508F8DB
+if RawDamage > 0 and H + A <= 0: hit flags = 0x20        # 0x14508F939 to 0x14508F954
 ```
+
+The absorption effects take the damage after `DamageMitigationScale`, so `A`, `rest` and the pools are
+in scaled damage and `T` is in damage before the scale. A scale of 0 leaves every pool unchanged.
+
+`round1` rounds to a whole number. A value above 0 rounding to 0 is 1, and a value below 0 rounding to
+0 is −1 (0x1450B9E9F to 0x1450B9EB9). The source formula and the second execution over the absorption
+pass (0x145090120) round the same way.
+
+A hook raising H adds the increase to `RawDamage` (build 27271866: 0x14508F8E4 to 0x14508F8FB).
+
+The event amount is `-(H + A)`, and the `Damage` attribute gains H. In build 26320967 the driver is
+0x1450DCF40, the event amount 0x1450DD4C8 and the `Damage` gain 0x1450DD501.
 
 The attribute set's `PostGameplayEffectExecute` (0x1450C45C0) reads `Damage`, sets it to 0 and calls
 0x1450C4DB0, and Health becomes `clamp(Health - Damage, MinHealth, MaxHealth)` (0x1450C4E2C to

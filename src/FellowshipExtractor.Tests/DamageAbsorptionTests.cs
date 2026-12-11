@@ -15,6 +15,9 @@ public sealed class DamageAbsorptionTests
         Assert.Equal("CritChance", absorption.CritChanceAttribute);
         Assert.Equal(30, absorption.MostPasses);
         Assert.Contains("2c ÷ (1 + c)", absorption.DisplayText);
+        Assert.Contains("after mitigation and DamageMitigationScale", absorption.DisplayText);
+        Assert.Contains("rest of the hit ÷ DamageMitigationScale goes through mitigation", absorption.DisplayText);
+        Assert.Equal("D × max(DamageMitigationScale, 0)", absorption.Symbols.Single(symbol => symbol.Symbol == "S").Meaning);
         Assert.Contains("absorption left", absorption.LoggedAmountText);
     }
 }

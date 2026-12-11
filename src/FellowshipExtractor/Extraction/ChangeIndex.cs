@@ -240,6 +240,9 @@ public sealed class ChangeIndex
     /// <summary>The constants row a tuning key names for <paramref name="context"/>.</summary>
     public string Row(string key, Entity context) => _modifiers.Row(key, context);
 
+    /// <summary>Whether a property of the ability or effect binds the row.</summary>
+    public bool Binds(EntityReference holder, string row) => _modifiers.Binds(holder, row);
+
     public IReadOnlyList<(EntityType Type, int Id)> Holding(string tag) => _modifiers.Holding(tag);
 
     public IReadOnlyList<int> AbilitiesTagged(string tag) => _modifiers.AbilitiesTagged(tag);

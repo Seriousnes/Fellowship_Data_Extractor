@@ -1357,7 +1357,7 @@
     "longestDrought": 1000
   },
   "damageAbsorption": {
-    "displayText": "The effects with the tag split the hit after mitigation, in order of capacity, least first. Capacity is pool \u00F7 (consumption scaler \u00D7 crit factor). Each pass gives every effect the share D \u00F7 n. When the least capacity is above the share, every effect absorbs the share, its pool loses share \u00D7 consumption scaler \u00D7 crit factor, and the hit is absorbed. Otherwise the effect of least capacity absorbs its capacity and ends, and the rest of the hit goes through mitigation and the effects left again. Health loses max(round(T \u00D7 DamageMitigationScale) \u2212 A, 0). The crit factor is one roll for each effect and hit, with chance 2c \u00F7 (1 \u002B c).",
+    "displayText": "The effects with the tag split the hit after mitigation and DamageMitigationScale, in order of capacity, least first. Capacity is pool \u00F7 (consumption scaler \u00D7 crit factor). Each pass gives every effect the share S \u00F7 n. When the least capacity is above the share, every effect absorbs the share, its pool loses share \u00D7 consumption scaler \u00D7 crit factor, and the hit is absorbed. Otherwise the effect of least capacity absorbs its capacity and ends, and the rest of the hit \u00F7 DamageMitigationScale goes through mitigation and the effects left again. At an S of 0 no effect absorbs. Health loses max(round(T \u00D7 DamageMitigationScale) \u2212 A, 0), and a hook\u0027s change rounds the loss again. A value above 0 rounding to 0 is 1. The crit factor is one roll for each effect and hit, with chance 2c \u00F7 (1 \u002B c).",
     "loggedAmountText": "amount = clamp(|H \u002B A| \u2212 absorption left, 0, Health \u2212 MinHealth). hitPoints = Health before the hit \u2212 amount. absorption = the sum of the pools after the hit. absorbed = A \u002B the reductions of the hooks after the effects. The amount of each DAMAGE_ABSORBED line is the damage one effect absorbed.",
     "symbols": [
       {
@@ -1365,16 +1365,20 @@
         "meaning": "damage left of the hit after mitigation"
       },
       {
+        "symbol": "S",
+        "meaning": "D \u00D7 max(DamageMitigationScale, 0)"
+      },
+      {
         "symbol": "n",
         "meaning": "number of effects with the tag on the target"
       },
       {
         "symbol": "T",
-        "meaning": "damage absorbed plus damage left when the passes end"
+        "meaning": "damage absorbed plus damage left when the passes end, both before DamageMitigationScale"
       },
       {
         "symbol": "A",
-        "meaning": "damage absorbed by the effects"
+        "meaning": "damage absorbed by the effects, after DamageMitigationScale"
       },
       {
         "symbol": "H",

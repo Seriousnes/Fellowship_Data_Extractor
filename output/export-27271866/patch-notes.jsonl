@@ -360,7 +360,7 @@
 {"key":{"slug":"effect","id":225},"added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":226},"added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":227},"name":"Rune Charge","icon":"T_Nhance_RPG_Icons_ShadowRoar","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
-{"key":{"slug":"effect","id":228},"name":"Dark Ritual","icon":"T_ShadowDust","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
+{"key":{"slug":"effect","id":228},"added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":229},"name":"Attack","icon":"T_Nhance_RPG_Icons_HolyHand","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":230},"name":"Haste","icon":"rime_haste_buff_1","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":232},"name":"Channel Ritual","icon":"T_Nhance_RPG_Shadow_05","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
@@ -481,7 +481,7 @@
 {"key":{"slug":"effect","id":1082},"name":"Slow","icon":"T_Status_Slow","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":1083},"name":"Pulled","icon":"T_Nhance_RPG_BloodCombat_25","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":1084},"name":"Wicked Hook","icon":"T_Nhance_RPG_Icons_NightmareChain","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
-{"key":{"slug":"effect","id":1085},"name":"Slow","icon":"T_Nhance_RPG_Icons_NightmareChain","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
+{"key":{"slug":"effect","id":1085},"name":"Slow","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":1086},"name":"Wicked Hook","icon":"T_Nhance_RPG_Icons_NightmareChain","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":1092},"name":"Attack","icon":"T_Nhance_RPG_Icons_NatureWrathDemonic","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}
 {"key":{"slug":"effect","id":1097},"name":"Toxic Spores","icon":"T_NatureSpikes_Demonic","added":false,"fields":[{"label":"Enabled In Game","older":"false"}]}

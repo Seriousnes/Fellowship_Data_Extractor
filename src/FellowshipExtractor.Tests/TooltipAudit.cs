@@ -26,7 +26,7 @@ public enum TooltipNumberStatus
 
     /// <summary>
     /// A document the entity's own document links has the number: a grant, an applied effect, a part, the ability it
-    /// is part of or applied by, its parent class, its borrowed name or a change target. The evidence names the
+    /// is part of or applied by, the effect granting it, its parent class, its borrowed name or a change target. The evidence names the
     /// document.
     /// </summary>
     Linked,
@@ -85,6 +85,7 @@ public static partial class TooltipAudit
         var byKey = new Dictionary<(EntityType, int), JsonObject>();
         var family = new Dictionary<(EntityType, int), List<(EntityType, int)>>();
         var appliedBy = new Dictionary<(EntityType, int), List<(EntityType, int)>>();
+        var grantedBy = new Dictionary<(EntityType, int), List<(EntityType, int)>>();
 
         foreach (var (type, id, _, body) in documents)
         {
@@ -98,6 +99,10 @@ public static partial class TooltipAudit
             }
 
             if (Reference(body["appliedBy"]) is { } applier) Index(appliedBy, applier, (type, id));
+
+            if (type != EntityType.Effect) continue;
+
+            foreach (var granted in References(body["grants"])) Index(grantedBy, granted, (type, id));
         }
 
         var found = new List<TooltipNumber>();
@@ -115,9 +120,11 @@ public static partial class TooltipAudit
             var derivedElsewhere = new List<(Shown Derived, string Source)>();
             var direct = Direct(body);
 
+            foreach (var (kind, granter) in grantedBy.GetValueOrDefault((type, id)) ?? []) direct.Add($"{EntityTypes.Slug(kind)} {granter}");
+
             Walk(body, shown, constants);
 
-            foreach (var linked in Linked((type, id), byKey, family, appliedBy))
+            foreach (var linked in Linked((type, id), byKey, family, appliedBy, grantedBy))
             {
                 if (ReferenceEquals(linked, body)) continue;
 
@@ -262,11 +269,13 @@ public static partial class TooltipAudit
         (EntityType, int) self,
         Dictionary<(EntityType, int), JsonObject> byKey,
         Dictionary<(EntityType, int), List<(EntityType, int)>> family,
-        Dictionary<(EntityType, int), List<(EntityType, int)>> appliedBy)
+        Dictionary<(EntityType, int), List<(EntityType, int)>> appliedBy,
+        Dictionary<(EntityType, int), List<(EntityType, int)>> grantedBy)
     {
         var members = Family(self, family);
 
         var reached = new HashSet<(EntityType, int)>(members);
+        reached.UnionWith(grantedBy.GetValueOrDefault(self) ?? []);
 
         foreach (var member in members)
         {

@@ -260,7 +260,7 @@ public static class ExportRun
 
         var unreachable = Reachability.Unreachable(all);
         var origins = Origins.Of(all);
-        var rooted = references.With(origins);
+        var rooted = references.With(origins).With(Appliers.Of(all));
 
         Console.WriteLine(
             $"  {origins.Count} abilities, effects and talents " +

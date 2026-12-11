@@ -14,6 +14,7 @@ talent	145	1	40%	Missing	Agonizing Blaze	es the damage it deals by 4% up to a ma
 talent	145	2	10	Missing	Agonizing Blaze	y 4% up to a maximum of 40% increased damage at 10 stacks. Every tick on that target increases the	
 talent	162	0	3	Missing	Slow Burn	h time Fire Ball burns enemies up to a total of 3 seconds over its full duration.	
 talent	173	0	15	Missing	Natural Protector	ard and Safe Haven abilities shield players for 15 seconds, absorbing up to 1755% intellect damage	
+talent	189	0	2	Missing	Navir's Keeper	Your Flight of the Navir ability grants 2 stacks of Navir's Keeper.    Navir's Keeper cau	
 talent	213	0	30%	Missing	Aftershock	at take damage from your Shockwave ability take 30% more damage from you for 5 seconds.	
 talent	219	0	30%	Missing	Second Wind	ghness has reduced an amount of damage equal to 30% of your Maximum Health, you gain 20% increased	
 relic-power	255	0	30%	Missing	Restore Mana	Instantly restore 30% of your maximum mana.    Can be used during Glo	
@@ -55,7 +56,7 @@ glyph	703	6	0.2	Missing	The Wayfarer	bility used. Abilities with no cooldown pro
 talent	761	3	6	Missing	Bloodcraze	in a 700 radius around you every 3 seconds for 6 seconds. Additionally, your Owed in Blood stack	
 relic-passive	778	0	0.9	Missing	Dragonbone Dice	Your critical strikes have a chance (0.9 PPM) to increase your Primary Stat by 18% for 1	
 legendary-power	793	5	8	Missing	Carrion Onslaught	s, and then up to 10 again every 2 seconds over 8 seconds.    The total number of Blood Feathers	
-ability	9	0	5	Missing	Binding Ice: Curse	one player is afflicted by an icy curse. After 5 seconds the curse erupts, dealing frost magic d	
+ability	9	0	5	Elsewhere	Binding Ice: Curse	one player is afflicted by an icy curse. After 5 seconds the curse erupts, dealing frost magic d	dungeon-affix 11: 5
 ability	135	1	20%	Missing	Sentinel's Bastion	Every 60 seconds, you gain an absorb equal to 20% Max Health that lasts for 60 seconds.	
 ability	136	1	40%	Missing	Sentinel's Bastion - II	Every 60 seconds, you gain an absorb equal to 40% Max Health that lasts for 60 seconds.	
 ability	152	4	12	Missing	Al'zerac's Shackle	Speed by 65% and their Attack Speed by 40% for 12 seconds.    While Chilled, the afflicted enemie	
@@ -135,12 +136,11 @@ ability	1547	0	30%	Missing	Peacefield	Your Serenity applies a Heal over Time for
 ability	1555	0	3	Missing	Talon's Edict	Your Cold Snap critical strikes conjure 3 Frost Swalllows to instantly attack your enemie	
 ability	1555	1	15%	Missing	Talon's Edict	our Cold Snap and Freezing Torrent damage has a 15% chance to conjure 1 Frost Swalllow.	
 ability	1558	1	800%	Contradicted	Chronoshift	d you.    While channeling Chronoshift you gain 800% increased cooldown recovery and are protected b	CooldownRecovery Multiplicitive 8
-ability	1568	1	50%	Missing	Crackling Inferno	ce and its critical strikes burn the target for 50% of the damage it dealt over 24 seconds.	
 ability	1574	1	29%	Missing	Soulfrost Torrent	of frost damage in an area around them, dealing 29% Intellect damage for each stack of Coalescing F	
 ability	1583	0	2%	Missing	Corrosive Spill	Each Combo Point you spend has a 2% chance to cause you to coat the ground in front	
 ability	1583	1	5	Missing	Corrosive Spill	ound in front of you with a Corrosive Spill for 5 seconds.    Enemies that stand in Corrosive Spi	
 ability	1583	2	72%	Missing	Corrosive Spill	.    Enemies that stand in Corrosive Spill take 72% Agility poison damage every 1.5 seconds.	
-ability	1584	4	1.5	Missing	Event Horizon	rage reduces the cooldown of Starfall Volley by 1.5 seconds.    SPIRIT ABILITY  When you activate y	
+ability	1586	2	30	Elsewhere	Engulfing Flames	cooldown on your Engulfing Flames.    Generates 30 Cinders over its full duration.    CINDERS  For	ability 1275: 0.3; effect 1835: 0.3; effect 1836: 0.3
 ability	1587	1	12	Missing	Searing Blaze	ge every {} seconds for 30 seconds    Generates 12 Cinders over its full duration.    CINDERS  For	
 ability	1589	2	6	Missing	From the Shadows	on a Shadowy Clone to assault that enemy with a 6 combo point Queen's Fang at 100% Power.	
 ability	1589	3	100%	Missing	From the Shadows	that enemy with a 6 combo point Queen's Fang at 100% Power.	
@@ -160,6 +160,7 @@ ability	1881	1	+30%	Missing	Epoch Break	t ability you gain  Spirit of Heroism, g
 ability	1881	3	20	Missing	Epoch Break	granting +30% Haste and +600% Mana Recovery for 20 sec.	
 ability	1927	0	5	Missing	Flash Revision	debt ripples through their being.    Generates 5 Chrona.	
 ability	1964	1	0.5	Missing	Amend Fate	d Fate you gain +100% Cooldown Acceleration for 0.5 seconds.    Generates Mana based on the amount	
+ability	2023	2	20%	Missing	Glacial Assault	our Glacial Blast to explode on impact, dealing 20% of the initial damage to nearby enemies.	
 ability	2061	0	30%	Missing	Sledgehammer	Your Skull Crusher causes 30% of the damage it deals to be dealt to enemies n	
 ability	2064	2	2	Missing	Apocalypse: Explosivo	t dealt over 12 seconds.    Your Apocalypse has 2 Charges, and each time you cast Fire Ball the c	
 ability	2064	3	8	Missing	Apocalypse: Explosivo	oldown of your Apocalypse ability is reduced by 8 seconds.	
@@ -201,6 +202,8 @@ effect	1747	0	+150%	Missing	Schism - Hammer Storm	Your next Hammer Storm deals +
 effect	1867	0	3	Missing	Celestial Impetus	Your next Celestial Shot applies 3 stacks of Lunarlight Mark to the target.	
 effect	1930	0	12%	Missing	Reaper's Reprieve	Healing for 12% of your maximum health over 18 seconds.	
 effect	1931	0	36%	Missing	Reaper's Reprieve - II	Healing for 36% of your maximum health over 18 seconds.	
+effect	2069	0	+20%	Missing	Widow's Malice	Your next Widow's Bite while grant you +20% Spirit for 10 seconds and generate an additiona	
+effect	2070	0	+20%	Missing	Widow's Malice	+20% Spirit and generating an additional 30 energy o	
 effect	2073	0	50%	Missing	Lingering Heartseeker	Taking 50% increased damage from Multishot and Celestial S	
 effect	2079	0	1.5	Missing	Grounded Spirit	Every 1.5 seconds you stand still, you gain 1 stack of Gr	
 effect	2114	0	10%	Missing	Stone Skin	Applies 10% of exploded enemy health over 6 seconds. Does n	
@@ -210,15 +213,15 @@ effect	2258	0	20%	Missing	Freezing Aura	t moving. Slows movement speed of all he
 effect	2262	0	+25%	Contradicted	Drenched in Blood	Your Expertise is increased by +25%	Expertise Additive 0.24
 effect	2267	0	20	Missing	Executioner's Grin	has no cost and deals damage as if it consumed 20 fury.	
 effect	2277	1	600%	Missing	Spirit of Heroism	ed by 30%.    Mana regeneration is increased by 600%.	
+effect	2308	0	0.5	Missing	Icy Flow	met has {} increased critical strike chance and 0.5 seconds reduced cast time or impact delay.	
 effect	2402	0	50%	Missing	Strength of Isilagður	r permanently reduces [Freezing Aura] damage by 50%, but increases Fodir Kaldur's damage dealt by a	
 effect	2402	1	5%	Missing	Strength of Isilagður	Kaldur's damage dealt by all other abilities by 5%.	
 effect	2403	0	50%	Missing	Strength of Eldsupptok	ok permanently reduces [Burning Aura] damage by 50%, but increases Fodir Kaldur's damage dealt by a	
 effect	2403	1	5%	Missing	Strength of Eldsupptok	Kaldur's damage dealt by all other abilities by 5%.	
-effect	2428	0	30%	Missing	Aftershock	Taking 30% extra damage from Helena's attacks	
 effect	2463	0	20%	Missing	Returned Buff	has returned and has reinvigorated itself with 20% increased damage and healing	
-effect	2493	0	50%	Missing	The White Witch's Boon	o the Winter Rune gain a shield absorbing up to 50% of their maximum health that lasts for 60 secon	
-effect	2493	1	60	Missing	The White Witch's Boon	p to 50% of their maximum health that lasts for 60 seconds.    While the shield is active on a pla	
-effect	2493	2	50%	Missing	The White Witch's Boon	hile the shield is active on a player they take 50% reduced damage and are healed over time.	
+effect	2493	0	50%	Elsewhere	The White Witch's Boon	o the Winter Rune gain a shield absorbing up to 50% of their maximum health that lasts for 60 secon	effect 2492: IncomingDamageMultiplier MultiplyCompound 0.5
+effect	2493	1	60	Elsewhere	The White Witch's Boon	p to 50% of their maximum health that lasts for 60 seconds.    While the shield is active on a pla	effect 2492: 60
+effect	2493	2	50%	Elsewhere	The White Witch's Boon	hile the shield is active on a player they take 50% reduced damage and are healed over time.	effect 2492: IncomingDamageMultiplier MultiplyCompound 0.5
 effect	2496	1	3	Missing	Lingering Chill	Movement Speed reduced by 30% per stack.    At 3 stacks Lingering Chill erupts, dealing high dam	
 effect	2551	0	40%	Missing	Solar Shield	rbs incoming damage and reduces damage taken by 40%.	
 effect	2645	0	+30%	Missing	Zenith Technique	Skycrash grants you +30% Parry for 5 seconds	

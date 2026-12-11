@@ -7,6 +7,7 @@ public sealed class ConstantsTable
     private readonly Dictionary<string, List<ConstantRecord>> _byKey;
     private readonly HashSet<string> _namespaces = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, List<ConstantRecord>> _directChildren = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _hidden = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, IReadOnlyList<string>> _named = new(StringComparer.OrdinalIgnoreCase);
 
     public ConstantsTable(AbstractFileProvider provider)
@@ -62,15 +63,22 @@ public sealed class ConstantsTable
         ];
     }
 
+    /// <summary>Leaves the rows out of every namespace. <see cref="Lookup"/> has them still.</summary>
+    public void Hide(IEnumerable<string> rows) => _hidden.UnionWith(rows);
+
+    public int Hidden => _hidden.Count;
+
     public IReadOnlyList<ConstantRecord> DirectlyUnder(string prefix) =>
-        _directChildren.TryGetValue(prefix, out var children) ? children : [];
+        _directChildren.TryGetValue(prefix, out var children)
+            ? [.. children.Where(record => !_hidden.Contains(record.Key))]
+            : [];
 
     public IEnumerable<ConstantRecord> AllUnder(string prefix)
     {
         var scope = prefix + '.';
         foreach (var (key, records) in _byKey)
         {
-            if (key.StartsWith(scope, StringComparison.OrdinalIgnoreCase)) yield return records[0];
+            if (key.StartsWith(scope, StringComparison.OrdinalIgnoreCase) && !_hidden.Contains(key)) yield return records[0];
         }
     }
 }

@@ -10,7 +10,7 @@ public sealed class CombatLogIdTests
     private const int ArcaneVolleyHit = 909;
     private const int ArcaneVolleyDot = 908;
     private const int ArcaneVolley = 749;
-    private const int MaraAutoAttackProc = 1726;
+    private const int XavianAutoAttack = 2562;
 
     private const int FireBallDamageMonitor = 1565;
     private const int FireBall = 1260;
@@ -103,7 +103,7 @@ public sealed class CombatLogIdTests
     [Fact]
     public void A_visual_display_name_does_not_take_the_line_from_an_auto_attack_ability()
     {
-        var effect = Effect(MaraAutoAttackProc);
+        var effect = Effect(XavianAutoAttack);
 
         Assert.True(effect["alwaysUseVisualDisplayName"]!.GetValue<bool>());
         Assert.Equal(EffectClass, IdClass(effect));

@@ -54,6 +54,15 @@ public static class EffectAssetTags
         return [];
     }
 
+    public const string SchoolPrefix = "EffectType.";
+
+    private static readonly string[] SchoolTags = ["EffectType.Physical", "EffectType.Magic"];
+
+    /// <summary>Whether the tag is one of the two schools the damage formula tests, or under one.</summary>
+    public static bool IsSchool(string tag) =>
+        SchoolTags.Any(school => tag.Equals(school, StringComparison.Ordinal) ||
+                                 tag.StartsWith(school + ".", StringComparison.Ordinal));
+
     private static string[]? Combined(IPropertyHolder holder, string container) =>
         PropertyWalk.GetStruct(holder, container) is { } inherited
             ? PropertyWalk.GetTags(inherited, CombinedTagsField)

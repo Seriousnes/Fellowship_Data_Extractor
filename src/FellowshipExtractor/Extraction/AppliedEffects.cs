@@ -67,6 +67,7 @@ public static class AppliedEffects
                 if (property.Name.Equals(RelabelField, StringComparison.Ordinal)) continue;
                 if (Leaf(PropertyWalk.AsString(property.Value)) is not { } name) continue;
                 if (!wanted.Contains(name)) continue;
+                if (UnreadVariables.Holds(export, RowSinks.Head(property.Path))) continue;
 
                 Hold(name, Keying(keyed, property.Path));
             }
@@ -187,7 +188,10 @@ public static class AppliedEffects
         {
             foreach (var property in PropertyWalk.Walk(export))
             {
-                Take(PropertyWalk.AsString(property.Value), wanted, seen, names);
+                if (PropertyWalk.AsString(property.Value) is not { } path || Leaf(path) is not { } name || !wanted.Contains(name)) continue;
+                if (UnreadVariables.Holds(export, RowSinks.Head(property.Path))) continue;
+
+                Take(path, wanted, seen, names);
             }
 
             if (export is not UStruct { ScriptBytecode: { Length: > 0 } bytecode }) continue;

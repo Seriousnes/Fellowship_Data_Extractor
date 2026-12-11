@@ -17,22 +17,32 @@ public static class DocumentProjection
         string? stat = null,
         ChangeIndex? changes = null,
         AppliedLinks? links = null,
-        IReadOnlyDictionary<(EntityType Type, int Id), IReadOnlyList<(EntityType Type, int Id)>>? origins = null)
+        IReadOnlyDictionary<(EntityType Type, int Id), IReadOnlyList<(EntityType Type, int Id)>>? origins = null,
+        IReadOnlyDictionary<int, (EntityType Type, int Id)>? appliers = null)
     {
         public ChangeIndex Changes { get; } = changes ?? ChangeIndex.None;
 
         public AppliedLinks Links { get; } = links ?? AppliedLinks.None;
 
         public References For(string? primaryStat) =>
-            new(types, names, redirects, namesByStat, primaryStat, Changes, Links, origins);
+            new(types, names, redirects, namesByStat, primaryStat, Changes, Links, origins, appliers);
 
-        public References With(ChangeIndex index) => new(types, names, redirects, namesByStat, stat, index, Links, origins);
+        public References With(ChangeIndex index) => new(types, names, redirects, namesByStat, stat, index, Links, origins, appliers);
 
-        public References With(AppliedLinks held) => new(types, names, redirects, namesByStat, stat, Changes, held, origins);
+        public References With(AppliedLinks held) => new(types, names, redirects, namesByStat, stat, Changes, held, origins, appliers);
 
         public References With(
             IReadOnlyDictionary<(EntityType Type, int Id), IReadOnlyList<(EntityType Type, int Id)>> roots) =>
-            new(types, names, redirects, namesByStat, stat, Changes, Links, roots);
+            new(types, names, redirects, namesByStat, stat, Changes, Links, roots, appliers);
+
+        public References With(IReadOnlyDictionary<int, (EntityType Type, int Id)> held) =>
+            new(types, names, redirects, namesByStat, stat, Changes, Links, origins, held);
+
+        /// <summary>Record whose <c>applies</c> alone has the effect.</summary>
+        public EntityReference? Applier(int? effect) =>
+            effect is { } id && appliers is not null && appliers.TryGetValue(id, out var applier)
+                ? Of(applier.Type, applier.Id)
+                : null;
 
         /// <summary>
         /// Effects the abilities in <paramref name="granted"/> apply or have as parts, in grant order, after
@@ -270,7 +280,7 @@ public static class DocumentProjection
             ScalesOff = entity.ScalesOff,
             Placeholders = Spent(Spends(entity), entity.Placeholders),
             Tuning = tuned.Value.Tuning,
-            Schools = Schools(entity.Tags) ?? Schools(entity.ApplierTags),
+            Schools = EffectSchools(entity),
             Modifiers = Stacked(entity.Modifiers, entity.MaxStacks),
             Generates = Generated(entity),
             Thresholds = entity.Thresholds,
@@ -280,7 +290,7 @@ public static class DocumentProjection
             Heroes = Owning(entity),
             Owner = references.At(entity.Owner),
             Origins = references.Origins(entity),
-            AppliedBy = references.At(entity.AppliedBy),
+            AppliedBy = references.At(entity.AppliedBy) ?? references.Applier(entity.NetId),
             VisualDisplayName = entity.VisualDisplayName,
             AlwaysUseVisualDisplayName = entity.AlwaysUseVisualDisplayName,
             LogIdClass = entity.LogIdClass,
@@ -967,6 +977,31 @@ public static class DocumentProjection
     private static bool EndsAnAbbreviation(string name, int at) =>
         at > 0 && char.IsLetter(name[at - 1]) && (at + 1 == name.Length || char.IsWhiteSpace(name[at + 1]));
 
+    /// <summary>
+    /// An effect's schools are those of its own asset tags. The ability applying it names the element of one, such as
+    /// Magic's Frost, and the school of a hit with no school tag.
+    /// </summary>
+    private static IReadOnlyList<string>? EffectSchools(Entity effect)
+    {
+        var own = (effect.EffectTags ?? [])
+            .Where(EffectAssetTags.IsSchool)
+            .Select(tag => tag[EffectAssetTags.SchoolPrefix.Length..])
+            .ToArray();
+
+        if (own.Length == 0) return Schools(effect.ApplierTags);
+
+        static bool Below(string tag, string school) => tag.StartsWith(school + ".", StringComparison.Ordinal);
+
+        string[] named =
+        [
+            .. own.SelectMany(school => (effect.ApplierTags ?? []).Where(tag => Below(tag, school)) is var elements && elements.Any()
+                ? elements
+                : [school]),
+        ];
+
+        return Schools([.. named.Distinct().Where(school => !named.Any(tag => Below(tag, school)))]);
+    }
+
     private static IReadOnlyList<string>? Schools(IReadOnlyList<string>? tags) =>
         (tags ?? [])
             .Where(tag => tag.StartsWith("Magic", StringComparison.Ordinal)
@@ -1007,7 +1042,7 @@ public static class DocumentProjection
     /// modifier applies it. A row a modifier applies has the attribute and op without the value, so a document shows a
     /// modifier's value only through the modifier or change applying it. A row of the
     /// entity's own constants that another entity owns is on that entity's document instead, unless the row sits under
-    /// the entity's own namespace. A row of the entity's own constants that a talent group also reads is under the
+    /// the entity's own namespace, or the entity binds the row and the owner does not. A row of the entity's own constants that a talent group also reads is under the
     /// group's name alone, and a row a placeholder reads under a longer key has the attribute and op the group's
     /// gated modifier applies it under.
     /// </summary>
@@ -1054,7 +1089,14 @@ public static class DocumentProjection
             var own = references.Changes.Reference(row, entity, references) ??
                       references.Changes.Referenced(row, entity, references);
 
-            if (own.Owner is not null && !Under(entity, row)) continue;
+            if (own.Owner is { } owner && !Under(entity, row))
+            {
+                var absolute = references.Changes.Row(row, entity);
+
+                if (entity.OwnRows?.Contains(absolute, StringComparer.OrdinalIgnoreCase) is not true || references.Changes.Binds(owner, absolute)) continue;
+
+                own = own with { Owner = null };
+            }
 
             tuned[row] = own with { Value = value };
             Name(row);
