@@ -85,6 +85,14 @@ public sealed class Settings
 
     public DamageAbsorption DamageAbsorption { get; }
 
+    public EffectDurationRefresh EffectDurationRefresh { get; }
+
+    public IReadOnlyDictionary<string, double> CharacterStateHealthFractions { get; }
+
+    public IReadOnlyDictionary<string, string> CharacterStateComparisons { get; }
+
+    public ManaRegeneration ManaRegeneration { get; }
+
     public IReadOnlyDictionary<string, IReadOnlyList<AttributeCapture>> RelevantAttributesToCapture { get; }
 
     public IReadOnlyList<LeagueKindEntry> LeagueKinds { get; }
@@ -108,6 +116,8 @@ public sealed class Settings
     public StaggerSettings Stagger { get; }
 
     public RespawnSettings Respawn { get; }
+
+    public SpiritPointSettings SpiritPoints { get; }
 
     public Settings(
         AbstractFileProvider provider,
@@ -135,11 +145,13 @@ public sealed class Settings
         AbilityTooltipTexts abilityTooltip,
         EnemySettings enemies,
         StaggerSettings stagger,
-        RespawnSettings respawn)
+        RespawnSettings respawn,
+        SpiritPointSettings spiritPoints)
     {
         Enemies = enemies;
         Stagger = stagger;
         Respawn = respawn;
+        SpiritPoints = spiritPoints;
         _attunementTrees = attunementTrees;
         ModifierTypes = recipes.Types;
         EmptyModifierSlot = widgetText.EmptySlot;
@@ -162,6 +174,10 @@ public sealed class Settings
         LeagueKinds = leagues.Kinds;
         Items = items.Values with { StatEnchantPower = enchants.Power };
         DamageAbsorption = DamageAbsorptions.Read(provider);
+        EffectDurationRefresh = EffectDurationRefreshes.Read(provider);
+        CharacterStateHealthFractions = Thresholds.StateFractions(provider);
+        CharacterStateComparisons = Thresholds.StateComparisons(CharacterStateHealthFractions);
+        ManaRegeneration = ManaRegenerations.Read(provider);
         RelevantAttributesToCapture = CalculationCaptures.Read(provider);
 
         StatCalculation = statCalculation;
@@ -250,8 +266,13 @@ public sealed class Settings
         MultiTargetDamageFalloff = MultiTargetDamageFalloff,
         ProcPerMinuteRoll = ProcPerMinuteRoll,
         DamageAbsorption = DamageAbsorption,
+        EffectDurationRefresh = EffectDurationRefresh,
+        CharacterStateHealthFractions = CharacterStateHealthFractions,
+        CharacterStateComparisons = CharacterStateComparisons,
+        ManaRegeneration = ManaRegeneration,
         Stagger = Stagger,
         Respawn = Respawn,
+        SpiritPoints = SpiritPoints,
         LeagueKinds = LeagueKinds,
         Leagues = Leagues,
         AttunementTrees = _attunementTrees.NamedTrees,

@@ -1007,7 +1007,32 @@
   "damageAbsorption": {
     "displayText": "The effects with the tag split the hit after mitigation, in order of capacity, least first. Capacity is pool \u00F7 (consumption scaler \u00D7 crit factor). Each pass gives every effect the share D \u00F7 n. When the least capacity is above the share, every effect absorbs the share, its pool loses share \u00D7 consumption scaler \u00D7 crit factor, and the hit is absorbed. Otherwise the effect of least capacity absorbs its capacity and ends, and the rest of the hit goes through mitigation and the effects left again. Health loses max(round(T \u00D7 DamageMitigationScale) \u2212 A, 0). The crit factor is one roll for each effect and hit, with chance 2c \u00F7 (1 \u002B c).",
     "loggedAmountText": "amount = clamp(|H \u002B A| \u2212 absorption left, 0, Health \u2212 MinHealth). hitPoints = Health before the hit \u2212 amount. absorption = the sum of the pools after the hit. absorbed = A \u002B the reductions of the hooks after the effects. The amount of each DAMAGE_ABSORBED line is the damage one effect absorbed.",
+    "poolText": "pool = M \u00D7 S \u00D7 I \u00D7 O \u00D7 (1 \u002B X) \u00D7 P when the effect becomes active. S is 1 with useAscensionScaling false. I, O and 1 \u002B X are 1 with useAbsorptionMultipliers false, and 1 \u002B X is 1 for an instigator that is no hero. An application to the effect\u0027s stack keeps the pool, restarts the duration and replaces the spec, so the consumption scaler is the new spec\u0027s.",
     "symbols": [
+      {
+        "symbol": "M",
+        "meaning": "the effect\u0027s AbsorbMagnitude"
+      },
+      {
+        "symbol": "S",
+        "meaning": "the row GlobalAscensionReduceAbsorptionScalerKey names, Ascensions.ReducedHealingAndAbsorb.WhenNotApplied.AbsorbScaler; left out for an instigator with HeroModifier.ReduceHealingAndAbsorb and in a Stronghold"
+      },
+      {
+        "symbol": "I",
+        "meaning": "IncomingAbsorptionMultiplier of the target"
+      },
+      {
+        "symbol": "O",
+        "meaning": "OutgoingAbsorptionMultiplier of the instigator"
+      },
+      {
+        "symbol": "X",
+        "meaning": "Expertise of the instigator"
+      },
+      {
+        "symbol": "P",
+        "meaning": "the power scale of casualPowerScaling CasterStats: 1 unless the dungeon\u0027s power scaling is active"
+      },
       {
         "symbol": "D",
         "meaning": "damage left of the hit after mitigation"
@@ -1041,6 +1066,57 @@
     "critChanceAttribute": "CritChance",
     "mostPasses": 30
   },
+  "effectDurationRefresh": {
+    "displayText": "A refreshed effect with the carry-over tag and without the excluded tag restarts at D \u002B clamp(D \u00D7 L, 0, R). Any other refreshed effect restarts at D.",
+    "symbols": [
+      {
+        "symbol": "D",
+        "meaning": "the effect\u0027s duration"
+      },
+      {
+        "symbol": "L",
+        "meaning": "the carry-over limit"
+      },
+      {
+        "symbol": "R",
+        "meaning": "the effect\u0027s time remaining at the refresh"
+      }
+    ],
+    "carryOverTag": "EffectLogic.CarryOverDuration",
+    "excludedTag": "EffectLogic.Proc",
+    "carryOverLimit": 0.3
+  },
+  "characterStateHealthFractions": {
+    "LowHealth": 0.3,
+    "Healthy": 0.8
+  },
+  "characterStateComparisons": {
+    "LowHealth": "Health \u003C= MaxHealth \u00D7 f",
+    "Healthy": "Health \u003E= MaxHealth \u00D7 f"
+  },
+  "manaRegeneration": {
+    "displayText": "Each tick sets Mana to min(Mana \u002B MaxMana \u00D7 R, MaxMana) while the hero is alive and below MaxMana, then starts the next tick T seconds later. The tick fires on the first server frame past its expiry and keeps no remainder, so ticks are ceil(T \u00D7 F) frames apart. In combat (the hero has the in-combat tag) T is ManaRegenTickTime and R ManaRegenRate; out of combat they are OutOfCombatManaRegenTickTime and OutOfCombatManaRegenRate.",
+    "symbols": [
+      {
+        "symbol": "T",
+        "meaning": "the tick time in seconds"
+      },
+      {
+        "symbol": "R",
+        "meaning": "the share of MaxMana a tick gives"
+      },
+      {
+        "symbol": "F",
+        "meaning": "the server\u0027s frame rate, serverTickRate"
+      }
+    ],
+    "inCombatTag": "CharacterContext.InCombat",
+    "tickTimeAttribute": "ManaRegenTickTime",
+    "rateAttribute": "ManaRegenRate",
+    "outOfCombatTickTimeAttribute": "OutOfCombatManaRegenTickTime",
+    "outOfCombatRateAttribute": "OutOfCombatManaRegenRate",
+    "serverTickRate": 30
+  },
   "stagger": {
     "period": 3,
     "periodRow": "Stagger.Period",
@@ -1072,6 +1148,39 @@
     "cooldownDurationRow": "Shared.RespawnCooldown.Duration",
     "cooldownTag": "Cooldown.Respawn",
     "displayText": "A dead player revives on that player\u0027s own respawn request. The server accepts the request while the character is dead, no boss fight is in progress and the character has no cooldown tag. A respawn before the match\u0027s end applies the cooldown effect to the character. A team wipe is every player character dead: the game mode counts it, the dungeon reset follows, and each player then revives on a request of their own."
+  },
+  "spiritPoints": {
+    "grantText": "Each hit a hero deals to a character, with TotalHealthChange \u003C 0, gives every party member B = V \u00D7 min(M, D) / M \u00D7 S Spirit points, then \u00D7 E when the dungeon timer has expired with the match in progress at a qualifying difficulty. SpiritPoints is then clamped to [0, MaxSpiritPoints] with no rounding. Healing and a death give none.",
+    "refundChanceText": "A Spirit proc\u0027s chance is x / (x \u002B 1) \u002B SpiritRefundChanceFlatIncrease, with x = Spirit \u00D7 SpiritRefundChanceScale of the hero.",
+    "symbols": [
+      {
+        "symbol": "V",
+        "meaning": "the hit target\u0027s SpiritPointValue"
+      },
+      {
+        "symbol": "M",
+        "meaning": "the hit target\u0027s MaxHealth"
+      },
+      {
+        "symbol": "D",
+        "meaning": "the hit\u0027s |TotalHealthChange|, its Health damage and absorbed damage together"
+      },
+      {
+        "symbol": "S",
+        "meaning": "damageScaler"
+      },
+      {
+        "symbol": "E",
+        "meaning": "timerExpiredMultiplier"
+      }
+    ],
+    "grantAbility": "GA_Shared_Passive_SpiritMechanic",
+    "damageScaler": 0.25,
+    "damageScalerRow": "Hero.SpiritPointGain.SpiritPointsFromDamageScaler",
+    "timerExpiredMultiplier": 4,
+    "timerExpiredMultiplierRow": "Hero.SpiritPointGain.DungeonTimerExpiredMultiplier",
+    "gainEffect": "GE_Shared_SpiritPointGain",
+    "setByCallerTag": "SetByCaller.SpiritPoints"
   },
   "leagueKinds": [
     {

@@ -90,3 +90,62 @@ Decoded against **26320967**, the effect stack rule in `EffectStacks.cs`, writte
 | `CalculateAndSetMultiTargetDamageFalloffScaler` in this build, exec thunk 0x144F5AD60; actor count from `GetAllActorsFromTargetData` 0x144A0D930 | **0x145218380**, `sqrtss` 0x1452184C1 |
 | `AcquireTargets_CylinderAoe`, exec thunk 0x145072420; character query, flat list walk | **0x1450FAD20**; 0x1450F3920, 0x145534620 |
 | `CRGameplayEffectDamage` static class | 0x144FF3E90 |
+
+## Visual delay of a spec
+
+Decoded against **26320967**, the visual delay of a spec, written up in `docs/effect-stacks.md`:
+
+| What | Where |
+| --- | --- |
+| `FellowshipMakeEffectSpec(EffectClass, VisualDelay, ScaleVisualDelayWithAbilitySpeed, Level, StackCount)`: `MakeOutgoingSpec`, `SetStackCount`, visual delay | 0x1450E0230; 0x1450E02F5, 0x1450E0332, 0x1450E0391 |
+| Visual delay on a spec: `/ ability time factor` under the scale flag | 0x145244120, `divss` 0x14524416C |
+| `ServerVisualizationTime` (`CRGameplayEffectContext` +0x80) = world time (world vtable +0x730) + delay | **0x14522CFC0**, store 0x14522D00E |
+| Context members: `CachedInstigatorLifeIndex` +0x84, `EffectContextID` +0x88, `AbilityActivationID` +0x90, `RootGEDef` +0x98 | records from 0x148BE9728 |
+| `UCRGameplayCueManager`: static class, vtable, cue handling (+0x318), tick over the kept cues | 0x144FF1B20, 0x148BE9150, **0x1450EDB70**, 0x1450F22D0 |
+| Kept `Executed` cues: list at manager +0x2C8, element 0xF0, time +0xEC; engine handling | 0x1450EDC07 to 0x1450EDDC7; 0x144A7D3A0 |
+| Health change routine: Health set, then the event with `VisualizationWorldTime` (+0x80) from the context | 0x1450C4E72, 0x1450C4F70 |
+| Health change event members: `OverHealOrOverKillAmount` +0x6C, `VisualizationWorldTime` +0x80, `TargetHealthPercent` +0x84 | records 0x148AAED90, 0x148AAEDD0 |
+| `GetVisualDelayFromEffectContext`, `GetVisualDelayFromEffectSpec`, `GetRemainingActiveEffectVisualDelay` | 0x14523A170, 0x14523A1D0, 0x145239890 |
+| `CRAbilitySystemComponent::ApplyGameplayEffectSpecToSelf`: `Status.Stasis` test, chance to apply, engine calls | 0x1452D0F50; 0x1452D1042, 0x1452D14C3, 0x1452D156A, 0x1452D159A |
+| Log record time: `FDateTime` clock to Unix seconds (+0) and milliseconds (+8) | **0x145277950**, clock 0x14130C1A0 |
+| Damage writer: record constructor, then the time | 0x145297249, 0x145297252 |
+| Line writer's time text, `%Y-%m-%dT%H:%M:%S` | 0x145284D30, literal 0x148D350C8 |
+
+## Linked effects
+
+Decoded against **26320967**, `CRLinkedEffectComponent`, written up in `docs/commit-links-possession-events.md`:
+
+| What | Where |
+| --- | --- |
+| Static class body (size 0x40), constructor, vtable; one override, `OnActiveGameplayEffectAdded` (+0x2D0) | 0x14502F880, **0x145030020**, 0x148C495C0; **0x1450BEF10** |
+| Constructor values: `ShouldChildrenRemoveLinkedOnDestroy` +0x28 and `ShouldParentRemoveLinkedOnDestroy` +0x29 true, `ShouldChildrenUpdateLinkedStackCount` +0x2A and `ShouldParentUpdateLinkedStackCount` +0x2B false | `mov dword ptr [rbx+28h],101h` 0x14503003D; records 0x148C46E40 to 0x148C46F00 |
+| `AdditionalEffectsToApply` +0x30, entry 0x70: `EffectClass` +0x00, `RequiredSourceTags` +0x08, `ApplyTo` +0x28, `RequiredTargetTags` +0x30, `BannedSourceTags` +0x50 | records 0x148C46F40, 0x148C46F80 |
+| Entry's tag test against the parent spec's `CapturedSourceTags` (+0x60) and `CapturedTargetTags` (+0xE8) | 0x1450EB070, called at 0x1450BF0EA |
+| Authority test (container +0x118), linked spec from the parent's spec, apply (+0x6B0) | 0x1450BEF28, 0x144A802C0, 0x1450BF316 |
+| Handles kept on the effect context (+0xA0, count +0xA8) | 0x1450BF01E, 0x1450BF329 |
+| Removal handler on `OnEffectRemoved` of the parent (flag test 0x1450BEFAD) and of each linked effect (0x1450BF374): `RemoveActiveGameplayEffect(handle, 1)` on every handle | **0x1450BF520**, call 0x1450BF5DE |
+| Stack handler on `OnStackChanged` under the two stack flags | 0x1450C3CB0; tests 0x1450BEFFC, 0x1450BF3A3 |
+| `GameplayEffectComponent` vtable and constructor | 0x1489478B8, 0x144AA0090 |
+
+## Lowest value index and delayed effect application
+
+Decoded against **26320967**, the lowest value index, the outgoing effect cache and the delayed effect application,
+written up in `docs/butterfly-tie-order-delayed-effects-and-spirit-point-grants.md`:
+
+| What | Where |
+| --- | --- |
+| `CRBlueprintLibrary::CrGetLowestValueIndex(TArray<float>)`, exec thunk 0x144F60C30, native table entry 0x148B30F10 | **0x1452213B0** |
+| Its compare: `best` from `FLT_MAX` (0x147CCE8D8), index from -1, a strictly lower value alone replaces | `comiss` 0x145221480, `cmovbe` 0x145221489; four-element loop 0x1452213F0 |
+| `CROutgoingEffectCacheComponent`: class registration (size 0xC0), constructor, vtable; handle array +0xA8, delegate handle +0xB8 | 0x14503DCA0, 0x145270960, 0x148C60900 |
+| Its natives `GetAllActiveEffectsOfType`, `GetAllActiveEffectsWithAssetTags`, `GetOutgoingEffects`: exec thunks, native table | 0x14503EFF0, 0x14503F100, 0x14503F320; 0x148C60DF8 |
+| `GetAllActiveEffectsWithAssetTags` body: `EffectTagQuery` (query +0x68), walk of the array from index 0 | **0x145279850**; 0x145279960, 0x145279B6D to 0x145279BE7 |
+| `GetAllActiveEffectsOfType` body | 0x145279770 |
+| Cache `BeginPlay` (vtable +0x3C0): binding to the owner component's `OnGameplayEffectAppliedDelegateToTarget` (+0x188), first fill | **0x145272100**; 0x145272185, 0x14521FE50 |
+| Cache applied handler: `AddUnique` at the end, removal delegate (event set +0x18) bound | **0x14527DBD0**; 0x145261BC0, 0x14527DC7E |
+| Cache removal handler, entries after the removed one moved down in order; unbind (vtable +0x478) | 0x14527DCA0; 0x14527DB30 |
+| Event set of an active effect by handle; character's ability system component getter | 0x144A0D650; 0x1452EBDE0 |
+| `CRAbilitySystemComponent::DelayEffectApplication(Spec, TargetData, Delay)`, exec thunk 0x144F17220, native table entry 0x148ABA460 | **0x1452D3950** |
+| Its authority test, pending map (component +0x1400, entry 0x50, timer handle +0x40), id counter | 0x1452D396D to 0x1452D39AE; 0x1452D3A1B; 0x14A3C845C |
+| Its timer: world timer manager, rate `Delay`, loop false, first delay -1 | 0x1452D3B23, 0x1452D3C09 to 0x1452D3C2E |
+| Timer handler: entry removed, spec applied to each target of the target data | **0x1452D8B80**; 0x1452D8C1E, 0x145216BF0 called at 0x1452D8C3A |
+| `UWorld::GetTimerManager` | 0x1440B8620 |

@@ -43,8 +43,21 @@ public static class DamageAbsorptions
                 "amount = clamp(|H + A| − absorption left, 0, Health − MinHealth). hitPoints = Health before the " +
                 "hit − amount. absorption = the sum of the pools after the hit. absorbed = A + the reductions of " +
                 "the hooks after the effects. The amount of each DAMAGE_ABSORBED line is the damage one effect absorbed.",
+            PoolText =
+                "pool = M × S × I × O × (1 + X) × P when the effect becomes active. S is 1 with useAscensionScaling " +
+                "false. I, O and 1 + X are 1 with useAbsorptionMultipliers false, and 1 + X is 1 for an instigator " +
+                "that is no hero. An application to the effect's stack keeps the pool, restarts the duration and " +
+                "replaces the spec, so the consumption scaler is the new spec's.",
             Symbols =
             [
+                new("M", "the effect's AbsorbMagnitude"),
+                new("S", "the row GlobalAscensionReduceAbsorptionScalerKey names, " +
+                         "Ascensions.ReducedHealingAndAbsorb.WhenNotApplied.AbsorbScaler; left out for an instigator " +
+                         "with HeroModifier.ReduceHealingAndAbsorb and in a Stronghold"),
+                new("I", "IncomingAbsorptionMultiplier of the target"),
+                new("O", "OutgoingAbsorptionMultiplier of the instigator"),
+                new("X", "Expertise of the instigator"),
+                new("P", "the power scale of casualPowerScaling CasterStats: 1 unless the dungeon's power scaling is active"),
                 new("D", "damage left of the hit after mitigation"),
                 new("S", "D × max(DamageMitigationScale, 0)"),
                 new("n", "number of effects with the tag on the target"),

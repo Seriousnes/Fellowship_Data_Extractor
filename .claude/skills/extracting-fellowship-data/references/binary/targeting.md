@@ -65,3 +65,33 @@ Decoded against **26320967**, the target selection defaults in `CreatureAbilityR
 | RemainingHealthActorSet `SelectionType` +0x78: 0, `LeastHealthLeft` | constructor 0x14506F2E0, store 0x14506F341 |
 | RandomPreferRoleActorSet `PreferredRole` +0x78: 0, `ROLE_TANK` | constructor 0x14506F160, store 0x14506F1C1 |
 | A class's constructor: name literal, registration record [-8] StaticClass, `GetPrivateStaticClassBody` argument [r11-30h] | 0x14144CE70; UObject base constructor 0x14156D290 |
+
+## Hero threat targeting
+
+Decoded against **26320967**, the hero threat target acquisition, the targeting filters and the aggro subsystem,
+written up in `docs/hero-threat-targeting-spirit-and-resource-lines.md`:
+
+| What | Where |
+| --- | --- |
+| `AcquireTargets_HeroThreat(TargetingCharacter, SelectionPolicy, FilterCollection)`, exec thunk 0x145072740 | **0x1450FB130** |
+| `CRAggroSubsystem`: static class (size 0xE8), vtable, getter from an object's world; map owner to targets +0x48, map target to owners +0x98 | 0x144F326E0, 0x148AE20D0, 0x1452C6DE0 |
+| Lookup in the target to owners map; relation adder `(subsystem, owner, target)` | 0x1452C7840; **0x1452C25A0** |
+| Relation removers: a character's, an owner's, a component's | 0x1452C5500, 0x1452C5870, 0x1452CE280 |
+| `CRAggroComponent` (AI character +0xDB8): threat list +0x138 (entry 0x10: target, threat +8, time +0xC), threat add, additive wrapper, threat getter | **0x145143870**, 0x145141AA0, 0x145140FD0 |
+| Threat add's tests: hostility table, `CharacterStatus.PauseSuccessiveThreatGeneration` (0x14A3CA228), relation adder call | 0x148D2CB40, 0x1451439FF, 0x145143AC1 |
+| Applied effect threat handler, bound by the base character's `PossessedBy` to component +0x1A0 and +0x170 | **0x1452EFFC0**; 0x1452F1675, 0x1452F16B7 |
+| Its tags: `EffectLogic.NoThreatGeneration`, `EffectType.Beneficial`, `EffectType.Harmful`, `Effect.Buff`, `Effect.Debuff` | 0x14A3C9E98, 0x14A3C9E68, 0x14A3C9E70, 0x14A3C8D20, 0x14A3C8D30 |
+| Threat to nearby AI characters; `CharacterStatus.DoNotReceiveThreadPropagation` | 0x14513CCD0; 0x14A3CA230 |
+| Threat execution (set-by-caller tag global 0x14A3CA5D0); threat multiplier execution (`SetByCaller.ThreatMultiplier` 0x14A3CA5D8); an execution over the same map with the tag global 0x14A3CA5E0 | 0x145108410; 0x145109880; 0x145109DA0 |
+| Base character's revive routine; hero override (vtable +0xA68) | 0x1452E4C20; 0x14530B180 |
+| Filter context (0x48): character +0, location +0x10, direction +0x28, transform flag +0x40; constructor with a transform; origin getter | 0x1450F4140; **0x1450CE450** |
+| Filter collection application with pruning, without | 0x1450CC200, 0x1450CC130 |
+| `AddFilter_Distance` exec thunk, filter vtable, apply, one target's test, distance to a character's collision | 0x1450668C0, 0x148CA84C0, 0x1450FE100, 0x1450F4B50, **0x145239ED0** |
+| `AddFilter_LineOfSight` exec thunk, filter vtable, apply; `CRSightSubsystem` class, character test, location test | 0x145067D80, 0x148CA85B0, 0x1450FF250; 0x14505A360, 0x1452C45C0, 0x1452C4FF0 |
+| `AddFilter_CharacterContext` exec thunk, parameter records, filter vtable, one target's test | 0x1450660E0, 0x148CA51D0, 0x148CA8510, **0x1450F49C0** |
+| State getters: dead, in combat, untargetable, untargetable for a team, unhittable, falling, moving | 0x1452EB520, 0x1452EB660, 0x1452EEAE0, 0x1452EEC10, 0x1452EBB40, 0x1452EB5C0, 0x1452EB700 |
+| `Status.Untargetable`, `CharacterStatus.Untargetable`, `CharacterStatus.Unhittable` tag globals | 0x14A3CA9F8, 0x14A3CA190, 0x14A3CA198 |
+| `ECRTargetFilter_BoolState` record, members | 0x149F90838, 0x148AD8070 |
+| `CRAbilityTargetSelectionPolicy_ClosestActorSet`: class registration, vtable, `ActorSet` rule (+0x2C8), least distance picker (+0x2D0) | 0x14506C5C0, 0x148CB5B48, 0x145105040, **0x145103070** |
+| `CrApplyTransformTargetingFilters`, exec thunk 0x145069000, parameter records 0x148CA2200 | **0x14524B910** |
+| Native function table of the targeting library (name, exec thunk) | 0x148CA87E0 onward |

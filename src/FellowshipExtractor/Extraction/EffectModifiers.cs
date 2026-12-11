@@ -15,6 +15,13 @@ public sealed record EffectMagnitudes(
         new([], new Dictionary<string, IReadOnlyDictionary<string, double>>(StringComparer.Ordinal));
 
     public IReadOnlyList<string> DurationGates { get; init; } = [];
+
+    /// <summary>
+    /// The duration a custom duration calculation answers when its source holds one tag it tests, for each tag whose
+    /// answer differs from the bare one.
+    /// </summary>
+    public IReadOnlyDictionary<string, double> DurationsByTag { get; init; } =
+        new Dictionary<string, double>(StringComparer.Ordinal);
 }
 
 public sealed record SlotUse(string Attribute, string? Op, string? Row, string? SetByCallerTag, bool Executed)
@@ -80,6 +87,7 @@ public static class EffectModifiers
         var modifiers = new List<EffectModifier>();
         var talents = new Dictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
         var durationGates = new SortedSet<string>(StringComparer.Ordinal);
+        var durationsByTag = new SortedDictionary<string, double>(StringComparer.Ordinal);
 
         foreach (var slot in slots)
         {
@@ -116,7 +124,7 @@ public static class EffectModifiers
                 });
             }
 
-            if (gates is { Count: > 0 }) Vary(slot, read, gates, provider, constants, talents, effect);
+            if (gates is { Count: > 0 }) Vary(slot, read, gates, provider, constants, talents, durationsByTag, effect);
             if (gates is { Count: > 0 } && slot.Attribute.Equals(DurationField, StringComparison.Ordinal)) durationGates.UnionWith(gates);
         }
 
@@ -128,6 +136,7 @@ public static class EffectModifiers
                 StringComparer.Ordinal))
         {
             DurationGates = [.. durationGates],
+            DurationsByTag = new Dictionary<string, double>(durationsByTag, StringComparer.Ordinal),
         };
     }
 
@@ -392,6 +401,7 @@ public static class EffectModifiers
         AbstractFileProvider provider,
         ConstantsTable constants,
         Dictionary<string, Dictionary<string, double>> talents,
+        IDictionary<string, double> durationsByTag,
         EffectContext? effect)
     {
         var seen = new HashSet<string>(bareGates, StringComparer.Ordinal);
@@ -411,6 +421,7 @@ public static class EffectModifiers
             }
 
             if (read.Value is not { } value || value == bare.Value) continue;
+            if (slot.Attribute.Equals(DurationField, StringComparison.Ordinal)) durationsByTag[gate] = value;
             if (Talent(gate) is not { } named) continue;
 
             if (!talents.TryGetValue(named, out var fields)) talents[named] = fields = new(StringComparer.Ordinal);

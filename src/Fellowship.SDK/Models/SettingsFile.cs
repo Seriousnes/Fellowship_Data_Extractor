@@ -84,9 +84,29 @@ public sealed record SettingsFile
 
     public DamageAbsorption DamageAbsorption { get; init; } = new();
 
+    public EffectDurationRefresh EffectDurationRefresh { get; init; } = new();
+
+    /// <summary>
+    /// The health fraction of each native character state (<c>CharacterContext.LowHealth</c> for <c>LowHealth</c>), from
+    /// the <c>*FractionTheshold</c> keys of <c>[/Script/fellowship.CRCharacterBase]</c> in DefaultGame.ini.
+    /// </summary>
+    public IReadOnlyDictionary<string, double> CharacterStateHealthFractions { get; init; } =
+        new Dictionary<string, double>(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The test of each state in <see cref="CharacterStateHealthFractions"/>, with <c>f</c> its fraction.
+    /// <c>CRCharacterBase::Tick</c> runs it once a frame and grants or removes the state's tag.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> CharacterStateComparisons { get; init; } =
+        new Dictionary<string, string>(StringComparer.Ordinal);
+
+    public ManaRegeneration ManaRegeneration { get; init; } = new();
+
     public StaggerSettings? Stagger { get; init; }
 
     public RespawnSettings? Respawn { get; init; }
+
+    public SpiritPointSettings? SpiritPoints { get; init; }
 
     public IReadOnlyList<LeagueKindEntry> LeagueKinds { get; init; } = [];
 

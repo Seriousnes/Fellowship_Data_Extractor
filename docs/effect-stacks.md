@@ -125,6 +125,57 @@ calling it.
 - With an `Ability`, the spec has the ability's tags and the SetByCaller magnitudes of the ability's own spec (vtable
   +0x2E0 of the ability, called at 0x14522E4A1).
 
+## The visual delay of a spec
+
+`FellowshipMakeEffectSpec(EffectClass, VisualDelay, ScaleVisualDelayWithAbilitySpeed, Level, StackCount)` (exec
+thunk 0x144FED8A0, native 0x1450E0230) makes the spec through the ability's component (`MakeOutgoingSpec`,
+0x1450E02F5) and writes the stack count (0x1450E0332). A `VisualDelay` above 0 goes to 0x145244120 (called at
+0x1450E0391):
+
+- With `ScaleVisualDelayWithAbilitySpeed` the delay is divided by the ability's time factor (0x1450E06E0, called
+  at 0x145244167): Haste for an ability with `ScaleTimeWithHaste`.
+- 0x14522CFC0 writes `ServerVisualizationTime`, `CRGameplayEffectContext` +0x80: the world's time plus the delay
+  (0x14522CFF9 to 0x14522D00E). The context's next members are `CachedInstigatorLifeIndex` +0x84,
+  `EffectContextID` +0x88, `AbilityActivationID` +0x90 and `RootGEDef` +0x98.
+
+The readers of `ServerVisualizationTime`:
+
+| Reader | Where | Use |
+| --- | --- | --- |
+| `UCRGameplayCueManager` virtual +0x318 (vtable 0x148BE9150) | 0x1450EDB70, read 0x1450EDBBF | An `Executed` cue with the time ahead of the world's time is kept in the manager's list (+0x2C8, element 0xF0, time at +0xEC) in place of the engine's handling (0x144A7D3A0). |
+| Health change routine of the attribute set | 0x1450C4DB0, read 0x1450C4F70 | The time is the health change event's `VisualizationWorldTime` (+0x80). The routine sets Health first (0x1450C4E72). |
+| Damage redirect hook | 0x14527DD90, read 0x14527DF96 | The redirected damage has the same time. |
+| `GetVisualDelayFromEffectContext`, `GetVisualDelayFromEffectSpec` | 0x14523A170, 0x14523A1D0 | `max(ServerVisualizationTime - world time, 0)`, for a Blueprint graph. |
+| `GetRemainingActiveEffectVisualDelay`, `GetGameplayCueVisualDelayTime` | 0x145239890, exec thunk 0x144F6C700 | The same difference for an active effect and for a cue's parameters. |
+
+The application of the spec has no read of the time:
+
+- `K2_ApplyGameplayEffectSpecToTarget` reaches `UGameplayAbility::ApplyGameplayEffectSpecToTarget` (0x1449D9250)
+  and the target data's `ApplyGameplayEffectSpec` in the same call.
+- `CRAbilitySystemComponent::ApplyGameplayEffectSpecToSelf` (0x1452D0F50) tests the `Status.Stasis` immunity, the
+  chance to apply and an effect component of class 0x144F7F240, and calls the engine's routine (0x1452D156A,
+  0x1452D159A). An instant effect executes inside that call (0x1449FD77C).
+- The damage driver's call of the meters (0x14527C080) copies the event with its `VisualizationWorldTime`
+  (0x14527C210) and calls the combat log's damage writer (0x145296FB0, called at 0x14527C422). The writer has no
+  read of event +0x80.
+- Each combat log record takes its time at its creation: 0x145277950 writes the Unix seconds (record +0) and the
+  milliseconds (+8) of `FDateTime`'s clock (0x14130C1A0), and the damage writer calls it right after the record's
+  constructor (0x145297252). The line writer (0x1452A0AD0) prints that time (0x145284D30, format
+  `%Y-%m-%dT%H:%M:%S`).
+
+A spec's visual delay therefore moves the `Executed` cues of its effect and the visualization time of its health
+change. The effect's execution, the Health change and the combat log line have the time of the application call.
+
+### Twilight Skybolt
+
+`GA_Weapon_InstantChargedProjectileHealOrDamage`, ability 156, has `ImpactVisualDelay` 0.3 and `ScaleTimeWithHaste`.
+Its graph commits the ability (ubergraph offset 910), makes the spec with `FellowshipMakeEffectSpec(effect,
+ImpactVisualDelay, true, 1, 1)` (offset 295) and applies it with `K2_ApplyGameplayEffectSpecToTarget` (offset
+521), with no latent node between the commit and the application. The damage effect and the heal effect are
+`CRGameplayEffectDamage` classes with no `DurationPolicy` stated, so each is `Instant`. The hit and its combat
+log line are therefore at the activation, and `ServerVisualizationTime` is the activation's world time plus
+`0.3 / Haste`.
+
 ## Entropic Burst
 
 Aeona's talent 592 has effect 2819, `GE_Lisa_Talent_SingleTargetDot_DotAoe_Dot`, and ability 1957,
