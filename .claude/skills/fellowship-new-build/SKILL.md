@@ -1,6 +1,6 @@
 ---
 name: fellowship-new-build
-description: Takes a new Fellowship Steam build from extraction to a squash-merged PR. Runs only when a person or the daily build watch types /fellowship-new-build followed by the Steam build id.
+description: Takes a new Fellowship Steam build from extraction to a squash-merged PR, or to a held PR when the patch changes nothing. Runs only when a person or the daily build watch types /fellowship-new-build followed by the Steam build id.
 disable-model-invocation: true
 argument-hint: <steam build id>
 ---
@@ -25,12 +25,15 @@ The `extracting-fellowship-data` skill says how to extract, read and trace a val
 
 ```bash
 git fetch origin
-gh pr list --head build-<id> --state open --json number,url,isDraft
+gh pr list --head build-<id> --state all --json number,url,isDraft,state,body
 git log --oneline origin/master..HEAD
 ```
 
+A closed, unmerged PR ends the run with no change.
+
 An open PR means an earlier run stopped part way. Continue from the first step its commits and checks have not completed.
 A draft PR with a `## Blocked` section names the blocker. Try that blocker again before anything else.
+An open PR with a `## Held` section ends the run with no change.
 
 ## 2. Extract
 
@@ -54,6 +57,9 @@ git status --short output/ui src/Fellowship.SDK/settings.json
 ```
 
 `output/export-<id>/patch-notes.jsonl` has the added, removed and changed entities. Record them by name for the PR.
+
+An empty patch is 0 added, 0 removed and 0 changed in every type, and 0 notes in `patch-notes.jsonl`. Record whether the
+patch is empty for step 8.
 
 A regression is any of these:
 
@@ -126,6 +132,18 @@ gh pr view <number> --json reviewDecision,reviews,comments
 Load `addressing-pr-review-comments` for any unresolved thread, and watch the checks again after each push.
 
 ## 8. Merge and clean up
+
+An empty patch from step 3 merges only with a justification, one of these:
+
+- an extraction fix from step 3 or step 4, in the `## Extraction` section
+- a `settings.json` member changed, `buildDate` excepted
+- a texture in `output/ui/` added, removed or changed
+
+An empty patch with no justification holds the PR. Add a `## Held` section to the body: `compare-builds.cs` found 0
+added, 0 removed and 0 changed, and no justification applies. Leave the PR open and ready, leave the worktree in place,
+and stop there. A person merges or closes a held PR.
+
+Every other PR merges:
 
 ```bash
 gh pr merge <number> --squash

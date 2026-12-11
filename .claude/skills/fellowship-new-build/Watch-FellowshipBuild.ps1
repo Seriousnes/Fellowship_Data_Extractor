@@ -170,6 +170,13 @@ try {
         return
     }
 
+    $held = gh pr list --repo $repoSlug --head $name --state all --json state,body --jq '[.[] | select(.state == "CLOSED" or (.state == "OPEN" and (.body | contains("## Held"))))] | length'
+    if ($LASTEXITCODE -ne 0) { throw "gh pr list for $name failed." }
+    if ([int]$held -gt 0) {
+        Write-Log "The PR for $name is held or closed. A person merges or closes a held PR."
+        return
+    }
+
     $worktree = (Invoke-Git worktree list --porcelain) -join "`n" -split "`n`n" |
         Where-Object { $_ -match "(?m)^branch refs/heads/$([regex]::Escape($name))$" } |
         ForEach-Object { if ($_ -match '(?m)^worktree (.+)$') { $Matches[1] } } |
