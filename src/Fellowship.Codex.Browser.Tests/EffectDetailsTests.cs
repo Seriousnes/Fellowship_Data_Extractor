@@ -12,6 +12,8 @@ public sealed class EffectDetailsTests(Site site)
     [InlineData("/effect/3266", "Applied when you use")]
     [InlineData("/effect/3266", "Lonesome Song")]
     [InlineData("/effect/106", "Weapon abilities")]
+    [InlineData("/effect/106", "Beneficial")]
+    [InlineData("/effect/3370", "Harmful")]
     [InlineData("/ability/171", "Internal cooldown")]
     [InlineData("/ability/171", "Excludes")]
     [InlineData("/legendary-power/411", "Expertise Multiplier")]

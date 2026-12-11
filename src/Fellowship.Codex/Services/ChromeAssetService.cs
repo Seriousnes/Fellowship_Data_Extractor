@@ -61,6 +61,8 @@ public interface IChromeAssetService
 
     string GemSocketPlate { get; }
 
+    string UnknownIcon { get; }
+
     [return: NotNullIfNotNull(nameof(icon))]
     string? Texture(string? icon);
 
@@ -112,6 +114,7 @@ public sealed class ChromeAssetService(
     private const string SlotBevelTexture = "T_Borders_GlassFrame";
     private const string SlotPlateTexture = "T_Borders_EmptySlot";
     private const string GemSocketTexture = "T_Icons_Gems_EmptySlot";
+    private const string UnknownIconTexture = "T_Icons_RoleBadge_Question";
     private const string PlainSlotBackingTexture = "T_Buttons_AbilityBarBackground_Small";
     private const string PlainSlotFrameTexture = "T_Buttons_SmallAbilityButton_Default";
     private const string TalentBandTexture = "T_Backgrounds_TalentTreeTierBackground_Unlocked";
@@ -213,6 +216,8 @@ public sealed class ChromeAssetService(
     public string SlotPlate => Url(SlotPlateTexture);
 
     public string GemSocketPlate => Url(GemSocketTexture);
+
+    public string UnknownIcon => Url(UnknownIconTexture);
 
     [return: NotNullIfNotNull(nameof(icon))]
     public string? Texture(string? icon) => icon is null ? null : Url(icon);

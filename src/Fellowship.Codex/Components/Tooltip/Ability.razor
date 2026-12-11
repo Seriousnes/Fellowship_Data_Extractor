@@ -2,9 +2,9 @@
 
 <div class="@TooltipView.Root @(overview.Stated ? TooltipView.AbilityCard : null) @(Rarity is null ? "plain" : null)" style="@Ui.Variables(Rarity)">
     <style>@Sheet</style>
-    @if (Query.ShowIcon && Texture is { } texture)
+    @if (Query.ShowIcon)
     {
-        <Icon Src="@texture" Rarity="@Rarity?.Name" Width="TooltipView.SlotWidth" Lazy="false" />
+        <Icon Src="@Texture" Rarity="@Rarity?.Name" Width="TooltipView.SlotWidth" Lazy="false" />
     }
     <div class="card">
         <header class="head">

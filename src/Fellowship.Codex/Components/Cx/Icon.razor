@@ -1,10 +1,7 @@
 @inject ICodexViewService Ui
 
 <figure class="fx-slot @(Rarity is null ? "plain" : null)" style="@Chrome">
-    @if (Src is { } texture)
-    {
-        <img alt="" loading="@(Lazy ? "lazy" : "eager")" src="@texture" />
-    }
+    <img class="@(Src is null ? "unknown" : null)" alt="" loading="@(Lazy ? "lazy" : "eager")" src="@(Src ?? Ui.Chrome.UnknownIcon)" />
 </figure>
 
 @code {

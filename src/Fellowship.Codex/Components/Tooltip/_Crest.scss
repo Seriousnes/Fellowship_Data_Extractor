@@ -58,6 +58,16 @@ $plain-slot-well-chamfer: 16;
     &.plain img {
       clip-path: well($plain-slot-canvas, $plain-slot-well-inset, $plain-slot-well-chamfer);
     }
+
+    // The unknown icon's ring fits inside the well.
+    img.unknown {
+      $well: math.div($plain-slot-well-inset, $plain-slot-canvas);
+
+      inset: math.percentage($well);
+      width: math.percentage(1 - 2 * $well);
+      height: math.percentage(1 - 2 * $well);
+      clip-path: none;
+    }
   }
 }
 

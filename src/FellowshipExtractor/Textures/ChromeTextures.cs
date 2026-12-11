@@ -58,6 +58,7 @@ public static class ChromeTextures
         "T_Borders_Glows_ItemSquare",
         "T_Borders_EmptySlot",
         "T_Icons_Gems_EmptySlot",
+        "T_Icons_RoleBadge_Question",
         "T_Buttons_AbilityBarBackground_Small",
         "T_Buttons_SmallAbilityButton_Default",
 

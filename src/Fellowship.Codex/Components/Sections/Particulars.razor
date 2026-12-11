@@ -320,6 +320,11 @@
     {
         var rows = new List<Row>();
 
+        if (Entity is EffectDocument held && HostilityBadge.Of(held) is { } hostility)
+        {
+            rows.Add(new Row("Hostility", null, @<HostilityBadge Hostility="@hostility" />));
+        }
+
         foreach (var fact in Facts)
         {
             rows.Add(new Row(fact.Label, fact.Unit, fact.Href is null

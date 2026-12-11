@@ -1,0 +1,15 @@
+<span class="cx-hostility" data-hostility="@Hostility">@Hostility</span>
+
+@code {
+    private const string Prefix = "EffectType.";
+
+    private const string Harmful = "Harmful";
+
+    private const string Beneficial = "Beneficial";
+
+    [Parameter, EditorRequired] public string Hostility { get; set; } = string.Empty;
+
+    /// <summary>The effect's <c>EffectType.Harmful</c> or <c>EffectType.Beneficial</c> tag by its last segment, or null where the effect has neither.</summary>
+    public static string? Of(EffectDocument effect) =>
+        new[] { Harmful, Beneficial }.FirstOrDefault(name => effect.EffectTags?.Contains(Prefix + name) is true);
+}
