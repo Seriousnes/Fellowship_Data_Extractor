@@ -58,6 +58,15 @@ Decoded against **26320967**, implemented in `AbilityCooldowns.cs` and written u
 | `ChargeGameplayEffectClass` +0x618, `FreeChargeOwnedAnyTags` +0x620 | getter 0x144FEC290 at vtable +0x508 |
 | Native `GetMaximumCharges` returns 0 | 0x1450E18E0 |
 
+Decoded against **27271866**, behind the charge entry of `NativeDurationReads` in `CooldownScaling.cs`:
+
+| What | Where |
+| --- | --- |
+| `ApplyCooldown`: the charge class for a class with a duration and an ability above 1 charge, otherwise the cooldown class | **0x14508BD20**; duration test 0x145094480, charges above 1 0x14508BE53 |
+| Cooldown spec builder for both classes: `(1 - CooldownReduction) × ((base + pre) × multipliers + post)` | **0x145094C00** |
+| `CRChargeEffect` constructor, `CRCooldownReductionMagnitudeCalc` as the duration calculation | **0x145099260** |
+| `CRCooldownReductionMagnitudeCalc` returns 1 - `CooldownReduction` | **0x14509CE30** |
+
 ## Cooldown spec and charms
 
 Decoded against **26320967**, behind the relic cooldown factor in `docs/cooldown-haste.md`:

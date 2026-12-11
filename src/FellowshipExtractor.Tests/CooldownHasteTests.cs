@@ -1,5 +1,7 @@
 using System.Text.Json.Nodes;
 
+using FellowshipExtractor.Extraction;
+
 namespace FellowshipExtractor.Tests;
 
 public sealed class CooldownHasteTests
@@ -52,19 +54,53 @@ public sealed class CooldownHasteTests
     public void ColdSnapRechargesOnTheChargeEffect()
     {
         Assert.Equal([CooldownRecovery, Haste], TimeRate(ColdSnap));
-        Assert.Null(Duration(ColdSnap));
+        Assert.Equal([CooldownReduction], Duration(ColdSnap));
     }
 
     [Fact]
     public void PricklyVineRechargesWithoutHaste()
     {
         Assert.Equal([CooldownRecovery], TimeRate(PricklyVine));
-        Assert.Null(Duration(PricklyVine));
+        Assert.Equal([CooldownReduction], Duration(PricklyVine));
     }
 
     [Fact]
     public void TwilightSkyboltRechargesWithoutCooldownRecovery() =>
         Assert.Equal([Haste], TimeRate(TwilightSkybolt));
+
+    [Fact]
+    public void EveryAbilityAboveOneChargeRechargesWithCooldownReduction()
+    {
+        var charged = Export.Loaded.Documents
+            .Where(document => document.Type == EntityType.Ability && document.Body["charges"]?.GetValue<double>() > 1)
+            .Select(document => document.Body)
+            .Where(ability => ability["cooldown"] is not null)
+            .ToArray();
+
+        Assert.NotEmpty(charged);
+        Assert.All(charged, ability => Assert.Equal([CooldownReduction], Attributes(ability, "cooldownDurationScalesOff")));
+    }
+
+    [Theory]
+    [InlineData("GE_Shared_ChargeCooldownNoHaste")]
+    [InlineData("GE_Shared_ChargeCooldownNoCooldownRecovery")]
+    public void ChargeEffectSubclassesKeepTheNativeDuration(string name)
+    {
+        var provider = Export.Provider;
+        var effect = ClassDefaults.Load($"/Game/Abilities/Shared/{name}.{name}_C", provider);
+
+        Assert.NotNull(effect);
+        Assert.Equal("/Script/fellowship.CRChargeEffect", ClassDefaults.NativeParent(effect, provider));
+        Assert.Null(ClassDefaults.Inherited(effect, "DurationMagnitude", provider));
+    }
+
+    [Fact]
+    public void IronleafWardCoolsDownOnItsCooldownEffect()
+    {
+        Assert.Null(Ability(IronleafWard)["charges"]);
+        Assert.Equal([CooldownReduction], Duration(IronleafWard));
+        Assert.Equal([CooldownRecovery], TimeRate(IronleafWard));
+    }
 
     [Fact]
     public void PowerStrikeDividesItsDurationByHaste()

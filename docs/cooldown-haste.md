@@ -120,10 +120,11 @@ cooldown lists nothing.
 `Haste` and `CooldownRecovery` hold 1 plus the percentage, so 30% Haste is 1.3. `GE_HeroAttributesBase`
 subtracts 1 from each before it reaches a time rate.
 
-A charge's duration is computed in C++. `CRChargeEffect` is native, and its Blueprint subclasses
-declare tags alone, so a document recharging on a charge effect carries no `cooldownDurationScalesOff`.
-Cooldown Reduction still shortens a charge: Prickly Vine's fastest recharges in issue #23 group by
-Cooldown Reduction.
+`CRChargeEffect` sets its duration calculation in C++. Its constructor (0x145099260 in 27271866) uses
+`CRCooldownReductionMagnitudeCalc`, and that calculation returns `1 - CooldownReduction` (0x14509CE30).
+`GE_Shared_ChargeCooldownNoHaste` and `GE_Shared_ChargeCooldownNoCooldownRecovery` state no
+`DurationMagnitude`, so both have the native calculation. A document recharging on any of the three lists
+`CooldownReduction`.
 
 ## Time rate
 

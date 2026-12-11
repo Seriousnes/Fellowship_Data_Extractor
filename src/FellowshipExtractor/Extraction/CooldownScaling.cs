@@ -41,6 +41,17 @@ public sealed class CooldownScaling
     private const string ScriptRoot = "/Script/";
     private const char Quote = '\'';
 
+    /// <summary>
+    /// The attributes the duration calculation of each native effect class captures. Shipping exe 27271866.
+    /// <c>CRChargeEffect</c>'s constructor 0x145099260 sets <c>CRCooldownReductionMagnitudeCalc</c>, and that
+    /// calculation returns 1 - <c>CooldownReduction</c> (0x14509CE30).
+    /// </summary>
+    private static readonly IReadOnlyDictionary<string, string[]> NativeDurationReads =
+        new Dictionary<string, string[]>(StringComparer.Ordinal)
+        {
+            ["/Script/fellowship.CRChargeEffect"] = ["CooldownReduction"],
+        };
+
     private static readonly string[] TagContainers = ["InheritableAssetTags", "InheritableGameplayEffectTags"];
 
     private readonly AbstractFileProvider _provider;
@@ -153,10 +164,26 @@ public sealed class CooldownScaling
     private static bool Carries(UObject export) =>
         TagContainers.Any(container => PropertyWalk.GetStruct(export, container) is not null);
 
-    private IEnumerable<string> DurationReads(string classPath)
+    /// <summary>
+    /// A class whose chain leaves <c>DurationMagnitude</c> unset has the calculation its native parent's constructor sets.
+    /// </summary>
+    private IReadOnlyList<string> DurationReads(string classPath)
     {
-        if (ClassDefaults.Load(classPath, _provider) is not { } effect) yield break;
-        if (Struct(ClassDefaults.Inherited(effect, DurationField, _provider)) is not { } duration) yield break;
+        if (NativeDurationReads.TryGetValue(classPath, out var native)) return native;
+        if (ClassDefaults.Load(classPath, _provider) is not { } effect) return [];
+
+        if (Struct(ClassDefaults.Inherited(effect, DurationField, _provider)) is { } duration)
+        {
+            return [.. CalculationReads(duration)];
+        }
+
+        return ClassDefaults.NativeParent(effect, _provider) is { } parent
+            ? NativeDurationReads.GetValueOrDefault(parent) ?? []
+            : [];
+    }
+
+    private IEnumerable<string> CalculationReads(IPropertyHolder duration)
+    {
         if (PropertyWalk.GetStruct(duration, CustomField) is not { } custom) yield break;
         if (PropertyWalk.GetString(custom, CalculationField) is not { } calculationPath) yield break;
         if (ClassDefaults.Load(calculationPath, _provider) is not { } calculation) yield break;
