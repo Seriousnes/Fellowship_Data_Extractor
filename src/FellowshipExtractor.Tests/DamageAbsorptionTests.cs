@@ -20,4 +20,13 @@ public sealed class DamageAbsorptionTests
         Assert.Equal("D × max(DamageMitigationScale, 0)", absorption.Symbols.Single(symbol => symbol.Symbol == "S").Meaning);
         Assert.Contains("absorption left", absorption.LoggedAmountText);
     }
+
+    [Fact]
+    public void EachSymbolNamesOneQuantity()
+    {
+        var absorption = Export.Loaded.Settings.DamageAbsorption;
+
+        Assert.Empty(absorption.Symbols.GroupBy(symbol => symbol.Symbol).Where(symbols => symbols.Count() > 1));
+        Assert.Contains("AbsorbScaler", absorption.Symbols.Single(symbol => symbol.Symbol == "R").Meaning);
+    }
 }

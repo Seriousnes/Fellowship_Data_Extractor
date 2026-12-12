@@ -26,5 +26,5 @@ public sealed class AbsorbPoolTests
 
     [Fact]
     public void TheSettingsStateThePoolAtActivation() =>
-        Assert.Contains("M × S × I × O × (1 + X) × P", Export.Loaded.Settings.DamageAbsorption.PoolText);
+        Assert.Contains("M × R × I × O × (1 + X) × P", Export.Loaded.Settings.DamageAbsorption.PoolText);
 }
