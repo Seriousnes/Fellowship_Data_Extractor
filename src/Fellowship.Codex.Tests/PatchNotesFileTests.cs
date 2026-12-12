@@ -25,7 +25,7 @@ public class PatchNotesFileTests(Export export)
             },
             notes);
 
-    private PatchNotesService Service(ExportHistory history) => new(history, new ExportHistoryService(history), export.View);
+    private PatchNotesService Service(ExportHistory history) => new(history, new ExportHistoryService(history), export.View, new BuildVersions([]));
 
     [Fact]
     public void A_note_reads_back_as_written()

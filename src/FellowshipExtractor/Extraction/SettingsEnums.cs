@@ -40,7 +40,7 @@ public static class SettingsEnums
         Console.WriteLine($"  LeagueKind: {LeagueKinds(settings).Count} members");
     }
 
-    private static string RepositoryRoot()
+    internal static string RepositoryRoot()
     {
         for (var at = new DirectoryInfo(AppContext.BaseDirectory); at is not null; at = at.Parent)
         {

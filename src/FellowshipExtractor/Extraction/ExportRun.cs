@@ -55,7 +55,8 @@ public static class ExportRun
         return null;
     }
 
-    public static async Task RunAsync(ExtractorOptions options, IExportTarget target)
+    /// <returns>The game's project version.</returns>
+    public static async Task<string> RunAsync(ExtractorOptions options, IExportTarget target)
     {
         var provider = await ProviderFactory.CreateAsync(options);
         var resolver = new EntityResolver(provider);
@@ -317,12 +318,7 @@ public static class ExportRun
         var chrome = await ChromeTextures.WriteAsync(provider, resolver.Settings, target, default);
 
         await target.WriteSettingsAsync(
-            resolver.Settings.ToFile(icons.Writer) with
-            {
-                BuildDate = GameBuild.Date(options),
-                ProjectVersion = ProjectSettings.Version(provider),
-            },
-            default);
+            resolver.Settings.ToFile(icons.Writer) with { BuildDate = GameBuild.Date(options) }, default);
 
         Console.WriteLine($"\nwrote {written} documents from {resolved.Count} entities across {scanned} tags");
         Console.WriteLine($"  {withText} entities with a display name, {withIcon} with an icon");
@@ -512,6 +508,8 @@ public static class ExportRun
             Console.WriteLine($"  no band for {row}: two effects bind it under different presets");
         }
         Console.WriteLine("wrote the settings the documents are read against");
+
+        return ProjectSettings.Version(provider);
     }
 
     private static string Literal(IReadOnlyDictionary<string, int> counts) =>

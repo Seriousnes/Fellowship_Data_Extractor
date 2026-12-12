@@ -20,7 +20,7 @@ public interface IPatchNotesService
 
     DateTimeOffset? Date(string build);
 
-    /// <summary>The build's project version followed by its build id, or the build id where its export has no version.</summary>
+    /// <summary>The build's project version from <see cref="BuildVersions" />, then its build id; the build id alone where it has none.</summary>
     string Label(string build);
 }
 
@@ -35,17 +35,21 @@ public sealed class PatchNotesService : IPatchNotesService
 
     private readonly ICodexViewService ui;
 
+    private readonly BuildVersions versions;
+
     private readonly IReadOnlyDictionary<string, BuildNotes> notes;
 
     private readonly ConcurrentDictionary<string, SettingsFile?> settings = new(StringComparer.Ordinal);
 
     public IReadOnlyList<string> Builds { get; }
 
-    public PatchNotesService(ExportHistory history, IExportHistoryService builds, ICodexViewService ui)
+    public PatchNotesService(
+        ExportHistory history, IExportHistoryService builds, ICodexViewService ui, BuildVersions versions)
     {
         this.history = history;
         this.builds = builds;
         this.ui = ui;
+        this.versions = versions;
 
         var every = builds.Builds;
 
@@ -113,7 +117,9 @@ public sealed class PatchNotesService : IPatchNotesService
     public DateTimeOffset? Date(string build) => Settings(build)?.BuildDate;
 
     public string Label(string build) =>
-        Settings(build)?.ProjectVersion is { Length: > 0 } version ? $"{version} ({build})" : build;
+        versions.Of(build) is { Length: > 0 } version
+            ? $"{version} ({build})"
+            : build;
 
     private SettingsFile? Settings(string build) =>
         settings.GetOrAdd(build, named => named == history.Latest

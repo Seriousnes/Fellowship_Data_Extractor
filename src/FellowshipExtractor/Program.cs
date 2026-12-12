@@ -82,11 +82,13 @@ switch (command)
             ? await File.ReadAllBytesAsync(Path.Combine(exported, ExportLayout.EntitiesFile))
             : null;
 
+        string version;
+
         await using (IExportTarget target = new VariantTarget(destinations.Count == 1
             ? destinations[0]
             : new CompositeTarget(destinations)))
         {
-            await ExportRun.RunAsync(options, target);
+            version = await ExportRun.RunAsync(options, target);
         }
 
         if (folder is not null)
@@ -102,6 +104,7 @@ switch (command)
             }
 
             SettingsEnums.Publish(folder, Build());
+            BuildVersionWriter.Record(Build(), version);
             await PatchNoteWriter.WriteAsync(folder, CancellationToken.None);
         }
 

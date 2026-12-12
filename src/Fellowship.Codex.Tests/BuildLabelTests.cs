@@ -11,12 +11,12 @@ public sealed class BuildLabelTests(AdminHost host)
 
     private IExportHistoryService History => host.Factory.Services.GetRequiredService<IExportHistoryService>();
 
-    private IEntityStoreService Store => host.Factory.Services.GetRequiredService<IEntityStoreService>();
+    private BuildVersions Versions => host.Factory.Services.GetRequiredService<BuildVersions>();
 
     [Fact]
     public void The_current_build_label_is_its_project_version_then_its_build_id()
     {
-        var version = Store.Settings.ProjectVersion;
+        var version = Versions.Of(History.Builds[0]);
 
         Assert.False(string.IsNullOrEmpty(version));
         Assert.Equal($"{version} ({History.Builds[0]})", Notes.Label(History.Builds[0]));
@@ -25,6 +25,21 @@ public sealed class BuildLabelTests(AdminHost host)
     [Fact]
     public void A_build_with_no_project_version_is_labelled_by_its_build_id() =>
         Assert.Equal("1000", Notes.Label("1000"));
+
+    [Fact]
+    public void Each_listed_build_version_names_an_exported_build_and_labels_it()
+    {
+        var versions = Versions.All;
+
+        Assert.NotEmpty(versions);
+
+        foreach (var version in versions)
+        {
+            Assert.Contains(version.Build, History.Builds);
+            Assert.Matches(@"^\d+\.\d+\.\d+\.\d+$", version.ProjectVersion);
+            Assert.Equal($"{version.ProjectVersion} ({version.Build})", Notes.Label(version.Build));
+        }
+    }
 
     [Fact]
     public async Task The_patch_notes_page_heads_the_build_with_its_label()
