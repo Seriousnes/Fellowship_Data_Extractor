@@ -1,0 +1,1688 @@
+{"slug":"ability","id":24,"label":"Range","older":"4000"}
+{"slug":"ability","id":25,"label":"Range","older":"1"}
+{"slug":"ability","id":33,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":33,"label":"Coefficients 1 \u203A Value","older":"0.5"}
+{"slug":"ability","id":33,"label":"Period","older":"1"}
+{"slug":"ability","id":33,"label":"Range","older":"1000"}
+{"slug":"ability","id":33,"label":"Tuning \u203A Intellect Coefficient","older":"IntellectCoefficient"}
+{"slug":"ability","id":50,"label":"Radius","older":"500000"}
+{"slug":"ability","id":52,"label":"Applies","older":"Curse of Drowning"}
+{"slug":"ability","id":52,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":52,"label":"Coefficients 1 \u203A Part","older":"Dot"}
+{"slug":"ability","id":52,"label":"Coefficients 1 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":52,"label":"Coefficients 1 \u203A Value","older":"1.495"}
+{"slug":"ability","id":52,"label":"Scales Off","older":"DamageScale, MoveSpeed, Strength"}
+{"slug":"ability","id":52,"label":"Tuning \u203A Dot.Duration","older":"Duration"}
+{"slug":"ability","id":52,"label":"Tuning \u203A Dot.Period","older":"Period"}
+{"slug":"ability","id":52,"label":"Tuning \u203A Dot.StrengthCoefficient","older":"StrengthCoefficient"}
+{"slug":"ability","id":59,"label":"Applies","older":"Slow"}
+{"slug":"ability","id":75,"label":"Applies","older":"Slow"}
+{"slug":"ability","id":78,"label":"Applies","older":"Slow"}
+{"slug":"ability","id":80,"label":"Applies","older":"Slow"}
+{"slug":"ability","id":95,"label":"Radius","older":"500000"}
+{"slug":"ability","id":122,"label":"Tuning \u203A Num Targets Damage Falloff Threshold","older":"NumTargetsDamageFalloffThreshold"}
+{"slug":"ability","id":154,"label":"Duration","older":"15"}
+{"slug":"ability","id":154,"label":"Range","older":"3000"}
+{"slug":"ability","id":162,"label":"Applies","older":"Zeraleth\u0027s Hunger"}
+{"slug":"ability","id":162,"label":"Parts \u203A Zeraleth\u0027s Hunger \u203A Name","older":"Zeraleth\u0027s Hunger"}
+{"slug":"ability","id":162,"label":"Scales Off","older":"CooldownReduction, DamageScale, Haste, PrimaryAttribute"}
+{"slug":"ability","id":162,"label":"Tuning \u203A Damage Falloff Target Count Threshold","older":"DamageFalloffTargetCountThreshold"}
+{"slug":"ability","id":163,"label":"Duration","older":"30"}
+{"slug":"ability","id":163,"label":"Radius","older":"6000"}
+{"slug":"ability","id":163,"label":"Tuning \u203A Cast Duration","older":"CastDuration"}
+{"slug":"ability","id":163,"label":"Tuning \u203A Max Stacks","older":"MaxStacks"}
+{"slug":"ability","id":163,"label":"Tuning \u203A Stacks Cap Per Target","older":"StacksCapPerTarget"}
+{"slug":"ability","id":165,"label":"Applies 1","older":"Kindling"}
+{"slug":"ability","id":165,"label":"Applies 2","older":"Kindling"}
+{"slug":"ability","id":165,"label":"Scales Off","older":"DamageScale, HealScale"}
+{"slug":"ability","id":169,"label":"Tuning \u203A PPM","older":"PPM"}
+{"slug":"ability","id":232,"label":"Applies","older":"Devour Light"}
+{"slug":"ability","id":232,"label":"Scales Off","older":"DamageScale, Haste, IncomingDamageMultiplier, Intellect, SizeScale"}
+{"slug":"ability","id":233,"label":"Cast Time","older":"2"}
+{"slug":"ability","id":233,"label":"Range","older":"4000"}
+{"slug":"ability","id":233,"label":"Tuning \u203A Fear Damage Threshold Scaler","older":"FearDamageThresholdScaler"}
+{"slug":"ability","id":237,"label":"Applies 1","older":"Dark Ritual"}
+{"slug":"ability","id":238,"label":"Applies","older":"Stun"}
+{"slug":"ability","id":240,"label":"Applies","older":"Haste"}
+{"slug":"ability","id":240,"label":"Scales Off","older":"Haste, IncomingDamageMultiplier"}
+{"slug":"ability","id":271,"label":"Applies","older":"Devour Light"}
+{"slug":"ability","id":271,"label":"Scales Off","older":"DamageScale, Haste, IncomingDamageMultiplier, Intellect, SizeScale"}
+{"slug":"ability","id":281,"label":"Applies","older":"Frost Bolt"}
+{"slug":"ability","id":281,"label":"Scales Off","older":"Intellect, MoveSpeed"}
+{"slug":"ability","id":299,"label":"Cast Time","older":"0.67"}
+{"slug":"ability","id":299,"label":"Radius","older":"400"}
+{"slug":"ability","id":323,"label":"Radius","older":"800"}
+{"slug":"ability","id":327,"label":"Applies","older":"Stunned"}
+{"slug":"ability","id":327,"label":"Applies","older":"Bleeding"}
+{"slug":"ability","id":327,"label":"Coefficients 2 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":327,"label":"Coefficients 2 \u203A Part","older":"BleedDebuff"}
+{"slug":"ability","id":327,"label":"Coefficients 2 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":327,"label":"Coefficients 2 \u203A Value","older":"0.5"}
+{"slug":"ability","id":327,"label":"Tuning \u203A BleedDebuff.Duration","older":"Duration"}
+{"slug":"ability","id":327,"label":"Tuning \u203A BleedDebuff.Period","older":"Period"}
+{"slug":"ability","id":371,"label":"Cast Time","older":"3"}
+{"slug":"ability","id":388,"label":"Tuning \u203A Stop Tracking Margin","older":"StopTrackingMargin"}
+{"slug":"ability","id":403,"label":"Applies 1","older":"Free Reign"}
+{"slug":"ability","id":403,"label":"Scales Off","older":"Strength"}
+{"slug":"ability","id":404,"label":"Applies \u203A Free Reign \u203A Name","older":"Free Reign"}
+{"slug":"ability","id":404,"label":"Cast Time","older":"2"}
+{"slug":"ability","id":404,"label":"Parts \u203A Free Reign \u203A Name","older":"Free Reign"}
+{"slug":"ability","id":427,"label":"Applies 1","older":"Auto Attack"}
+{"slug":"ability","id":427,"label":"Scales Off","older":"Strength"}
+{"slug":"ability","id":429,"label":"Applies 1","older":"Auto Attack"}
+{"slug":"ability","id":429,"label":"Scales Off","older":"Strength"}
+{"slug":"ability","id":455,"label":"Applies","older":"Orb Corruption"}
+{"slug":"ability","id":455,"label":"Radius","older":"5000"}
+{"slug":"ability","id":455,"label":"Scales Off","older":"DamageScale, IncomingDamageMultiplier, Intellect"}
+{"slug":"ability","id":465,"label":"Applies","older":"Heartstopper"}
+{"slug":"ability","id":465,"label":"Parts \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"ability","id":465,"label":"Scales Off","older":"MoveSpeed, Strength"}
+{"slug":"ability","id":465,"label":"Tuning \u203A Slow.MoveSpeedMultiplier","older":"MoveSpeedMultiplier"}
+{"slug":"ability","id":478,"label":"Scales Off","older":"Strength"}
+{"slug":"ability","id":488,"label":"Range","older":"1"}
+{"slug":"ability","id":489,"label":"Tuning \u203A Strike Interval","older":"StrikeInterval"}
+{"slug":"ability","id":492,"label":"Applies","older":"Mark For Death"}
+{"slug":"ability","id":492,"label":"Scales Off","older":"PhysicalIncomingDamageMultiplier, Strength"}
+{"slug":"ability","id":496,"label":"Scales Off","older":"Intellect, MagicalIncomingDamageMultiplier, Strength"}
+{"slug":"ability","id":499,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":499,"label":"Coefficients 1 \u203A Value","older":"2.87"}
+{"slug":"ability","id":499,"label":"Tuning \u203A Strength Coefficient","older":"StrengthCoefficient"}
+{"slug":"ability","id":502,"label":"Tuning \u203A Max Health Absorb","older":"MaxHealthAbsorb"}
+{"slug":"ability","id":503,"label":"Cast Time","older":"3"}
+{"slug":"ability","id":503,"label":"Tuning \u203A Max Health Absorb","older":"MaxHealthAbsorb"}
+{"slug":"ability","id":513,"label":"Cast Time","older":"2"}
+{"slug":"ability","id":513,"label":"Range","older":"5000"}
+{"slug":"ability","id":513,"label":"Tuning \u203A Move Speed Multiplier","older":"MoveSpeedMultiplier"}
+{"slug":"ability","id":517,"label":"Applies 1","older":"Background Fighter"}
+{"slug":"ability","id":517,"label":"Scales Off","older":"IncomingDamageMultiplier, MinHealth"}
+{"slug":"ability","id":526,"label":"Applies","older":"Dreadwater Bolt"}
+{"slug":"ability","id":526,"label":"Coefficients 2 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":526,"label":"Coefficients 2 \u203A Part","older":"Aoe"}
+{"slug":"ability","id":526,"label":"Coefficients 2 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":526,"label":"Coefficients 2 \u203A Value","older":"1"}
+{"slug":"ability","id":526,"label":"Parts \u203A Dreadwater Bolt \u203A Name","older":"Dreadwater Bolt"}
+{"slug":"ability","id":546,"label":"Applies","older":"Salted Wound"}
+{"slug":"ability","id":546,"label":"Scales Off","older":"DamageScale, Strength"}
+{"slug":"ability","id":547,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":547,"label":"Coefficients 1 \u203A Value","older":"1.89"}
+{"slug":"ability","id":547,"label":"Coefficients 2 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":547,"label":"Coefficients 2 \u203A Part","older":"DoT"}
+{"slug":"ability","id":547,"label":"Coefficients 2 \u203A Value","older":"0.2"}
+{"slug":"ability","id":547,"label":"Origins 1","older":"Saltsworn Scallywag"}
+{"slug":"ability","id":547,"label":"Owner","older":"Saltsworn Scallywag"}
+{"slug":"ability","id":547,"label":"Tuning \u203A Do TDuration","older":"DoTDuration"}
+{"slug":"ability","id":547,"label":"Tuning \u203A Do TPeriod","older":"DoTPeriod"}
+{"slug":"ability","id":547,"label":"Tuning \u203A Do TStrength Coefficient","older":"DoTStrengthCoefficient"}
+{"slug":"ability","id":547,"label":"Tuning \u203A Strength Coefficient","older":"StrengthCoefficient"}
+{"slug":"ability","id":560,"label":"Tuning \u203A Projectile Max Speed","older":"ProjectileMaxSpeed"}
+{"slug":"ability","id":574,"label":"Range","older":"250"}
+{"slug":"ability","id":575,"label":"Tuning \u203A Min Radius","older":"MinRadius"}
+{"slug":"ability","id":580,"label":"Applies","older":"Captain\u0027s Orders!"}
+{"slug":"ability","id":580,"label":"Applies","older":"Captain\u0027s Orders!"}
+{"slug":"ability","id":580,"label":"Parts \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"ability","id":580,"label":"Parts \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"ability","id":580,"label":"Tuning \u203A Duration","older":"Duration"}
+{"slug":"ability","id":581,"label":"Duration","older":"2"}
+{"slug":"ability","id":585,"label":"Applies 1","older":"Unfinished Business"}
+{"slug":"ability","id":585,"label":"Applies 2","older":"Unfinished Business"}
+{"slug":"ability","id":585,"label":"Scales Off","older":"MaxHealth"}
+{"slug":"ability","id":590,"label":"Applies","older":"Thwart the Mutiny"}
+{"slug":"ability","id":590,"label":"Coefficients 1 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":590,"label":"Scales Off","older":"DamageScale, MoveSpeed, Strength"}
+{"slug":"ability","id":596,"label":"Cast Time","older":"6"}
+{"slug":"ability","id":596,"label":"Tuning \u203A Behind Boss Buffer Distance","older":"BehindBossBufferDistance"}
+{"slug":"ability","id":596,"label":"Tuning \u203A Channeling Time","older":"ChannelingTime"}
+{"slug":"ability","id":596,"label":"Tuning \u203A NPCMove Speed Multiplier","older":"NPCMoveSpeedMultiplier"}
+{"slug":"ability","id":596,"label":"Tuning \u203A Post Ability Auto Attack Duration","older":"PostAbilityAutoAttackDuration"}
+{"slug":"ability","id":596,"label":"Tuning \u203A Push Speed","older":"PushSpeed"}
+{"slug":"ability","id":596,"label":"Tuning \u203A Push Speed Multi Behind Boss","older":"PushSpeedMultiBehindBoss"}
+{"slug":"ability","id":596,"label":"Tuning \u203A Push Speed When Tethered","older":"PushSpeedWhenTethered"}
+{"slug":"ability","id":605,"label":"Duration","older":"2"}
+{"slug":"ability","id":612,"label":"Cast Time","older":"4"}
+{"slug":"ability","id":612,"label":"Duration","older":"12"}
+{"slug":"ability","id":613,"label":"Range","older":"0"}
+{"slug":"ability","id":639,"label":"Range","older":"4000"}
+{"slug":"ability","id":639,"label":"Tuning \u203A Debuff Duration","older":"DebuffDuration"}
+{"slug":"ability","id":639,"label":"Tuning \u203A Max Stack Count","older":"MaxStackCount"}
+{"slug":"ability","id":639,"label":"Tuning \u203A Move Speed Multiplier Per Stack","older":"MoveSpeedMultiplierPerStack"}
+{"slug":"ability","id":654,"label":"Cast Time","older":"2"}
+{"slug":"ability","id":654,"label":"Range","older":"2500"}
+{"slug":"ability","id":667,"label":"Radius","older":"200"}
+{"slug":"ability","id":667,"label":"Tuning \u203A Impact Delay","older":"ImpactDelay"}
+{"slug":"ability","id":667,"label":"Tuning \u203A Rock Drop Delay","older":"RockDropDelay"}
+{"slug":"ability","id":672,"label":"Applies 1","older":"Stunned"}
+{"slug":"ability","id":672,"label":"Applies 2","older":"Stunned"}
+{"slug":"ability","id":672,"label":"Tuning \u203A Stun.StunDuration","older":"StunDuration"}
+{"slug":"ability","id":688,"label":"Applies","older":"Fluttercall: Restore Life"}
+{"slug":"ability","id":688,"label":"Scales Off","older":"Intellect"}
+{"slug":"ability","id":688,"label":"Tuning \u203A Hot.Duration","older":"Duration"}
+{"slug":"ability","id":688,"label":"Tuning \u203A Hot.IntellectCoefficientPerTick","older":"IntellectCoefficientPerTick"}
+{"slug":"ability","id":688,"label":"Tuning \u203A Hot.TickPeriod","older":"TickPeriod"}
+{"slug":"ability","id":700,"label":"Scales Off","older":"Strength"}
+{"slug":"ability","id":706,"label":"Tuning \u203A Pool.DamageUpgrage.DamageMultiplier","older":"DamageUpgrageDamageMultiplier"}
+{"slug":"ability","id":706,"label":"Tuning \u203A Pool.DamageUpgrage.DifficultyUnlocked","older":"DamageUpgrageDifficultyUnlocked"}
+{"slug":"ability","id":710,"label":"Applies","older":"Frozen"}
+{"slug":"ability","id":713,"label":"Applies","older":"Frostbolt Slow"}
+{"slug":"ability","id":713,"label":"Scales Off","older":"DamageScale, Intellect, MoveSpeed"}
+{"slug":"ability","id":713,"label":"Tuning \u203A Debuff.Duration","older":"Duration"}
+{"slug":"ability","id":713,"label":"Tuning \u203A Debuff.MovementSpeedMultiplier","older":"MovementSpeedMultiplier"}
+{"slug":"ability","id":714,"label":"Cast Time","older":"2"}
+{"slug":"ability","id":718,"label":"Range","older":"4000"}
+{"slug":"ability","id":724,"label":"Cast Time","older":"0"}
+{"slug":"ability","id":738,"label":"Tuning \u203A Leap Speed","older":"LeapSpeed"}
+{"slug":"ability","id":746,"label":"Tuning \u203A Max Spawn Distance","older":"MaxSpawnDistance"}
+{"slug":"ability","id":746,"label":"Tuning \u203A Min Spawn Distance","older":"MinSpawnDistance"}
+{"slug":"ability","id":753,"label":"Applies 1","older":"Calamity Rift"}
+{"slug":"ability","id":753,"label":"Coefficients 1 \u203A Spread","older":"0.01"}
+{"slug":"ability","id":753,"label":"Scales Off","older":"DamageScale, Strength"}
+{"slug":"ability","id":777,"label":"Scales Off","older":"DamageScale, Intellect, MagicalIncomingDamageMultiplier, Strength"}
+{"slug":"ability","id":780,"label":"Applies","older":"Stun"}
+{"slug":"ability","id":780,"label":"Applies","older":"Bleeding"}
+{"slug":"ability","id":780,"label":"Coefficients 2 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":780,"label":"Coefficients 2 \u203A Part","older":"BleedDebuff"}
+{"slug":"ability","id":780,"label":"Coefficients 2 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":780,"label":"Coefficients 2 \u203A Value","older":"0.5"}
+{"slug":"ability","id":780,"label":"Tuning \u203A BleedDebuff.Duration","older":"Duration"}
+{"slug":"ability","id":780,"label":"Tuning \u203A BleedDebuff.Period","older":"Period"}
+{"slug":"ability","id":793,"label":"Tuning \u203A Projectile Airtime","older":"ProjectileAirtime"}
+{"slug":"ability","id":794,"label":"Tuning \u203A Stop Tracking Margin","older":"StopTrackingMargin"}
+{"slug":"ability","id":797,"label":"Range","older":"2000"}
+{"slug":"ability","id":808,"label":"Cast Time","older":"3"}
+{"slug":"ability","id":808,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":808,"label":"Coefficients 1 \u203A Value","older":"1.8"}
+{"slug":"ability","id":808,"label":"Coefficients 2 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":808,"label":"Coefficients 2 \u203A Part","older":"Dot"}
+{"slug":"ability","id":808,"label":"Coefficients 2 \u203A Value","older":"1.2"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Dot Duration","older":"DotDuration"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Dot Spread","older":"DotSpread"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Dot Strength Coefficient","older":"DotStrengthCoefficient"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Dot Tick Interval","older":"DotTickInterval"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Knockback Distance","older":"KnockbackDistance"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Leap Time","older":"LeapTime"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Resize Amount","older":"ResizeAmount"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Spread","older":"Spread"}
+{"slug":"ability","id":808,"label":"Tuning \u203A Strength Coefficient","older":"StrengthCoefficient"}
+{"slug":"ability","id":809,"label":"Cast Time","older":"3"}
+{"slug":"ability","id":809,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":809,"label":"Coefficients 1 \u203A Value","older":"1.8"}
+{"slug":"ability","id":809,"label":"Coefficients 2 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":809,"label":"Coefficients 2 \u203A Part","older":"Dot"}
+{"slug":"ability","id":809,"label":"Coefficients 2 \u203A Value","older":"1.2"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Dot Duration","older":"DotDuration"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Dot Spread","older":"DotSpread"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Dot Strength Coefficient","older":"DotStrengthCoefficient"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Dot Tick Interval","older":"DotTickInterval"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Goal Reach Radius","older":"GoalReachRadius"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Knockback Distance","older":"KnockbackDistance"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Leap Time","older":"LeapTime"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Ritualist Walk Speed","older":"RitualistWalkSpeed"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Spread","older":"Spread"}
+{"slug":"ability","id":809,"label":"Tuning \u203A Strength Coefficient","older":"StrengthCoefficient"}
+{"slug":"ability","id":821,"label":"Range","older":"5000"}
+{"slug":"ability","id":821,"label":"Scales Off","older":"Strength"}
+{"slug":"ability","id":830,"label":"Range","older":"4000"}
+{"slug":"ability","id":850,"label":"Applies","older":"Leap Slam"}
+{"slug":"ability","id":850,"label":"Applies","older":"Burning Ground"}
+{"slug":"ability","id":850,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":850,"label":"Coefficients 1 \u203A Part","older":"BurningGround"}
+{"slug":"ability","id":850,"label":"Coefficients 1 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":850,"label":"Coefficients 1 \u203A Value","older":"2"}
+{"slug":"ability","id":850,"label":"Coefficients 3 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":850,"label":"Coefficients 3 \u203A Part","older":"FriendlyDamage"}
+{"slug":"ability","id":850,"label":"Coefficients 3 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":850,"label":"Coefficients 3 \u203A Value","older":"3"}
+{"slug":"ability","id":850,"label":"Parts \u203A Leap Slam \u203A Name","older":"Leap Slam"}
+{"slug":"ability","id":873,"label":"Tuning \u203A Knockback Distance","older":"KnockbackDistance"}
+{"slug":"ability","id":873,"label":"Tuning \u203A Leap Time","older":"LeapTime"}
+{"slug":"ability","id":875,"label":"Channel Tick","older":"0.2"}
+{"slug":"ability","id":875,"label":"Channel Time","older":"30"}
+{"slug":"ability","id":875,"label":"Radius","older":"2000"}
+{"slug":"ability","id":875,"label":"Range","older":"3000"}
+{"slug":"ability","id":877,"label":"Tuning \u203A Life Span","older":"LifeSpan"}
+{"slug":"ability","id":878,"label":"Tuning \u203A Life Span","older":"LifeSpan"}
+{"slug":"ability","id":918,"label":"Range","older":"1"}
+{"slug":"ability","id":943,"label":"Applies","older":"Charge (Troll Matriarch)"}
+{"slug":"ability","id":943,"label":"Cast Time","older":"2"}
+{"slug":"ability","id":943,"label":"Coefficients 2 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":943,"label":"Coefficients 2 \u203A Part","older":"ImpactAoe"}
+{"slug":"ability","id":943,"label":"Coefficients 2 \u203A Spread","older":"0.4"}
+{"slug":"ability","id":943,"label":"Coefficients 2 \u203A Value","older":"12"}
+{"slug":"ability","id":943,"label":"Scales Off","older":"DamageScale, Strength"}
+{"slug":"ability","id":943,"label":"Tuning \u203A ImpactAoe.Spread","older":"Spread"}
+{"slug":"ability","id":943,"label":"Tuning \u203A ImpactAoe.StrengthCoefficient","older":"StrengthCoefficient"}
+{"slug":"ability","id":943,"label":"Tuning \u203A Self Stun Duration","older":"SelfStunDuration"}
+{"slug":"ability","id":950,"label":"Applies","older":"Auto Attack (Yrsa)"}
+{"slug":"ability","id":959,"label":"Tuning \u203A Shared.UpdateRespawnPoint.BlockedByNearbyEnemies.Range","older":"SharedUpdateRespawnPointBlockedByNearbyEnemiesRange"}
+{"slug":"ability","id":965,"label":"Duration","older":"20"}
+{"slug":"ability","id":965,"label":"Tuning \u203A Damage Increase Scaler","older":"DamageIncreaseScaler"}
+{"slug":"ability","id":968,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":968,"label":"Coefficients 1 \u203A Value","older":"4.034"}
+{"slug":"ability","id":968,"label":"Tuning \u203A Cleave Damage Fraction","older":"CleaveDamageFraction"}
+{"slug":"ability","id":968,"label":"Tuning \u203A Combo Point Reward","older":"ComboPointReward"}
+{"slug":"ability","id":968,"label":"Tuning \u203A Spread","older":"Spread"}
+{"slug":"ability","id":968,"label":"Tuning \u203A Strength Coefficient","older":"StrengthCoefficient"}
+{"slug":"ability","id":968,"label":"Tuning \u203A Vulnerable Target Cooldown Reduction Scale","older":"VulnerableTargetCooldownReductionScale"}
+{"slug":"ability","id":968,"label":"Tuning \u203A Vulnerable Target Health Threshold","older":"VulnerableTargetHealthThreshold"}
+{"slug":"ability","id":975,"label":"Applies","older":"Battle Command"}
+{"slug":"ability","id":975,"label":"Applies","older":"Battle Command"}
+{"slug":"ability","id":975,"label":"Scales Off","older":"CooldownReduction, Haste, MoveSpeed"}
+{"slug":"ability","id":979,"label":"Applies","older":"Stunned"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Combo Point Reward","older":"ComboPointReward"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOFfensiveSuperBuff.SpiritPointCost","older":"WarmasterSelfOFfensiveSuperBuffSpiritPointCost"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOFfensiveSuperBuff.TauntDuration","older":"WarmasterSelfOFfensiveSuperBuffTauntDuration"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.CleaveAdditionalTargets","older":"WarmasterSelfOffensiveSuperBuffCleaveAdditionalTargets"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.Cooldown","older":"WarmasterSelfOffensiveSuperBuffCooldown"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.Duration","older":"WarmasterSelfOffensiveSuperBuffDuration"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.ExtraGeneratedComboPointHeavyMelee","older":"WarmasterSelfOffensiveSuperBuffExtraGeneratedComboPointHeavyMelee"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.HasteBuff","older":"WarmasterSelfOffensiveSuperBuffHasteBuff"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.HasteScale","older":"WarmasterSelfOffensiveSuperBuffHasteScale"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.IncomingDamageScale","older":"WarmasterSelfOffensiveSuperBuffIncomingDamageScale"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.OutgoingDamageScale","older":"WarmasterSelfOffensiveSuperBuffOutgoingDamageScale"}
+{"slug":"ability","id":980,"label":"Tuning \u203A Warmaster.SelfOffensiveSuperBuff.TauntRadius","older":"WarmasterSelfOffensiveSuperBuffTauntRadius"}
+{"slug":"ability","id":981,"label":"Applies","older":"Sweeping Strike"}
+{"slug":"ability","id":981,"label":"Parts \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
+{"slug":"ability","id":981,"label":"Tuning \u203A Enfeeble.TargetDamageScaleMultiplier","older":"EnfeebleTargetDamageScaleMultiplier"}
+{"slug":"ability","id":982,"label":"Applies","older":"Sword \u0026 Board"}
+{"slug":"ability","id":982,"label":"Applies","older":"Power Strike"}
+{"slug":"ability","id":982,"label":"Parts \u203A Power Strike \u203A Name","older":"Power Strike"}
+{"slug":"ability","id":1009,"label":"Applies","older":"Soulfrost Torrent"}
+{"slug":"ability","id":1013,"label":"Tuning \u203A Damage Multiplier","older":"DamageMultiplier"}
+{"slug":"ability","id":1014,"label":"Applies","older":"Glacial Assault"}
+{"slug":"ability","id":1025,"label":"Duration","older":"20"}
+{"slug":"ability","id":1025,"label":"Tuning \u203A Spirit Increase","older":"SpiritIncrease"}
+{"slug":"ability","id":1027,"label":"Applies","older":"Coalescing Frost"}
+{"slug":"ability","id":1027,"label":"Applies","older":"Coalescing Frost"}
+{"slug":"ability","id":1027,"label":"Applies","older":"Freezing Torrent"}
+{"slug":"ability","id":1027,"label":"Grants 1","older":"Soulfrost Torrent"}
+{"slug":"ability","id":1027,"label":"Parts \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
+{"slug":"ability","id":1027,"label":"Tuning \u203A Cleave.TargetCountThreshold","older":"CleaveTargetCountThreshold"}
+{"slug":"ability","id":1027,"label":"Tuning \u203A DamageBonus.AoeRadius","older":"AoeRadius"}
+{"slug":"ability","id":1028,"label":"Applies","older":"Glacial Assault"}
+{"slug":"ability","id":1028,"label":"Tuning \u203A InstantAndBonusDamage.MaxStacks","older":"MaxStacks"}
+{"slug":"ability","id":1031,"label":"Changed By \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
+{"slug":"ability","id":1050,"label":"Duration","older":"12"}
+{"slug":"ability","id":1056,"label":"Tuning \u203A Num Of Turrets","older":"NumOfTurrets"}
+{"slug":"ability","id":1070,"label":"Tuning \u203A Existing Threat Multiplier","older":"ExistingThreatMultiplier"}
+{"slug":"ability","id":1070,"label":"Tuning \u203A Mana Cost","older":"ManaCost"}
+{"slug":"ability","id":1088,"label":"Coefficients 1 \u203A Attribute","older":"Agility"}
+{"slug":"ability","id":1088,"label":"Coefficients 1 \u203A Value","older":"1.0556"}
+{"slug":"ability","id":1088,"label":"Period","older":"2"}
+{"slug":"ability","id":1088,"label":"Radius","older":"800"}
+{"slug":"ability","id":1088,"label":"Tuning \u203A Agility Coefficient","older":"AgilityCoefficient"}
+{"slug":"ability","id":1088,"label":"Tuning \u203A Dodge Chance Increase","older":"DodgeChanceIncrease"}
+{"slug":"ability","id":1088,"label":"Tuning \u203A Spread","older":"Spread"}
+{"slug":"ability","id":1089,"label":"Applies","older":"Forbidden Technique: Heal"}
+{"slug":"ability","id":1089,"label":"Duration","older":"30"}
+{"slug":"ability","id":1090,"label":"Applies","older":"Forbidden Technique: Heal"}
+{"slug":"ability","id":1108,"label":"Tuning \u203A Start Delay","older":"StartDelay"}
+{"slug":"ability","id":1109,"label":"Tuning \u203A Incoming Damage Multiplier","older":"IncomingDamageMultiplier"}
+{"slug":"ability","id":1109,"label":"Tuning \u203A Self Buff Duration","older":"SelfBuffDuration"}
+{"slug":"ability","id":1112,"label":"Applies","older":"Yellow Power"}
+{"slug":"ability","id":1114,"label":"Coefficients 1 \u203A Attribute","older":"Agility"}
+{"slug":"ability","id":1114,"label":"Coefficients 1 \u203A Value","older":"7.46"}
+{"slug":"ability","id":1114,"label":"Duration","older":"5.3"}
+{"slug":"ability","id":1114,"label":"Period","older":"1"}
+{"slug":"ability","id":1114,"label":"Tuning \u203A Agility Coefficient","older":"AgilityCoefficient"}
+{"slug":"ability","id":1114,"label":"Tuning \u203A Cost","older":"Cost"}
+{"slug":"ability","id":1114,"label":"Tuning \u203A Damage Radius","older":"DamageRadius"}
+{"slug":"ability","id":1114,"label":"Tuning \u203A Jump Height","older":"JumpHeight"}
+{"slug":"ability","id":1114,"label":"Tuning \u203A Move Speed","older":"MoveSpeed"}
+{"slug":"ability","id":1114,"label":"Tuning \u203A Spread","older":"Spread"}
+{"slug":"ability","id":1114,"label":"Tuning \u203A Target Count Damage Scaling Threshold","older":"TargetCountDamageScalingThreshold"}
+{"slug":"ability","id":1115,"label":"Tuning \u203A Jump Height","older":"JumpHeight"}
+{"slug":"ability","id":1115,"label":"Tuning \u203A Move Speed","older":"MoveSpeed"}
+{"slug":"ability","id":1121,"label":"Tuning \u203A Num Of Charges","older":"NumOfCharges"}
+{"slug":"ability","id":1121,"label":"Tuning \u203A Total Secondary Stat Modifier","older":"TotalSecondaryStatModifier"}
+{"slug":"ability","id":1124,"label":"Radius","older":"1400"}
+{"slug":"ability","id":1128,"label":"Tuning \u203A Additional Duration Per Combo Points","older":"AdditionalDurationPerComboPoints"}
+{"slug":"ability","id":1128,"label":"Tuning \u203A Base Duration","older":"BaseDuration"}
+{"slug":"ability","id":1205,"label":"Applies","older":"Nightstalker"}
+{"slug":"ability","id":1205,"label":"Tuning \u203A IncreasedDamageOrMovementSpeed.DamageIncrease.Duration","older":"Duration"}
+{"slug":"ability","id":1207,"label":"Scales Off","older":"Agility, CooldownReduction, CritChance, DamageScale, Haste"}
+{"slug":"ability","id":1209,"label":"Applies","older":"Auto Attack: Envenom"}
+{"slug":"ability","id":1209,"label":"Coefficients 2 \u203A Attribute","older":"Agility"}
+{"slug":"ability","id":1209,"label":"Coefficients 2 \u203A Part","older":"EnergyGainProc"}
+{"slug":"ability","id":1209,"label":"Coefficients 2 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":1209,"label":"Coefficients 2 \u203A Value","older":"0.9"}
+{"slug":"ability","id":1217,"label":"Applies","older":"Square Hammer"}
+{"slug":"ability","id":1217,"label":"Tuning \u203A GainToIncreasedDamage.MaxStacks","older":"MaxStacks"}
+{"slug":"ability","id":1219,"label":"Heroes","older":"Tariq"}
+{"slug":"ability","id":1219,"label":"Origins 1","older":"Tariq"}
+{"slug":"ability","id":1233,"label":"Range","older":"550"}
+{"slug":"ability","id":1236,"label":"Range","older":"3000"}
+{"slug":"ability","id":1236,"label":"Tuning \u203A Visual Delay Projectile","older":"VisualDelayProjectile"}
+{"slug":"ability","id":1241,"label":"Range","older":"550"}
+{"slug":"ability","id":1242,"label":"Applies","older":"Hammer Storm"}
+{"slug":"ability","id":1242,"label":"Parts \u203A Hammer Storm \u203A Name","older":"Hammer Storm"}
+{"slug":"ability","id":1242,"label":"Scales Off","older":"CritChance, DamageScale, Expertise, Haste, IncomingDamageMultiplier, Resources, Strength"}
+{"slug":"ability","id":1255,"label":"Applies 1","older":"Warmth"}
+{"slug":"ability","id":1256,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"ability","id":1256,"label":"Tuning \u203A Dot Period","older":"DotPeriod"}
+{"slug":"ability","id":1256,"label":"Tuning \u203A Intellect Coefficient Per Tick","older":"IntellectCoefficientPerTick"}
+{"slug":"ability","id":1256,"label":"Tuning \u203A Tick Chance To Add Resource","older":"TickChanceToAddResource"}
+{"slug":"ability","id":1256,"label":"Tuning \u203A Tick Resource Reward Fraction Of Bomb","older":"TickResourceRewardFractionOfBomb"}
+{"slug":"ability","id":1260,"label":"Applies","older":"Fire Ball"}
+{"slug":"ability","id":1260,"label":"Changed By","older":"Firestarter"}
+{"slug":"ability","id":1260,"label":"Tuning \u203A IncreasedDotCritChance.CritChanceIncrease","older":"CritChanceIncrease"}
+{"slug":"ability","id":1262,"label":"Parts \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"ability","id":1265,"label":"Applies","older":"Fireflash"}
+{"slug":"ability","id":1265,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1265,"label":"Coefficients 1 \u203A Part","older":"Damage"}
+{"slug":"ability","id":1265,"label":"Coefficients 1 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":1265,"label":"Coefficients 1 \u203A Value","older":"1.2445"}
+{"slug":"ability","id":1265,"label":"Parts \u203A Fireflash \u203A Name","older":"Fireflash"}
+{"slug":"ability","id":1265,"label":"Scales Off","older":"CooldownReduction, Haste, Intellect"}
+{"slug":"ability","id":1265,"label":"Tuning \u203A Damage.IntellectCoefficient","older":"IntellectCoefficient"}
+{"slug":"ability","id":1269,"label":"Channel Tick","older":"1"}
+{"slug":"ability","id":1269,"label":"Channel Time","older":"1"}
+{"slug":"ability","id":1269,"label":"Tuning \u203A Dash Speed","older":"DashSpeed"}
+{"slug":"ability","id":1274,"label":"Tuning \u203A Bomb Cost","older":"BombCost"}
+{"slug":"ability","id":1274,"label":"Tuning \u203A Custom Global Cooldown Duration","older":"CustomGlobalCooldownDuration"}
+{"slug":"ability","id":1274,"label":"Tuning \u203A Damage Scaling Target Count Threshold","older":"DamageScalingTargetCountThreshold"}
+{"slug":"ability","id":1274,"label":"Tuning \u203A Dot Damage Sample Duration","older":"DotDamageSampleDuration"}
+{"slug":"ability","id":1274,"label":"Tuning \u203A Initial Delay","older":"InitialDelay"}
+{"slug":"ability","id":1274,"label":"Tuning \u203A Per Target Hit Delay","older":"PerTargetHitDelay"}
+{"slug":"ability","id":1309,"label":"Radius","older":"3000"}
+{"slug":"ability","id":1309,"label":"Tuning \u203A Aoe.Height","older":"AoeHeight"}
+{"slug":"ability","id":1309,"label":"Tuning \u203A Aoe.Radius","older":"AoeRadius"}
+{"slug":"ability","id":1309,"label":"Tuning \u203A Damage Scale","older":"DamageScale"}
+{"slug":"ability","id":1315,"label":"Applies","older":"Steady Hands"}
+{"slug":"ability","id":1315,"label":"Tuning \u203A Buff.MaxStacks","older":"MaxStacks"}
+{"slug":"ability","id":1392,"label":"Tuning \u203A Threat To Add","older":"ThreatToAdd"}
+{"slug":"ability","id":1399,"label":"Applies","older":"Event Horizon (old)"}
+{"slug":"ability","id":1399,"label":"Parts \u203A Event Horizon (old) \u203A Name","older":"Event Horizon (old)"}
+{"slug":"ability","id":1400,"label":"Cast Time","older":"1.5"}
+{"slug":"ability","id":1400,"label":"Duration","older":"12"}
+{"slug":"ability","id":1400,"label":"Tuning \u203A Cost","older":"Cost"}
+{"slug":"ability","id":1406,"label":"Applies","older":"Necrotic Venom"}
+{"slug":"ability","id":1419,"label":"Duration","older":"20"}
+{"slug":"ability","id":1419,"label":"Tuning \u203A Damage Multiplier","older":"DamageMultiplier"}
+{"slug":"ability","id":1436,"label":"Scales Off","older":"Spirit"}
+{"slug":"ability","id":1449,"label":"Applies","older":"Stun"}
+{"slug":"ability","id":1464,"label":"Tuning \u203A Mana Cost","older":"ManaCost"}
+{"slug":"ability","id":1464,"label":"Tuning \u203A Max Charges","older":"MaxCharges"}
+{"slug":"ability","id":1464,"label":"Tuning \u203A Num Turrets","older":"NumTurrets"}
+{"slug":"ability","id":1477,"label":"Applies","older":"Webbed"}
+{"slug":"ability","id":1482,"label":"Applies 1","older":"Stun"}
+{"slug":"ability","id":1483,"label":"Applies","older":"Stun"}
+{"slug":"ability","id":1493,"label":"Tuning \u203A Totem Trigger Delay","older":"TotemTriggerDelay"}
+{"slug":"ability","id":1512,"label":"Min Range","older":"500"}
+{"slug":"ability","id":1555,"label":"Applies 1","older":"Frost Swallows: Fracture"}
+{"slug":"ability","id":1555,"label":"Scales Off","older":"CritChance, DamageScale"}
+{"slug":"ability","id":1555,"label":"Tuning \u203A Target Count Threshhold","older":"TargetCountThreshhold"}
+{"slug":"ability","id":1565,"label":"Radius","older":"500"}
+{"slug":"ability","id":1565,"label":"Tuning \u203A Damage Scaling Target Count Threshold","older":"DamageScalingTargetCountThreshold"}
+{"slug":"ability","id":1565,"label":"Tuning \u203A Max Range Down","older":"MaxRangeDown"}
+{"slug":"ability","id":1565,"label":"Tuning \u203A Max Range Horizontal","older":"MaxRangeHorizontal"}
+{"slug":"ability","id":1565,"label":"Tuning \u203A Max Range Up","older":"MaxRangeUp"}
+{"slug":"ability","id":1565,"label":"Tuning \u203A Projectile Duration","older":"ProjectileDuration"}
+{"slug":"ability","id":1566,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"ability","id":1571,"label":"Applies","older":"Frostweaver\u0027s Wrath"}
+{"slug":"ability","id":1574,"label":"Applies","older":"Coalescing Frost"}
+{"slug":"ability","id":1574,"label":"Scales Off","older":"CritChance, DamageScale, Intellect"}
+{"slug":"ability","id":1574,"label":"Tuning \u203A IncreasedDamage.DamageScaler","older":"DamageScaler"}
+{"slug":"ability","id":1581,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1581,"label":"Coefficients 1 \u203A Part","older":"AoeDamage"}
+{"slug":"ability","id":1581,"label":"Coefficients 1 \u203A Value","older":"5.8482"}
+{"slug":"ability","id":1581,"label":"Radius","older":"500"}
+{"slug":"ability","id":1581,"label":"Tuning \u203A Aoe Damage Intellect Coefficient","older":"AoeDamageIntellectCoefficient"}
+{"slug":"ability","id":1581,"label":"Tuning \u203A Damage Done To Dot Damage Scaler","older":"DamageDoneToDotDamageScaler"}
+{"slug":"ability","id":1581,"label":"Tuning \u203A Damage Scaling Target Count Threshold","older":"DamageScalingTargetCountThreshold"}
+{"slug":"ability","id":1581,"label":"Tuning \u203A Max Range Down","older":"MaxRangeDown"}
+{"slug":"ability","id":1581,"label":"Tuning \u203A Max Range Horizontal","older":"MaxRangeHorizontal"}
+{"slug":"ability","id":1581,"label":"Tuning \u203A Max Range Up","older":"MaxRangeUp"}
+{"slug":"ability","id":1581,"label":"Tuning \u203A Projectile Duration","older":"ProjectileDuration"}
+{"slug":"ability","id":1583,"label":"Tuning \u203A Debuff.AgilityCoefficient \u203A Name","older":"AgilityCoefficient"}
+{"slug":"ability","id":1583,"label":"Tuning \u203A Debuff.Duration \u203A Name","older":"Duration"}
+{"slug":"ability","id":1583,"label":"Tuning \u203A Debuff.TickInterval \u203A Name","older":"TickInterval"}
+{"slug":"ability","id":1584,"label":"Applies","older":"Event Horizon"}
+{"slug":"ability","id":1584,"label":"Parts \u203A Event Horizon \u203A Name","older":"Event Horizon"}
+{"slug":"ability","id":1586,"label":"Applies","older":"Engulfing Flames"}
+{"slug":"ability","id":1586,"label":"Applies","older":"Searing Blaze"}
+{"slug":"ability","id":1586,"label":"Tuning \u203A GMMC_Firemage_Instant Single Target Dot_Duration_C","older":"GMMC_Firemage_InstantSingleTargetDot_Duration_C"}
+{"slug":"ability","id":1587,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A Area Damage Multiplier \u203A Name","older":"ExplosivePoisonExplosionAreaDamageMultiplier"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A Bleed To Poison Damage Multiplier \u203A Name","older":"ExplosivePoisonExplosionBleedToPoisonDamageMultiplier"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A ExplosivePoison.Chance \u203A Name","older":"ExplosivePoisonChance"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A ExplosivePoison.Poison.AgilityCoefficient \u203A Name","older":"ExplosivePoisonPoisonAgilityCoefficient"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A ExplosivePoison.Poison.Duration \u203A Name","older":"ExplosivePoisonPoisonDuration"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A ExplosivePoison.Poison.NumberOfStacksApplied \u203A Name","older":"ExplosivePoisonPoisonNumberOfStacksApplied"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A ExplosivePoison.Poison.TickInterval \u203A Name","older":"ExplosivePoisonPoisonTickInterval"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A IncreasedTickRateWhileSingle.TickRateIncrease","older":"IncreasedTickRateWhileSingleTickRateIncrease"}
+{"slug":"ability","id":1590,"label":"Tuning \u203A Target Scaling Threshold \u203A Name","older":"ExplosivePoisonExplosionTargetScalingThreshold"}
+{"slug":"ability","id":1591,"label":"Applies","older":"Unscarred Soul"}
+{"slug":"ability","id":1591,"label":"Scales Off","older":"IncomingDamageMultiplier, Strength"}
+{"slug":"ability","id":1592,"label":"Cast Time","older":"1.5"}
+{"slug":"ability","id":1592,"label":"Tuning \u203A Moving Duration To Remove Stack","older":"MovingDurationToRemoveStack"}
+{"slug":"ability","id":1593,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1593,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1593,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1593,"label":"Radius","older":"5000"}
+{"slug":"ability","id":1593,"label":"Tuning \u203A Debuff Apply Check Interval","older":"DebuffApplyCheckInterval"}
+{"slug":"ability","id":1593,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1593,"label":"Tuning \u203A Moving Duration To Remove Stack","older":"MovingDurationToRemoveStack"}
+{"slug":"ability","id":1594,"label":"Tuning \u203A Cast Duration","older":"CastDuration"}
+{"slug":"ability","id":1594,"label":"Tuning \u203A Standing Still To Remove AStack Duration","older":"StandingStillToRemoveAStackDuration"}
+{"slug":"ability","id":1595,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1595,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1595,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1595,"label":"Tuning \u203A Application Period","older":"ApplicationPeriod"}
+{"slug":"ability","id":1595,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1595,"label":"Tuning \u203A Max Stack Count","older":"MaxStackCount"}
+{"slug":"ability","id":1595,"label":"Tuning \u203A Standing Still To Remove AStack Duration","older":"StandingStillToRemoveAStackDuration"}
+{"slug":"ability","id":1596,"label":"Cast Time","older":"1.5"}
+{"slug":"ability","id":1596,"label":"Tuning \u203A Moving Duration To Remove Stack","older":"MovingDurationToRemoveStack"}
+{"slug":"ability","id":1597,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1597,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1597,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1597,"label":"Radius","older":"5000"}
+{"slug":"ability","id":1597,"label":"Tuning \u203A Debuff Apply Check Interval","older":"DebuffApplyCheckInterval"}
+{"slug":"ability","id":1597,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1597,"label":"Tuning \u203A Moving Duration To Remove Stack","older":"MovingDurationToRemoveStack"}
+{"slug":"ability","id":1598,"label":"Tuning \u203A Cast Duration","older":"CastDuration"}
+{"slug":"ability","id":1598,"label":"Tuning \u203A Standing Still To Remove AStack Duration","older":"StandingStillToRemoveAStackDuration"}
+{"slug":"ability","id":1599,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1599,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1599,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1599,"label":"Tuning \u203A Application Period","older":"ApplicationPeriod"}
+{"slug":"ability","id":1599,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1599,"label":"Tuning \u203A Max Stack Count","older":"MaxStackCount"}
+{"slug":"ability","id":1599,"label":"Tuning \u203A Reduced Damage Scale If Fire Son Is Dead","older":"ReducedDamageScaleIfFireSonIsDead"}
+{"slug":"ability","id":1599,"label":"Tuning \u203A Standing Still To Remove AStack Duration","older":"StandingStillToRemoveAStackDuration"}
+{"slug":"ability","id":1617,"label":"Duration","older":"8"}
+{"slug":"ability","id":1619,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"ability","id":1634,"label":"Applies","older":"Frozen"}
+{"slug":"ability","id":1636,"label":"Range","older":"0"}
+{"slug":"ability","id":1639,"label":"Period","older":"20"}
+{"slug":"ability","id":1676,"label":"Applies","older":"Stone Shield"}
+{"slug":"ability","id":1676,"label":"Scales Off","older":"Armor, MaxHealth"}
+{"slug":"ability","id":1677,"label":"Period","older":"8.99"}
+{"slug":"ability","id":1785,"label":"Applies 1","older":"Corrosive Spill"}
+{"slug":"ability","id":1785,"label":"Scales Off","older":"Agility, DamageScale, Haste"}
+{"slug":"ability","id":1785,"label":"Tuning \u203A Energy Gain Per Combo Point \u203A Name","older":"ComboPointsRefundEnergyEnergyGainPerComboPoint"}
+{"slug":"ability","id":1789,"label":"Cast Time","older":"1.5"}
+{"slug":"ability","id":1789,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1789,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1789,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1789,"label":"Radius","older":"5000"}
+{"slug":"ability","id":1789,"label":"Tuning \u203A Debuff Apply Check Interval","older":"DebuffApplyCheckInterval"}
+{"slug":"ability","id":1789,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1790,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1790,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1790,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1790,"label":"Tuning \u203A Application Period","older":"ApplicationPeriod"}
+{"slug":"ability","id":1790,"label":"Tuning \u203A Cast Duration","older":"CastDuration"}
+{"slug":"ability","id":1790,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1790,"label":"Tuning \u203A Max Stack Count","older":"MaxStackCount"}
+{"slug":"ability","id":1791,"label":"Cast Time","older":"1.5"}
+{"slug":"ability","id":1791,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1791,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1791,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1791,"label":"Radius","older":"5000"}
+{"slug":"ability","id":1791,"label":"Tuning \u203A Debuff Apply Check Interval","older":"DebuffApplyCheckInterval"}
+{"slug":"ability","id":1791,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1792,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1792,"label":"Coefficients 1 \u203A Value","older":"0.3996"}
+{"slug":"ability","id":1792,"label":"Period","older":"1.5"}
+{"slug":"ability","id":1792,"label":"Tuning \u203A Application Period","older":"ApplicationPeriod"}
+{"slug":"ability","id":1792,"label":"Tuning \u203A Cast Duration","older":"CastDuration"}
+{"slug":"ability","id":1792,"label":"Tuning \u203A Int Coefficient","older":"IntCoefficient"}
+{"slug":"ability","id":1792,"label":"Tuning \u203A Max Stack Count","older":"MaxStackCount"}
+{"slug":"ability","id":1792,"label":"Tuning \u203A Reduced Damage Scale If Fire Son Is Dead","older":"ReducedDamageScaleIfFireSonIsDead"}
+{"slug":"ability","id":1797,"label":"Duration","older":"20"}
+{"slug":"ability","id":1816,"label":"Applies","older":"Lingering Chill"}
+{"slug":"ability","id":1816,"label":"Cast Time","older":"4"}
+{"slug":"ability","id":1816,"label":"Scales Off","older":"DamageScale, MoveSpeed, PrimaryAttribute"}
+{"slug":"ability","id":1816,"label":"Tuning \u203A Debuff.Duration","older":"Duration"}
+{"slug":"ability","id":1816,"label":"Tuning \u203A Debuff.MaxStacks","older":"MaxStacks"}
+{"slug":"ability","id":1833,"label":"Range","older":"3000"}
+{"slug":"ability","id":1841,"label":"Applies","older":"Sky Crash"}
+{"slug":"ability","id":1841,"label":"Applies","older":"Zenith Technique"}
+{"slug":"ability","id":1841,"label":"Parts \u203A Sky Crash \u203A Name","older":"Sky Crash"}
+{"slug":"ability","id":1841,"label":"Scales Off","older":"Armor, DamageScale, Haste, MoveSpeed, ParryChance, Strength"}
+{"slug":"ability","id":1847,"label":"Range","older":"3000"}
+{"slug":"ability","id":1847,"label":"Tuning \u203A Buff Duration","older":"BuffDuration"}
+{"slug":"ability","id":1847,"label":"Tuning \u203A Visual Delay","older":"VisualDelay"}
+{"slug":"ability","id":1855,"label":"Tuning \u203A DroppedPulseAoeImprovesHeal.Scaler","older":"DroppedPulseAoeImprovesHealScaler"}
+{"slug":"ability","id":1857,"label":"Tuning \u203A Aoe Height","older":"AoeHeight"}
+{"slug":"ability","id":1867,"label":"Applies","older":"Resonant Fate"}
+{"slug":"ability","id":1872,"label":"Applies","older":"Overcharge Manipulation: Increased Damage Reduction"}
+{"slug":"ability","id":1872,"label":"Scales Off","older":"DamageScale, MagicDamageReduction, PhysicalDamageReduction"}
+{"slug":"ability","id":1876,"label":"Applies","older":"Lingering Erosion"}
+{"slug":"ability","id":1881,"label":"Range","older":"3000"}
+{"slug":"ability","id":1882,"label":"Duration","older":"6"}
+{"slug":"ability","id":1882,"label":"Tuning \u203A Cooldown Recovery Multiplier","older":"CooldownRecoveryMultiplier"}
+{"slug":"ability","id":1883,"label":"Tuning \u203A Hero.SpiritProcRefundResource.Delay","older":"HeroSpiritProcRefundResourceDelay"}
+{"slug":"ability","id":1902,"label":"Applies","older":"Anamalous"}
+{"slug":"ability","id":1903,"label":"Radius","older":"5000"}
+{"slug":"ability","id":1906,"label":"Applies 1","older":"Meticulous Runesmith"}
+{"slug":"ability","id":1906,"label":"Scales Off","older":"IncomingDamageMultiplier, Intellect"}
+{"slug":"ability","id":1914,"label":"Coefficients 1 \u203A Attribute","older":"Strength"}
+{"slug":"ability","id":1914,"label":"Coefficients 1 \u203A Part","older":"Damage"}
+{"slug":"ability","id":1914,"label":"Coefficients 1 \u203A Value","older":"0.9"}
+{"slug":"ability","id":1914,"label":"Tuning \u203A Aoe Height","older":"AoeHeight"}
+{"slug":"ability","id":1914,"label":"Tuning \u203A Charged Up Cone Range","older":"ChargedUpConeRange"}
+{"slug":"ability","id":1914,"label":"Tuning \u203A Cone Angle","older":"ConeAngle"}
+{"slug":"ability","id":1914,"label":"Tuning \u203A Damage Scaling Target Count Threshold","older":"DamageScalingTargetCountThreshold"}
+{"slug":"ability","id":1914,"label":"Tuning \u203A Damage Strength Coefficient","older":"DamageStrengthCoefficient"}
+{"slug":"ability","id":1914,"label":"Tuning \u203A Visual Delay","older":"VisualDelay"}
+{"slug":"ability","id":1924,"label":"Duration","older":"6"}
+{"slug":"ability","id":1924,"label":"Tuning \u203A Cooldown Recovery Multiplier","older":"CooldownRecoveryMultiplier"}
+{"slug":"ability","id":1924,"label":"Tuning \u203A Gathered Healing To Outgoing Healing Multiplier","older":"GatheredHealingToOutgoingHealingMultiplier"}
+{"slug":"ability","id":1924,"label":"Tuning \u203A Outgoing Healing Radius","older":"OutgoingHealingRadius"}
+{"slug":"ability","id":1943,"label":"Applies","older":"Leg Pulled"}
+{"slug":"ability","id":1943,"label":"Applies","older":"Slow"}
+{"slug":"ability","id":1943,"label":"Scales Off","older":"MoveSpeed, Strength"}
+{"slug":"ability","id":1943,"label":"Tuning \u203A Slow.Duration","older":"Duration"}
+{"slug":"ability","id":1943,"label":"Tuning \u203A Slow.MovementSpeedMultiplier","older":"MovementSpeedMultiplier"}
+{"slug":"ability","id":1957,"label":"Applies","older":"Lingering Erosion"}
+{"slug":"ability","id":1957,"label":"Coefficients 1 \u203A Spread","older":"0.2"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Absorb Consumption Scaler \u203A Name","older":"AbsorbAbsorbConsumptionScaler"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Duration \u203A Name","older":"AbsorbDuration"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Duration \u203A Talent","older":"Oblivion\u0027s Embrace"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Max Health Based Absorb Limit \u203A Name","older":"AbsorbMaxHealthBasedAbsorbLimit"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Overheal To Absorb Multiplier \u203A Name","older":"AbsorbOverhealToAbsorbMultiplier"}
+{"slug":"ability","id":1969,"label":"Range","older":"3000"}
+{"slug":"ability","id":1972,"label":"Cast Time","older":"1.5"}
+{"slug":"ability","id":1972,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":1972,"label":"Coefficients 1 \u203A Value","older":"14.54"}
+{"slug":"ability","id":1972,"label":"Tuning \u203A Cost","older":"Cost"}
+{"slug":"ability","id":1972,"label":"Tuning \u203A Intellect Coefficient","older":"IntellectCoefficient"}
+{"slug":"ability","id":1972,"label":"Tuning \u203A Resource Gain","older":"ResourceGain"}
+{"slug":"ability","id":1972,"label":"Tuning \u203A Resource Gain Crit","older":"ResourceGainCrit"}
+{"slug":"ability","id":1988,"label":"Applies","older":"Heartstopper"}
+{"slug":"ability","id":1988,"label":"Parts \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"ability","id":1988,"label":"Scales Off","older":"MoveSpeed, Strength"}
+{"slug":"ability","id":1988,"label":"Tuning \u203A Slow.MoveSpeedMultiplier","older":"MoveSpeedMultiplier"}
+{"slug":"ability","id":1998,"label":"Tuning \u203A Swarm Spawn Delay","older":"SwarmSpawnDelay"}
+{"slug":"ability","id":1998,"label":"Tuning \u203A Swarm Spawn Interval","older":"SwarmSpawnInterval"}
+{"slug":"ability","id":2022,"label":"Duration","older":"9"}
+{"slug":"ability","id":2023,"label":"Applies","older":"Glacial Assault"}
+{"slug":"ability","id":2023,"label":"Tuning \u203A Height","older":"Height"}
+{"slug":"ability","id":2023,"label":"Tuning \u203A InstantAndBonusDamage.MaxStacks","older":"MaxStacks"}
+{"slug":"ability","id":2036,"label":"Block Abilities With Tag","older":"AbilityType.Skill"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 1 \u203A End Conditions 1 \u203A Condition","older":"IsValid(GetActorOfClass(self, BP_NPC_ST_BossDefenseEye_C))"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 1 \u203A End Conditions 1 \u203A Value","older":"false"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 2 \u203A Tasks 1 \u203A Conditions 1 \u203A Condition","older":"IsValid(GetActorOfClass(self, BP_NPC_ST_BossDefenseEye_C))"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 2 \u203A Tasks 1 \u203A Conditions 1 \u203A Value","older":"true"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 2 \u203A Tasks 1 \u203A Delegate","older":"Falling"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 2 \u203A Tasks 1 \u203A Task","older":"MonitorCharacterContext"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 3 \u203A Tasks 1 \u203A Conditions 1 \u203A Condition","older":"IsValid(GetActorOfClass(self, BP_NPC_ST_BossDefenseEye_C))"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 3 \u203A Tasks 1 \u203A Conditions 1 \u203A Value","older":"true"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 3 \u203A Tasks 1 \u203A Delegate","older":"Immobilized"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 3 \u203A Tasks 1 \u203A Task","older":"MonitorCharacterContext"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 4 \u203A Tasks 1 \u203A Conditions 1 \u203A Condition","older":"IsValid(GetActorOfClass(self, BP_NPC_ST_BossDefenseEye_C))"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 4 \u203A Tasks 1 \u203A Conditions 1 \u203A Value","older":"true"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 4 \u203A Tasks 1 \u203A Delegate","older":"IgnoreMoveInput"}
+{"slug":"ability","id":2036,"label":"End Ability Paths 4 \u203A Tasks 1 \u203A Task","older":"MonitorCharacterContext"}
+{"slug":"ability","id":2036,"label":"Origins 1","older":"Han-Eth, Sentry of Xul"}
+{"slug":"ability","id":2036,"label":"Owner","older":"Han-Eth, Sentry of Xul"}
+{"slug":"ability","id":2037,"label":"Applies 1","older":"Draw Blood"}
+{"slug":"ability","id":2037,"label":"Parts \u203A Draw Blood \u203A Name","older":"Draw Blood"}
+{"slug":"ability","id":2039,"label":"Applies","older":"Piercing Howl"}
+{"slug":"ability","id":2102,"label":"Range","older":"2000"}
+{"slug":"ability","id":2102,"label":"Tuning \u203A Animate Blood Max Health Multiplier Per Tick","older":"AnimateBloodMaxHealthMultiplierPerTick"}
+{"slug":"ability","id":2102,"label":"Tuning \u203A Spawn Delay","older":"SpawnDelay"}
+{"slug":"ability","id":2114,"label":"Radius","older":"200"}
+{"slug":"ability","id":2127,"label":"Tuning \u203A Cooldown Time","older":"CooldownTime"}
+{"slug":"ability","id":2127,"label":"Tuning \u203A Delay Between Spawns","older":"DelayBetweenSpawns"}
+{"slug":"ability","id":2127,"label":"Tuning \u203A Initial Delay","older":"InitialDelay"}
+{"slug":"ability","id":2127,"label":"Tuning \u203A Min Spawn Distance From Each Other","older":"MinSpawnDistanceFromEachOther"}
+{"slug":"ability","id":2127,"label":"Tuning \u203A Spawn Count","older":"SpawnCount"}
+{"slug":"ability","id":2138,"label":"Applies","older":"Exhausted Soul"}
+{"slug":"ability","id":2139,"label":"Duration","older":"20"}
+{"slug":"ability","id":2139,"label":"Period","older":"2"}
+{"slug":"ability","id":2140,"label":"Applies","older":"Exhausted Soul"}
+{"slug":"ability","id":2152,"label":"Range","older":"2000"}
+{"slug":"ability","id":2152,"label":"Tuning \u203A Animate Blood Max Health Multiplier Per Tick","older":"AnimateBloodMaxHealthMultiplierPerTick"}
+{"slug":"ability","id":2152,"label":"Tuning \u203A Spawn Delay","older":"SpawnDelay"}
+{"slug":"ability","id":2156,"label":"Range","older":"2000"}
+{"slug":"ability","id":2156,"label":"Tuning \u203A Animate Blood Max Health Multiplier Per Tick","older":"AnimateBloodMaxHealthMultiplierPerTick"}
+{"slug":"ability","id":2156,"label":"Tuning \u203A Spawn Delay","older":"SpawnDelay"}
+{"slug":"ability","id":2175,"label":"Period","older":"2.5"}
+{"slug":"ability","id":2176,"label":"Channel Tick","older":"0.25"}
+{"slug":"ability","id":2176,"label":"Channel Time","older":"10"}
+{"slug":"ability","id":2194,"label":"Range","older":"2000"}
+{"slug":"ability","id":2194,"label":"Tuning \u203A Animate Blood Max Health Multiplier Per Tick","older":"AnimateBloodMaxHealthMultiplierPerTick"}
+{"slug":"ability","id":2194,"label":"Tuning \u203A Spawn Delay","older":"SpawnDelay"}
+{"slug":"ability","id":2197,"label":"Applies","older":"Rabid Leap: Gushing Wounds"}
+{"slug":"ability","id":2197,"label":"Tuning \u203A Debuff.Duration","older":"Duration"}
+{"slug":"ability","id":2204,"label":"Applies","older":"Sanguine Maelstrom"}
+{"slug":"ability","id":2204,"label":"Parts \u203A Sanguine Maelstrom \u203A Name","older":"Sanguine Maelstrom"}
+{"slug":"ability","id":2204,"label":"Range","older":"500"}
+{"slug":"ability","id":2205,"label":"Min Range","older":"0"}
+{"slug":"ability","id":2207,"label":"Range","older":"2000"}
+{"slug":"ability","id":2207,"label":"Tuning \u203A Animate Blood Max Health Multiplier Per Tick","older":"AnimateBloodMaxHealthMultiplierPerTick"}
+{"slug":"ability","id":2222,"label":"Duration","older":"10"}
+{"slug":"ability","id":2224,"label":"Tuning \u203A OnTargetPulsatingAoe.FreeCast.ProcChance","older":"ProcChance"}
+{"slug":"ability","id":2226,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
+{"slug":"ability","id":2227,"label":"Range","older":"3000"}
+{"slug":"ability","id":2227,"label":"Tuning \u203A Orb Cost","older":"OrbCost"}
+{"slug":"ability","id":2240,"label":"Applies 1","older":"Flash of Anger"}
+{"slug":"ability","id":2247,"label":"Cast Time","older":"1.5"}
+{"slug":"ability","id":2247,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
+{"slug":"ability","id":2247,"label":"Coefficients 1 \u203A Part","older":"Damage"}
+{"slug":"ability","id":2247,"label":"Coefficients 1 \u203A Value","older":"1.8886"}
+{"slug":"ability","id":2247,"label":"Period","older":"1.5"}
+{"slug":"ability","id":2247,"label":"Range","older":"3000"}
+{"slug":"ability","id":2247,"label":"Tuning \u203A Damage Intellect Coefficient","older":"DamageIntellectCoefficient"}
+{"slug":"ability","id":2247,"label":"Tuning \u203A Tick Chance To Add Resource","older":"TickChanceToAddResource"}
+{"slug":"ability","id":2247,"label":"Tuning \u203A Tick Resource Reward Fraction Of Bomb","older":"TickResourceRewardFractionOfBomb"}
+{"slug":"ability","id":2261,"label":"Tuning \u203A ReducedTickSpeed.PeriodFrequencyIncrease","older":"PeriodFrequencyIncrease"}
+{"slug":"ability","id":2277,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Owner \u203A Id","older":"2298"}
+{"slug":"ability","id":2277,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Owner \u203A Name","older":"Owed in Blood"}
+{"slug":"ability","id":2277,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Value","older":"30"}
+{"slug":"ability","id":2283,"label":"Range","older":"3000"}
+{"slug":"ability","id":2283,"label":"Tuning \u203A Pull Delay","older":"PullDelay"}
+{"slug":"ability","id":2286,"label":"Duration","older":"30"}
+{"slug":"ability","id":2286,"label":"Period","older":"3"}
+{"slug":"ability","id":2303,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
+{"slug":"ability","id":2306,"label":"Duration","older":"12"}
+{"slug":"ability","id":2306,"label":"Period","older":"2"}
+{"slug":"ability","id":2312,"label":"Channel Tick","older":"0.25"}
+{"slug":"ability","id":2312,"label":"Channel Time","older":"10"}
+{"slug":"ability","id":2321,"label":"Period","older":"0.2"}
+{"slug":"ability","id":2328,"label":"Tuning \u203A Power Scaler","older":"PowerScaler"}
+{"slug":"ability","id":2356,"label":"Tuning \u203A Max Num Targets","older":"MaxNumTargets"}
+{"slug":"ability","id":2360,"label":"Tuning \u203A Stop Tracking Margin","older":"StopTrackingMargin"}
+{"slug":"ability","id":2361,"label":"Applies","older":"Rabid Leap: Gushing Wounds"}
+{"slug":"ability","id":2377,"label":"Applies","older":"Stun"}
+{"slug":"ability","id":2377,"label":"Applies","older":"Bleeding"}
+{"slug":"ability","id":2386,"label":"Range","older":"600"}
+{"slug":"ability","id":2390,"label":"Duration","older":"6"}
+{"slug":"ability","id":2393,"label":"Range","older":"2000"}
+{"slug":"ability","id":2393,"label":"Tuning \u203A Percentage Of Stacks To Remove On Death","older":"PercentageOfStacksToRemoveOnDeath"}
+{"slug":"ability","id":2393,"label":"Tuning \u203A Visual Delay","older":"VisualDelay"}
+{"slug":"aspect","id":48,"label":"Applies 1","older":"Kindling"}
+{"slug":"aspect","id":48,"label":"Applies 2","older":"Kindling"}
+{"slug":"aspect","id":48,"label":"Scales Off","older":"CritChance, DamageScale, HealScale"}
+{"slug":"effect","id":38,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":64,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":66,"label":"Duration","older":"15"}
+{"slug":"effect","id":70,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":78,"label":"Tuning \u203A Cooldown Reduction","older":"CooldownReduction"}
+{"slug":"effect","id":80,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":83,"label":"Siblings \u203A Zeraleth\u0027s Hunger \u203A Name","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":84,"label":"Siblings \u203A Zeraleth\u0027s Hunger \u203A Name","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":84,"label":"Tuning \u203A Damage Falloff Target Count Threshold","older":"DamageFalloffTargetCountThreshold"}
+{"slug":"effect","id":85,"label":"Applied By \u203A Id","older":"162"}
+{"slug":"effect","id":85,"label":"Applied By \u203A Type","older":"ability"}
+{"slug":"effect","id":85,"label":"Heroes","older":"Aeona, Helena, Meiko, Sylvie, Vigour, Xavian"}
+{"slug":"effect","id":85,"label":"Icon","older":"T_Weapon_Vampiric"}
+{"slug":"effect","id":85,"label":"Logged Under","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":85,"label":"Name","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":85,"label":"Name Borrowed From","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":85,"label":"Texture Borrowed From","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":87,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":114,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":137,"label":"Duration","older":"8"}
+{"slug":"effect","id":138,"label":"Duration","older":"20"}
+{"slug":"effect","id":149,"label":"Duration","older":"4"}
+{"slug":"effect","id":186,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":190,"label":"Origins 1","older":"Raging Pillager"}
+{"slug":"effect","id":190,"label":"Owner","older":"Raging Pillager"}
+{"slug":"effect","id":190,"label":"Siblings 1","older":"Blood Frenzy"}
+{"slug":"effect","id":191,"label":"Duration","older":"1"}
+{"slug":"effect","id":204,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":211,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":215,"label":"Origins"}
+{"slug":"effect","id":215,"label":"Siblings"}
+{"slug":"effect","id":224,"label":"Applied By","older":"Darkness Falls"}
+{"slug":"effect","id":224,"label":"Owner","older":"Auga Handhafi the Blind"}
+{"slug":"effect","id":227,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":228,"label":"Applied By","older":"Dark Ritual"}
+{"slug":"effect","id":228,"label":"Icon","older":"T_ShadowDust"}
+{"slug":"effect","id":228,"label":"Name","older":"Dark Ritual"}
+{"slug":"effect","id":228,"label":"Name Borrowed From","older":"Dark Ritual"}
+{"slug":"effect","id":228,"label":"Origins 1","older":"Auga Handhafi the Blind"}
+{"slug":"effect","id":228,"label":"Owner","older":"Auga Handhafi the Blind"}
+{"slug":"effect","id":228,"label":"Texture Borrowed From","older":"Dark Ritual"}
+{"slug":"effect","id":230,"label":"Applied By","older":"Ritual\u0027s End"}
+{"slug":"effect","id":230,"label":"Owner","older":"Auga Handhafi the Blind"}
+{"slug":"effect","id":249,"label":"Schools","older":"Magic / Frost, Physical"}
+{"slug":"effect","id":255,"label":"Schools","older":"Magic / Fire, Magic / Frost"}
+{"slug":"effect","id":256,"label":"Schools","older":"Magic / Fire, Magic / Frost"}
+{"slug":"effect","id":272,"label":"Applied By","older":"Devouring Darkness"}
+{"slug":"effect","id":272,"label":"Owner","older":"Nightmist Fiend"}
+{"slug":"effect","id":277,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":279,"label":"Range","older":"4000"}
+{"slug":"effect","id":279,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":282,"label":"Duration","older":"45"}
+{"slug":"effect","id":285,"label":"Applied By \u203A Id","older":"281"}
+{"slug":"effect","id":285,"label":"Applied By \u203A Type","older":"ability"}
+{"slug":"effect","id":298,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":306,"label":"Radius","older":"400"}
+{"slug":"effect","id":306,"label":"Tuning \u203A Casting Duration","older":"CastingDuration"}
+{"slug":"effect","id":315,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":316,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":317,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":327,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":328,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":355,"label":"Duration","older":"1"}
+{"slug":"effect","id":356,"label":"Duration","older":"1"}
+{"slug":"effect","id":358,"label":"Applied By","older":"Charge"}
+{"slug":"effect","id":360,"label":"Applied By","older":"Charge"}
+{"slug":"effect","id":366,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":369,"label":"Duration","older":"0.1"}
+{"slug":"effect","id":369,"label":"Period","older":"0.515"}
+{"slug":"effect","id":380,"label":"Duration","older":"1"}
+{"slug":"effect","id":400,"label":"Duration","older":"1"}
+{"slug":"effect","id":402,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":405,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":419,"label":"Logged Under \u203A Id","older":"419"}
+{"slug":"effect","id":419,"label":"Logged Under \u203A Type","older":"effect"}
+{"slug":"effect","id":420,"label":"Duration","older":"5"}
+{"slug":"effect","id":421,"label":"Duration","older":"1"}
+{"slug":"effect","id":424,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":432,"label":"Duration","older":"6"}
+{"slug":"effect","id":436,"label":"Duration","older":"6"}
+{"slug":"effect","id":436,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":440,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":440,"label":"Tuning \u203A Stop Tracking Margin","older":"StopTrackingMargin"}
+{"slug":"effect","id":452,"label":"Schools","older":"Magic / Necromancy, Physical"}
+{"slug":"effect","id":453,"label":"Duration","older":"10"}
+{"slug":"effect","id":453,"label":"Schools","older":"Magic / Necromancy, Physical"}
+{"slug":"effect","id":459,"label":"Logged Under \u203A Name","older":"Free Reign"}
+{"slug":"effect","id":459,"label":"Name","older":"Free Reign"}
+{"slug":"effect","id":459,"label":"Name Borrowed From","older":"Free Reign"}
+{"slug":"effect","id":459,"label":"Tuning \u203A Casting Duration","older":"CastingDuration"}
+{"slug":"effect","id":475,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":487,"label":"Logged Under \u203A Id","older":"487"}
+{"slug":"effect","id":487,"label":"Logged Under \u203A Type","older":"effect"}
+{"slug":"effect","id":501,"label":"Duration","older":"15"}
+{"slug":"effect","id":525,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":526,"label":"Applied By","older":"Darkstar Ruin"}
+{"slug":"effect","id":526,"label":"Origins","older":"Ruinous Star"}
+{"slug":"effect","id":526,"label":"Owner","older":"Ruinous Star"}
+{"slug":"effect","id":526,"label":"Siblings","older":"Orb Energy"}
+{"slug":"effect","id":527,"label":"Radius","older":"5000"}
+{"slug":"effect","id":532,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":537,"label":"Siblings \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"effect","id":538,"label":"Siblings \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"effect","id":539,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":542,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":544,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":548,"label":"Logged Under \u203A Id","older":"548"}
+{"slug":"effect","id":548,"label":"Logged Under \u203A Type","older":"effect"}
+{"slug":"effect","id":556,"label":"Duration","older":"2.75"}
+{"slug":"effect","id":556,"label":"Period","older":"1"}
+{"slug":"effect","id":557,"label":"Duration","older":"2.75"}
+{"slug":"effect","id":565,"label":"Tuning \u203A Strike Interval","older":"StrikeInterval"}
+{"slug":"effect","id":568,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":569,"label":"Applied By","older":"Wailing Strike"}
+{"slug":"effect","id":569,"label":"Owner","older":"Hollowed Corsair"}
+{"slug":"effect","id":572,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":587,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":587,"label":"Tuning \u203A Casting Duration","older":"CastingDuration"}
+{"slug":"effect","id":588,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":590,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":591,"label":"Applied By \u203A Id","older":"52"}
+{"slug":"effect","id":591,"label":"Applied By \u203A Type","older":"ability"}
+{"slug":"effect","id":591,"label":"Icon","older":"T_GhostWater"}
+{"slug":"effect","id":591,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":591,"label":"Texture Borrowed From","older":"Curse of Drowning"}
+{"slug":"effect","id":593,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":599,"label":"Period","older":"1.5"}
+{"slug":"effect","id":599,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":599,"label":"Ticks","older":"8"}
+{"slug":"effect","id":600,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":604,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":605,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":606,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":607,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":608,"label":"Duration","older":"10000"}
+{"slug":"effect","id":608,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":609,"label":"Duration","older":"10000"}
+{"slug":"effect","id":609,"label":"Period","older":"1.5"}
+{"slug":"effect","id":611,"label":"Origins 1","older":"Reanimated Archer"}
+{"slug":"effect","id":611,"label":"Origins 2","older":"Raised Knight"}
+{"slug":"effect","id":611,"label":"Origins 3","older":"Fallen Cleric"}
+{"slug":"effect","id":621,"label":"Siblings \u203A Dreadwater Bolt \u203A Name","older":"Dreadwater Bolt"}
+{"slug":"effect","id":622,"label":"Applied By","older":"Dreadwater Bolt"}
+{"slug":"effect","id":622,"label":"Icon","older":"T_Nhance_RPG_Icons_IceWaterBlast"}
+{"slug":"effect","id":622,"label":"Logged Under","older":"Dreadwater Bolt"}
+{"slug":"effect","id":622,"label":"Name","older":"Dreadwater Bolt"}
+{"slug":"effect","id":622,"label":"Name Borrowed From","older":"Dreadwater Bolt"}
+{"slug":"effect","id":622,"label":"Owner","older":"Witch of the Tides"}
+{"slug":"effect","id":622,"label":"Radius","older":"50"}
+{"slug":"effect","id":622,"label":"Texture Borrowed From","older":"Dreadwater Bolt"}
+{"slug":"effect","id":623,"label":"Duration","older":"2.75"}
+{"slug":"effect","id":623,"label":"Period","older":"0.5"}
+{"slug":"effect","id":624,"label":"Duration","older":"2.75"}
+{"slug":"effect","id":631,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":636,"label":"Duration","older":"2"}
+{"slug":"effect","id":642,"label":"Applied By","older":"Salted Blade"}
+{"slug":"effect","id":642,"label":"Origins 1","older":"Saltsworn Scallywag"}
+{"slug":"effect","id":642,"label":"Owner","older":"Saltsworn Scallywag"}
+{"slug":"effect","id":649,"label":"Duration","older":"10"}
+{"slug":"effect","id":649,"label":"Period","older":"2"}
+{"slug":"effect","id":652,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":659,"label":"Tuning \u203A Projectile Max Speed","older":"ProjectileMaxSpeed"}
+{"slug":"effect","id":660,"label":"Tuning \u203A Projectile Max Speed","older":"ProjectileMaxSpeed"}
+{"slug":"effect","id":664,"label":"Schools","older":"Magic / Demonic"}
+{"slug":"effect","id":667,"label":"Duration","older":"1"}
+{"slug":"effect","id":671,"label":"Duration","older":"20"}
+{"slug":"effect","id":671,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":673,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":675,"label":"Schools","older":"Magic / Demonic"}
+{"slug":"effect","id":679,"label":"Range","older":"250"}
+{"slug":"effect","id":680,"label":"Tuning \u203A Min Radius","older":"MinRadius"}
+{"slug":"effect","id":681,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":682,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":686,"label":"Applied By","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":686,"label":"Icon","older":"T_Nhance_RPG_Icons_SpiritWeapons"}
+{"slug":"effect","id":686,"label":"Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":686,"label":"Name Borrowed From","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":686,"label":"Period","older":"1"}
+{"slug":"effect","id":686,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":686,"label":"Siblings \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":686,"label":"Texture Borrowed From","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":686,"label":"Ticks","older":"31"}
+{"slug":"effect","id":687,"label":"Applied By","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":687,"label":"Icon","older":"T_Nhance_RPG_Icons_SpiritWeapons"}
+{"slug":"effect","id":687,"label":"Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":687,"label":"Name Borrowed From","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":687,"label":"Period","older":"1"}
+{"slug":"effect","id":687,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":687,"label":"Siblings \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":687,"label":"Texture Borrowed From","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":687,"label":"Ticks","older":"31"}
+{"slug":"effect","id":688,"label":"Duration","older":"30"}
+{"slug":"effect","id":688,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":688,"label":"Siblings \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":688,"label":"Siblings \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":689,"label":"Siblings \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":689,"label":"Siblings \u203A Captain\u0027s Orders! \u203A Name","older":"Captain\u0027s Orders!"}
+{"slug":"effect","id":690,"label":"Duration","older":"6.9"}
+{"slug":"effect","id":690,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":701,"label":"Logged Under \u203A Id","older":"701"}
+{"slug":"effect","id":701,"label":"Logged Under \u203A Type","older":"effect"}
+{"slug":"effect","id":705,"label":"Applied By","older":"Thwart the Mutiny"}
+{"slug":"effect","id":705,"label":"Enabled In Game","older":"false"}
+{"slug":"effect","id":705,"label":"Icon","older":"T_Nhance_RPG_Elements_38"}
+{"slug":"effect","id":705,"label":"Logged Under","older":"Thwart the Mutiny"}
+{"slug":"effect","id":705,"label":"Name","older":"Thwart the Mutiny"}
+{"slug":"effect","id":705,"label":"Name Borrowed From","older":"Thwart the Mutiny"}
+{"slug":"effect","id":705,"label":"Origins 1","older":"Deathless Katrine"}
+{"slug":"effect","id":705,"label":"Owner","older":"Deathless Katrine"}
+{"slug":"effect","id":705,"label":"Siblings 1","older":"Thwart the Mutiny"}
+{"slug":"effect","id":705,"label":"Texture Borrowed From","older":"Thwart the Mutiny"}
+{"slug":"effect","id":715,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":717,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":736,"label":"Period","older":"0.5"}
+{"slug":"effect","id":736,"label":"Ticks","older":"25"}
+{"slug":"effect","id":739,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":745,"label":"Icon","older":"T_Nhance_RPG_Icons_NightmareChain"}
+{"slug":"effect","id":745,"label":"Texture Borrowed From","older":"Grip"}
+{"slug":"effect","id":755,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":758,"label":"Period","older":"0.5"}
+{"slug":"effect","id":758,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":758,"label":"Ticks","older":"25"}
+{"slug":"effect","id":759,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":776,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":782,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":783,"label":"Duration","older":"16"}
+{"slug":"effect","id":783,"label":"Period","older":"2"}
+{"slug":"effect","id":790,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":792,"label":"Duration","older":"6.05"}
+{"slug":"effect","id":799,"label":"Radius","older":"200"}
+{"slug":"effect","id":799,"label":"Tuning \u203A Impact Delay","older":"ImpactDelay"}
+{"slug":"effect","id":799,"label":"Tuning \u203A Rock Drop Delay","older":"RockDropDelay"}
+{"slug":"effect","id":802,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":816,"label":"Applied By \u203A Id","older":"688"}
+{"slug":"effect","id":816,"label":"Applied By \u203A Type","older":"ability"}
+{"slug":"effect","id":821,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":833,"label":"Duration","older":"1"}
+{"slug":"effect","id":833,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":834,"label":"Duration","older":"1"}
+{"slug":"effect","id":836,"label":"Duration","older":"1"}
+{"slug":"effect","id":836,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":838,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":844,"label":"Duration","older":"4"}
+{"slug":"effect","id":855,"label":"Applied By","older":"Icy Death"}
+{"slug":"effect","id":855,"label":"Owner","older":"Apostate Veras"}
+{"slug":"effect","id":857,"label":"Period","older":"1"}
+{"slug":"effect","id":862,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":863,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":865,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":868,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":877,"label":"Tuning \u203A Casting Duration","older":"CastingDuration"}
+{"slug":"effect","id":887,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":895,"label":"Tuning \u203A Leap Speed","older":"LeapSpeed"}
+{"slug":"effect","id":905,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":918,"label":"Period","older":"3"}
+{"slug":"effect","id":918,"label":"Ticks","older":"3"}
+{"slug":"effect","id":919,"label":"Duration","older":"12"}
+{"slug":"effect","id":919,"label":"Period","older":"1.5"}
+{"slug":"effect","id":930,"label":"Period","older":"1"}
+{"slug":"effect","id":935,"label":"Duration","older":"3"}
+{"slug":"effect","id":937,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":954,"label":"Period","older":"5.99"}
+{"slug":"effect","id":954,"label":"Ticks","older":"2"}
+{"slug":"effect","id":962,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":964,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":981,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":981,"label":"Tuning \u203A Stop Tracking Margin","older":"StopTrackingMargin"}
+{"slug":"effect","id":982,"label":"Duration","older":"8"}
+{"slug":"effect","id":982,"label":"Period","older":"0.5"}
+{"slug":"effect","id":982,"label":"Range","older":"2000"}
+{"slug":"effect","id":982,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":983,"label":"Range","older":"2000"}
+{"slug":"effect","id":993,"label":"Duration","older":"60"}
+{"slug":"effect","id":993,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":994,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":1004,"label":"Logged Under \u203A Id","older":"1004"}
+{"slug":"effect","id":1004,"label":"Logged Under \u203A Type","older":"effect"}
+{"slug":"effect","id":1013,"label":"Range","older":"4000"}
+{"slug":"effect","id":1029,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1029,"label":"Siblings \u203A Leap Slam \u203A Name","older":"Leap Slam"}
+{"slug":"effect","id":1037,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1037,"label":"Siblings \u203A Leap Slam \u203A Name","older":"Leap Slam"}
+{"slug":"effect","id":1038,"label":"Applied By","older":"Leap Slam"}
+{"slug":"effect","id":1038,"label":"Icon","older":"T_Nhance_RPG_Icons_ManaBoots"}
+{"slug":"effect","id":1038,"label":"Logged Under","older":"Leap Slam"}
+{"slug":"effect","id":1038,"label":"Name","older":"Leap Slam"}
+{"slug":"effect","id":1038,"label":"Name Borrowed From","older":"Leap Slam"}
+{"slug":"effect","id":1038,"label":"Texture Borrowed From","older":"Leap Slam"}
+{"slug":"effect","id":1039,"label":"Siblings \u203A Leap Slam \u203A Name","older":"Leap Slam"}
+{"slug":"effect","id":1040,"label":"Applied By","older":"Leap Slam"}
+{"slug":"effect","id":1040,"label":"Duration","older":"90"}
+{"slug":"effect","id":1040,"label":"Radius","older":"1800"}
+{"slug":"effect","id":1040,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1040,"label":"Siblings \u203A Leap Slam \u203A Name","older":"Leap Slam"}
+{"slug":"effect","id":1047,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":1055,"label":"Period","older":"2"}
+{"slug":"effect","id":1055,"label":"Ticks","older":"10"}
+{"slug":"effect","id":1067,"label":"Tuning \u203A Knockback Distance","older":"KnockbackDistance"}
+{"slug":"effect","id":1068,"label":"Tuning \u203A Knockback Distance","older":"KnockbackDistance"}
+{"slug":"effect","id":1070,"label":"Period","older":"0.5"}
+{"slug":"effect","id":1072,"label":"Period","older":"0.5"}
+{"slug":"effect","id":1076,"label":"Tuning \u203A Life Span","older":"LifeSpan"}
+{"slug":"effect","id":1083,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1085,"label":"Applied By","older":"Wicked Hook"}
+{"slug":"effect","id":1085,"label":"Icon","older":"T_Nhance_RPG_Icons_NightmareChain"}
+{"slug":"effect","id":1085,"label":"Owner","older":"Prophet Ez\u0027rath"}
+{"slug":"effect","id":1085,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1085,"label":"Texture Borrowed From","older":"Wicked Hook"}
+{"slug":"effect","id":1086,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1094,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1096,"label":"Applied By","older":"Hook - Disabled"}
+{"slug":"effect","id":1096,"label":"Icon","older":"T_Nhance_RPG_Icons_NightmareChain"}
+{"slug":"effect","id":1096,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1096,"label":"Texture Borrowed From","older":"Hook - Disabled"}
+{"slug":"effect","id":1106,"label":"Period","older":"1"}
+{"slug":"effect","id":1106,"label":"Ticks","older":"5"}
+{"slug":"effect","id":1107,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1140,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1141,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1142,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1170,"label":"Duration","older":"45"}
+{"slug":"effect","id":1173,"label":"Logged Under \u203A Id","older":"1173"}
+{"slug":"effect","id":1173,"label":"Logged Under \u203A Name","older":"Auto Attack (Yrsa)"}
+{"slug":"effect","id":1173,"label":"Logged Under \u203A Type","older":"effect"}
+{"slug":"effect","id":1204,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1217,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1217,"label":"Tuning \u203A Num Of Charges","older":"NumOfCharges"}
+{"slug":"effect","id":1219,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1233,"label":"Changes 6 \u203A Target \u203A Name","older":"Power Strike"}
+{"slug":"effect","id":1242,"label":"Applied By","older":"Power Strike"}
+{"slug":"effect","id":1242,"label":"Heroes","older":"Helena"}
+{"slug":"effect","id":1242,"label":"Origins 1","older":"Helena"}
+{"slug":"effect","id":1242,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1242,"label":"Siblings 1","older":"Power Strike"}
+{"slug":"effect","id":1242,"label":"Siblings 2","older":"Power Strike"}
+{"slug":"effect","id":1255,"label":"Owner","older":"Troll Wagonsmasher"}
+{"slug":"effect","id":1258,"label":"Applied By","older":"Hold the Line"}
+{"slug":"effect","id":1258,"label":"Heroes","older":"Helena"}
+{"slug":"effect","id":1259,"label":"Applied By","older":"Hold the Line"}
+{"slug":"effect","id":1259,"label":"Heroes","older":"Helena"}
+{"slug":"effect","id":1260,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1268,"label":"Heroes","older":"Helena"}
+{"slug":"effect","id":1268,"label":"Owner","older":"Troll Wagonsmasher"}
+{"slug":"effect","id":1269,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1274,"label":"Siblings \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
+{"slug":"effect","id":1275,"label":"Siblings \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
+{"slug":"effect","id":1276,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1276,"label":"Siblings \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
+{"slug":"effect","id":1277,"label":"Siblings","older":"Sword \u0026 Board"}
+{"slug":"effect","id":1277,"label":"Siblings \u203A Power Strike \u203A Name","older":"Power Strike"}
+{"slug":"effect","id":1278,"label":"Applied By","older":"Power Strike"}
+{"slug":"effect","id":1278,"label":"Heroes","older":"Helena"}
+{"slug":"effect","id":1278,"label":"Icon","older":"T_Warmaster_FatalBlow"}
+{"slug":"effect","id":1278,"label":"Logged Under","older":"Power Strike"}
+{"slug":"effect","id":1278,"label":"Name","older":"Power Strike"}
+{"slug":"effect","id":1278,"label":"Name Borrowed From","older":"Power Strike"}
+{"slug":"effect","id":1278,"label":"Siblings","older":"Sword \u0026 Board"}
+{"slug":"effect","id":1278,"label":"Texture Borrowed From","older":"Power Strike"}
+{"slug":"effect","id":1292,"label":"Period","older":"3"}
+{"slug":"effect","id":1292,"label":"Ticks","older":"5"}
+{"slug":"effect","id":1309,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1313,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1314,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1317,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1320,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1322,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1331,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1338,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1340,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1341,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1344,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1346,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1348,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1366,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":1373,"label":"Tuning \u203A Damage Multiplier","older":"DamageMultiplier"}
+{"slug":"effect","id":1375,"label":"Siblings"}
+{"slug":"effect","id":1376,"label":"Tuning \u203A PPM","older":"PPM"}
+{"slug":"effect","id":1377,"label":"Siblings"}
+{"slug":"effect","id":1377,"label":"Siblings"}
+{"slug":"effect","id":1377,"label":"Siblings"}
+{"slug":"effect","id":1377,"label":"Tuning \u203A PPM","older":"PPM"}
+{"slug":"effect","id":1381,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":1382,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":1384,"label":"Siblings"}
+{"slug":"effect","id":1391,"label":"Siblings \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
+{"slug":"effect","id":1393,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":1433,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1434,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1438,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1440,"label":"Icon","older":"T_Mosse_Vine"}
+{"slug":"effect","id":1440,"label":"Texture Borrowed From","older":"Prickly Vine"}
+{"slug":"effect","id":1441,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1443,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1444,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1447,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1452,"label":"Duration","older":"5"}
+{"slug":"effect","id":1471,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1473,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1479,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1483,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1487,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1507,"label":"Heroes","older":"Meiko"}
+{"slug":"effect","id":1507,"label":"Origins 1","older":"Meiko"}
+{"slug":"effect","id":1507,"label":"Siblings 1","older":"Forbidden Technique"}
+{"slug":"effect","id":1507,"label":"Siblings 2","older":"Forbidden Technique"}
+{"slug":"effect","id":1508,"label":"Period","older":"6"}
+{"slug":"effect","id":1508,"label":"Ticks","older":"6"}
+{"slug":"effect","id":1509,"label":"Siblings","older":"Forbidden Technique: Heal"}
+{"slug":"effect","id":1510,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":1528,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1531,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1537,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1542,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1551,"label":"Applied By","older":"Earthfist Barrage"}
+{"slug":"effect","id":1551,"label":"Heroes","older":"Meiko"}
+{"slug":"effect","id":1551,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1556,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1557,"label":"Tuning \u203A Move Speed","older":"MoveSpeed"}
+{"slug":"effect","id":1558,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1560,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1565,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":1566,"label":"Duration","older":"4"}
+{"slug":"effect","id":1569,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1570,"label":"Period","older":"2"}
+{"slug":"effect","id":1570,"label":"Ticks","older":"16"}
+{"slug":"effect","id":1588,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1703,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1706,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1715,"label":"Duration","older":"60"}
+{"slug":"effect","id":1715,"label":"Period","older":"2"}
+{"slug":"effect","id":1716,"label":"Siblings"}
+{"slug":"effect","id":1722,"label":"Schools","older":"Physical / Bleed"}
+{"slug":"effect","id":1725,"label":"Siblings 1","older":"Auto Attack: Envenom"}
+{"slug":"effect","id":1726,"label":"Applied By","older":"Attack"}
+{"slug":"effect","id":1726,"label":"Heroes","older":"Mara"}
+{"slug":"effect","id":1726,"label":"Logged Under \u203A Id","older":"1209"}
+{"slug":"effect","id":1726,"label":"Logged Under \u203A Name","older":"Attack"}
+{"slug":"effect","id":1726,"label":"Logged Under \u203A Type","older":"ability"}
+{"slug":"effect","id":1726,"label":"Origins 1","older":"Mara"}
+{"slug":"effect","id":1726,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1726,"label":"Siblings 1","older":"Attack"}
+{"slug":"effect","id":1726,"label":"Tuning \u203A Chance","older":"Chance"}
+{"slug":"effect","id":1729,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1731,"label":"Siblings"}
+{"slug":"effect","id":1738,"label":"Duration","older":"4"}
+{"slug":"effect","id":1738,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1748,"label":"Enabled In Game","older":"false"}
+{"slug":"effect","id":1748,"label":"Heroes","older":"Tariq"}
+{"slug":"effect","id":1748,"label":"Origins 1","older":"Tariq"}
+{"slug":"effect","id":1749,"label":"Siblings \u203A Hammer Storm \u203A Name","older":"Hammer Storm"}
+{"slug":"effect","id":1750,"label":"Applied By","older":"Hammer Storm"}
+{"slug":"effect","id":1750,"label":"Heroes","older":"Tariq"}
+{"slug":"effect","id":1750,"label":"Icon","older":"T_Ink_Hammerstorm"}
+{"slug":"effect","id":1750,"label":"Name","older":"Hammer Storm"}
+{"slug":"effect","id":1750,"label":"Name Borrowed From","older":"Hammer Storm"}
+{"slug":"effect","id":1750,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1750,"label":"Texture Borrowed From","older":"Hammer Storm"}
+{"slug":"effect","id":1753,"label":"Heroes","older":"Tariq"}
+{"slug":"effect","id":1753,"label":"Origins 1","older":"Tariq"}
+{"slug":"effect","id":1754,"label":"Heroes","older":"Tariq"}
+{"slug":"effect","id":1754,"label":"Origins 1","older":"Tariq"}
+{"slug":"effect","id":1758,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1763,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1765,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1768,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":1771,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1781,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1781,"label":"Siblings \u203A Hammer Storm \u203A Name","older":"Hammer Storm"}
+{"slug":"effect","id":1782,"label":"Siblings \u203A Hammer Storm \u203A Name","older":"Hammer Storm"}
+{"slug":"effect","id":1783,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1783,"label":"Siblings \u203A Hammer Storm \u203A Name","older":"Hammer Storm"}
+{"slug":"effect","id":1785,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1786,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1807,"label":"Applied By","older":"Spontaneous Combustion"}
+{"slug":"effect","id":1807,"label":"Heroes","older":"Ardeos"}
+{"slug":"effect","id":1807,"label":"Origins 1","older":"Ardeos"}
+{"slug":"effect","id":1819,"label":"Icon","older":"Firemage_Dot_01"}
+{"slug":"effect","id":1819,"label":"Logged Under \u203A Name","older":"Engulfing Flames"}
+{"slug":"effect","id":1819,"label":"Name","older":"Engulfing Flames"}
+{"slug":"effect","id":1819,"label":"Name Borrowed From","older":"Engulfing Flames"}
+{"slug":"effect","id":1819,"label":"Texture Borrowed From","older":"Engulfing Flames"}
+{"slug":"effect","id":1820,"label":"Siblings \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"effect","id":1821,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":1823,"label":"Siblings \u203A Fireflash \u203A Name","older":"Fireflash"}
+{"slug":"effect","id":1824,"label":"Applied By","older":"Fireflash"}
+{"slug":"effect","id":1824,"label":"Heroes","older":"Ardeos"}
+{"slug":"effect","id":1824,"label":"Icon","older":"Firemage_Disorient"}
+{"slug":"effect","id":1824,"label":"Logged Under","older":"Fireflash"}
+{"slug":"effect","id":1824,"label":"Name","older":"Fireflash"}
+{"slug":"effect","id":1824,"label":"Name Borrowed From","older":"Fireflash"}
+{"slug":"effect","id":1824,"label":"Texture Borrowed From","older":"Fireflash"}
+{"slug":"effect","id":1831,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":1836,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":1863,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":1865,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":1881,"label":"Tuning \u203A Max Ticks","older":"MaxTicks"}
+{"slug":"effect","id":1882,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1886,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1892,"label":"Applied By","older":"Focused Shot"}
+{"slug":"effect","id":1892,"label":"Heroes","older":"Elarion"}
+{"slug":"effect","id":1892,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1897,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1898,"label":"Duration","older":"15"}
+{"slug":"effect","id":1898,"label":"Tuning \u203A Damage Multiplier","older":"DamageMultiplier"}
+{"slug":"effect","id":1900,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2000,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":2010,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2011,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2011,"label":"Siblings \u203A Event Horizon (old) \u203A Name","older":"Event Horizon (old)"}
+{"slug":"effect","id":2012,"label":"Period","older":"2"}
+{"slug":"effect","id":2012,"label":"Siblings \u203A Event Horizon (old) \u203A Name","older":"Event Horizon (old)"}
+{"slug":"effect","id":2012,"label":"Ticks","older":"7"}
+{"slug":"effect","id":2017,"label":"Period","older":"2"}
+{"slug":"effect","id":2017,"label":"Ticks","older":"5"}
+{"slug":"effect","id":2019,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2037,"label":"Duration","older":"8"}
+{"slug":"effect","id":2037,"label":"Period","older":"0.5"}
+{"slug":"effect","id":2037,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2038,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2042,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":2043,"label":"Duration","older":"6"}
+{"slug":"effect","id":2050,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":2057,"label":"Applied By","older":"Event Horizon (old)"}
+{"slug":"effect","id":2057,"label":"Icon","older":"Bowguy_Spirit"}
+{"slug":"effect","id":2057,"label":"Name","older":"Event Horizon (old)"}
+{"slug":"effect","id":2057,"label":"Name Borrowed From","older":"Event Horizon (old)"}
+{"slug":"effect","id":2057,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2057,"label":"Texture Borrowed From","older":"Event Horizon (old)"}
+{"slug":"effect","id":2069,"label":"Duration","older":"10"}
+{"slug":"effect","id":2071,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":2075,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2095,"label":"Applied By","older":"Grasping Vines"}
+{"slug":"effect","id":2095,"label":"Owner","older":"Urrak Vinetwister"}
+{"slug":"effect","id":2105,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2142,"label":"Owner","older":"Skittershard"}
+{"slug":"effect","id":2142,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2143,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2148,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2157,"label":"Placeholders 1 \u203A Scales Off","older":"IncomingDamageMultiplier"}
+{"slug":"effect","id":2171,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
+{"slug":"effect","id":2176,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2178,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2180,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2199,"label":"Siblings \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
+{"slug":"effect","id":2200,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":2201,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2216,"label":"Period","older":"1.5"}
+{"slug":"effect","id":2216,"label":"Ticks","older":"5"}
+{"slug":"effect","id":2218,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2225,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2226,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":2230,"label":"Enabled In Game","older":"false"}
+{"slug":"effect","id":2230,"label":"Heroes","older":"Mara"}
+{"slug":"effect","id":2230,"label":"Origins 1","older":"Mara"}
+{"slug":"effect","id":2230,"label":"Siblings 1","older":"Widow\u0027s Malice"}
+{"slug":"effect","id":2230,"label":"Siblings 2","older":"Widow\u0027s Malice"}
+{"slug":"effect","id":2238,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":2255,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2257,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2264,"label":"Siblings \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
+{"slug":"effect","id":2265,"label":"Siblings"}
+{"slug":"effect","id":2266,"label":"Applied By","older":"Talon\u0027s Edict"}
+{"slug":"effect","id":2266,"label":"Heroes","older":"Rime"}
+{"slug":"effect","id":2266,"label":"Icon","older":"T_Icon_Elements_74"}
+{"slug":"effect","id":2266,"label":"Origins 1","older":"Rime"}
+{"slug":"effect","id":2266,"label":"Texture Borrowed From","older":"Talon\u0027s Edict"}
+{"slug":"effect","id":2270,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":2296,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":2299,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2300,"label":"Siblings \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
+{"slug":"effect","id":2307,"label":"Duration","older":"24"}
+{"slug":"effect","id":2307,"label":"Siblings \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
+{"slug":"effect","id":2307,"label":"Tuning \u203A Damage Multiplier","older":"DamageMultiplier"}
+{"slug":"effect","id":2308,"label":"Siblings"}
+{"slug":"effect","id":2310,"label":"Duration","older":"12"}
+{"slug":"effect","id":2310,"label":"Tuning \u203A Agility Coefficient \u203A Name","older":"AgilityCoefficient"}
+{"slug":"effect","id":2311,"label":"Applied By","older":"Event Horizon"}
+{"slug":"effect","id":2311,"label":"Heroes","older":"Elarion"}
+{"slug":"effect","id":2311,"label":"Icon","older":"Bowguy_Spirit"}
+{"slug":"effect","id":2311,"label":"Name","older":"Event Horizon"}
+{"slug":"effect","id":2311,"label":"Name Borrowed From","older":"Event Horizon"}
+{"slug":"effect","id":2311,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2311,"label":"Texture Borrowed From","older":"Event Horizon"}
+{"slug":"effect","id":2312,"label":"Siblings \u203A Event Horizon \u203A Name","older":"Event Horizon"}
+{"slug":"effect","id":2313,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2313,"label":"Siblings \u203A Event Horizon \u203A Name","older":"Event Horizon"}
+{"slug":"effect","id":2314,"label":"Duration","older":"20"}
+{"slug":"effect","id":2314,"label":"Siblings \u203A Event Horizon \u203A Name","older":"Event Horizon"}
+{"slug":"effect","id":2315,"label":"Applied By","older":"Freezing Torrent"}
+{"slug":"effect","id":2315,"label":"Heroes","older":"Rime"}
+{"slug":"effect","id":2315,"label":"Icon","older":"T_Rime_ChanneledBeam"}
+{"slug":"effect","id":2315,"label":"Name","older":"Freezing Torrent"}
+{"slug":"effect","id":2315,"label":"Name Borrowed From","older":"Freezing Torrent"}
+{"slug":"effect","id":2315,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2315,"label":"Texture Borrowed From","older":"Freezing Torrent"}
+{"slug":"effect","id":2319,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":2320,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":2326,"label":"Duration","older":"300"}
+{"slug":"effect","id":2327,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2329,"label":"Duration","older":"3600"}
+{"slug":"effect","id":2330,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2337,"label":"Tuning \u203A Agility Coefficient \u203A Name","older":"ExplosivePoisonPoisonAgilityCoefficient"}
+{"slug":"effect","id":2337,"label":"Tuning \u203A Number Of Stacks Applied \u203A Name","older":"ExplosivePoisonPoisonNumberOfStacksApplied"}
+{"slug":"effect","id":2337,"label":"Tuning \u203A Visual Delay \u203A Name","older":"ExplosivePoisonPoisonVisualDelay"}
+{"slug":"effect","id":2339,"label":"Applied By","older":"Unscarred Soul"}
+{"slug":"effect","id":2339,"label":"Heroes","older":"Helena"}
+{"slug":"effect","id":2339,"label":"Icon","older":"T_Warmaster_ShieldSlam"}
+{"slug":"effect","id":2339,"label":"Name","older":"Unscarred Soul"}
+{"slug":"effect","id":2339,"label":"Name Borrowed From","older":"Unscarred Soul"}
+{"slug":"effect","id":2339,"label":"Origins 1","older":"Helena"}
+{"slug":"effect","id":2339,"label":"Siblings 1","older":"Unscarred Soul"}
+{"slug":"effect","id":2339,"label":"Texture Borrowed From","older":"Unscarred Soul"}
+{"slug":"effect","id":2340,"label":"Siblings 1","older":"Unscarred Soul"}
+{"slug":"effect","id":2342,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2345,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2348,"label":"Period","older":"2"}
+{"slug":"effect","id":2348,"label":"Ticks","older":"4"}
+{"slug":"effect","id":2360,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2362,"label":"Placeholders 1 \u203A Scales Off","older":"IncomingDamageMultiplier"}
+{"slug":"effect","id":2370,"label":"Period","older":"0.5"}
+{"slug":"effect","id":2370,"label":"Ticks","older":"17"}
+{"slug":"effect","id":2376,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":2377,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2379,"label":"Duration","older":"12"}
+{"slug":"effect","id":2379,"label":"Period","older":"0.5"}
+{"slug":"effect","id":2381,"label":"Applied By \u203A Id","older":"465"}
+{"slug":"effect","id":2381,"label":"Applied By \u203A Type","older":"ability"}
+{"slug":"effect","id":2381,"label":"Icon","older":"T_Nhance_RPG_Icons_Stoneheart"}
+{"slug":"effect","id":2381,"label":"Name","older":"Heartstopper"}
+{"slug":"effect","id":2381,"label":"Name Borrowed From","older":"Heartstopper"}
+{"slug":"effect","id":2381,"label":"Texture Borrowed From","older":"Heartstopper"}
+{"slug":"effect","id":2401,"label":"Applies \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"effect","id":2401,"label":"Siblings \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"effect","id":2406,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2410,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2411,"label":"Period","older":"2"}
+{"slug":"effect","id":2411,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2414,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2415,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2416,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2430,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2431,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2433,"label":"Duration","older":"5"}
+{"slug":"effect","id":2436,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":2437,"label":"Siblings","older":"Orb Corruption"}
+{"slug":"effect","id":2438,"label":"Period","older":"5.99"}
+{"slug":"effect","id":2438,"label":"Ticks","older":"2"}
+{"slug":"effect","id":2449,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2450,"label":"Period","older":"8.99"}
+{"slug":"effect","id":2467,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":2476,"label":"Duration","older":"5"}
+{"slug":"effect","id":2481,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":2485,"label":"Applied By","older":"Sweeping Strike"}
+{"slug":"effect","id":2485,"label":"Heroes","older":"Helena"}
+{"slug":"effect","id":2485,"label":"Icon","older":"T_Warmaster_BleedStrike"}
+{"slug":"effect","id":2485,"label":"Name","older":"Sweeping Strike"}
+{"slug":"effect","id":2485,"label":"Name Borrowed From","older":"Sweeping Strike"}
+{"slug":"effect","id":2485,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2485,"label":"Texture Borrowed From","older":"Sweeping Strike"}
+{"slug":"effect","id":2485,"label":"Tuning \u203A ReducedAttackSpeed.AttackSpeedMultiplier \u203A Talent \u203A Id","older":"215"}
+{"slug":"effect","id":2485,"label":"Tuning \u203A ReducedAttackSpeed.AttackSpeedMultiplier \u203A Talent \u203A Name","older":"Sharpened Blade"}
+{"slug":"effect","id":2491,"label":"Duration","older":"60"}
+{"slug":"effect","id":2491,"label":"Period","older":"3"}
+{"slug":"effect","id":2496,"label":"Siblings"}
+{"slug":"effect","id":2508,"label":"Duration","older":"2"}
+{"slug":"effect","id":2514,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2524,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2526,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2528,"label":"Range","older":"3000"}
+{"slug":"effect","id":2529,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2536,"label":"Siblings 1","older":"Thwart the Mutiny"}
+{"slug":"effect","id":2539,"label":"Applied By","older":"Sky Crash"}
+{"slug":"effect","id":2539,"label":"Heroes","older":"Xavian"}
+{"slug":"effect","id":2539,"label":"Icon","older":"T_Sune_Skycrash"}
+{"slug":"effect","id":2539,"label":"Name","older":"Sky Crash"}
+{"slug":"effect","id":2539,"label":"Name Borrowed From","older":"Sky Crash"}
+{"slug":"effect","id":2539,"label":"Siblings","older":"Zenith Technique"}
+{"slug":"effect","id":2539,"label":"Texture Borrowed From","older":"Sky Crash"}
+{"slug":"effect","id":2540,"label":"Siblings","older":"Zenith Technique"}
+{"slug":"effect","id":2540,"label":"Siblings \u203A Sky Crash \u203A Name","older":"Sky Crash"}
+{"slug":"effect","id":2541,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2545,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2550,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2554,"label":"Duration","older":"8"}
+{"slug":"effect","id":2556,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2559,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2563,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":2570,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2572,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":2575,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2576,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2579,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2580,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2581,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2584,"label":"Siblings","older":"Resonant Fate"}
+{"slug":"effect","id":2585,"label":"Heroes","older":"Aeona"}
+{"slug":"effect","id":2585,"label":"Origins 1","older":"Aeona"}
+{"slug":"effect","id":2585,"label":"Siblings 1","older":"Resonant Fate"}
+{"slug":"effect","id":2585,"label":"Siblings 2","older":"Resonant Fate: Exhausted"}
+{"slug":"effect","id":2585,"label":"Siblings 3","older":"Resonant Fate"}
+{"slug":"effect","id":2585,"label":"Tuning \u203A Overheal To Hot Heal Multiplier","older":"OverhealToHotHealMultiplier"}
+{"slug":"effect","id":2586,"label":"Siblings","older":"Resonant Fate"}
+{"slug":"effect","id":2595,"label":"Heroes","older":"Aeona"}
+{"slug":"effect","id":2595,"label":"Origins 1","older":"Aeona"}
+{"slug":"effect","id":2595,"label":"Siblings 1","older":"Synchronicity: Overcharge"}
+{"slug":"effect","id":2595,"label":"Siblings 2","older":"Synchronicity: Catch Up"}
+{"slug":"effect","id":2596,"label":"Siblings","older":"Overcharge Manipulation: Increased Damage Reduction"}
+{"slug":"effect","id":2604,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2605,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2607,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2615,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2618,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2623,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2626,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2644,"label":"Heroes","older":"Vigour"}
+{"slug":"effect","id":2644,"label":"Origins 1","older":"Vigour"}
+{"slug":"effect","id":2645,"label":"Applied By","older":"Sky Crash"}
+{"slug":"effect","id":2645,"label":"Heroes","older":"Xavian"}
+{"slug":"effect","id":2645,"label":"Origins 1","older":"Xavian"}
+{"slug":"effect","id":2645,"label":"Siblings 1","older":"Sky Crash"}
+{"slug":"effect","id":2645,"label":"Siblings 2","older":"Sky Crash"}
+{"slug":"effect","id":2645,"label":"Siblings 3","older":"Tempered Descent"}
+{"slug":"effect","id":2646,"label":"Siblings","older":"Zenith Technique"}
+{"slug":"effect","id":2646,"label":"Siblings \u203A Sky Crash \u203A Name","older":"Sky Crash"}
+{"slug":"effect","id":2647,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2656,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2657,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2660,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2687,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2689,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2704,"label":"Siblings","older":"Anamalous"}
+{"slug":"effect","id":2705,"label":"Siblings","older":"Anamalous"}
+{"slug":"effect","id":2706,"label":"Siblings","older":"Anamalous"}
+{"slug":"effect","id":2707,"label":"Siblings","older":"Anamalous"}
+{"slug":"effect","id":2708,"label":"Siblings","older":"Anamalous"}
+{"slug":"effect","id":2709,"label":"Origins 1","older":"Anomalous Orb"}
+{"slug":"effect","id":2709,"label":"Owner","older":"Anomalous Orb"}
+{"slug":"effect","id":2709,"label":"Siblings 1","older":"Anomalous Residue: Topaz"}
+{"slug":"effect","id":2709,"label":"Siblings 2","older":"Anomalous Residue: Sapphire"}
+{"slug":"effect","id":2709,"label":"Siblings 3","older":"Anomalous Residue: Ruby"}
+{"slug":"effect","id":2709,"label":"Siblings 4","older":"Anomalous Residue: Emerald"}
+{"slug":"effect","id":2709,"label":"Siblings 5","older":"Anomalous Residue: Diamond"}
+{"slug":"effect","id":2709,"label":"Siblings 6","older":"Anomalous Residue: Amethyst"}
+{"slug":"effect","id":2710,"label":"Siblings","older":"Anamalous"}
+{"slug":"effect","id":2711,"label":"Duration","older":"8"}
+{"slug":"effect","id":2718,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2721,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2726,"label":"Duration","older":"5"}
+{"slug":"effect","id":2731,"label":"Duration","older":"5"}
+{"slug":"effect","id":2732,"label":"Heroes","older":"Aeona"}
+{"slug":"effect","id":2732,"label":"Origins 1","older":"Aeona"}
+{"slug":"effect","id":2732,"label":"Siblings 1","older":"Entropic Burst"}
+{"slug":"effect","id":2733,"label":"Siblings","older":"Overcharge Manipulation: Increased Damage Reduction"}
+{"slug":"effect","id":2736,"label":"Tuning \u203A Absorb Consumption Scaler \u203A Name","older":"AbsorbAbsorbConsumptionScaler"}
+{"slug":"effect","id":2736,"label":"Tuning \u203A Max Health Based Absorb Limit \u203A Name","older":"AbsorbMaxHealthBasedAbsorbLimit"}
+{"slug":"effect","id":2736,"label":"Tuning \u203A Overheal To Absorb Multiplier \u203A Name","older":"AbsorbOverhealToAbsorbMultiplier"}
+{"slug":"effect","id":2741,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2745,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2747,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2750,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2755,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2756,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":2764,"label":"Period","older":"2"}
+{"slug":"effect","id":2771,"label":"Applied By","older":"Pull"}
+{"slug":"effect","id":2771,"label":"Owner","older":"Brogg\u0027s Messenger"}
+{"slug":"effect","id":2772,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2774,"label":"Applied By","older":"Pull"}
+{"slug":"effect","id":2774,"label":"Owner","older":"Brogg\u0027s Messenger"}
+{"slug":"effect","id":2774,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2775,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2783,"label":"Applied By \u203A Id","older":"1988"}
+{"slug":"effect","id":2783,"label":"Applied By \u203A Type","older":"ability"}
+{"slug":"effect","id":2783,"label":"Icon","older":"T_Nhance_RPG_Icons_Stoneheart"}
+{"slug":"effect","id":2783,"label":"Name","older":"Heartstopper"}
+{"slug":"effect","id":2783,"label":"Name Borrowed From","older":"Heartstopper"}
+{"slug":"effect","id":2783,"label":"Texture Borrowed From","older":"Heartstopper"}
+{"slug":"effect","id":2784,"label":"Siblings \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"effect","id":2785,"label":"Applies \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"effect","id":2785,"label":"Siblings \u203A Heartstopper \u203A Name","older":"Heartstopper"}
+{"slug":"effect","id":2787,"label":"Origins 1","older":"Pillager"}
+{"slug":"effect","id":2787,"label":"Owner","older":"Pillager"}
+{"slug":"effect","id":2787,"label":"Siblings 2","older":"Blood Frenzy"}
+{"slug":"effect","id":2788,"label":"Duration","older":"1"}
+{"slug":"effect","id":2795,"label":"Period","older":"2"}
+{"slug":"effect","id":2795,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2798,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2798,"label":"Tuning \u203A Swarm Spawn Delay","older":"SwarmSpawnDelay"}
+{"slug":"effect","id":2798,"label":"Tuning \u203A Swarm Spawn Interval","older":"SwarmSpawnInterval"}
+{"slug":"effect","id":2819,"label":"Siblings 1","older":"Lingering Erosion"}
+{"slug":"effect","id":2833,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2855,"label":"Placeholders 1 \u203A Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2855,"label":"Scales Off","older":"MagicalIncomingDamageMultiplier, PhysicalDamageReduction"}
+{"slug":"effect","id":2857,"label":"Placeholders 1 \u203A Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2857,"label":"Scales Off","older":"IncomingDamageMultiplier, PhysicalDamageReduction"}
+{"slug":"effect","id":2861,"label":"Placeholders 1 \u203A Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2861,"label":"Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2862,"label":"Placeholders 1 \u203A Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2862,"label":"Placeholders 2 \u203A Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2862,"label":"Scales Off","older":"IncomingDamageMultiplier, MoveSpeed, PhysicalDamageReduction"}
+{"slug":"effect","id":2863,"label":"Placeholders 1 \u203A Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2863,"label":"Placeholders 2 \u203A Scales Off","older":"PhysicalDamageReduction"}
+{"slug":"effect","id":2863,"label":"Scales Off","older":"IncomingDamageMultiplier, MoveSpeed, PhysicalDamageReduction"}
+{"slug":"effect","id":2865,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":2869,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2871,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2873,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2874,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2877,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2878,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2882,"label":"Period","older":"2"}
+{"slug":"effect","id":2882,"label":"Ticks","older":"4"}
+{"slug":"effect","id":2884,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2887,"label":"Period","older":"2"}
+{"slug":"effect","id":2887,"label":"Ticks","older":"3"}
+{"slug":"effect","id":2888,"label":"Period","older":"2"}
+{"slug":"effect","id":2888,"label":"Ticks","older":"6"}
+{"slug":"effect","id":2907,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2908,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2910,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2923,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2926,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2928,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2939,"label":"Period","older":"1"}
+{"slug":"effect","id":2945,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":2946,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":2947,"label":"Applied By","older":"Draw Blood"}
+{"slug":"effect","id":2947,"label":"Icon","older":"rime_absorb"}
+{"slug":"effect","id":2947,"label":"Logged Under","older":"Draw Blood"}
+{"slug":"effect","id":2947,"label":"Name","older":"Draw Blood"}
+{"slug":"effect","id":2947,"label":"Name Borrowed From","older":"Draw Blood"}
+{"slug":"effect","id":2947,"label":"Owner","older":"Han-Eth, Sentry of Xul"}
+{"slug":"effect","id":2947,"label":"Texture Borrowed From","older":"Draw Blood"}
+{"slug":"effect","id":2949,"label":"Schools","older":"Magic / Shadow"}
+{"slug":"effect","id":2954,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2964,"label":"Schools","older":"Magic / Blood"}
+{"slug":"effect","id":2964,"label":"Siblings"}
+{"slug":"effect","id":2965,"label":"Siblings"}
+{"slug":"effect","id":2966,"label":"Siblings"}
+{"slug":"effect","id":2974,"label":"Period","older":"2"}
+{"slug":"effect","id":2974,"label":"Ticks","older":"3"}
+{"slug":"effect","id":2975,"label":"Duration","older":"20"}
+{"slug":"effect","id":2975,"label":"Period","older":"2"}
+{"slug":"effect","id":2977,"label":"Period","older":"2"}
+{"slug":"effect","id":2977,"label":"Ticks","older":"8"}
+{"slug":"effect","id":2978,"label":"Period","older":"2"}
+{"slug":"effect","id":2980,"label":"Period","older":"2"}
+{"slug":"effect","id":2980,"label":"Ticks","older":"11"}
+{"slug":"effect","id":2986,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2987,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2988,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2989,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2990,"label":"Duration","older":"2"}
+{"slug":"effect","id":2993,"label":"Duration","older":"2"}
+{"slug":"effect","id":2996,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3009,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3011,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":3013,"label":"Duration","older":"15"}
+{"slug":"effect","id":3019,"label":"Period","older":"1"}
+{"slug":"effect","id":3021,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":3024,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3025,"label":"Schools","older":"Magic / Blood, Physical"}
+{"slug":"effect","id":3026,"label":"Schools","older":"Magic / Blood, Physical"}
+{"slug":"effect","id":3034,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":3036,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3044,"label":"Duration","older":"1"}
+{"slug":"effect","id":3048,"label":"Applied By","older":"Piercing Howl"}
+{"slug":"effect","id":3048,"label":"Owner","older":"Stalking Grim"}
+{"slug":"effect","id":3048,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3049,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3051,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3057,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3063,"label":"Duration","older":"6"}
+{"slug":"effect","id":3064,"label":"Period","older":"1"}
+{"slug":"effect","id":3064,"label":"Ticks","older":"7"}
+{"slug":"effect","id":3076,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3076,"label":"Siblings \u203A Sanguine Maelstrom \u203A Name","older":"Sanguine Maelstrom"}
+{"slug":"effect","id":3077,"label":"Applied By","older":"Sanguine Maelstrom"}
+{"slug":"effect","id":3077,"label":"Icon","older":"T_BloodHurricane"}
+{"slug":"effect","id":3077,"label":"Logged Under","older":"Sanguine Maelstrom"}
+{"slug":"effect","id":3077,"label":"Name","older":"Sanguine Maelstrom"}
+{"slug":"effect","id":3077,"label":"Name Borrowed From","older":"Sanguine Maelstrom"}
+{"slug":"effect","id":3077,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3077,"label":"Texture Borrowed From","older":"Sanguine Maelstrom"}
+{"slug":"effect","id":3078,"label":"Schools","older":"Magic / Blood"}
+{"slug":"effect","id":3088,"label":"Duration","older":"5"}
+{"slug":"effect","id":3097,"label":"Duration","older":"5"}
+{"slug":"effect","id":3098,"label":"Siblings \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
+{"slug":"effect","id":3105,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":3119,"label":"Duration","older":"15"}
+{"slug":"effect","id":3138,"label":"Duration","older":"9"}
+{"slug":"effect","id":3140,"label":"Period","older":"6"}
+{"slug":"effect","id":3140,"label":"Siblings","older":"Forbidden Technique: Heal"}
+{"slug":"effect","id":3140,"label":"Ticks","older":"4"}
+{"slug":"effect","id":3143,"label":"Duration","older":"10"}
+{"slug":"effect","id":3144,"label":"Logged Under \u203A Id","older":"3144"}
+{"slug":"effect","id":3144,"label":"Logged Under \u203A Type","older":"effect"}
+{"slug":"effect","id":3155,"label":"Duration","older":"20"}
+{"slug":"effect","id":3156,"label":"Duration","older":"6"}
+{"slug":"effect","id":3163,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3179,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3180,"label":"Duration","older":"9"}
+{"slug":"effect","id":3184,"label":"Placeholders 1 \u203A Scales Off","older":"Haste"}
+{"slug":"effect","id":3189,"label":"Placeholders 1 \u203A Scales Off","older":"Expertise"}
+{"slug":"effect","id":3234,"label":"Duration","older":"18"}
+{"slug":"effect","id":3237,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3250,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
+{"slug":"effect","id":3254,"label":"Placeholders 1 \u203A Scales Off","older":"DamageScale"}
+{"slug":"effect","id":3256,"label":"Period","older":"2"}
+{"slug":"effect","id":3256,"label":"Ticks","older":"7"}
+{"slug":"effect","id":3257,"label":"Duration","older":"12"}
+{"slug":"effect","id":3257,"label":"Schools","older":"Physical / Bleed"}
+{"slug":"effect","id":3259,"label":"Siblings","older":"Resonant Fate"}
+{"slug":"effect","id":3260,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":3291,"label":"Schools","older":"Magic / Blood"}
+{"slug":"effect","id":3298,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3299,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3302,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3306,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":3307,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3310,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3310,"label":"Tuning \u203A Stop Tracking Margin","older":"StopTrackingMargin"}
+{"slug":"effect","id":3314,"label":"Duration","older":"2.2"}
+{"slug":"effect","id":3314,"label":"Period","older":"0.75"}
+{"slug":"effect","id":3314,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3316,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3318,"label":"Duration","older":"4"}
+{"slug":"effect","id":3318,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":3323,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3326,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3328,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3333,"label":"Duration","older":"4.5"}
+{"slug":"effect","id":3333,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":3341,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3350,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3351,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3352,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3353,"label":"Schools","older":"Magic / Lightning"}
+{"slug":"effect","id":3357,"label":"Range","older":"600"}
+{"slug":"effect","id":3367,"label":"Duration","older":"8"}
+{"slug":"effect","id":3369,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3371,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3374,"label":"Period","older":"2"}
+{"slug":"effect","id":3374,"label":"Ticks","older":"3"}
+{"slug":"effect","id":3377,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":3380,"label":"Duration","older":"12"}
+{"slug":"effect","id":3380,"label":"Period","older":"2"}
+{"slug":"legendary-power","id":86,"label":"Applies","older":"Square Hammer"}
+{"slug":"legendary-power","id":579,"label":"Tuning \u203A DamageReduction.IncomingDamageMultiplier","older":"DamageReductionIncomingDamageMultiplier"}
+{"slug":"talent","id":38,"label":"Applies","older":"Glacial Assault"}
+{"slug":"talent","id":102,"label":"Applies","older":"Stone Shield"}
+{"slug":"talent","id":102,"label":"Scales Off","older":"Armor, MaxHealth"}
+{"slug":"talent","id":113,"label":"Applies 1","older":"Corrosive Spill"}
+{"slug":"talent","id":113,"label":"Constants \u203A Mara.Talent.ComboPointsChanceAoeDamage.Debuff.AgilityCoefficient","older":"1.58"}
+{"slug":"talent","id":113,"label":"Constants \u203A Mara.Talent.ComboPointsChanceAoeDamage.Debuff.Duration","older":"12"}
+{"slug":"talent","id":113,"label":"Constants \u203A Mara.Talent.ComboPointsChanceAoeDamage.Debuff.TickInterval","older":"1.5"}
+{"slug":"talent","id":113,"label":"Scales Off","older":"Agility, DamageScale, Haste"}
+{"slug":"talent","id":113,"label":"Tuning \u203A Mara.Talent.ComboPointsChanceAoeDamage.Debuff.AgilityCoefficient","older":"AgilityCoefficient"}
+{"slug":"talent","id":113,"label":"Tuning \u203A Mara.Talent.ComboPointsChanceAoeDamage.Debuff.Duration","older":"Duration"}
+{"slug":"talent","id":113,"label":"Tuning \u203A Mara.Talent.ComboPointsChanceAoeDamage.Debuff.TickInterval","older":"TickInterval"}
+{"slug":"talent","id":149,"label":"Changes 1 \u203A Field","older":"CritChance"}
+{"slug":"talent","id":149,"label":"Changes 1 \u203A Op","older":"Override"}
+{"slug":"talent","id":149,"label":"Changes 1 \u203A Target","older":"Fire Ball"}
+{"slug":"talent","id":149,"label":"Changes 1 \u203A Value","older":"0.2"}
+{"slug":"talent","id":153,"label":"Applies 1","older":"Warmth"}
+{"slug":"talent","id":184,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"talent","id":189,"label":"Constants \u203A Rime.TargetedPeriodicProjectileAoe.Talent.GrantInstantSingleDamageCharge.NumCharges","older":"2"}
+{"slug":"talent","id":189,"label":"Tuning \u203A GrantInstantSingleDamageCharge.NumCharges","older":"GrantInstantSingleDamageChargeNumCharges"}
+{"slug":"talent","id":189,"label":"Tuning \u203A Rime.TargetedPeriodicProjectileAoe.Talent.GrantInstantSingleDamageCharge.NumCharges","older":"GrantInstantSingleDamageChargeNumCharges"}
+{"slug":"talent","id":195,"label":"Tuning \u203A Damage Multiplier","older":"DamageMultiplier"}
+{"slug":"talent","id":205,"label":"Constants \u203A Mara.BleedAttackSpender.Talent.IncreasedTickRateWhileSingle.TickRateIncrease","older":"1.2"}
+{"slug":"talent","id":205,"label":"Tuning \u203A IncreasedTickRateWhileSingle.TickRateIncrease","older":"IncreasedTickRateWhileSingleTickRateIncrease"}
+{"slug":"talent","id":205,"label":"Tuning \u203A Mara.BleedAttackSpender.Talent.IncreasedTickRateWhileSingle.TickRateIncrease","older":"IncreasedTickRateWhileSingleTickRateIncrease"}
+{"slug":"talent","id":226,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"talent","id":226,"label":"Constants \u203A Firemage.InstantDoubleDotSelfBuff.Talent.CastedSingleDotDamageReducesCooldown.OnCritReductionInSeconds","older":"0.05"}
+{"slug":"talent","id":226,"label":"Tuning \u203A Firemage.InstantDoubleDotSelfBuff.Talent.CastedSingleDotDamageReducesCooldown.OnCritReductionInSeconds","older":"OnCritReductionInSeconds"}
+{"slug":"talent","id":390,"label":"Applies","older":"Unscarred Soul"}
+{"slug":"talent","id":390,"label":"Scales Off","older":"IncomingDamageMultiplier, Strength"}
+{"slug":"talent","id":536,"label":"Applies","older":"Resonant Fate"}
+{"slug":"talent","id":537,"label":"Applies","older":"Overcharge Manipulation: Increased Damage Reduction"}
+{"slug":"talent","id":537,"label":"Scales Off","older":"DamageScale, MagicDamageReduction, PhysicalDamageReduction"}
+{"slug":"talent","id":611,"label":"Tuning \u203A Duration \u203A Talent","older":"Oblivion\u0027s Embrace"}
+{"slug":"talent","id":645,"label":"Tuning \u203A IncreasedBlockChance.AdditionalBlockChance \u203A Name","older":"IncreasedBlockChanceAdditionalBlockChance"}
+{"slug":"talent","id":645,"label":"Tuning \u203A IncreasedBlockChance.AdditionalBlockChance \u203A Owner \u203A Id","older":"984"}
+{"slug":"talent","id":645,"label":"Tuning \u203A IncreasedBlockChance.AdditionalBlockChance \u203A Owner \u203A Type","older":"ability"}
+{"slug":"talent","id":758,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
+{"slug":"talent","id":767,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Owner \u203A Id","older":"2298"}
+{"slug":"talent","id":767,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Owner \u203A Name","older":"Owed in Blood"}
+{"slug":"talent","id":767,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Value","older":"30"}
+{"slug":"weapon-power","id":358,"label":"Applies \u203A Zeraleth\u0027s Hunger \u203A Name","older":"Zeraleth\u0027s Hunger"}
+{"slug":"weapon-power","id":358,"label":"Scales Off","older":"CooldownReduction, DamageScale, Haste, PrimaryAttribute"}
