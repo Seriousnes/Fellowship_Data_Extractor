@@ -35,6 +35,8 @@ public sealed class Export
 
     public IEntityStoreService Store { get; }
 
+    public IExportHistoryService History { get; }
+
     public IChromeAssetService Chrome { get; }
 
     public Export()
@@ -47,6 +49,7 @@ public sealed class Export
             .GetResult();
 
         Store = new EntityStoreService(new FellowshipExport(history.Snapshot.Settings, history.Snapshot.Entities), NullLogger<EntityStoreService>.Instance);
+        History = new ExportHistoryService(history);
 
         var tokens = new DesignTokenService(Store.Settings);
         var richText = new RichTextService(Store.Settings.TextStyles);

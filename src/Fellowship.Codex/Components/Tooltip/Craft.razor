@@ -6,6 +6,7 @@
 @using Microsoft.JSInterop
 @using Fellowship.SDK.Client
 @inject IEntityStoreService Store
+@inject IExportHistoryService History
 @inject ITooltipViewService Cards
 @inject NavigationManager Nav
 @inject IJSRuntime Js
@@ -123,7 +124,9 @@
         values = PageQuery.First(raw);
 
         var type = EntityTypes.TryParse(Slug, out var parsed) ? parsed : (EntityType?)null;
-        var readings = type is { } entityType ? Store.All(entityType, Id) : [];
+        var readings = type is { } entityType
+            ? Store.All(entityType, Id) is { Count: > 0 } live ? live : History.Removed(entityType, Id)?.Readings ?? []
+            : [];
 
         Entity = Store.Hero(Hero ?? values.GetValueOrDefault(QueryKeys.Key(ReadingParameter.Hero))) is { } wearer
             ? readings.FirstOrDefault(reading => EntityStore.Reads(reading, wearer)) ?? readings.FirstOrDefault()

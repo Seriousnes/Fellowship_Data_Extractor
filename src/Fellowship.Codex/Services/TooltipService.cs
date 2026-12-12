@@ -1,3 +1,5 @@
+using Fellowship.SDK.Documents;
+
 using Fellowship.Codex.Models;
 
 namespace Fellowship.Codex.Services;
@@ -14,9 +16,16 @@ public sealed class TooltipService(
 {
     public async Task<IResult> Get(EntityType type, int id, string build, TooltipQuery query, string origin)
     {
-        var outcome = store.Resolve(type, id, query.Hero, out var document, out var hero);
+        EntityDocument? document;
+        HeroEntry? hero;
 
-        if (outcome != Lookup.Found)
+        if (history.Removed(type, id) is { } removal)
+        {
+            hero = store.Hero(query.Hero);
+            document = (hero is null ? null : removal.Readings.FirstOrDefault(reading => EntityStore.Reads(reading, hero)))
+                ?? removal.Readings[0];
+        }
+        else if (store.Resolve(type, id, query.Hero, out document, out hero) is var outcome && outcome != Lookup.Found)
         {
             return Lookups.Problem(outcome, type, id, hero, store.All(type, id));
         }

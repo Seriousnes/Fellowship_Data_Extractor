@@ -7,7 +7,7 @@ public sealed class SearchTests(Export export)
 {
     private const int OmniboxRows = 12;
 
-    private readonly SearchIndexService index = new(export.Store, NullLogger<SearchIndexService>.Instance);
+    private readonly SearchIndexService index = new(export.Store, export.History, NullLogger<SearchIndexService>.Instance);
 
     private SuggestionService Suggestions => new(index, export.View);
 
@@ -188,6 +188,71 @@ public sealed class SearchTests(Export export)
     {
         Assert.Equal(SortingType.Relevance, CodexQuery.DefaultSort("rime").Sorting);
         Assert.Equal(SortingType.Name, CodexQuery.DefaultSort(null).Sorting);
+    }
+
+    [Fact]
+    public void A_former_name_lists_the_renamed_entity_within_the_omnibox_rows()
+    {
+        var renamed = export.Store.Entities
+            .Where(document => PublicTypes.IsSearched(document) && document.Name is { Length: > 0 })
+            .Select(document => (Document: document, Former: export.History.FormerNames(document)))
+            .Where(row => row.Former.Count > 0)
+            .ToArray();
+
+        Assert.NotEmpty(renamed);
+
+        foreach (var (document, former) in renamed)
+        {
+            var found = index.Search(former[0], SuggestionService.Ceiling);
+
+            Assert.Contains(found, hit => hit.Document == document);
+        }
+    }
+
+    [Fact]
+    public void The_shadow_lists_the_gryphon_under_its_former_name()
+    {
+        var found = Suggestions.For("The Shadow", null, OmniboxRows).Results;
+
+        var hit = Assert.Single(found, hit => hit.Type == Slug(EntityType.ProtectiveEnchant) && hit.Id == 54);
+
+        Assert.Equal("The Gryphon", hit.Name);
+        Assert.Equal("The Shadow", hit.FormerName);
+        Assert.Null(hit.RemovedIn);
+    }
+
+    [Fact]
+    public void A_removed_entity_name_lists_it_with_its_removal()
+    {
+        var removed = export.History.Removals
+            .SelectMany(removal => removal.Readings.Select(reading => (Removal: removal, Reading: reading)))
+            .Where(row => PublicTypes.IsSearched(row.Reading) && row.Reading.Name is { Length: > 0 })
+            .ToArray();
+
+        Assert.NotEmpty(removed);
+
+        foreach (var (removal, reading) in removed)
+        {
+            Assert.Empty(export.Store.All(EntityTypes.TypeOf(reading), reading.Id));
+
+            var found = index.Search(reading.Name!, SuggestionService.Ceiling);
+
+            Assert.Contains(found, hit => hit.Document == reading && hit.Removed == removal);
+        }
+    }
+
+    [Fact]
+    public void The_search_page_leaves_out_removed_entities()
+    {
+        var removed = export.History.Removals.SelectMany(removal => removal.Readings).ToHashSet();
+        var search = new CodexSearchService(export.Store, export.View.Codex, index);
+
+        foreach (var reading in removed.Where(reading => reading.Name is { Length: > 0 }))
+        {
+            var rows = search.Run(new CodexQuery { Text = reading.Name, PageSize = int.MaxValue }).Rows;
+
+            Assert.DoesNotContain(rows, removed.Contains);
+        }
     }
 
     [Theory]

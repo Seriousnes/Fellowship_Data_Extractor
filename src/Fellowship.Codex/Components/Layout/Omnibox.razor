@@ -1,5 +1,6 @@
 @rendermode InteractiveServer
 @inject ISuggestionService Suggest
+@inject IPatchNotesService Notes
 @inject NavigationManager Nav
 @implements IDisposable
 
@@ -70,6 +71,27 @@
                                 }
                             }
                         </span>
+                        @if (hit.FormerName is { } former)
+                        {
+                            <span class="cx-sub">
+                                Formerly
+                                @foreach (var run in SuggestionService.Mark(former, Words))
+                                {
+                                    if (run.Hit)
+                                    {
+                                        <mark>@run.Text</mark>
+                                    }
+                                    else
+                                    {
+                                        @run.Text
+                                    }
+                                }
+                            </span>
+                        }
+                        @if (hit.RemovedIn is { } removed)
+                        {
+                            <span class="cx-sub">Removed in build @Notes.Label(removed)</span>
+                        }
                     </span>
                     <span class="cx-ty">@hit.TypeLabel</span>
                 </a>

@@ -9,7 +9,7 @@ namespace Fellowship.Codex.Tests;
 [Collection(Corpus.Name)]
 public sealed class ComparisonTests(Export export)
 {
-    private readonly SearchIndexService index = new(export.Store, NullLogger<SearchIndexService>.Instance);
+    private readonly SearchIndexService index = new(export.Store, export.History, NullLogger<SearchIndexService>.Instance);
 
     private ICodexService Codex => export.View.Codex;
 

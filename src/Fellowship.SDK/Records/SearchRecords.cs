@@ -12,7 +12,9 @@ public sealed record SearchResult(
     string? TooltipBody,
     string? Slot,
     string? ArmorType,
-    IReadOnlyList<string>? Heroes);
+    IReadOnlyList<string>? Heroes,
+    string? FormerName = null,
+    string? RemovedIn = null);
 
 public sealed record SearchGroup(string Type, string Label, int Count);
 

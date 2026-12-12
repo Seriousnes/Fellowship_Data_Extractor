@@ -40,11 +40,12 @@ public static class Cards
         string named,
         HttpContext http,
         IEntityStoreService store,
+        IExportHistoryService history,
         ICardService cards,
         CancellationToken cancellationToken)
     {
         if (!EntityTypes.TryParse(slug, out var type) || !PublicTypes.IsListed(type) ||
-            store.All(type, id) is not { Count: > 0 } readings)
+            (store.All(type, id) is { Count: > 0 } live ? live : history.Removed(type, id)?.Readings) is not { Count: > 0 } readings)
         {
             return Results.NotFound();
         }

@@ -40,8 +40,8 @@
 
     private RenderFragment Build(Row row) =>
         row.Noted && PublicTypes.DisplayNameOf(Entity) is not null
-            ? @<a class="cx-change-build" href="@PatchNotes.Address(row.Build, Key)">@row.Build</a>
-            : @<span class="cx-change-build">@row.Build</span>;
+            ? @<a class="cx-change-build" href="@PatchNotes.Address(row.Build, Key)">@Notes.Label(row.Build)</a>
+            : @<span class="cx-change-build">@Notes.Label(row.Build)</span>;
 
     private EntityType Type => EntityTypes.TypeOf(Entity);
 

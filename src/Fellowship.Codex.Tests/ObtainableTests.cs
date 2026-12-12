@@ -5,7 +5,7 @@ namespace Fellowship.Codex.Tests;
 [Collection(Corpus.Name)]
 public sealed class ObtainableTests(Export export)
 {
-    private readonly SearchIndexService index = new(export.Store, NullLogger<SearchIndexService>.Instance);
+    private readonly SearchIndexService index = new(export.Store, export.History, NullLogger<SearchIndexService>.Instance);
 
     private IReadOnlyList<ItemDocument> Items => [.. export.Store.Entities.OfType<ItemDocument>()];
 

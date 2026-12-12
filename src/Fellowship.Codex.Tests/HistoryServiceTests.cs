@@ -116,4 +116,58 @@ public class HistoryServiceTests
             ["Legs", "Chest", "Back"],
             readings.Select(reading => (reading.Value as JsonObject)?["slot"]?.GetValue<string>()));
     }
+
+    [Fact]
+    public void A_key_absent_from_the_current_build_reads_from_the_newest_build_holding_it()
+    {
+        var history = Reading(
+            ("1000", ["""{"$type":"item","id":9,"slot":"Legs"}"""]),
+            ("1001", ["""{"$type":"item","id":9,"slot":"Back"}"""]));
+
+        var removal = history.Removed(EntityType.Item, 9);
+
+        Assert.NotNull(removal);
+        Assert.Equal("1001", removal.Build);
+        Assert.Equal("1002", removal.RemovedIn);
+        Assert.Equal("Back", Assert.IsType<ItemDocument>(Assert.Single(removal.Readings)).Slot);
+        Assert.Null(history.Of(removal.Readings[0])[0].Value);
+        Assert.Null(history.At("1002", removal.Readings[0]));
+    }
+
+    [Fact]
+    public void A_key_in_the_current_build_is_no_removal()
+    {
+        var history = new ExportHistoryService(new ExportHistory(
+            "1002",
+            new ExportSnapshot(Bare, [new ItemDocument { Id = 9 }]),
+            new ExportFiles(ReadOnlyMemory<byte>.Empty, ReadOnlyMemory<byte>.Empty),
+            new Dictionary<string, ExportVersion>
+            {
+                ["1001"] = new("1001", ExportText.Group(["""{"$type":"item","id":9}"""]), "{}"),
+            },
+            new Dictionary<string, IReadOnlyList<PatchNote>>()));
+
+        Assert.Null(history.Removed(EntityType.Item, 9));
+        Assert.Empty(history.Removals);
+    }
+
+    [Fact]
+    public void A_patch_note_name_change_gives_the_older_name()
+    {
+        var history = new ExportHistoryService(new ExportHistory(
+            "1002",
+            new ExportSnapshot(Bare, []),
+            new ExportFiles(ReadOnlyMemory<byte>.Empty, ReadOnlyMemory<byte>.Empty),
+            new Dictionary<string, ExportVersion>(),
+            new Dictionary<string, IReadOnlyList<PatchNote>>
+            {
+                ["1002"] =
+                [
+                    new PatchNote(new DocumentKey("item", 9), "The Gryphon", null, false,
+                        [new PatchNoteField("Name", "The Shadow", "The Gryphon")]),
+                ],
+            }));
+
+        Assert.Equal(["The Shadow"], history.FormerNames(new ItemDocument { Id = 9, Name = "The Gryphon" }));
+    }
 }

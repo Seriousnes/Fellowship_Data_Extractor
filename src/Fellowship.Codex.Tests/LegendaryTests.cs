@@ -37,7 +37,7 @@ public sealed class LegendaryTests(Export export)
     [Fact]
     public void A_legendary_item_is_found_by_the_name_of_the_power_it_grants()
     {
-        var index = new SearchIndexService(export.Store, NullLogger<SearchIndexService>.Instance);
+        var index = new SearchIndexService(export.Store, export.History, NullLogger<SearchIndexService>.Instance);
         var items = export.Store.Entities
             .OfType<ItemDocument>()
             .Where(item => item.Grants?.Name is not null && PublicTypes.DisplayNameOf(item) is not null)

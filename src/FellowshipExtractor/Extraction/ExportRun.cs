@@ -317,7 +317,12 @@ public static class ExportRun
         var chrome = await ChromeTextures.WriteAsync(provider, resolver.Settings, target, default);
 
         await target.WriteSettingsAsync(
-            resolver.Settings.ToFile(icons.Writer) with { BuildDate = GameBuild.Date(options) }, default);
+            resolver.Settings.ToFile(icons.Writer) with
+            {
+                BuildDate = GameBuild.Date(options),
+                ProjectVersion = ProjectSettings.Version(provider),
+            },
+            default);
 
         Console.WriteLine($"\nwrote {written} documents from {resolved.Count} entities across {scanned} tags");
         Console.WriteLine($"  {withText} entities with a display name, {withIcon} with an icon");

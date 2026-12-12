@@ -20,19 +20,33 @@ public sealed class SearchIndexService : ISearchIndexService
 
     private readonly string[][] grantedWords;
 
+    private readonly IReadOnlyList<string>[] formerNames;
+
+    private readonly string[][] formerWords;
+
+    private readonly Removal?[] removalOf;
+
     private readonly string[] terms;
 
     private readonly int[][] postings;
 
     private readonly Dictionary<int, int[]> carrying;
 
-    public SearchIndexService(IEntityStoreService store, ILogger<SearchIndexService> logger)
+    public SearchIndexService(IEntityStoreService store, IExportHistoryService history, ILogger<SearchIndexService> logger)
     {
-        docs = [.. store.Entities.Where(PublicTypes.IsSearched)];
+        var removals = history.Removals
+            .SelectMany(removal => removal.Readings.Select(reading => (Document: reading, Removal: removal)))
+            .Where(row => PublicTypes.IsSearched(row.Document))
+            .ToArray();
+
+        docs = [.. store.Entities.Where(PublicTypes.IsSearched), .. removals.Select(row => row.Document)];
+        removalOf = [.. Enumerable.Repeat<Removal?>(null, docs.Length - removals.Length), .. removals.Select(row => row.Removal)];
 
         display = new string[docs.Length];
         displayWords = new string[docs.Length][];
         grantedWords = new string[docs.Length][];
+        formerNames = new IReadOnlyList<string>[docs.Length];
+        formerWords = new string[docs.Length][];
 
         var building = new Dictionary<string, List<int>>(StringComparer.Ordinal);
         var reachable = 0;
@@ -50,7 +64,13 @@ public sealed class SearchIndexService : ISearchIndexService
                 ? [.. Words(granted).Distinct(StringComparer.Ordinal).Except(displayWords[at], StringComparer.Ordinal)]
                 : [];
 
-            foreach (var term in displayWords[at].Concat(grantedWords[at]))
+            formerNames[at] = history.FormerNames(docs[at]);
+            formerWords[at] =
+            [
+                .. formerNames[at].SelectMany(Words).Distinct(StringComparer.Ordinal).Except(displayWords[at], StringComparer.Ordinal),
+            ];
+
+            foreach (var term in displayWords[at].Concat(grantedWords[at]).Concat(formerWords[at]))
             {
                 if (!building.TryGetValue(term, out var list)) building[term] = list = [];
                 list.Add(at);
@@ -106,7 +126,7 @@ public sealed class SearchIndexService : ISearchIndexService
         return
         [
             .. scored
-                .Select(pair => new Hit(docs[pair.Key], pair.Value))
+                .Select(pair => new Hit(docs[pair.Key], pair.Value, Former(pair.Key, typed), removalOf[pair.Key]))
                 .OrderByDescending(hit => hit.Score)
                 .ThenBy(hit => PublicTypes.NameOf(hit.Document).Length)
                 .ThenBy(hit => PublicTypes.NameOf(hit.Document), StringComparer.OrdinalIgnoreCase)
@@ -173,8 +193,19 @@ public sealed class SearchIndexService : ISearchIndexService
             if (name.StartsWith(word, StringComparison.Ordinal)) score += 120;
             else if (Starts(displayWords[doc], word)) score += 70;
             else if (Near(displayWords[doc], word) is { } near) score += Closeness(near);
+            else if (Starts(formerWords[doc], word)) score += 70;
             else if (Starts(grantedWords[doc], word)) score += 30;
         }
+
+        foreach (var former in formerNames[doc])
+        {
+            var lowered = former.ToLowerInvariant();
+
+            if (lowered == whole) score += 1500;
+            else if (lowered.StartsWith(whole, StringComparison.Ordinal)) score += 600;
+        }
+
+        if (removalOf[doc] is not null) score -= 45;
 
         if (docs[doc] is HeroDocument { Portrait: not null } || DocumentFields.Text(docs[doc], nameof(ItemDocument.Icon)) is not null) score += 15;
         if (docs[doc] is HeroDocument { Biography: not null } || DocumentFields.Text(docs[doc], nameof(ItemDocument.Description)) is not null) score += 10;
@@ -310,5 +341,17 @@ public sealed class SearchIndexService : ISearchIndexService
         }
     }
 
-    public readonly record struct Hit(EntityDocument Document, int Score);
+    /// <summary>The former name matching the most typed words, where the current name misses one.</summary>
+    private string? Former(int doc, IReadOnlyList<string> typed)
+    {
+        if (formerNames[doc].Count == 0 || typed.All(word => Starts(displayWords[doc], word))) return null;
+
+        var best = formerNames[doc]
+            .Select(name => (Name: name, Matched: typed.Count(word => Starts([.. Words(name)], word))))
+            .MaxBy(name => name.Matched);
+
+        return best.Matched > 0 ? best.Name : null;
+    }
+
+    public readonly record struct Hit(EntityDocument Document, int Score, string? Former = null, Removal? Removed = null);
 }

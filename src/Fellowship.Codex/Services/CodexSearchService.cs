@@ -17,6 +17,7 @@ public sealed class CodexSearchService(
     {
         var found = query.Text is { } text
             ? index.Search(text, int.MaxValue)
+                .Where(hit => hit.Removed is null)
                 .Select(hit => hit.Document)
                 .Where(PublicTypes.IsSearched)
                 .ToArray()

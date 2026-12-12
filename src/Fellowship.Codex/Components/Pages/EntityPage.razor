@@ -6,6 +6,7 @@
 @inject NavigationManager Nav
 @inject ICardService CardRenderer
 @inject IExportHistoryService History
+@inject IPatchNotesService Notes
 
 @if (Readings.Count > 0)
 {
@@ -34,7 +35,11 @@
     <h1 class="cx-entity-name"
         style="--cx-name:@Ui.NameColour(Entity);@(Rarity is null ? null : $"--cx-rarity:{Rarity};")color:var(--cx-rarity, var(--cx-name))"><span class="cx-entity-name-icon"><Texture Entity="Entity" Width="TooltipView.SlotWidth" /></span>@Name</h1>
 
-    @if (Entity.EnabledInGame is false)
+    @if (Removal is { } removal)
+    {
+        <Alert Tone="Alert.AlertTone.Danger">Removed in build @Notes.Label(removal.RemovedIn)</Alert>
+    }
+    else if (Entity.EnabledInGame is false)
     {
         <Alert Tone="Alert.AlertTone.Danger">Unobtainable in game</Alert>
     }
@@ -75,6 +80,8 @@
 
     private EntityDocument Entity = default!;
 
+    private Removal? Removal;
+
     private Bearings Here = new();
 
     private string Name => Ui.Name(Entity);
@@ -105,7 +112,9 @@
             ? CodexView.Readable(Ui.Tokens.Rarity(rarity.Name))
             : null;
 
-    private TooltipLink Tip => Ui.Tip(Entity);
+    private TooltipLink Tip => Removal is { } removal
+        ? Ui.Tip(Entity) with { Address = ExportTooltipEndpoint.Address(removal.Build, type, Id) }
+        : Ui.Tip(Entity);
 
     private Fellowship.Codex.Embeds.CardModel? Card;
 
@@ -130,6 +139,8 @@
             : (EntityType?)null;
         type = resolved ?? default;
         Readings = resolved is { } t ? Store.All(t, Id) : [];
+        Removal = Readings.Count == 0 && resolved is { } gone ? History.Removed(gone, Id) : null;
+        if (Removal is { } removal) Readings = removal.Readings;
 
         if (Readings.Count == 0)
         {

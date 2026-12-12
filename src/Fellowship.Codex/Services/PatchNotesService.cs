@@ -19,6 +19,9 @@ public interface IPatchNotesService
     BuildNotes? Of(string build);
 
     DateTimeOffset? Date(string build);
+
+    /// <summary>The build's project version followed by its build id, or the build id where its export has no version.</summary>
+    string Label(string build);
 }
 
 /// <summary>Each build's patch notes, read with the export, each text resolved against its own build's document.</summary>
@@ -34,7 +37,7 @@ public sealed class PatchNotesService : IPatchNotesService
 
     private readonly IReadOnlyDictionary<string, BuildNotes> notes;
 
-    private readonly ConcurrentDictionary<string, DateTimeOffset?> dates = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, SettingsFile?> settings = new(StringComparer.Ordinal);
 
     public IReadOnlyList<string> Builds { get; }
 
@@ -107,16 +110,21 @@ public sealed class PatchNotesService : IPatchNotesService
 
     public BuildNotes? Of(string build) => notes.GetValueOrDefault(build);
 
-    public DateTimeOffset? Date(string build) =>
-        dates.GetOrAdd(build, named => named == history.Latest
-            ? history.Snapshot.Settings.BuildDate
+    public DateTimeOffset? Date(string build) => Settings(build)?.BuildDate;
+
+    public string Label(string build) =>
+        Settings(build)?.ProjectVersion is { Length: > 0 } version ? $"{version} ({build})" : build;
+
+    private SettingsFile? Settings(string build) =>
+        settings.GetOrAdd(build, named => named == history.Latest
+            ? history.Snapshot.Settings
             : history.Older.TryGetValue(named, out var version) ? Stated(version.Settings) : null);
 
-    private static DateTimeOffset? Stated(string settings)
+    private static SettingsFile? Stated(string settings)
     {
         try
         {
-            return settings.Length > 0 ? ExportReader.ReadSettings(settings).BuildDate : null;
+            return settings.Length > 0 ? ExportReader.ReadSettings(settings) : null;
         }
         catch (System.Text.Json.JsonException)
         {

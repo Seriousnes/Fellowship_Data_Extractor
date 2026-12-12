@@ -187,7 +187,8 @@ public sealed class CodexViewService(
 
     public string Name(EntityDocument document) => PublicTypes.NameOf(document);
 
-    public string Name(EntityType type, int id) => PublicTypes.NameOf(store.All(type, id)[0]);
+    public string Name(EntityType type, int id) =>
+        store.All(type, id) is [var first, ..] ? PublicTypes.NameOf(first) : $"{PublicTypes.Noun(type)} {id}";
 
     public string Href(EntityDocument document) => Href(document, Reading(document));
 
@@ -208,7 +209,7 @@ public sealed class CodexViewService(
 
         var segment = PublicTypes.Segment(document);
         var named = store.All(EntityTypes.TypeOf(document), document.Id)
-            .First(reading => PublicTypes.Segment(reading) == segment);
+            .FirstOrDefault(reading => PublicTypes.Segment(reading) == segment);
 
         return named == document && Reading(named) == hero ? null : hero;
     }

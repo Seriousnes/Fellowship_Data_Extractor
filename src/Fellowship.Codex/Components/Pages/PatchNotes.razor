@@ -23,9 +23,9 @@ else
 {
     <div class="cx-pn-title" id="@Top">
         <p class="cx-pn-eyebrow">@Label</p>
-        <h1>Build @here.Build</h1>
+        <h1>Build @Notes.Label(here.Build)</h1>
         <p class="cx-pn-dates">
-            @Dated(here.Build), compared with build <a href="@Address(here.Previous)">@here.Previous</a>
+            @Dated(here.Build), compared with build <a href="@Address(here.Previous)">@Notes.Label(here.Previous)</a>
         </p>
     </div>
 
@@ -36,7 +36,7 @@ else
                     @foreach (var build in Notes.Builds)
                     {
                         <a href="@Address(build)" aria-current="@(build == here.Build ? "page" : null)">
-                            <span class="cx-pn-build">@build</span>
+                            <span class="cx-pn-build">@Notes.Label(build)</span>
                             @if (Notes.Date(build) is { } date)
                             {
                                 <span class="cx-pn-day">@Day(date)</span>
@@ -179,10 +179,10 @@ else
 
     private HashSet<string> anchored = [];
 
-    private string Heading => Here is { } here ? $"{Label}: Build {here.Build}" : Label;
+    private string Heading => Here is { } here ? $"{Label}: Build {Notes.Label(here.Build)}" : Label;
 
     private IReadOnlyList<(string Label, string? Href)> Trail =>
-        Here is { } here ? [(Label, Href), ($"Build {here.Build}", null)] : [(Label, null)];
+        Here is { } here ? [(Label, Href), ($"Build {Notes.Label(here.Build)}", null)] : [(Label, null)];
 
     protected override void OnParametersSet()
     {
@@ -203,8 +203,8 @@ else
 
     private string Dated(string build) =>
         Notes.Date(build) is { } date
-            ? $"Build {build}, {Day(date)} {date.UtcDateTime.ToString("HH:mm", CultureInfo.InvariantCulture)} UTC"
-            : $"Build {build}";
+            ? $"Build {Notes.Label(build)}, {Day(date)} {date.UtcDateTime.ToString("HH:mm", CultureInfo.InvariantCulture)} UTC"
+            : $"Build {Notes.Label(build)}";
 
     private static string Day(DateTimeOffset date) =>
         date.UtcDateTime.ToString("d MMM yyyy", CultureInfo.InvariantCulture);

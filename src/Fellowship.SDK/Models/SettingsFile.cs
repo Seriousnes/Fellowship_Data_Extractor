@@ -32,6 +32,9 @@ public sealed record SettingsFile
 {
     public DateTimeOffset? BuildDate { get; init; }
 
+    /// <summary>The game's <c>ProjectVersion</c>, such as 0.5.2.0.</summary>
+    public string? ProjectVersion { get; init; }
+
     public IReadOnlyList<HeroEntry> Heroes { get; init; } = [];
 
     public IReadOnlyList<RarityEntry> Rarities { get; init; } = [];
