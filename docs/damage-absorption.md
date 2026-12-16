@@ -347,9 +347,32 @@ a hit from any other enemy takes none of it.
 
 A hit with the outcome `Miss`, `Parry` or `Dodge` leaves the driver before the second delegate
 (`jne` at 0x1450DD1D3 to 0x1450DD4F9), so the class applied for that hit stays on its character. It then
-applies to hits from every source until the next hit of the same pair with any other outcome, or until
-the main effect ends. Lingering Concussion's class stacks by source, so that next application adds its
-stacks to the stacks left before the removal.
+applies to hits from every source. `Block` reaches the second delegate.
+
+Every instigator's class has the context of the instigator's own effect, so the classes on one
+character share one instigator. Lingering Concussion's class stacks by source, so the classes applied for
+every enemy are one active effect on Helena, and each application adds its stacks to the stacks there.
+A removal takes every stack. The class left by an avoided hit ends at the first of:
+
+1. a hit with another outcome from any source with the main effect: its application adds its stacks, so
+   that hit takes `0.97^(left + own)`, and its removal takes every stack;
+2. a change of the stack count of the main effect that left it;
+3. the end of that main effect;
+4. Helena's death.
+
+Consecutive avoided hits add their stacks, so the class can have more than the main effect's 5 stacks.
+
+In build 27319798:
+
+| What | Where |
+| --- | --- |
+| Delegate calls, before the roll (+0x848) and after the absorption passes (+0x860) | 0x14508E03C, 0x14508E3BB |
+| Avoided hit's branch past the second delegate, flag for `EHitType` 1, 2 and 7 | `jne` 0x14508E17E to 0x14508E527; test 0x14508E0CD to 0x14508E0E2 |
+| Component's effect-added routine | 0x1452ACF30 |
+| Instigator listeners, apply and remove | 0x1452AE2B0, application at 0x1452AE57F; 0x1452A0BC0 |
+| Main effect's removal, and its stack change | 0x1452AD620, 0x1452AD720 |
+| Stacked magnitude of `MultiplyCompound`, `powf(m, stacks)` | 0x144A420D0 |
+| Stack lookup by the context's instigator | 0x144A12500 |
 
 ## The combat log line
 
@@ -371,5 +394,13 @@ The record's fields are `HitType`, `Amount`, `OverAmount`, `Absorbed`, `Blocked`
 damage the effect absorbed (0x145295CD1).
 
 With absorption left after the hit, the effects absorbed the whole hit, Health is unchanged, and
-`Amount` is `max(Absorbed - absorption left, 0)`. With no absorption left, `Amount` is the whole hit
-and Health loses `Amount` minus the damage the effects absorbed.
+`Amount` is `max(Absorbed - absorption left, 0)` for a hit with no hook reduction. With no absorption
+left, `Amount` is the whole hit and Health loses `Amount` minus the damage the effects absorbed. The
+absorption left is the sum of every absorb pool on the target, in pool units, so an effect with an
+`AbsorbConsumptionScaler` of 0.5 absorbs twice the pool it has. The absorb's class has no part in which
+case a line is.
+
+In build 27319798 the writer is 0x145252000, called from 0x14522F570 at 0x14508E885 after the health
+change notification (0x14508E86F). `Absorbed` is at 0x14525266A, `CurrentAbsorption` (target +0xD38) at
+0x14525274F, and `Amount` at 0x145252765 to 0x14525279A. The absorption pass is 0x145095800, and its
+pool setter 0x1452A2090 sums the remaining pools into +0xD38.

@@ -6815,11 +6815,6 @@
       "HolyTrinityNerf.EnemyPrimaryStatModifier.Level2.Multiplier": 1,
       "HolyTrinityNerf.EnemyPrimaryStatModifier.Level3.Multiplier": 0.85,
       "HolyTrinityNerf.EnemyPrimaryStatModifier.Level4.Multiplier": 0.65,
-      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level0": 0,
-      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level1": 0,
-      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level2": 0,
-      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level3": 0.4,
-      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level4": 1,
       "HolyTrinityNerf.NoTankBonus.PlayerIncomingPhysicalDamageMultiplier.MultAtMinDungeonDifficulty": 0.8,
       "HolyTrinityNerf.NoTankBonus.PlayerIncomingPhysicalDamageMultiplier.MultAtMaxDungeonDifficulty": 0.5,
       "HolyTrinityNerf.NoTankBonus.PlayerIncomingPhysicalDamageMultiplier.MinDungeonDifficulty": 1,
@@ -6831,7 +6826,14 @@
       "HolyTrinityNerf.NoTankBonus.PlayerIncomingAreaOfEffectDamagenMultiplier.MultAtMinDungeonDifficulty": 1,
       "HolyTrinityNerf.NoTankBonus.PlayerIncomingAreaOfEffectDamagenMultiplier.MultAtMaxDungeonDifficulty": 1.7,
       "HolyTrinityNerf.NoTankBonus.PlayerIncomingAreaOfEffectDamagenMultiplier.MinDungeonDifficulty": 1,
-      "HolyTrinityNerf.NoTankBonus.PlayerIncomingAreaOfEffectDamagenMultiplier.MaxDungeonDifficulty": 19
+      "HolyTrinityNerf.NoTankBonus.PlayerIncomingAreaOfEffectDamagenMultiplier.MaxDungeonDifficulty": 19,
+      "HolyTrinityNerf.NoTankBonus.DefensiveActiveThreatMultiplier": 0.5,
+      "HolyTrinityNerf.NoHealerBonus.PlayerLifeStealAdded": 0.25,
+      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level0": 0,
+      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level1": 0,
+      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level2": 0,
+      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level3": 0.4,
+      "HolyTrinityNerf.NoDpsBonus.EnemyDamageTakenAmpRelativeToHealthPercent.Level4": 1
     }
   },
   "dungeonModifiers": {

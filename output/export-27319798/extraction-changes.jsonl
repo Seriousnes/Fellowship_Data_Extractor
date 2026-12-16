@@ -1,3 +1,5 @@
+{"slug":"ability","id":13,"label":"Origins"}
+{"slug":"ability","id":22,"label":"Origins"}
 {"slug":"ability","id":24,"label":"Range","older":"4000"}
 {"slug":"ability","id":25,"label":"Range","older":"1"}
 {"slug":"ability","id":33,"label":"Coefficients 1 \u203A Attribute","older":"Intellect"}
@@ -21,21 +23,62 @@
 {"slug":"ability","id":80,"label":"Applies","older":"Slow"}
 {"slug":"ability","id":95,"label":"Radius","older":"500000"}
 {"slug":"ability","id":122,"label":"Tuning \u203A Num Targets Damage Falloff Threshold","older":"NumTargetsDamageFalloffThreshold"}
+{"slug":"ability","id":152,"label":"Origins"}
+{"slug":"ability","id":153,"label":"Origins"}
 {"slug":"ability","id":154,"label":"Duration","older":"15"}
+{"slug":"ability","id":154,"label":"Origins"}
 {"slug":"ability","id":154,"label":"Range","older":"3000"}
+{"slug":"ability","id":155,"label":"Origins"}
+{"slug":"ability","id":156,"label":"Origins"}
+{"slug":"ability","id":157,"label":"Origins"}
+{"slug":"ability","id":158,"label":"Origins"}
+{"slug":"ability","id":159,"label":"Origins"}
+{"slug":"ability","id":160,"label":"Origins"}
+{"slug":"ability","id":161,"label":"Origins"}
 {"slug":"ability","id":162,"label":"Applies","older":"Zeraleth\u0027s Hunger"}
+{"slug":"ability","id":162,"label":"Origins"}
 {"slug":"ability","id":162,"label":"Parts \u203A Zeraleth\u0027s Hunger \u203A Name","older":"Zeraleth\u0027s Hunger"}
 {"slug":"ability","id":162,"label":"Scales Off","older":"CooldownReduction, DamageScale, Haste, PrimaryAttribute"}
 {"slug":"ability","id":162,"label":"Tuning \u203A Damage Falloff Target Count Threshold","older":"DamageFalloffTargetCountThreshold"}
 {"slug":"ability","id":163,"label":"Duration","older":"30"}
+{"slug":"ability","id":163,"label":"Origins"}
 {"slug":"ability","id":163,"label":"Radius","older":"6000"}
 {"slug":"ability","id":163,"label":"Tuning \u203A Cast Duration","older":"CastDuration"}
 {"slug":"ability","id":163,"label":"Tuning \u203A Max Stacks","older":"MaxStacks"}
 {"slug":"ability","id":163,"label":"Tuning \u203A Stacks Cap Per Target","older":"StacksCapPerTarget"}
+{"slug":"ability","id":164,"label":"Origins"}
 {"slug":"ability","id":165,"label":"Applies 1","older":"Kindling"}
 {"slug":"ability","id":165,"label":"Applies 2","older":"Kindling"}
 {"slug":"ability","id":165,"label":"Scales Off","older":"DamageScale, HealScale"}
 {"slug":"ability","id":169,"label":"Tuning \u203A PPM","older":"PPM"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":177,"label":"Origins"}
+{"slug":"ability","id":185,"label":"Origins"}
+{"slug":"ability","id":187,"label":"Origins"}
+{"slug":"ability","id":188,"label":"Origins"}
+{"slug":"ability","id":189,"label":"Origins"}
 {"slug":"ability","id":232,"label":"Applies","older":"Devour Light"}
 {"slug":"ability","id":232,"label":"Scales Off","older":"DamageScale, Haste, IncomingDamageMultiplier, Intellect, SizeScale"}
 {"slug":"ability","id":233,"label":"Cast Time","older":"2"}
@@ -71,6 +114,11 @@
 {"slug":"ability","id":427,"label":"Scales Off","older":"Strength"}
 {"slug":"ability","id":429,"label":"Applies 1","older":"Auto Attack"}
 {"slug":"ability","id":429,"label":"Scales Off","older":"Strength"}
+{"slug":"ability","id":439,"label":"Applies \u203A Soulflame  \u203A Name","older":"Soulflame "}
+{"slug":"ability","id":439,"label":"Parts \u203A Soulflame  \u203A Name","older":"Soulflame "}
+{"slug":"ability","id":439,"label":"Tuning \u203A Dot.Spread \u203A Owner \u203A Name","older":"Soulflame "}
+{"slug":"ability","id":439,"label":"Tuning \u203A Dot.StrengthCoefficient \u203A Owner \u203A Name","older":"Soulflame "}
+{"slug":"ability","id":439,"label":"Tuning \u203A Dot.TickInterval \u203A Owner \u203A Name","older":"Soulflame "}
 {"slug":"ability","id":455,"label":"Applies","older":"Orb Corruption"}
 {"slug":"ability","id":455,"label":"Radius","older":"5000"}
 {"slug":"ability","id":455,"label":"Scales Off","older":"DamageScale, IncomingDamageMultiplier, Intellect"}
@@ -240,6 +288,10 @@
 {"slug":"ability","id":875,"label":"Range","older":"3000"}
 {"slug":"ability","id":877,"label":"Tuning \u203A Life Span","older":"LifeSpan"}
 {"slug":"ability","id":878,"label":"Tuning \u203A Life Span","older":"LifeSpan"}
+{"slug":"ability","id":905,"label":"Applies \u203A ArcaneBlast (Elf Warden) \u203A Name","older":"ArcaneBlast (Elf Warden)"}
+{"slug":"ability","id":905,"label":"Parts \u203A ArcaneBlast (Elf Warden) \u203A Name","older":"ArcaneBlast (Elf Warden)"}
+{"slug":"ability","id":917,"label":"Applies \u203A EarthStomp (EarthElemental) \u203A Name","older":"EarthStomp (EarthElemental)"}
+{"slug":"ability","id":917,"label":"Parts \u203A EarthStomp (EarthElemental) \u203A Name","older":"EarthStomp (EarthElemental)"}
 {"slug":"ability","id":918,"label":"Range","older":"1"}
 {"slug":"ability","id":943,"label":"Applies","older":"Charge (Troll Matriarch)"}
 {"slug":"ability","id":943,"label":"Cast Time","older":"2"}
@@ -304,6 +356,8 @@
 {"slug":"ability","id":1056,"label":"Tuning \u203A Num Of Turrets","older":"NumOfTurrets"}
 {"slug":"ability","id":1070,"label":"Tuning \u203A Existing Threat Multiplier","older":"ExistingThreatMultiplier"}
 {"slug":"ability","id":1070,"label":"Tuning \u203A Mana Cost","older":"ManaCost"}
+{"slug":"ability","id":1082,"label":"Origins"}
+{"slug":"ability","id":1083,"label":"Origins"}
 {"slug":"ability","id":1088,"label":"Coefficients 1 \u203A Attribute","older":"Agility"}
 {"slug":"ability","id":1088,"label":"Coefficients 1 \u203A Value","older":"1.0556"}
 {"slug":"ability","id":1088,"label":"Period","older":"2"}
@@ -345,6 +399,7 @@
 {"slug":"ability","id":1209,"label":"Coefficients 2 \u203A Spread","older":"0.2"}
 {"slug":"ability","id":1209,"label":"Coefficients 2 \u203A Value","older":"0.9"}
 {"slug":"ability","id":1217,"label":"Applies","older":"Square Hammer"}
+{"slug":"ability","id":1217,"label":"Origins"}
 {"slug":"ability","id":1217,"label":"Tuning \u203A GainToIncreasedDamage.MaxStacks","older":"MaxStacks"}
 {"slug":"ability","id":1219,"label":"Heroes","older":"Tariq"}
 {"slug":"ability","id":1219,"label":"Origins 1","older":"Tariq"}
@@ -388,6 +443,7 @@
 {"slug":"ability","id":1309,"label":"Tuning \u203A Damage Scale","older":"DamageScale"}
 {"slug":"ability","id":1315,"label":"Applies","older":"Steady Hands"}
 {"slug":"ability","id":1315,"label":"Tuning \u203A Buff.MaxStacks","older":"MaxStacks"}
+{"slug":"ability","id":1380,"label":"Name","older":"AoE Heal"}
 {"slug":"ability","id":1392,"label":"Tuning \u203A Threat To Add","older":"ThreatToAdd"}
 {"slug":"ability","id":1399,"label":"Applies","older":"Event Horizon (old)"}
 {"slug":"ability","id":1399,"label":"Parts \u203A Event Horizon (old) \u203A Name","older":"Event Horizon (old)"}
@@ -403,13 +459,24 @@
 {"slug":"ability","id":1464,"label":"Tuning \u203A Max Charges","older":"MaxCharges"}
 {"slug":"ability","id":1464,"label":"Tuning \u203A Num Turrets","older":"NumTurrets"}
 {"slug":"ability","id":1477,"label":"Applies","older":"Webbed"}
+{"slug":"ability","id":1478,"label":"Origins"}
 {"slug":"ability","id":1482,"label":"Applies 1","older":"Stun"}
 {"slug":"ability","id":1483,"label":"Applies","older":"Stun"}
+{"slug":"ability","id":1485,"label":"Origins"}
+{"slug":"ability","id":1486,"label":"Origins"}
 {"slug":"ability","id":1493,"label":"Tuning \u203A Totem Trigger Delay","older":"TotemTriggerDelay"}
+{"slug":"ability","id":1500,"label":"Origins"}
+{"slug":"ability","id":1504,"label":"Origins"}
 {"slug":"ability","id":1512,"label":"Min Range","older":"500"}
+{"slug":"ability","id":1552,"label":"Origins"}
+{"slug":"ability","id":1553,"label":"Origins"}
 {"slug":"ability","id":1555,"label":"Applies 1","older":"Frost Swallows: Fracture"}
 {"slug":"ability","id":1555,"label":"Scales Off","older":"CritChance, DamageScale"}
 {"slug":"ability","id":1555,"label":"Tuning \u203A Target Count Threshhold","older":"TargetCountThreshhold"}
+{"slug":"ability","id":1556,"label":"Origins"}
+{"slug":"ability","id":1558,"label":"Origins"}
+{"slug":"ability","id":1559,"label":"Origins"}
+{"slug":"ability","id":1561,"label":"Origins"}
 {"slug":"ability","id":1565,"label":"Radius","older":"500"}
 {"slug":"ability","id":1565,"label":"Tuning \u203A Damage Scaling Target Count Threshold","older":"DamageScalingTargetCountThreshold"}
 {"slug":"ability","id":1565,"label":"Tuning \u203A Max Range Down","older":"MaxRangeDown"}
@@ -441,6 +508,7 @@
 {"slug":"ability","id":1586,"label":"Applies","older":"Searing Blaze"}
 {"slug":"ability","id":1586,"label":"Tuning \u203A GMMC_Firemage_Instant Single Target Dot_Duration_C","older":"GMMC_Firemage_InstantSingleTargetDot_Duration_C"}
 {"slug":"ability","id":1587,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
+{"slug":"ability","id":1589,"label":"Origins"}
 {"slug":"ability","id":1590,"label":"Tuning \u203A Area Damage Multiplier \u203A Name","older":"ExplosivePoisonExplosionAreaDamageMultiplier"}
 {"slug":"ability","id":1590,"label":"Tuning \u203A Bleed To Poison Damage Multiplier \u203A Name","older":"ExplosivePoisonExplosionBleedToPoisonDamageMultiplier"}
 {"slug":"ability","id":1590,"label":"Tuning \u203A ExplosivePoison.Chance \u203A Name","older":"ExplosivePoisonChance"}
@@ -489,14 +557,19 @@
 {"slug":"ability","id":1599,"label":"Tuning \u203A Max Stack Count","older":"MaxStackCount"}
 {"slug":"ability","id":1599,"label":"Tuning \u203A Reduced Damage Scale If Fire Son Is Dead","older":"ReducedDamageScaleIfFireSonIsDead"}
 {"slug":"ability","id":1599,"label":"Tuning \u203A Standing Still To Remove AStack Duration","older":"StandingStillToRemoveAStackDuration"}
+{"slug":"ability","id":1615,"label":"Origins"}
+{"slug":"ability","id":1616,"label":"Origins"}
 {"slug":"ability","id":1617,"label":"Duration","older":"8"}
 {"slug":"ability","id":1619,"label":"Applies \u203A Engulfing Flames \u203A Name","older":"Engulfing Flames"}
 {"slug":"ability","id":1634,"label":"Applies","older":"Frozen"}
 {"slug":"ability","id":1636,"label":"Range","older":"0"}
+{"slug":"ability","id":1637,"label":"Origins"}
 {"slug":"ability","id":1639,"label":"Period","older":"20"}
 {"slug":"ability","id":1676,"label":"Applies","older":"Stone Shield"}
 {"slug":"ability","id":1676,"label":"Scales Off","older":"Armor, MaxHealth"}
 {"slug":"ability","id":1677,"label":"Period","older":"8.99"}
+{"slug":"ability","id":1773,"label":"Origins"}
+{"slug":"ability","id":1783,"label":"Origins"}
 {"slug":"ability","id":1785,"label":"Applies 1","older":"Corrosive Spill"}
 {"slug":"ability","id":1785,"label":"Scales Off","older":"Agility, DamageScale, Haste"}
 {"slug":"ability","id":1785,"label":"Tuning \u203A Energy Gain Per Combo Point \u203A Name","older":"ComboPointsRefundEnergyEnergyGainPerComboPoint"}
@@ -570,6 +643,7 @@
 {"slug":"ability","id":1924,"label":"Tuning \u203A Cooldown Recovery Multiplier","older":"CooldownRecoveryMultiplier"}
 {"slug":"ability","id":1924,"label":"Tuning \u203A Gathered Healing To Outgoing Healing Multiplier","older":"GatheredHealingToOutgoingHealingMultiplier"}
 {"slug":"ability","id":1924,"label":"Tuning \u203A Outgoing Healing Radius","older":"OutgoingHealingRadius"}
+{"slug":"ability","id":1940,"label":"Origins"}
 {"slug":"ability","id":1943,"label":"Applies","older":"Leg Pulled"}
 {"slug":"ability","id":1943,"label":"Applies","older":"Slow"}
 {"slug":"ability","id":1943,"label":"Scales Off","older":"MoveSpeed, Strength"}
@@ -596,6 +670,8 @@
 {"slug":"ability","id":1988,"label":"Tuning \u203A Slow.MoveSpeedMultiplier","older":"MoveSpeedMultiplier"}
 {"slug":"ability","id":1998,"label":"Tuning \u203A Swarm Spawn Delay","older":"SwarmSpawnDelay"}
 {"slug":"ability","id":1998,"label":"Tuning \u203A Swarm Spawn Interval","older":"SwarmSpawnInterval"}
+{"slug":"ability","id":2018,"label":"Origins"}
+{"slug":"ability","id":2020,"label":"Origins"}
 {"slug":"ability","id":2022,"label":"Duration","older":"9"}
 {"slug":"ability","id":2023,"label":"Applies","older":"Glacial Assault"}
 {"slug":"ability","id":2023,"label":"Tuning \u203A Height","older":"Height"}
@@ -620,10 +696,15 @@
 {"slug":"ability","id":2037,"label":"Applies 1","older":"Draw Blood"}
 {"slug":"ability","id":2037,"label":"Parts \u203A Draw Blood \u203A Name","older":"Draw Blood"}
 {"slug":"ability","id":2039,"label":"Applies","older":"Piercing Howl"}
+{"slug":"ability","id":2058,"label":"Origins"}
+{"slug":"ability","id":2064,"label":"Origins"}
+{"slug":"ability","id":2067,"label":"Applies \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"ability","id":2073,"label":"Origins"}
 {"slug":"ability","id":2102,"label":"Range","older":"2000"}
 {"slug":"ability","id":2102,"label":"Tuning \u203A Animate Blood Max Health Multiplier Per Tick","older":"AnimateBloodMaxHealthMultiplierPerTick"}
 {"slug":"ability","id":2102,"label":"Tuning \u203A Spawn Delay","older":"SpawnDelay"}
 {"slug":"ability","id":2114,"label":"Radius","older":"200"}
+{"slug":"ability","id":2117,"label":"Applies \u203A Edict of Isolation  \u203A Name","older":"Edict of Isolation "}
 {"slug":"ability","id":2127,"label":"Tuning \u203A Cooldown Time","older":"CooldownTime"}
 {"slug":"ability","id":2127,"label":"Tuning \u203A Delay Between Spawns","older":"DelayBetweenSpawns"}
 {"slug":"ability","id":2127,"label":"Tuning \u203A Initial Delay","older":"InitialDelay"}
@@ -654,7 +735,19 @@
 {"slug":"ability","id":2207,"label":"Range","older":"2000"}
 {"slug":"ability","id":2207,"label":"Tuning \u203A Animate Blood Max Health Multiplier Per Tick","older":"AnimateBloodMaxHealthMultiplierPerTick"}
 {"slug":"ability","id":2222,"label":"Duration","older":"10"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
+{"slug":"ability","id":2222,"label":"Origins"}
 {"slug":"ability","id":2224,"label":"Tuning \u203A OnTargetPulsatingAoe.FreeCast.ProcChance","older":"ProcChance"}
+{"slug":"ability","id":2226,"label":"Origins"}
 {"slug":"ability","id":2226,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
 {"slug":"ability","id":2227,"label":"Range","older":"3000"}
 {"slug":"ability","id":2227,"label":"Tuning \u203A Orb Cost","older":"OrbCost"}
@@ -668,6 +761,18 @@
 {"slug":"ability","id":2247,"label":"Tuning \u203A Damage Intellect Coefficient","older":"DamageIntellectCoefficient"}
 {"slug":"ability","id":2247,"label":"Tuning \u203A Tick Chance To Add Resource","older":"TickChanceToAddResource"}
 {"slug":"ability","id":2247,"label":"Tuning \u203A Tick Resource Reward Fraction Of Bomb","older":"TickResourceRewardFractionOfBomb"}
+{"slug":"ability","id":2260,"label":"Applies \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"ability","id":2260,"label":"Applies \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"ability","id":2260,"label":"Applies \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"ability","id":2260,"label":"Applies \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"ability","id":2260,"label":"Applies \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"ability","id":2260,"label":"Applies \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"ability","id":2260,"label":"Parts \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"ability","id":2260,"label":"Parts \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"ability","id":2260,"label":"Parts \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"ability","id":2260,"label":"Parts \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"ability","id":2260,"label":"Parts \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"ability","id":2260,"label":"Parts \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
 {"slug":"ability","id":2261,"label":"Tuning \u203A ReducedTickSpeed.PeriodFrequencyIncrease","older":"PeriodFrequencyIncrease"}
 {"slug":"ability","id":2277,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Owner \u203A Id","older":"2298"}
 {"slug":"ability","id":2277,"label":"Tuning \u203A IncreasedDamageOnSelf.MaxStacks \u203A Owner \u203A Name","older":"Owed in Blood"}
@@ -681,7 +786,11 @@
 {"slug":"ability","id":2306,"label":"Period","older":"2"}
 {"slug":"ability","id":2312,"label":"Channel Tick","older":"0.25"}
 {"slug":"ability","id":2312,"label":"Channel Time","older":"10"}
+{"slug":"ability","id":2314,"label":"Origins"}
 {"slug":"ability","id":2321,"label":"Period","older":"0.2"}
+{"slug":"ability","id":2326,"label":"Origins"}
+{"slug":"ability","id":2327,"label":"Origins"}
+{"slug":"ability","id":2328,"label":"Origins"}
 {"slug":"ability","id":2328,"label":"Tuning \u203A Power Scaler","older":"PowerScaler"}
 {"slug":"ability","id":2356,"label":"Tuning \u203A Max Num Targets","older":"MaxNumTargets"}
 {"slug":"ability","id":2360,"label":"Tuning \u203A Stop Tracking Margin","older":"StopTrackingMargin"}
@@ -690,19 +799,51 @@
 {"slug":"ability","id":2377,"label":"Applies","older":"Bleeding"}
 {"slug":"ability","id":2386,"label":"Range","older":"600"}
 {"slug":"ability","id":2390,"label":"Duration","older":"6"}
+{"slug":"ability","id":2393,"label":"Origins"}
 {"slug":"ability","id":2393,"label":"Range","older":"2000"}
 {"slug":"ability","id":2393,"label":"Tuning \u203A Percentage Of Stacks To Remove On Death","older":"PercentageOfStacksToRemoveOnDeath"}
 {"slug":"ability","id":2393,"label":"Tuning \u203A Visual Delay","older":"VisualDelay"}
 {"slug":"aspect","id":48,"label":"Applies 1","older":"Kindling"}
 {"slug":"aspect","id":48,"label":"Applies 2","older":"Kindling"}
 {"slug":"aspect","id":48,"label":"Scales Off","older":"CritChance, DamageScale, HealScale"}
+{"slug":"currency","id":4119,"label":"Name","older":"Playtest GearToken"}
+{"slug":"currency","id":4120,"label":"Name","older":"Playtest GemToken"}
+{"slug":"currency","id":4121,"label":"Name","older":"Playtest ResourceToken"}
+{"slug":"dungeon-affix","id":28,"label":"Applies \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"dungeon-affix","id":28,"label":"Applies \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"dungeon-affix","id":28,"label":"Applies \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"dungeon-affix","id":28,"label":"Applies \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"dungeon-affix","id":28,"label":"Applies \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"dungeon-affix","id":28,"label":"Applies \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
 {"slug":"effect","id":38,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":63,"label":"Origins"}
+{"slug":"effect","id":64,"label":"Origins"}
 {"slug":"effect","id":64,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":65,"label":"Origins"}
 {"slug":"effect","id":66,"label":"Duration","older":"15"}
+{"slug":"effect","id":66,"label":"Origins"}
+{"slug":"effect","id":67,"label":"Origins"}
+{"slug":"effect","id":68,"label":"Origins"}
+{"slug":"effect","id":69,"label":"Origins"}
+{"slug":"effect","id":70,"label":"Origins"}
 {"slug":"effect","id":70,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":71,"label":"Origins"}
+{"slug":"effect","id":72,"label":"Origins"}
+{"slug":"effect","id":73,"label":"Origins"}
+{"slug":"effect","id":74,"label":"Origins"}
+{"slug":"effect","id":75,"label":"Origins"}
+{"slug":"effect","id":76,"label":"Origins"}
+{"slug":"effect","id":77,"label":"Origins"}
+{"slug":"effect","id":78,"label":"Origins"}
 {"slug":"effect","id":78,"label":"Tuning \u203A Cooldown Reduction","older":"CooldownReduction"}
+{"slug":"effect","id":79,"label":"Origins"}
+{"slug":"effect","id":80,"label":"Origins"}
 {"slug":"effect","id":80,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":81,"label":"Origins"}
+{"slug":"effect","id":82,"label":"Origins"}
+{"slug":"effect","id":83,"label":"Origins"}
 {"slug":"effect","id":83,"label":"Siblings \u203A Zeraleth\u0027s Hunger \u203A Name","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":84,"label":"Origins"}
 {"slug":"effect","id":84,"label":"Siblings \u203A Zeraleth\u0027s Hunger \u203A Name","older":"Zeraleth\u0027s Hunger"}
 {"slug":"effect","id":84,"label":"Tuning \u203A Damage Falloff Target Count Threshold","older":"DamageFalloffTargetCountThreshold"}
 {"slug":"effect","id":85,"label":"Applied By \u203A Id","older":"162"}
@@ -712,12 +853,21 @@
 {"slug":"effect","id":85,"label":"Logged Under","older":"Zeraleth\u0027s Hunger"}
 {"slug":"effect","id":85,"label":"Name","older":"Zeraleth\u0027s Hunger"}
 {"slug":"effect","id":85,"label":"Name Borrowed From","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":85,"label":"Origins"}
 {"slug":"effect","id":85,"label":"Texture Borrowed From","older":"Zeraleth\u0027s Hunger"}
+{"slug":"effect","id":86,"label":"Origins"}
+{"slug":"effect","id":87,"label":"Origins"}
 {"slug":"effect","id":87,"label":"Schools","older":"Magic"}
 {"slug":"effect","id":114,"label":"Schools","older":"Magic / Water"}
+{"slug":"effect","id":117,"label":"Origins"}
 {"slug":"effect","id":137,"label":"Duration","older":"8"}
 {"slug":"effect","id":138,"label":"Duration","older":"20"}
 {"slug":"effect","id":149,"label":"Duration","older":"4"}
+{"slug":"effect","id":156,"label":"Origins"}
+{"slug":"effect","id":158,"label":"Origins"}
+{"slug":"effect","id":159,"label":"Origins"}
+{"slug":"effect","id":160,"label":"Origins"}
+{"slug":"effect","id":162,"label":"Origins"}
 {"slug":"effect","id":186,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":190,"label":"Origins 1","older":"Raging Pillager"}
 {"slug":"effect","id":190,"label":"Owner","older":"Raging Pillager"}
@@ -790,6 +940,9 @@
 {"slug":"effect","id":487,"label":"Logged Under \u203A Id","older":"487"}
 {"slug":"effect","id":487,"label":"Logged Under \u203A Type","older":"effect"}
 {"slug":"effect","id":501,"label":"Duration","older":"15"}
+{"slug":"effect","id":501,"label":"Logged Under \u203A Name","older":"Soulflame "}
+{"slug":"effect","id":501,"label":"Name","older":"Soulflame "}
+{"slug":"effect","id":502,"label":"Siblings \u203A Soulflame  \u203A Name","older":"Soulflame "}
 {"slug":"effect","id":525,"label":"Schools","older":"Magic / Shadow"}
 {"slug":"effect","id":526,"label":"Applied By","older":"Darkstar Ruin"}
 {"slug":"effect","id":526,"label":"Origins","older":"Ruinous Star"}
@@ -1013,9 +1166,11 @@
 {"slug":"effect","id":1106,"label":"Period","older":"1"}
 {"slug":"effect","id":1106,"label":"Ticks","older":"5"}
 {"slug":"effect","id":1107,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":1123,"label":"Name","older":"ArcaneBlast (Elf Warden)"}
 {"slug":"effect","id":1140,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":1141,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":1142,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":1160,"label":"Name","older":"EarthStomp (EarthElemental)"}
 {"slug":"effect","id":1170,"label":"Duration","older":"45"}
 {"slug":"effect","id":1173,"label":"Logged Under \u203A Id","older":"1173"}
 {"slug":"effect","id":1173,"label":"Logged Under \u203A Name","older":"Auto Attack (Yrsa)"}
@@ -1097,6 +1252,7 @@
 {"slug":"effect","id":1479,"label":"Schools","older":"Magic / Nature"}
 {"slug":"effect","id":1483,"label":"Schools","older":"Magic / Nature"}
 {"slug":"effect","id":1487,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":1491,"label":"Origins"}
 {"slug":"effect","id":1507,"label":"Heroes","older":"Meiko"}
 {"slug":"effect","id":1507,"label":"Origins 1","older":"Meiko"}
 {"slug":"effect","id":1507,"label":"Siblings 1","older":"Forbidden Technique"}
@@ -1230,18 +1386,24 @@
 {"slug":"effect","id":2095,"label":"Applied By","older":"Grasping Vines"}
 {"slug":"effect","id":2095,"label":"Owner","older":"Urrak Vinetwister"}
 {"slug":"effect","id":2105,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2115,"label":"Origins"}
 {"slug":"effect","id":2142,"label":"Owner","older":"Skittershard"}
 {"slug":"effect","id":2142,"label":"Schools","older":"Magic"}
 {"slug":"effect","id":2143,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2146,"label":"Origins"}
 {"slug":"effect","id":2148,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":2157,"label":"Placeholders 1 \u203A Scales Off","older":"IncomingDamageMultiplier"}
+{"slug":"effect","id":2171,"label":"Origins"}
 {"slug":"effect","id":2171,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
+{"slug":"effect","id":2172,"label":"Origins"}
+{"slug":"effect","id":2176,"label":"Origins"}
 {"slug":"effect","id":2176,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":2178,"label":"Schools","older":"Magic / Nature"}
 {"slug":"effect","id":2180,"label":"Schools","older":"Magic / Nature"}
 {"slug":"effect","id":2199,"label":"Siblings \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
 {"slug":"effect","id":2200,"label":"Schools","older":"Magic / Holy"}
 {"slug":"effect","id":2201,"label":"Schools","older":"Magic / Nature"}
+{"slug":"effect","id":2212,"label":"Origins"}
 {"slug":"effect","id":2216,"label":"Period","older":"1.5"}
 {"slug":"effect","id":2216,"label":"Ticks","older":"5"}
 {"slug":"effect","id":2218,"label":"Schools","older":"Magic / Nature"}
@@ -1252,9 +1414,12 @@
 {"slug":"effect","id":2230,"label":"Origins 1","older":"Mara"}
 {"slug":"effect","id":2230,"label":"Siblings 1","older":"Widow\u0027s Malice"}
 {"slug":"effect","id":2230,"label":"Siblings 2","older":"Widow\u0027s Malice"}
+{"slug":"effect","id":2236,"label":"Origins"}
 {"slug":"effect","id":2238,"label":"Schools","older":"Magic / Necromancy"}
+{"slug":"effect","id":2243,"label":"Origins"}
 {"slug":"effect","id":2255,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":2257,"label":"Schools","older":"Magic / Frost"}
+{"slug":"effect","id":2262,"label":"Origins"}
 {"slug":"effect","id":2264,"label":"Siblings \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
 {"slug":"effect","id":2265,"label":"Siblings"}
 {"slug":"effect","id":2266,"label":"Applied By","older":"Talon\u0027s Edict"}
@@ -1262,7 +1427,17 @@
 {"slug":"effect","id":2266,"label":"Icon","older":"T_Icon_Elements_74"}
 {"slug":"effect","id":2266,"label":"Origins 1","older":"Rime"}
 {"slug":"effect","id":2266,"label":"Texture Borrowed From","older":"Talon\u0027s Edict"}
+{"slug":"effect","id":2267,"label":"Origins"}
 {"slug":"effect","id":2270,"label":"Schools","older":"Magic / Fire"}
+{"slug":"effect","id":2279,"label":"Origins"}
+{"slug":"effect","id":2280,"label":"Origins"}
+{"slug":"effect","id":2281,"label":"Origins"}
+{"slug":"effect","id":2282,"label":"Origins"}
+{"slug":"effect","id":2283,"label":"Origins"}
+{"slug":"effect","id":2284,"label":"Origins"}
+{"slug":"effect","id":2285,"label":"Origins"}
+{"slug":"effect","id":2286,"label":"Origins"}
+{"slug":"effect","id":2287,"label":"Origins"}
 {"slug":"effect","id":2296,"label":"Schools","older":"Magic / Holy"}
 {"slug":"effect","id":2299,"label":"Schools","older":"Magic / Frost"}
 {"slug":"effect","id":2300,"label":"Siblings \u203A Freezing Torrent \u203A Name","older":"Freezing Torrent"}
@@ -1315,12 +1490,14 @@
 {"slug":"effect","id":2348,"label":"Ticks","older":"4"}
 {"slug":"effect","id":2360,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":2362,"label":"Placeholders 1 \u203A Scales Off","older":"IncomingDamageMultiplier"}
+{"slug":"effect","id":2364,"label":"Origins"}
 {"slug":"effect","id":2370,"label":"Period","older":"0.5"}
 {"slug":"effect","id":2370,"label":"Ticks","older":"17"}
 {"slug":"effect","id":2376,"label":"Schools","older":"Magic / Water"}
 {"slug":"effect","id":2377,"label":"Schools","older":"Magic / Frost"}
 {"slug":"effect","id":2379,"label":"Duration","older":"12"}
 {"slug":"effect","id":2379,"label":"Period","older":"0.5"}
+{"slug":"effect","id":2380,"label":"Origins"}
 {"slug":"effect","id":2381,"label":"Applied By \u203A Id","older":"465"}
 {"slug":"effect","id":2381,"label":"Applied By \u203A Type","older":"ability"}
 {"slug":"effect","id":2381,"label":"Icon","older":"T_Nhance_RPG_Icons_Stoneheart"}
@@ -1343,6 +1520,7 @@
 {"slug":"effect","id":2437,"label":"Siblings","older":"Orb Corruption"}
 {"slug":"effect","id":2438,"label":"Period","older":"5.99"}
 {"slug":"effect","id":2438,"label":"Ticks","older":"2"}
+{"slug":"effect","id":2443,"label":"Origins"}
 {"slug":"effect","id":2449,"label":"Schools","older":"Magic"}
 {"slug":"effect","id":2450,"label":"Period","older":"8.99"}
 {"slug":"effect","id":2467,"label":"Schools","older":"Magic / Necromancy"}
@@ -1443,6 +1621,7 @@
 {"slug":"effect","id":2711,"label":"Duration","older":"8"}
 {"slug":"effect","id":2718,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":2721,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":2723,"label":"Origins"}
 {"slug":"effect","id":2726,"label":"Duration","older":"5"}
 {"slug":"effect","id":2731,"label":"Duration","older":"5"}
 {"slug":"effect","id":2732,"label":"Heroes","older":"Aeona"}
@@ -1485,7 +1664,13 @@
 {"slug":"effect","id":2798,"label":"Tuning \u203A Swarm Spawn Delay","older":"SwarmSpawnDelay"}
 {"slug":"effect","id":2798,"label":"Tuning \u203A Swarm Spawn Interval","older":"SwarmSpawnInterval"}
 {"slug":"effect","id":2819,"label":"Siblings 1","older":"Lingering Erosion"}
+{"slug":"effect","id":2820,"label":"Origins"}
+{"slug":"effect","id":2824,"label":"Origins"}
+{"slug":"effect","id":2833,"label":"Origins"}
 {"slug":"effect","id":2833,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":2845,"label":"Origins"}
+{"slug":"effect","id":2849,"label":"Origins"}
+{"slug":"effect","id":2850,"label":"Origins"}
 {"slug":"effect","id":2855,"label":"Placeholders 1 \u203A Scales Off","older":"PhysicalDamageReduction"}
 {"slug":"effect","id":2855,"label":"Scales Off","older":"MagicalIncomingDamageMultiplier, PhysicalDamageReduction"}
 {"slug":"effect","id":2857,"label":"Placeholders 1 \u203A Scales Off","older":"PhysicalDamageReduction"}
@@ -1516,8 +1701,11 @@
 {"slug":"effect","id":2908,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":2910,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":2923,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2923,"label":"Siblings \u203A Edict of Isolation  \u203A Name","older":"Edict of Isolation "}
+{"slug":"effect","id":2926,"label":"Name","older":"Edict of Isolation "}
 {"slug":"effect","id":2926,"label":"Schools","older":"Magic"}
 {"slug":"effect","id":2928,"label":"Schools","older":"Magic"}
+{"slug":"effect","id":2928,"label":"Siblings \u203A Edict of Isolation  \u203A Name","older":"Edict of Isolation "}
 {"slug":"effect","id":2939,"label":"Period","older":"1"}
 {"slug":"effect","id":2945,"label":"Schools","older":"Magic / Holy"}
 {"slug":"effect","id":2946,"label":"Schools","older":"Magic / Holy"}
@@ -1584,8 +1772,20 @@
 {"slug":"effect","id":3097,"label":"Duration","older":"5"}
 {"slug":"effect","id":3098,"label":"Siblings \u203A Sweeping Strike \u203A Name","older":"Sweeping Strike"}
 {"slug":"effect","id":3105,"label":"Schools","older":"Magic / Holy"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
+{"slug":"effect","id":3115,"label":"Origins"}
 {"slug":"effect","id":3119,"label":"Duration","older":"15"}
 {"slug":"effect","id":3138,"label":"Duration","older":"9"}
+{"slug":"effect","id":3139,"label":"Origins"}
 {"slug":"effect","id":3140,"label":"Period","older":"6"}
 {"slug":"effect","id":3140,"label":"Siblings","older":"Forbidden Technique: Heal"}
 {"slug":"effect","id":3140,"label":"Ticks","older":"4"}
@@ -1595,10 +1795,59 @@
 {"slug":"effect","id":3155,"label":"Duration","older":"20"}
 {"slug":"effect","id":3156,"label":"Duration","older":"6"}
 {"slug":"effect","id":3163,"label":"Schools","older":"Physical"}
+{"slug":"effect","id":3175,"label":"Origins"}
 {"slug":"effect","id":3179,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":3180,"label":"Duration","older":"9"}
 {"slug":"effect","id":3184,"label":"Placeholders 1 \u203A Scales Off","older":"Haste"}
 {"slug":"effect","id":3189,"label":"Placeholders 1 \u203A Scales Off","older":"Expertise"}
+{"slug":"effect","id":3196,"label":"Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3196,"label":"Siblings \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3196,"label":"Siblings \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3196,"label":"Siblings \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3196,"label":"Siblings \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"effect","id":3196,"label":"Siblings \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3197,"label":"Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3197,"label":"Siblings \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3197,"label":"Siblings \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3197,"label":"Siblings \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3197,"label":"Siblings \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"effect","id":3197,"label":"Siblings \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3198,"label":"Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3198,"label":"Siblings \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3198,"label":"Siblings \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3198,"label":"Siblings \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3198,"label":"Siblings \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"effect","id":3198,"label":"Siblings \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3199,"label":"Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"effect","id":3199,"label":"Siblings \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3199,"label":"Siblings \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3199,"label":"Siblings \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3199,"label":"Siblings \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3199,"label":"Siblings \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3200,"label":"Siblings \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3200,"label":"Siblings \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3200,"label":"Siblings \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3200,"label":"Siblings \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3200,"label":"Siblings \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"effect","id":3200,"label":"Siblings \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3201,"label":"Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3201,"label":"Siblings \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3201,"label":"Siblings \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3201,"label":"Siblings \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3201,"label":"Siblings \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"effect","id":3201,"label":"Siblings \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3202,"label":"Siblings \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3202,"label":"Siblings \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3202,"label":"Siblings \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3202,"label":"Siblings \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3202,"label":"Siblings \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
+{"slug":"effect","id":3202,"label":"Siblings \u203A NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies. \u203A Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3203,"label":"Name","older":"NO TANK BUFF: \r\nPhysical Damage Reduction\r\nMagical Damage Reduction\r\nIncreased Damage taken from AoEs\r\nWhen your Defensive buff runs out, you loose 50% of your threat to all enemies."}
+{"slug":"effect","id":3203,"label":"Siblings \u203A HolyTrinityNerf: Damage Ramping Mod \u203A Name","older":"HolyTrinityNerf: Damage Ramping Mod"}
+{"slug":"effect","id":3203,"label":"Siblings \u203A HolyTrinityNerf: Enemy Max Health Modified \u203A Name","older":"HolyTrinityNerf: Enemy Max Health Modified"}
+{"slug":"effect","id":3203,"label":"Siblings \u203A HolyTrinityNerf: Enemy Power Modified \u203A Name","older":"HolyTrinityNerf: Enemy Power Modified"}
+{"slug":"effect","id":3203,"label":"Siblings \u203A HolyTrinityNerf: Hero Damage Modified \u203A Name","older":"HolyTrinityNerf: Hero Damage Modified"}
+{"slug":"effect","id":3203,"label":"Siblings \u203A HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified \u203A Name","older":"HolyTrinityNerf: Hero Healing, Absorb and Life Steal Taken Modified"}
 {"slug":"effect","id":3234,"label":"Duration","older":"18"}
 {"slug":"effect","id":3237,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":3250,"label":"Tuning \u203A Proc Chance","older":"ProcChance"}
@@ -1609,6 +1858,14 @@
 {"slug":"effect","id":3257,"label":"Schools","older":"Physical / Bleed"}
 {"slug":"effect","id":3259,"label":"Siblings","older":"Resonant Fate"}
 {"slug":"effect","id":3260,"label":"Schools","older":"Magic / Arcane"}
+{"slug":"effect","id":3262,"label":"Origins"}
+{"slug":"effect","id":3268,"label":"Origins"}
+{"slug":"effect","id":3269,"label":"Origins"}
+{"slug":"effect","id":3270,"label":"Origins"}
+{"slug":"effect","id":3271,"label":"Origins"}
+{"slug":"effect","id":3272,"label":"Origins"}
+{"slug":"effect","id":3273,"label":"Origins"}
+{"slug":"effect","id":3274,"label":"Origins"}
 {"slug":"effect","id":3291,"label":"Schools","older":"Magic / Blood"}
 {"slug":"effect","id":3298,"label":"Schools","older":"Physical"}
 {"slug":"effect","id":3299,"label":"Schools","older":"Physical"}
@@ -1641,7 +1898,25 @@
 {"slug":"effect","id":3374,"label":"Ticks","older":"3"}
 {"slug":"effect","id":3377,"label":"Schools","older":"Magic"}
 {"slug":"effect","id":3380,"label":"Duration","older":"12"}
+{"slug":"effect","id":3380,"label":"Origins"}
 {"slug":"effect","id":3380,"label":"Period","older":"2"}
+{"slug":"item","id":2729,"label":"Name","older":"Vigour\u0027s Stole "}
+{"slug":"item","id":5526,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5528,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5530,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5532,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5534,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5536,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5538,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5540,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5542,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5544,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5546,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5548,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5550,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5552,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":5554,"label":"Name","older":"Master of {dungeonName}"}
+{"slug":"item","id":6031,"label":"Name","older":"Master of {dungeonName}"}
 {"slug":"legendary-power","id":86,"label":"Applies","older":"Square Hammer"}
 {"slug":"legendary-power","id":579,"label":"Tuning \u203A DamageReduction.IncomingDamageMultiplier","older":"DamageReductionIncomingDamageMultiplier"}
 {"slug":"talent","id":38,"label":"Applies","older":"Glacial Assault"}

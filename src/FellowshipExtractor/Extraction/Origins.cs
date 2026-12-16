@@ -27,6 +27,13 @@ public static class Origins
             .OfType<TalentSlotDocument>()
             .ToLookup(slot => (slot.Talent.Type, slot.Talent.Id), slot => slot.Hero);
 
+        // An ability or effect granting an ability is a source of it. Reachability leaves grants out, but an origin
+        // walk has no enabled state to keep from cycling.
+        var granters = documents
+            .SelectMany(document => Granted(document).Select(granted =>
+                (Granted: (granted.Type, granted.Id), Granter: (EntityTypes.TypeOf(document), document.Id))))
+            .ToLookup(pair => pair.Granted, pair => pair.Granter);
+
         var resolved = new Dictionary<(EntityType Type, int Id), IReadOnlyList<(EntityType Type, int Id)>>();
         var visiting = new HashSet<(EntityType Type, int Id)>();
 
@@ -45,18 +52,15 @@ public static class Origins
 
             var document = byKey.GetValueOrDefault(key);
 
-            IReadOnlyList<(EntityType Type, int Id)> found = document switch
-            {
-                AbilityDocument { Heroes: [_, ..] owners } => [.. owners.SelectMany(Hero)],
-                EffectDocument { Heroes: [_, ..] owners } => [.. owners.SelectMany(Hero)],
-                _ =>
-                [
-                    .. slotted[key].SelectMany(Hero),
-                    .. reachers.GetValueOrDefault(key, [])
-                        .Where(reacher => reacher.Type != EntityType.TalentSlot)
-                        .SelectMany(Roots),
-                ],
-            };
+            IReadOnlyList<(EntityType Type, int Id)> found =
+            [
+                .. Owners(document).SelectMany(Hero),
+                .. slotted[key].SelectMany(Hero),
+                .. reachers.GetValueOrDefault(key, [])
+                    .Where(reacher => reacher.Type != EntityType.TalentSlot)
+                    .SelectMany(Roots),
+                .. granters[key].SelectMany(Roots),
+            ];
 
             visiting.Remove(key);
 
@@ -71,4 +75,18 @@ public static class Origins
         IReadOnlyList<(EntityType Type, int Id)> Hero(Hero hero) =>
             heroes.TryGetValue(hero.ToString(), out var found) ? [found] : [];
     }
+
+    private static IReadOnlyList<Hero> Owners(EntityDocument? document) => document switch
+    {
+        AbilityDocument { Heroes: { } owners } => owners,
+        EffectDocument { Heroes: { } owners } => owners,
+        _ => [],
+    };
+
+    private static IReadOnlyList<EntityReference> Granted(EntityDocument document) => document switch
+    {
+        AbilityDocument { Grants: { } grants } => grants,
+        EffectDocument { Grants: { } grants } => grants,
+        _ => [],
+    };
 }

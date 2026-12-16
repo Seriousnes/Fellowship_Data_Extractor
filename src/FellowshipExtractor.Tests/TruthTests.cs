@@ -289,21 +289,40 @@ public sealed class TruthTests
         Assert.Contains("Increased Threat", (string?)record["description"], StringComparison.Ordinal);
         Assert.NotNull((string?)record["icon"]);
     }
-    [Theory]
-    [InlineData(26)]
-    [InlineData(28)]
-    public void ADungeonAffixTagNoRowStatesExportsAsAStub(int id)
+    [Fact]
+    public void AnImplicitDungeonAffixCarriesTheNameItsModifierInfoAssetStates() =>
+        Assert.Equal("Zone Buffs", (string?)Record(EntityType.DungeonAffix, 26)["name"]);
+    [Fact]
+    public void AnImplicitDungeonAffixNamedByABuildLabelExportsWithNoName()
     {
-        var record = Record(EntityType.DungeonAffix, id);
+        var record = Record(EntityType.DungeonAffix, 28);
         Assert.Null(record["name"]);
         Assert.Null(record["description"]);
+    }
+    [Theory]
+    [InlineData(EntityType.Ability, 2260)]
+    [InlineData(EntityType.Ability, 2067)]
+    [InlineData(EntityType.Ability, 2068)]
+    [InlineData(EntityType.Effect, 3196)]
+    [InlineData(EntityType.Effect, 3203)]
+    [InlineData(EntityType.Effect, 1354)]
+    public void TheHolyTrinityNerfModifierIsAnOriginOfItsActorsAbilitiesAndEffects(EntityType type, int id) =>
+        Assert.Contains(
+            Record(type, id)["origins"]!.AsArray(),
+            origin => (string?)origin!["type"] == "dungeon-affix" && (int?)origin["id"] == 28);
+    [Fact]
+    public void AnEffectSharedByAHeroAndAModifierHasBothAsOrigins()
+    {
+        var origins = Record(EntityType.Effect, 1354)["origins"]!.AsArray();
+        Assert.Contains(origins, origin => (string?)origin!["type"] == "hero" && (string?)origin["name"] == "Mara");
+        Assert.Contains(origins, origin => (string?)origin!["type"] == "dungeon-affix" && (int?)origin["id"] == 28);
     }
     [Fact]
     public void EveryDungeonAffixTagButTheThreeBranchesIsWritten()
     {
         var written = Export.Loaded.Documents.Where(document => document.Type == EntityType.DungeonAffix).ToArray();
         Assert.Equal(31, written.Length);
-        Assert.Equal(29, written.Count(document => document.Body["name"] is not null));
+        Assert.Equal(30, written.Count(document => document.Body["name"] is not null));
     }
     [Theory]
     [InlineData(1630, "Talent Points", "Epic")]

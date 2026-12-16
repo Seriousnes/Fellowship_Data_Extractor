@@ -26,6 +26,8 @@ public sealed class ModifierInfo
     public const string RowStructure = "/Script/fellowship.CRModifierInfoDataRow";
     public const string Table = "Modifiers";
 
+    private const string AssetClass = "CRModifierInfo";
+    private const string InfoField = "Info";
     private const string TagField = "ModifierID";
     private const string DisplayNameField = "DisplayName";
     private const string DescriptionField = "Description";
@@ -42,6 +44,12 @@ public sealed class ModifierInfo
 
     public int TableCount { get; }
 
+    /// <summary>
+    /// <c>CRModifierInfo</c> assets read. An implicit modifier such as <c>Modifiers.Implicit.HolyTrinityNerf</c> is
+    /// declared by one of these alone, with no row in a modifier table.
+    /// </summary>
+    public int Assets { get; }
+
     public int WithIcon => _byTag.Values.Count(modifier => modifier.IconPath is not null);
 
     public ModifierInfo(AbstractFileProvider provider, IReadOnlyList<FAssetData> assets)
@@ -55,19 +63,21 @@ public sealed class ModifierInfo
 
             foreach (var (_, row) in table.RowMap)
             {
-                if (PropertyWalk.GetString(row, TagField) is not { } tag) continue;
-
-                _byTag[tag] = new Modifier(tag)
-                {
-                    DisplayName = Written(row, DisplayNameField) ?? Dynamic(row, DynamicDisplayNameField),
-                    Description = Written(row, DescriptionField) ?? Dynamic(row, DynamicDescriptionField),
-                    Row = row,
-                    IconPath = PropertyWalk.GetString(row, IconField),
-                    ActorPath = PropertyWalk.GetString(row, ActorField) is { Length: > 0 } actor ? actor : null,
-                    MinimumHeroRank = PropertyWalk.AsOrdinal(
-                        PropertyWalk.Get(row, MinimumHeroRankField)?.GenericValue),
-                };
+                if (Read(row) is { } modifier) _byTag[modifier.Tag] = modifier;
             }
+        }
+
+        foreach (var asset in assets)
+        {
+            if (!asset.AssetClass.Text.Equals(AssetClass, StringComparison.Ordinal)) continue;
+
+            if (!provider.TryLoadPackageObject<UObject>(
+                    AbilityPresentationIndex.PackagePath(asset.ObjectPath), out var info) ||
+                PropertyWalk.GetStruct(info, InfoField) is not { } row ||
+                Read(row) is not { } modifier) continue;
+
+            Assets++;
+            _byTag.TryAdd(modifier.Tag, modifier);
         }
 
         if (_byTag.Count == 0)
@@ -79,6 +89,19 @@ public sealed class ModifierInfo
     }
 
     public Modifier? ForTag(string tagName) => _byTag.GetValueOrDefault(tagName);
+
+    private static Modifier? Read(IPropertyHolder row) =>
+        PropertyWalk.GetString(row, TagField) is not { } tag
+            ? null
+            : new Modifier(tag)
+            {
+                DisplayName = Written(row, DisplayNameField) ?? Dynamic(row, DynamicDisplayNameField),
+                Description = Written(row, DescriptionField) ?? Dynamic(row, DynamicDescriptionField),
+                Row = row,
+                IconPath = PropertyWalk.GetString(row, IconField),
+                ActorPath = PropertyWalk.GetString(row, ActorField) is { Length: > 0 } actor ? actor : null,
+                MinimumHeroRank = PropertyWalk.AsOrdinal(PropertyWalk.Get(row, MinimumHeroRankField)?.GenericValue),
+            };
 
     private static string? Written(IPropertyHolder row, string field) =>
         PropertyWalk.GetText(row, field) is { Length: > 0 } text ? text : null;

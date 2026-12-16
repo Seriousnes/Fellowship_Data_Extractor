@@ -795,7 +795,7 @@ public static class DocumentProjection
             : null;
 
     public static string? Name(Entity entity) =>
-        entity.DisplayName is { } name && ReadsAsWords(name) ? name : null;
+        entity.DisplayName?.Trim() is { Length: > 0 } name && ReadsAsWords(name) ? name : null;
 
     /// <summary>
     /// Links an ability's document has from the documents naming it. An effect naming the ability as its applier is

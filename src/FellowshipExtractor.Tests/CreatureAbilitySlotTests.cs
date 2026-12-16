@@ -243,6 +243,8 @@ public sealed class CreatureAbilitySlotTests
         Assert.Equal(1.4, settings.PartyScaling!.HealthScale4p);
         Assert.Equal(1.8, settings.PartyScaling.HealthScale5p);
         Assert.Equal(1.2, settings.PartyScaling.HolyTrinityNerf["HolyTrinityNerf.EnemyHealthModifier.Level0.Multiplier"]);
+        Assert.Equal(0.25, settings.PartyScaling.HolyTrinityNerf["HolyTrinityNerf.NoHealerBonus.PlayerLifeStealAdded"]);
+        Assert.Equal(0.5, settings.PartyScaling.HolyTrinityNerf["HolyTrinityNerf.NoTankBonus.DefensiveActiveThreatMultiplier"]);
 
         Assert.Equal(1728, settings.DungeonModifiers["StormShield.BaseDamage"]);
         Assert.Equal(1.05, settings.DungeonModifiers["Ultimatum.BossBoost.DamageScaler"]);

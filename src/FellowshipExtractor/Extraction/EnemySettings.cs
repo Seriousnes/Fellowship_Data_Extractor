@@ -185,6 +185,11 @@ public sealed class EnemySettings
 
         var values = new Dictionary<string, double>(StringComparer.Ordinal);
 
+        foreach (var record in constants.AllUnder(RowPrefix(assetName)))
+        {
+            if (record.Value is { } number) values[record.Key] = number;
+        }
+
         foreach (var property in cdo.Properties)
         {
             if (property.Tag?.GenericValue is not FScriptStruct { StructType: IPropertyHolder scalable }) continue;
@@ -200,4 +205,10 @@ public sealed class EnemySettings
 
         return values;
     }
+
+    /// <summary>
+    /// Row namespace of a dungeon modifier's constants. The effects and abilities the modifier grants read rows the
+    /// modifier's own default object leaves out, such as <c>HolyTrinityNerf.NoHealerBonus.PlayerLifeStealAdded</c>.
+    /// </summary>
+    private static string RowPrefix(string assetName) => assetName["GA_DungeonModifier_".Length..];
 }
