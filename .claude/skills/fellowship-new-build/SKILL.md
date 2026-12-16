@@ -1,6 +1,6 @@
 ---
 name: fellowship-new-build
-description: Takes a new Fellowship Steam build from extraction to a squash-merged PR, or to a held PR when the patch changes nothing. Runs only when a person or the daily build watch types /fellowship-new-build followed by the Steam build id.
+description: Takes a new Fellowship Steam build from extraction to a squash-merged PR. A build whose patch changes nothing ends at step 4, with no commit and no PR. Runs only when a person or the daily build watch types /fellowship-new-build followed by the Steam build id.
 disable-model-invocation: true
 argument-hint: <steam build id>
 ---
@@ -59,7 +59,7 @@ git status --short output/ui src/Fellowship.SDK/settings.json
 `output/export-<id>/patch-notes.jsonl` has the added, removed and changed entities. Record them by name for the PR.
 
 An empty patch is 0 added, 0 removed and 0 changed in every type, and 0 notes in `patch-notes.jsonl`. Record whether the
-patch is empty for step 8.
+patch is empty for the end of step 4.
 
 A regression is any of these:
 
@@ -84,6 +84,21 @@ Step 5 starts after exit 0.
 
 This run resolves a failing check by itself. Every later change to the extractor, the codex or the export passes this gate
 again before its push.
+
+An empty patch from step 3 continues to step 5 only with a justification, one of these:
+
+- an extraction fix from step 3 or step 4, in the `## Extraction` section
+- a `settings.json` member changed, `buildDate` excepted
+- a texture in `output/ui/` added, removed or changed
+
+An empty patch with no justification is no new build. The run ends here with no commit, no push and no PR. The worktree
+removal is the last command, as in step 8:
+
+```bash
+cd "<main>" && wt remove -f -D build-<id>
+```
+
+`Watch-FellowshipBuild.ps1` records the build as unchanged once the session exits with no PR for `build-<id>`.
 
 ## 5. Test
 
@@ -132,18 +147,6 @@ gh pr view <number> --json reviewDecision,reviews,comments
 Load `addressing-pr-review-comments` for any unresolved thread, and watch the checks again after each push.
 
 ## 8. Merge and clean up
-
-An empty patch from step 3 merges only with a justification, one of these:
-
-- an extraction fix from step 3 or step 4, in the `## Extraction` section
-- a `settings.json` member changed, `buildDate` excepted
-- a texture in `output/ui/` added, removed or changed
-
-An empty patch with no justification holds the PR. Add a `## Held` section to the body: `compare-builds.cs` found 0
-added, 0 removed and 0 changed, and no justification applies. Leave the PR open and ready, leave the worktree in place,
-and stop there. A person merges or closes a held PR.
-
-Every other PR merges:
 
 ```bash
 gh pr merge <number> --squash

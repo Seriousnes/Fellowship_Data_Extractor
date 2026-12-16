@@ -161,6 +161,12 @@ try {
         return
     }
 
+    $unchanged = Join-Path $logDir 'unchanged-builds.txt'
+    if ((Test-Path -LiteralPath $unchanged) -and (Get-Content -LiteralPath $unchanged) -contains "$build") {
+        Write-Log "Build $build has an empty patch against build $exported. It is no new build."
+        return
+    }
+
     $name = "build-$build"
     $repoSlug = (Invoke-Git remote get-url origin) -replace '^https://github\.com/|^git@github\.com:|\.git$', ''
     $merged = gh pr list --repo $repoSlug --head $name --state merged --json number --jq 'length'
@@ -215,6 +221,15 @@ try {
         Write-Log "Claude exited with code $code."
     }
     finally { Pop-Location }
+
+    if ($code -eq 0) {
+        $prs = gh pr list --repo $repoSlug --head $name --state all --json number --jq 'length'
+        if ($LASTEXITCODE -ne 0) { throw "gh pr list for $name failed." }
+        if ([int]$prs -eq 0) {
+            Add-Content -LiteralPath $unchanged -Value "$build"
+            Write-Log "Build $build has an empty patch against build $exported and no PR. It is recorded in $unchanged."
+        }
+    }
     exit $code
 }
 catch {
