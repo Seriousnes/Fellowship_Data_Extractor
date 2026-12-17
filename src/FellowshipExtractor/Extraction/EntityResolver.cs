@@ -269,7 +269,7 @@ public sealed class EntityResolver
 
         Talents = new TalentTrees(
             provider, _assets, _tags, Heroes,
-            new TalentDescriptions(provider, _constants, _presets, mappings, _unbindableSpreadRows));
+            new TalentDescriptions(provider, _constants, _presets, mappings, _unbindableSpreadRows, NameOf));
 
         Dungeons = new DungeonNames(provider, _assets);
         Customizations = new CustomizationItems(provider, _assets, rarities, Heroes, Dungeons);
@@ -1916,6 +1916,12 @@ public sealed class EntityResolver
             {
                 placeholders[name] = placeholder with { Value = value, Tickrate = tickrate };
             }
+            else if (placeholder is { Token.ShowAllLevels: true, Constants: { } ranked } &&
+                     EveryRank(ranked) is [var lowest, ..] every)
+            {
+                placeholders[name] = placeholder with { Value = lowest, Ranks = every };
+                StatedAtEveryRank++;
+            }
         }
 
         foreach (var name in placeholders.Keys.ToArray())
@@ -2635,6 +2641,8 @@ public sealed class EntityResolver
 
     public int StatedByNativeLink { get; private set; }
 
+    public int StatedAtEveryRank { get; private set; }
+
     public int StatedByToken { get; private set; }
 
     public int PrintedAsReduction { get; private set; }
@@ -3077,6 +3085,11 @@ public sealed class EntityResolver
 
         return only;
     }
+
+    private static double[]? EveryRank(IReadOnlyDictionary<string, object?> constants) =>
+        constants.Values.ToArray() is [double?[] { Length: > 1 } ranks] && Array.TrueForAll(ranks, step => step is not null)
+            ? [.. ranks.Select(step => step!.Value)]
+            : null;
 
     private static double? Flat(object? value) => value switch
     {

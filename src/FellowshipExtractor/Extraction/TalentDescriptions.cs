@@ -12,7 +12,8 @@ public sealed class TalentDescriptions(
     ConstantsTable constants,
     EffectCalculationPresets presets,
     TypeMappings mappings,
-    ICollection<string> unbindableSpreadRows)
+    ICollection<string> unbindableSpreadRows,
+    Func<string, UObject, string?> printed)
 {
     public const string Field = "DynamicDetailedDescription";
 
@@ -30,6 +31,10 @@ public sealed class TalentDescriptions(
     private const string EnumScope = "::";
     private const string AttributeCalculationType = "AttributeCalculation";
     private const string PresetCalculationType = "PresetCalculation";
+    private const string MagnitudeType = "Magnitude";
+    private const string MagnitudeProperty = "Magnitude.ScalableFloatMagnitude";
+    private const string DisplayNameCalculation = "DisplayName";
+    private const string ClassSuffix = "_C";
     private const string NoRow = "None";
 
     public TalentDescription? Of(string talent, IPropertyHolder row)
@@ -56,17 +61,25 @@ public sealed class TalentDescriptions(
     private Placeholder Resolve(string talent, string name, IPropertyHolder token)
     {
         var type = PropertyWalk.GetString(token, TypeField);
-        var attributed = type?.EndsWith(EnumScope + AttributeCalculationType, StringComparison.Ordinal) is true;
-        var preset = type?.EndsWith(EnumScope + PresetCalculationType, StringComparison.Ordinal) is true;
+
+        if (Member(type, MagnitudeType)) return Scaled(talent, name, token);
+
+        var attributed = Member(type, AttributeCalculationType);
+        var preset = Member(type, PresetCalculationType);
 
         if (!attributed && !preset)
         {
             throw new InvalidOperationException(
                 $"{talent}'s description token {name} is of type {type}, and a talent description token is read as an " +
-                $"{AttributeCalculationType} or a {PresetCalculationType} alone.");
+                $"{AttributeCalculationType}, a {PresetCalculationType} or a {MagnitudeType} alone.");
         }
 
         var objectPath = PropertyWalk.GetString(token, ObjectField);
+
+        if (preset && Member(PropertyWalk.GetString(token, CalculationField), DisplayNameCalculation))
+        {
+            return Named(talent, name, objectPath);
+        }
 
         var effect = objectPath is null
             ? new EffectRef()
@@ -79,6 +92,41 @@ public sealed class TalentDescriptions(
         }
 
         return attributed ? Attributed(talent, name, token, effect) : Preset(talent, name, token, effect);
+    }
+
+    private Placeholder Scaled(string talent, string name, IPropertyHolder token)
+    {
+        var binding = CurveBindings.Collect(token, constants)
+            .FirstOrDefault(bound => bound.Property.Equals(MagnitudeProperty, StringComparison.Ordinal));
+
+        if (binding is not { Value: { } value })
+        {
+            throw new InvalidOperationException(
+                $"{talent}'s description token {name} reads its {MagnitudeType} from the row {binding?.RowName ?? NoRow}, " +
+                "and the row has no value.");
+        }
+
+        return new Placeholder
+        {
+            Value = value,
+            Percent = Flag(token, PercentField) ? true : null,
+            Unit = Flag(token, UnitField) ? DescriptionTokens.Seconds : null,
+            Constants = Bound(binding.RowName, value),
+        };
+    }
+
+    private Placeholder Named(string talent, string name, string? objectPath)
+    {
+        if (objectPath is null ||
+            ClassDefaults.Load(objectPath, provider) is not { } asset ||
+            printed(ClassName(objectPath), asset) is not { } text)
+        {
+            throw new InvalidOperationException(
+                $"{talent}'s description token {name} prints the {DisplayNameCalculation} of {objectPath}, and the " +
+                "asset has no name.");
+        }
+
+        return new Placeholder { Text = text };
     }
 
     private Placeholder Attributed(string talent, string name, IPropertyHolder token, EffectRef effect)
@@ -150,4 +198,14 @@ public sealed class TalentDescriptions(
 
     private static bool Flag(IPropertyHolder token, string name) =>
         PropertyWalk.Get(token, name)?.GenericValue is true;
+
+    private static bool Member(string? qualified, string member) =>
+        qualified?.EndsWith(EnumScope + member, StringComparison.Ordinal) is true;
+
+    private static string ClassName(string objectPath)
+    {
+        var name = AbilityPresentationIndex.AssetName(objectPath);
+
+        return name.EndsWith(ClassSuffix, StringComparison.Ordinal) ? name[..^ClassSuffix.Length] : name;
+    }
 }

@@ -50,9 +50,9 @@ talent	669	0	4	Missing	Karmic Dispersion	rred Fate: Mass Relay, causing it to he
 talent	669	1	50%	Missing	Karmic Dispersion	ss Relay, causing it to heal up to 4 allies for 50% of any damage it deals.	
 talent	671	3	+60%	Contradicted	Kill Em All	le Kill Em All is active, your Heavy Strike has +60% Cooldown Acceleration.    Your next Heavy Strik	cooldownAcceleration Additive 1.6
 talent	672	0	+65%	Missing	The Motherload	Your Chain Lightning deals +65% increased damage for each unique enemy other th	
-glyph	703	4	0.2	Missing	The Wayfarer	the time to {}'s next application is reduced by 0.2 to 8 seconds, relative to the cooldown of the [	
-glyph	703	5	8	Missing	The Wayfarer	e to {}'s next application is reduced by 0.2 to 8 seconds, relative to the cooldown of the [CORE]	
-glyph	703	6	0.2	Missing	The Wayfarer	bility used. Abilities with no cooldown provide 0.2 seconds reduction.	
+glyph	703	0	0.2	Missing	The Wayfarer	the time to {}'s next application is reduced by 0.2 to 8 seconds, relative to the cooldown of the [	
+glyph	703	1	8	Missing	The Wayfarer	e to {}'s next application is reduced by 0.2 to 8 seconds, relative to the cooldown of the [CORE]	
+glyph	703	2	0.2	Missing	The Wayfarer	bility used. Abilities with no cooldown provide 0.2 seconds reduction.	
 talent	761	3	6	Missing	Bloodcraze	in a 700 radius around you every 3 seconds for 6 seconds. Additionally, your Owed in Blood stack	
 relic-passive	778	0	0.9	Missing	Dragonbone Dice	Your critical strikes have a chance (0.9 PPM) to increase your Primary Stat by 18% for 1	
 legendary-power	793	5	8	Missing	Carrion Onslaught	s, and then up to 10 again every 2 seconds over 8 seconds.    The total number of Blood Feathers	

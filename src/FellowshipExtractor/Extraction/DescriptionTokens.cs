@@ -323,6 +323,7 @@ public static class DescriptionTokens
                 MagnitudeRow = OwnConstantRow(token),
                 InvertValue = Flag(token, "InvertValue"),
                 ShowModDescriptor = Flag(token, "ShowModDescriptor"),
+                ShowAllLevels = Flag(token, TraitDescriptions.AllLevelsField),
             }
             : null;
 

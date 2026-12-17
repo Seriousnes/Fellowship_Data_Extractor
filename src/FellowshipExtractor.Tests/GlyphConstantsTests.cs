@@ -8,7 +8,8 @@ public sealed partial class GlyphConstantsTests
 {
     private const int TheMonarch = 705;
 
-    private const string MonarchRows = "Finesse.MajorIncreasedCooldownRecoveryPerHaste.";
+    private const string AccelerationToken = "CooldownAcceleration";
+    private const string MonarchRows ="Finesse.MajorIncreasedCooldownRecoveryPerHaste.";
     private const string CooldownAcceleration = MonarchRows + "CooldownAcceleration";
     private const string HasteThreshold = MonarchRows + "HasteThreshold";
     private const string BonusIncreasePerHaste = MonarchRows + "BonusIncreasePerHasteInPercentage";
@@ -17,9 +18,6 @@ public sealed partial class GlyphConstantsTests
         [.. EntityStoreCorpusTests.Store.Entities.OfType<GlyphDocument>()];
 
     private static GlyphDocument Monarch => Glyphs.Single(glyph => glyph.Id == TheMonarch);
-
-    [GeneratedRegex(@"(\d+(?:\.\d+)?)% / (\d+(?:\.\d+)?)% / (\d+(?:\.\d+)?)% / (\d+(?:\.\d+)?)% Cooldown Acceleration")]
-    private static partial Regex PrintedAcceleration { get; }
 
     [GeneratedRegex(@"up to a maximum of (\d+(?:\.\d+)?)%")]
     private static partial Regex PrintedMaximum { get; }
@@ -45,15 +43,12 @@ public sealed partial class GlyphConstantsTests
     [Fact]
     public void TheMonarchsCooldownAccelerationMatchesItsPrintedRanks()
     {
-        var printed = PrintedAcceleration.Match(Monarch.Description!);
-        Assert.True(printed.Success);
+        Assert.Contains($"{{{AccelerationToken}}}", Monarch.Description!);
 
-        var ranks = Monarch.Constants![CooldownAcceleration];
+        var printed = Assert.Single(Monarch.Placeholders!, placeholder => placeholder.Key == AccelerationToken);
 
-        for (var rank = 0; rank < ranks.Count; rank++)
-        {
-            Assert.Equal(Percent(printed.Groups[rank + 1].Value), ranks[rank]!.Value * 100, 9);
-        }
+        Assert.True(printed.Percent);
+        Assert.Equal(Monarch.Constants![CooldownAcceleration], printed.Ranks!.Select(rank => (double?)rank));
     }
 
     [Fact]

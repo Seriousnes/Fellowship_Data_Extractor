@@ -14,6 +14,11 @@ public sealed class TalentDescriptionTests
     private const string ResonanceOfEarth = "CAA_Talent_Meiko_Talent2";
     private const string ResonanceOfEarthBuff = "GE_Meiko_Talent_DamageSoakBuff_IncreasedIncomingHealing_Buff";
     private const string EffectTable = "GameplayEffect";
+    private const string AbilityTable = "GameplayAbility";
+    private const string ForbiddenTechnique = "CAA_Talent_Meiko_Talent9";
+    private const string ForbiddenTechniqueDebuff = "GE_Meiko_Talent_MeleeDamageImmediateSelfBuff_DamageBuilder_Debuff";
+    private const string ForbiddenTechniqueRows = "Meiko.MeleeDamageImmediateSelfBuff.Talent.DamageBuilder.";
+    private const string DoublePalmStrike = "GA_Meiko_MeleeDamageImmediateSelfBuff";
     private const string TalentsField = "Talents";
     private const string AugmentationField = "CharacterAugmentationAsset";
     private const string StaticDescriptionField = "DetailedDescription";
@@ -26,7 +31,14 @@ public sealed class TalentDescriptionTests
         new ConstantsTable(Export.Provider),
         new EffectCalculationPresets(Export.Provider, AssetRegistry.ReadAssets(Export.Provider)),
         Export.Provider.MappingsContainer!.MappingsForGame!,
-        new HashSet<string>(StringComparer.OrdinalIgnoreCase)));
+        new HashSet<string>(StringComparer.OrdinalIgnoreCase),
+        NameOf));
+
+    private static readonly Lazy<AbilityPresentationIndex> Presentation = new(() =>
+        new AbilityPresentationIndex(Export.Provider, AssetRegistry.ReadAssets(Export.Provider)));
+
+    private static string? NameOf(string name, UObject asset) =>
+        Display.From((IPropertyHolder?)Presentation.Value.Find(name)?.Row ?? EffectUiData.Find(asset), asset).Name;
 
     private static IPropertyHolder[] Talents()
     {
@@ -130,5 +142,41 @@ public sealed class TalentDescriptionTests
 
             Assert.Equal(PropertyWalk.GetText(talent, StaticDescriptionField), document["description"]!.GetValue<string>());
         }
+    }
+
+    [Fact]
+    public void ForbiddenTechniqueNamesItsAbilitiesAndReadsItsMagnitudesFromTheirRows()
+    {
+        var talent = Talents().Single(entry => Augmentation(entry) == ForbiddenTechnique);
+        var read = Descriptions.Value.Of(ForbiddenTechnique, talent)!;
+        var constants = new ConstantsTable(Export.Provider);
+
+        Assert.Equal(
+            Document(EntityType.Ability, Id(AbilityTable, DoublePalmStrike))["name"]!.GetValue<string>(),
+            read.Placeholders["ability"].Text);
+        Assert.Equal(
+            Document(EntityType.Effect, Id(EffectTable, ForbiddenTechniqueDebuff))["name"]!.GetValue<string>(),
+            read.Placeholders["debuff"].Text);
+
+        foreach (var (token, leaf, percent) in new (string, string, bool?)[]
+        {
+            ("accDamage", "DamageDealtMultiplier", true),
+            ("damagePeriod", "Period", null),
+            ("maxStacks", "MaxStackCount", null),
+            ("DR", "DamageReductionPerStack", true),
+        })
+        {
+            var row = ForbiddenTechniqueRows + leaf;
+            var placeholder = read.Placeholders[token];
+
+            Assert.Equal(constants.Lookup(row).Record!.Value.Value, placeholder.Value);
+            Assert.Equal(percent, placeholder.Percent);
+            Assert.Equal(row, Assert.Single(placeholder.Constants!).Key);
+        }
+
+        Assert.Equal(DescriptionTokens.Seconds, read.Placeholders["debuffDuration"].Unit);
+        Assert.Equal(
+            read.Text,
+            Document(EntityType.Talent, Id(TalentTrees.AugmentationTable, ForbiddenTechnique))["description"]!.GetValue<string>());
     }
 }
