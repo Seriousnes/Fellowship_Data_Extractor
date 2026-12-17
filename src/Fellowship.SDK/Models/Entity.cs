@@ -753,6 +753,8 @@ public sealed record DynamicTextToken(string Type)
     public bool InvertValue { get; init; }
 
     public bool ShowModDescriptor { get; init; }
+
+    public bool ShowAllLevels { get; init; }
 }
 
 public sealed record ForeignRead(string Tag, string Owner, string Property);

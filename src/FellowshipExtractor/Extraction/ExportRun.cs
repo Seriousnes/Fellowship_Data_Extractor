@@ -403,6 +403,7 @@ public static class ExportRun
             $"{resolver.NamedByToken} by the quantity their name states, " +
             $"{resolver.SynthesizedFromModifier} from the sole modifier their description leaves undeclared, " +
             $"{resolver.StatedByNativeLink} by a stated link to the row native code reads, " +
+            $"{resolver.StatedAtEveryRank} stated at every rank by their ShowAllLevels, " +
             $"{resolver.PrintedAsReduction} printed as the share their multiplier removes");
         Console.WriteLine(
             $"  {resolver.ModifiersRead} effect modifier magnitudes read");
