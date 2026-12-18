@@ -1108,6 +1108,8 @@ public static class DocumentProjection
 
         foreach (var (group, leaves) in entity.Talents ?? new Dictionary<string, IReadOnlyDictionary<string, object?>>())
         {
+            if (references.Changes.GatedAway(entity, group)) continue;
+
             foreach (var (leaf, value) in leaves)
             {
                 var relative = $"{group}.{leaf}";

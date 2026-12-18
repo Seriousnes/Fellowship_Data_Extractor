@@ -46,6 +46,9 @@
 {"slug":"ability","id":439,"label":"Tuning \u203A Dot.Spread \u203A Owner \u203A Name","older":"Soulflame "}
 {"slug":"ability","id":439,"label":"Tuning \u203A Dot.StrengthCoefficient \u203A Owner \u203A Name","older":"Soulflame "}
 {"slug":"ability","id":439,"label":"Tuning \u203A Dot.TickInterval \u203A Owner \u203A Name","older":"Soulflame "}
+{"slug":"ability","id":979,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Id","older":"213"}
+{"slug":"ability","id":979,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Name","older":"Aftershock"}
+{"slug":"ability","id":979,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Type","older":"talent"}
 {"slug":"ability","id":1082,"label":"Origins"}
 {"slug":"ability","id":1083,"label":"Origins"}
 {"slug":"ability","id":1217,"label":"Origins"}
@@ -76,6 +79,10 @@
 {"slug":"ability","id":1907,"label":"Tuning \u203A Proc Chance \u203A Name","older":"ProcProcChance"}
 {"slug":"ability","id":1907,"label":"Tuning \u203A Stack Cap \u203A Name","older":"ProcStackCap"}
 {"slug":"ability","id":1940,"label":"Origins"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Absorb Consumption Scaler \u203A Name","older":"AbsorbConsumptionScaler"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Duration \u203A Name","older":"Duration"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Max Health Based Absorb Limit \u203A Name","older":"MaxHealthBasedAbsorbLimit"}
+{"slug":"ability","id":1959,"label":"Tuning \u203A Overheal To Absorb Multiplier \u203A Name","older":"OverhealToAbsorbMultiplier"}
 {"slug":"ability","id":2018,"label":"Origins"}
 {"slug":"ability","id":2020,"label":"Origins"}
 {"slug":"ability","id":2058,"label":"Origins"}
@@ -94,6 +101,8 @@
 {"slug":"ability","id":2222,"label":"Origins"}
 {"slug":"ability","id":2222,"label":"Origins"}
 {"slug":"ability","id":2226,"label":"Origins"}
+{"slug":"ability","id":2246,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Id","older":"183"}
+{"slug":"ability","id":2246,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Name","older":"Crackling Inferno"}
 {"slug":"ability","id":2314,"label":"Origins"}
 {"slug":"ability","id":2326,"label":"Origins"}
 {"slug":"ability","id":2327,"label":"Origins"}
@@ -133,6 +142,7 @@
 {"slug":"effect","id":501,"label":"Logged Under \u203A Name","older":"Soulflame "}
 {"slug":"effect","id":501,"label":"Name","older":"Soulflame "}
 {"slug":"effect","id":502,"label":"Siblings \u203A Soulflame  \u203A Name","older":"Soulflame "}
+{"slug":"effect","id":1297,"label":"Tuning \u203A Incoming Damage Multiplier \u203A Talent","older":"Meticulous Runesmith"}
 {"slug":"effect","id":1491,"label":"Origins"}
 {"slug":"effect","id":2115,"label":"Origins"}
 {"slug":"effect","id":2146,"label":"Origins"}
@@ -156,12 +166,32 @@
 {"slug":"effect","id":2339,"label":"Tuning \u203A Incoming Damage Divider \u203A Talent","older":"Unscarred Soul"}
 {"slug":"effect","id":2364,"label":"Origins"}
 {"slug":"effect","id":2380,"label":"Origins"}
+{"slug":"effect","id":2428,"label":"Changed By","older":"Vanguard\u0027s Advance"}
+{"slug":"effect","id":2428,"label":"Changed By"}
+{"slug":"effect","id":2428,"label":"Tuning \u203A Incoming Damage Scaler \u203A Talent \u203A Id","older":"391"}
+{"slug":"effect","id":2428,"label":"Tuning \u203A Incoming Damage Scaler \u203A Talent \u203A Name","older":"Vanguard\u0027s Advance"}
+{"slug":"effect","id":2428,"label":"Tuning \u203A Incoming Damage Scaler \u203A Talent \u203A Type","older":"legendary-power"}
+{"slug":"effect","id":2429,"label":"Tuning \u203A Duration \u203A Talent \u203A Id","older":"213"}
+{"slug":"effect","id":2429,"label":"Tuning \u203A Duration \u203A Talent \u203A Name","older":"Aftershock"}
+{"slug":"effect","id":2429,"label":"Tuning \u203A Duration \u203A Talent \u203A Type","older":"talent"}
+{"slug":"effect","id":2429,"label":"Tuning \u203A Incoming Damage Divider \u203A Talent \u203A Id","older":"213"}
+{"slug":"effect","id":2429,"label":"Tuning \u203A Incoming Damage Divider \u203A Talent \u203A Name","older":"Aftershock"}
+{"slug":"effect","id":2429,"label":"Tuning \u203A Incoming Damage Divider \u203A Talent \u203A Type","older":"talent"}
+{"slug":"effect","id":2433,"label":"Tuning \u203A Incoming Damage Divider \u203A Talent \u203A Id","older":"213"}
+{"slug":"effect","id":2433,"label":"Tuning \u203A Incoming Damage Divider \u203A Talent \u203A Name","older":"Aftershock"}
+{"slug":"effect","id":2433,"label":"Tuning \u203A Incoming Damage Divider \u203A Talent \u203A Type","older":"talent"}
 {"slug":"effect","id":2443,"label":"Origins"}
+{"slug":"effect","id":2478,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Id","older":"213"}
+{"slug":"effect","id":2478,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Name","older":"Aftershock"}
+{"slug":"effect","id":2478,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Type","older":"talent"}
 {"slug":"effect","id":2647,"label":"Tuning \u203A AoeProcBuff.Aoe.DamageStrengthCoefficient \u203A Name","older":"AoeDamageStrengthCoefficient"}
 {"slug":"effect","id":2648,"label":"Tuning \u203A Buff Stack Gain \u203A Name","older":"ProcBuffStackGain"}
 {"slug":"effect","id":2648,"label":"Tuning \u203A Proc Chance \u203A Name","older":"ProcProcChance"}
 {"slug":"effect","id":2648,"label":"Tuning \u203A Stack Cap \u203A Name","older":"ProcStackCap"}
 {"slug":"effect","id":2723,"label":"Origins"}
+{"slug":"effect","id":2736,"label":"Tuning \u203A Absorb Consumption Scaler \u203A Name","older":"AbsorbConsumptionScaler"}
+{"slug":"effect","id":2736,"label":"Tuning \u203A Max Health Based Absorb Limit \u203A Name","older":"MaxHealthBasedAbsorbLimit"}
+{"slug":"effect","id":2736,"label":"Tuning \u203A Overheal To Absorb Multiplier \u203A Name","older":"OverhealToAbsorbMultiplier"}
 {"slug":"effect","id":2820,"label":"Origins"}
 {"slug":"effect","id":2824,"label":"Origins"}
 {"slug":"effect","id":2833,"label":"Origins"}
@@ -171,6 +201,9 @@
 {"slug":"effect","id":2923,"label":"Siblings \u203A Edict of Isolation  \u203A Name","older":"Edict of Isolation "}
 {"slug":"effect","id":2926,"label":"Name","older":"Edict of Isolation "}
 {"slug":"effect","id":2928,"label":"Siblings \u203A Edict of Isolation  \u203A Name","older":"Edict of Isolation "}
+{"slug":"effect","id":3088,"label":"Tuning \u203A Incoming Damage Scaler \u203A Talent \u203A Id","older":"391"}
+{"slug":"effect","id":3088,"label":"Tuning \u203A Incoming Damage Scaler \u203A Talent \u203A Name","older":"Vanguard\u0027s Advance"}
+{"slug":"effect","id":3088,"label":"Tuning \u203A Incoming Damage Scaler \u203A Talent \u203A Type","older":"legendary-power"}
 {"slug":"effect","id":3115,"label":"Origins"}
 {"slug":"effect","id":3115,"label":"Origins"}
 {"slug":"effect","id":3115,"label":"Origins"}
@@ -184,6 +217,8 @@
 {"slug":"effect","id":3115,"label":"Origins"}
 {"slug":"effect","id":3139,"label":"Origins"}
 {"slug":"effect","id":3175,"label":"Origins"}
+{"slug":"effect","id":3177,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Id","older":"183"}
+{"slug":"effect","id":3177,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Name","older":"Crackling Inferno"}
 {"slug":"effect","id":3262,"label":"Origins"}
 {"slug":"effect","id":3268,"label":"Origins"}
 {"slug":"effect","id":3269,"label":"Origins"}
@@ -194,3 +229,22 @@
 {"slug":"effect","id":3274,"label":"Origins"}
 {"slug":"effect","id":3380,"label":"Origins"}
 {"slug":"item","id":2729,"label":"Name","older":"Vigour\u0027s Stole "}
+{"slug":"legendary-power","id":391,"label":"Changes 1 \u203A Target \u203A Id","older":"2428"}
+{"slug":"legendary-power","id":391,"label":"Changes 1 \u203A Target \u203A Name","older":"Aftershock"}
+{"slug":"legendary-power","id":391,"label":"Changes \u203A Field"}
+{"slug":"legendary-power","id":391,"label":"Changes \u203A Op"}
+{"slug":"legendary-power","id":391,"label":"Changes \u203A Value"}
+{"slug":"legendary-power","id":391,"label":"Tuning \u203A Warmaster.MeleeAoeSlow.Talent.ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Id","older":"213"}
+{"slug":"legendary-power","id":391,"label":"Tuning \u203A Warmaster.MeleeAoeSlow.Talent.ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Name","older":"Aftershock"}
+{"slug":"legendary-power","id":391,"label":"Tuning \u203A Warmaster.MeleeAoeSlow.Talent.ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Type","older":"talent"}
+{"slug":"talent","id":183,"label":"Constants \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks","older":"12"}
+{"slug":"talent","id":183,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks","older":"MaxStacks"}
+{"slug":"talent","id":183,"label":"Tuning \u203A IncreasedCritChance.MaxStacks \u203A Talent \u203A Id","older":"183"}
+{"slug":"talent","id":183,"label":"Tuning \u203A IncreasedCritChance.MaxStacks \u203A Talent \u203A Name","older":"Crackling Inferno"}
+{"slug":"talent","id":213,"label":"Tuning \u203A Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage.Duration \u203A Talent \u203A Id","older":"391"}
+{"slug":"talent","id":213,"label":"Tuning \u203A Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage.Duration \u203A Talent \u203A Name","older":"Vanguard\u0027s Advance"}
+{"slug":"talent","id":213,"label":"Tuning \u203A Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage.Duration \u203A Talent \u203A Type","older":"legendary-power"}
+{"slug":"talent","id":676,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks \u203A Talent \u203A Id","older":"183"}
+{"slug":"talent","id":676,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks \u203A Talent \u203A Name","older":"Crackling Inferno"}
+{"slug":"talent","id":676,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Id","older":"183"}
+{"slug":"talent","id":676,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Name","older":"Crackling Inferno"}

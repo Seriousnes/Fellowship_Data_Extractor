@@ -143,6 +143,7 @@ public sealed partial class ModifierIndex
     private readonly Dictionary<(string Table, int NetId), Key> _byTable = [];
     private readonly Dictionary<string, SortedSet<Key>> _gatedEffects = new(StringComparer.Ordinal);
     private readonly Dictionary<Key, SortedSet<string>> _gatingTags = [];
+    private readonly Dictionary<string, SortedSet<string>> _gatedRows = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, (Key Talent, string Name, string Segment)?> _scoped = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, HashSet<Key>> _rowHolders = new(StringComparer.OrdinalIgnoreCase);
 
@@ -474,6 +475,21 @@ public sealed partial class ModifierIndex
                     if (!_gatingTags.TryGetValue(effect, out var gating)) _gatingTags[effect] = gating = new(StringComparer.Ordinal);
                     gating.Add(tag);
                 }
+            }
+        }
+
+        foreach (var (row, tags) in TalentGatedRows(all))
+        {
+            _gatedRows[row] = tags;
+            foreach (var tag in tags) Gated(_rowTags, row, tag);
+        }
+
+        foreach (var (source, rows) in _sourceRows)
+        {
+            foreach (var row in rows.Keys.Where(row => GatedAway(source, row)).ToArray())
+            {
+                rows.Remove(row);
+                _bound.Remove((source, row));
             }
         }
 
@@ -1141,14 +1157,188 @@ public sealed partial class ModifierIndex
             {
                 var name = string.Join('.', after[..length]);
 
-                if (TalentNamed(row[..at], name) is { } whole) return (whole, name, segment);
-                if (TalentNamed(row[..at], after[length - 1]) is { } part) return (part, name, segment);
+                if (TalentNamed(row[..at], name) is { } whole) return Gating(row, whole) is { } gating ? (gating, name, segment) : null;
+                if (TalentNamed(row[..at], after[length - 1]) is { } part) return Gating(row, part) is { } held ? (held, name, segment) : null;
             }
 
             return null;
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// The talent the row's name finds, unless the effects behind talent tags binding the row are behind tags it lacks.
+    /// The one source holding those tags is then the row's talent. A tag name can match the row name of an effect
+    /// another tag gates.
+    /// </summary>
+    private Key? Gating(string row, Key named)
+    {
+        if (!GatedAway(named, row)) return named;
+
+        var holders = _gatedRows[row]
+            .SelectMany(tag => _tagsBySource.GetValueOrDefault(tag) ?? [])
+            .Distinct()
+            .ToArray();
+
+        return holders is [var only] ? only : null;
+    }
+
+    /// <summary>
+    /// False for an effect binding a row that effects behind talent tags bind, where the source does not reach the
+    /// effect.
+    /// </summary>
+    private bool Behind(Key source, string row, Key target) =>
+        !_gatedRows.ContainsKey(row) ||
+        _binders.GetValueOrDefault(row)?.Contains(target) != true ||
+        Reaching(source).Contains(target);
+
+    /// <summary>
+    /// Whether the effects behind talent tags binding the row are behind tags the source lacks, another source holds
+    /// one, and the source reaches no effect binding the row.
+    /// </summary>
+    private bool GatedAway(Key source, string row) =>
+        _gatedRows.TryGetValue(row, out var tags) &&
+        !tags.Any(tag => _tagsBySource.GetValueOrDefault(tag)?.Contains(source) == true) &&
+        tags.Any(tag => _tagsBySource.GetValueOrDefault(tag) is { Count: > 0 }) &&
+        !Reaching(source).Overlaps(_binders.GetValueOrDefault(row) ?? []);
+
+    private readonly Dictionary<Key, HashSet<Key>> _reaching = [];
+
+    /// <summary>
+    /// Abilities and effects the source reaches: what it grants, the effects those apply and the abilities those grant,
+    /// and the effects an asset applies behind a tag the source holds. An effect an asset applies only behind tags the
+    /// source lacks is not reached through that asset.
+    /// </summary>
+    private HashSet<Key> Reaching(Key source)
+    {
+        if (_reaching.TryGetValue(source, out var reached)) return reached;
+
+        var held = _tagsBySource.Where(entry => entry.Value.Contains(source)).Select(entry => entry.Key)
+            .ToHashSet(StringComparer.Ordinal);
+
+        _reaching[source] = reached = [];
+
+        if (_entities.GetValueOrDefault(source) is not { } entity) return reached;
+
+        var frontier = new List<Key>();
+
+        void Visit(Key next)
+        {
+            if (next != source && IsSpell(_entities[next]) && reached.Add(next)) frontier.Add(next);
+        }
+
+        void VisitNamed(string name)
+        {
+            if (_assets.TryGetValue(name, out var named)) Visit(named);
+        }
+
+        foreach (var granted in entity.Granted ?? [])
+        {
+            if (_byTable.TryGetValue((granted.Table, granted.NetId), out var ability)) Visit(ability);
+        }
+
+        foreach (var effect in GrantedEffects(entity)) Visit(effect);
+        foreach (var effect in GatedFor(source)) Visit(effect);
+
+        for (var hop = 0; hop < ReachHops && frontier.Count > 0; hop++)
+        {
+            var current = frontier.ToArray();
+            frontier.Clear();
+
+            foreach (var at in current)
+            {
+                var gates = _entities[at].GatedEffects ?? new Dictionary<string, IReadOnlyList<string>>();
+                var open = gates.Where(gate => held.Contains(gate.Key)).SelectMany(gate => gate.Value)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                var closed = gates.Where(gate => !held.Contains(gate.Key)).SelectMany(gate => gate.Value)
+                    .Where(name => !open.Contains(name))
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+                foreach (var effect in _entities[at].ReachedEffects ?? [])
+                {
+                    if (!closed.Contains(effect)) VisitNamed(effect);
+                }
+
+                foreach (var ability in _entities[at].GrantedAbilityNames ?? []) VisitNamed(ability);
+            }
+        }
+
+        return reached;
+    }
+
+    /// <summary>
+    /// Whether every row a talent or legendary power has under the talent name <paramref name="group"/> is bound by
+    /// effects behind tags it lacks.
+    /// </summary>
+    public bool GatedAway(Entity source, string group)
+    {
+        if (!IsSource(source) || source.NetId is null) return false;
+
+        var under = (source.Rows?.Keys ?? [])
+            .Concat(source.TagRows?.Keys ?? [])
+            .Where(row => TalentScope(row) is { } scope && scope.EndsWith($".{group}", StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        return under.Length > 0 && under.All(row => GatedAway(KeyOf(source), row));
+    }
+
+    /// <summary>
+    /// Rows under a talent segment that effects applied behind talent tags bind, with those tags. An effect counts
+    /// where every asset reaching it applies it behind a tag, or where every asset reaching it is such an effect.
+    /// </summary>
+    private Dictionary<string, SortedSet<string>> TalentGatedRows(IEnumerable<Entity> all)
+    {
+        var reachers = new Dictionary<Key, HashSet<Key>>();
+        var granted = new HashSet<Key>();
+
+        foreach (var entity in all)
+        {
+            granted.UnionWith(GrantedEffects(entity));
+
+            if (!IsSpell(entity)) continue;
+
+            var behind = (entity.GatedEffects ?? new Dictionary<string, IReadOnlyList<string>>())
+                .SelectMany(gate => gate.Value)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var name in entity.ReachedEffects ?? [])
+            {
+                if (behind.Contains(name) || !_assets.TryGetValue(name, out var reached) || reached == KeyOf(entity)) continue;
+
+                if (!reachers.TryGetValue(reached, out var from)) reachers[reached] = from = [];
+                from.Add(KeyOf(entity));
+            }
+        }
+
+        var gated = _gatingTags
+            .Where(entry => !granted.Contains(entry.Key) && !reachers.ContainsKey(entry.Key))
+            .ToDictionary(entry => entry.Key, entry => entry.Value);
+
+        var tagsOf = new Dictionary<Key, SortedSet<string>>(gated);
+
+        foreach (var (effect, from) in reachers)
+        {
+            if (granted.Contains(effect) || _gatingTags.ContainsKey(effect) || !from.All(gated.ContainsKey)) continue;
+
+            tagsOf[effect] = new SortedSet<string>(from.SelectMany(reacher => gated[reacher]), StringComparer.Ordinal);
+        }
+
+        var rows = new Dictionary<string, SortedSet<string>>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var (effect, tags) in tagsOf)
+        {
+            foreach (var row in _entities[effect].OwnRows ?? [])
+            {
+                if (!TalentSegments.Any(segment => row.Contains(segment, StringComparison.OrdinalIgnoreCase))) continue;
+
+                if (!rows.TryGetValue(row, out var held)) rows[row] = held = new(StringComparer.Ordinal);
+                held.UnionWith(tags);
+            }
+        }
+
+        return rows;
     }
 
     /// <summary>
@@ -1479,7 +1669,8 @@ public sealed partial class ModifierIndex
             }
 
             targets = Filled(self, classified, Lifted(classified.Type, targets));
-            targets = [.. Effectual(classified, targets).Where(target => _entities.GetValueOrDefault(target)?.Uncooked != true)];
+            targets = [.. Effectual(classified, targets).Where(target => _entities.GetValueOrDefault(target)?.Uncooked != true &&
+                                                                         Behind(self, candidate.Row, target))];
 
             if (classified.Type is ModifierType.AttributeIncrease && targets.Count > 0 && targets.All(Utility))
             {

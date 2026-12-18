@@ -260,6 +260,12 @@ public sealed class ChangeIndex
         Entity entity, IEnumerable<string>? names, EntityType type, DocumentProjection.References references) =>
         _modifiers.Named(entity, names, type, references);
 
+    /// <summary>
+    /// Whether every row the talent or legendary power has under the talent name is bound by effects behind tags it
+    /// lacks.
+    /// </summary>
+    public bool GatedAway(Entity source, string group) => _modifiers.GatedAway(source, group);
+
     public EntityReference? TalentNamed(Entity context, string name, DocumentProjection.References references) =>
         _modifiers.TalentNamed(context, name, references);
 

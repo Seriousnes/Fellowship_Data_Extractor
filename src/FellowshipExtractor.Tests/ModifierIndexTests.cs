@@ -322,4 +322,136 @@ public sealed class ModifierIndexTests
         Assert.Equal(1028, reference.Owner?.Id);
         Assert.Equal(190, reference.Talent?.Id);
     }
+
+    private const string ArrivalTag = "Talents.Warmaster.MoveToTargetStun.ArrivalMeleeAoeSlow";
+    private const string ReducedTag = "Talents.Warmaster.MeleeAoeSlow.ReducedIncomingDamageFromTarget";
+    private const string ReducedScope = "Warmaster.MeleeAoeSlow.Talent.ReducedIncomingDamageFromTarget";
+    private const string ExtraScope = "Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage";
+    private const string ReducedDuration = ReducedScope + ".Duration";
+    private const string ReducedDivider = ReducedScope + ".IncomingDamageDivider";
+    private const string ExtraDuration = ExtraScope + ".Duration";
+    private const string ExtraScaler = ExtraScope + ".IncomingDamageScaler";
+    private const string ReducedEffect = "GE_Warmaster_Talent_MeleeAoeSlow_ReducedIncomingDamageFromTarget";
+    private const string ReducedBuff = ReducedEffect + "_RealBuff";
+    private const string ExtraEffect = "GE_Warmaster_Talent_MoveToTargetStun_ArrivalMeleeAoeSlow_TargetExtraWarmasterDamage";
+    private const string ExtraOwnerEffect = ExtraEffect + "_OwnerEffect";
+    private const string ShockwaveDamage = "GE_Warmaster_MeleeAoeSlow_Damage";
+
+    private static Entity Effect(int id, string name, params (string Row, double Value)[] rows) => new()
+    {
+        Type = EntityType.Effect,
+        NetId = id,
+        Name = name,
+        Rows = rows.ToDictionary(row => row.Row, row => row.Value),
+        OwnRows = [.. rows.Select(row => row.Row)],
+    };
+
+    /// <summary>
+    /// Shockwave applies the 5% reduced damage effect behind the legendary power's tag, and its damage effect applies
+    /// the extra damage effect behind the talent's tag. Each tag's name matches the row names of the other effect.
+    /// </summary>
+    private static Entity[] Aftershock()
+    {
+        var shockwave = Ability(979, null) with
+        {
+            Name = "GA_Warmaster_MeleeAoeSlow",
+            GatedEffects = new Dictionary<string, IReadOnlyList<string>> { [ArrivalTag] = [ReducedEffect] },
+            ReachedEffects = [ShockwaveDamage, ReducedEffect],
+            GatedConstants = new Dictionary<string, IReadOnlyDictionary<string, double>>
+            {
+                [ArrivalTag] = new Dictionary<string, double> { [ReducedDuration] = 5 },
+            },
+        };
+
+        var damage = Effect(1272, ShockwaveDamage) with
+        {
+            GatedEffects = new Dictionary<string, IReadOnlyList<string>> { [ReducedTag] = [ExtraEffect] },
+            ReachedEffects = [ExtraEffect],
+        };
+
+        var extra = Effect(2428, ExtraEffect, (ExtraDuration, 5)) with
+        {
+            DisplayName = "Aftershock",
+            Duration = 5,
+            ReachedEffects = [ExtraOwnerEffect],
+        };
+
+        var extraOwner = Effect(3088, ExtraOwnerEffect, (ExtraScaler, 1.2)) with
+        {
+            Modifiers = [new EffectModifier("IncomingDamageMultiplier") { Op = "MultiplyCompound", Value = 1.2, Row = ExtraScaler }],
+        };
+
+        var reduced = Effect(2429, ReducedEffect, (ReducedDuration, 5)) with
+        {
+            DisplayName = "Vanguard's Advance",
+            Duration = 5,
+            ReachedEffects = [ReducedBuff],
+        };
+
+        var reducedBuff = Effect(2433, ReducedBuff, (ReducedDuration, 5), (ReducedDivider, 0.95)) with
+        {
+            Modifiers = [new EffectModifier("PhysicalIncomingDamageMultiplier") { Op = "MultiplyCompound", Value = 0.95, Row = ReducedDivider }],
+        };
+
+        var talent = Talent(
+            213, "Enemies that take damage from your Shockwave ability take 30% more damage from you for 5 seconds.",
+            ReducedTag) with
+        {
+            Rows = new Dictionary<string, double> { [ReducedDuration] = 5, [ReducedDivider] = 0.95 },
+            TagRows = new Dictionary<string, double> { [ReducedDuration] = 5, [ReducedDivider] = 0.95 },
+        };
+
+        var legendary = new Entity
+        {
+            Type = EntityType.LegendaryPower,
+            NetId = 391,
+            DisplayName = "Vanguard's Advance",
+            Description = "Enemies that take damage from your Shockwave deal 5% reduced physical damage to you for 5 seconds.",
+            GrantedTags = [ArrivalTag],
+            Rows = new Dictionary<string, double> { [ExtraDuration] = 5, [ExtraScaler] = 1.2 },
+            TagRows = new Dictionary<string, double> { [ExtraDuration] = 5, [ExtraScaler] = 1.2 },
+        };
+
+        return [shockwave, damage, extra, extraOwner, reduced, reducedBuff, talent, legendary];
+    }
+
+    [Fact]
+    public void ARowBelongsToTheSourceHoldingTheTagItsEffectIsAppliedBehindAndNotToTheSourceItsNameMatches()
+    {
+        var entities = Aftershock();
+        var (index, references) = Indexed(entities);
+        var talent = entities[6];
+        var legendary = entities[7];
+
+        Assert.All(
+            [(ReducedDuration, entities[4]), (ReducedDuration, entities[5]), (ReducedDivider, entities[5])],
+            read => Assert.Equal((EntityType.LegendaryPower, 391), Credited(index.Reference(read.Item1, read.Item2, references))));
+
+        Assert.All(
+            [(ExtraDuration, entities[2]), (ExtraScaler, entities[3])],
+            read => Assert.Equal((EntityType.Talent, 213), Credited(index.Reference(read.Item1, read.Item2, references))));
+
+        var talentRows = index.Rows(talent)!;
+
+        Assert.Equal(5, talentRows[ExtraDuration]);
+        Assert.Equal(1.2, talentRows[ExtraScaler]);
+        Assert.DoesNotContain(talentRows.Keys, row => row.StartsWith(ReducedScope, StringComparison.Ordinal));
+        Assert.True(index.GatedAway(talent, "ReducedIncomingDamageFromTarget"));
+
+        var legendaryRows = index.Rows(legendary)!;
+
+        Assert.Equal(5, legendaryRows[ReducedDuration]);
+        Assert.Equal(0.95, legendaryRows[ReducedDivider]);
+        Assert.DoesNotContain(legendaryRows.Keys, row => row.StartsWith(ExtraScope, StringComparison.Ordinal));
+        Assert.True(index.GatedAway(legendary, "ArrivalMeleeAoeSlow"));
+
+        var changes = new ChangeIndex(entities, index, references);
+
+        Assert.DoesNotContain(changes.Of(legendary) ?? [], change => change.Target.Id == 2428);
+        Assert.DoesNotContain(
+            changes.ChangedBy(entities[2], references) ?? [], source => source.Type == EntityType.LegendaryPower);
+    }
+
+    private static (EntityType Type, int Id)? Credited(TuningReference reference) =>
+        reference.Talent is { } talent ? (talent.Type, talent.Id) : null;
 }
