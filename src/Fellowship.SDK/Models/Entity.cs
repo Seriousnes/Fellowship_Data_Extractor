@@ -132,6 +132,9 @@ public sealed record Entity
     /// <summary>True for an effect whose native class is <c>CRGameplayEffectActorDependency</c>.</summary>
     public bool? ActorDependency { get; init; }
 
+    /// <summary>True for an effect each asset naming its class holds in a Blueprint variable no graph names.</summary>
+    public bool? Unread { get; init; }
+
     /// <summary>The ability's <c>AbilityTags</c>, from the nearest class of its Blueprint chain with them.</summary>
     public IReadOnlyList<string>? InheritedAbilityTags { get; init; }
 

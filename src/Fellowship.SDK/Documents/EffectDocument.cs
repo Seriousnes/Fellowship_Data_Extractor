@@ -264,6 +264,12 @@ public sealed class EffectDocument : EntityDocument
     /// </summary>
     public bool? ActorDependency { get; init; }
 
+    /// <summary>
+    /// True for an effect each asset naming its class holds in a Blueprint variable no graph names. Nothing in the
+    /// build applies the effect, so its modifiers change no attribute.
+    /// </summary>
+    public bool? Unread { get; init; }
+
     /// <summary>Effects the effect's properties and graph reference.</summary>
     public IReadOnlyList<EntityReference>? Applies { get; init; }
 

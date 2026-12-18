@@ -78,6 +78,7 @@ public sealed class EntityResolver
     private const string MountIdField = "MountID";
     private const string MountRarityField = "Rarity";
     private readonly HashSet<string> _effectNames = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Lazy<UnreadEffects> _unreadEffects;
     private readonly HashSet<string> _abilityNames = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Namespaces an ability is named for.</summary>
@@ -231,6 +232,13 @@ public sealed class EntityResolver
         }
 
         _constants.Hide(UnreadRows());
+
+        _unreadEffects = new(() => new UnreadEffects(
+            provider,
+            _assets,
+            _effectNames.Select(name => (Name: name, Asset: FindAsset(name)))
+                .Where(effect => effect.Asset is not null)
+                .Select(effect => (effect.Name, effect.Asset!.AssetName.Text, effect.Asset.PackageName.Text))));
 
         _augmentationIds = new AugmentationIds(_tags);
         var rarities = _rarities = new RarityNames(provider, _assets);
@@ -534,6 +542,7 @@ public sealed class EntityResolver
                 InstigatorDependencyEffectName = ActorDependencies.Of(cdo, _provider)?.AppliedToTheInstigator,
                 OwnerDependencyEffectName = ActorDependencies.Of(cdo, _provider)?.AppliedToTheOwner,
                 ActorDependency = ActorDependencies.IsDependent(cdo, _provider) ? true : null,
+                Unread = _unreadEffects.Value.Holds(tag.Name) ? true : null,
                 CalculationPreset = _presets.Executed(cdo),
                 ExpertiseScaling = ExpertiseScalings.OfEffect(cdo, _presets.Executed(cdo), _presets.Rows, _provider),
                 TargetTags = Empty(AbilityTaskReads.GrantedTags(cdo, _provider)),

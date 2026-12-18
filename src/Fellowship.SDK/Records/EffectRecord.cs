@@ -76,6 +76,9 @@ public sealed record EffectRecord : EntityRecord
 
     public RecordReference? AppliedBy { get; init; }
 
+    /// <summary>True for an effect nothing in the build applies: each asset naming its class holds it in a Blueprint variable no graph names.</summary>
+    public bool? Unread { get; init; }
+
     public string? VisualDisplayName { get; init; }
 
     public bool? AlwaysUseVisualDisplayName { get; init; }

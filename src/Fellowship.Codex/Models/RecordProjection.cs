@@ -288,6 +288,7 @@ public static class RecordProjection
             Heroes = Some(document.Heroes),
             Owner = Reference(document.Owner, view, origin),
             AppliedBy = Reference(document.AppliedBy, view, origin),
+            Unread = document.Unread,
             VisualDisplayName = document.VisualDisplayName,
             AlwaysUseVisualDisplayName = document.AlwaysUseVisualDisplayName,
             LogIdClass = document.LogIdClass,

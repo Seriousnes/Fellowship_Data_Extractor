@@ -78,6 +78,57 @@ public sealed class AttributionTests
     }
 
     /// <summary>
+    /// 1591 holds 2339 in a variable its graph never names, and no other asset names 2339. Shield Slam, 977, binds and
+    /// reads the absorb row under 2339's namespace.
+    /// </summary>
+    [Fact]
+    public void AnEffectOfAnUnreadVariableIsUnread()
+    {
+        const string Namespace = "Warmaster.Talent.MeleeCleaveAbsorbBuff.ReducedDamageReflectDamage";
+
+        var effect = Document(EntityType.Effect, 2339);
+        var talent = Document(EntityType.Talent, 390)["tuning"]!;
+        var divider = talent[$"{Namespace}.IncomingDamageDivider"]!;
+        var absorb = talent[$"{Namespace}.AbsorbDamageMultiplier"]!;
+
+        Assert.True(effect["unread"]!.GetValue<bool>());
+        Assert.Equal(2339, divider["owner"]!["id"]!.GetValue<int>());
+        Assert.True(divider["unread"]!.GetValue<bool>());
+        Assert.True(effect["tuning"]!["IncomingDamageDivider"]!["unread"]!.GetValue<bool>());
+        Assert.Equal(("ability", 977), (absorb["owner"]!["type"]!.GetValue<string>(), absorb["owner"]!["id"]!.GetValue<int>()));
+        Assert.Null(absorb["unread"]);
+    }
+
+    [Fact]
+    public void NoRecordAppliesAnUnreadEffect()
+    {
+        var unread = Export.Loaded.Documents
+            .Where(document => document.Type == EntityType.Effect && document.Body["unread"] is not null)
+            .Select(document => document.Id)
+            .ToHashSet();
+
+        string[] applying = ["applies", "grants", "overflowEffects", "effectAppliedToTheInstigatorOfTheMainEffect", "effectAppliedToTheOwnerOfTheMainEffect"];
+
+        Assert.NotEmpty(unread);
+        Assert.DoesNotContain(
+            Export.Loaded.Documents,
+            document => applying.Any(field => document.Body[field] switch
+            {
+                JsonArray many => many.Any(reference => Applied(reference, unread)),
+                JsonObject one => Applied(one, unread),
+                _ => false,
+            }) || (document.Body["commitTriggers"]?.AsArray() ?? []).Any(trigger =>
+                (trigger!["applies"]?.AsArray() ?? []).Any(reference => Applied(reference, unread))));
+        Assert.DoesNotContain(
+            Export.Loaded.Documents,
+            document => unread.Contains(document.Id) && document.Type == EntityType.Effect &&
+                        (document.Body["appliedBy"] ?? document.Body["linkedBy"] ?? document.Body["appliedOnCommitOf"]) is not null);
+    }
+
+    private static bool Applied(JsonNode? reference, IReadOnlySet<int> effects) =>
+        reference?["type"]?.GetValue<string>() == "effect" && effects.Contains(reference["id"]!.GetValue<int>());
+
+    /// <summary>
     /// An effect has one applier. It has none where several abilities or effects apply it, and a record of another type
     /// applies an effect through an ability.
     /// </summary>
@@ -125,7 +176,7 @@ public sealed class AttributionTests
     [Theory]
     [InlineData(285, "effect", 286)]
     [InlineData(816, "effect", 818)]
-    [InlineData(85, "weapon-power", 358)]
+    [InlineData(73, "weapon-power", 350)]
     public void AnEffectOfAnEffectOrAPowerIsAppliedByIt(int id, string type, int applier)
     {
         var stated = Document(EntityType.Effect, id)["appliedBy"]!;

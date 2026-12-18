@@ -243,6 +243,9 @@ public sealed class ChangeIndex
     /// <summary>Whether a property of the ability or effect binds the row.</summary>
     public bool Binds(EntityReference holder, string row) => _modifiers.Binds(holder, row);
 
+    /// <summary>Whether the record is an effect with <see cref="Entity.Unread"/>.</summary>
+    public bool Unread(EntityReference record) => _modifiers.Unread(record);
+
     public IReadOnlyList<(EntityType Type, int Id)> Holding(string tag) => _modifiers.Holding(tag);
 
     public IReadOnlyList<int> AbilitiesTagged(string tag) => _modifiers.AbilitiesTagged(tag);

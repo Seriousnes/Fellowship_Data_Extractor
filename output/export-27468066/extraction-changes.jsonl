@@ -46,6 +46,8 @@
 {"slug":"ability","id":439,"label":"Tuning \u203A Dot.Spread \u203A Owner \u203A Name","older":"Soulflame "}
 {"slug":"ability","id":439,"label":"Tuning \u203A Dot.StrengthCoefficient \u203A Owner \u203A Name","older":"Soulflame "}
 {"slug":"ability","id":439,"label":"Tuning \u203A Dot.TickInterval \u203A Owner \u203A Name","older":"Soulflame "}
+{"slug":"ability","id":975,"label":"Tuning \u203A Helena.Talent.MeleeCleaveAbsorbBuff.ReducedDamageReflectDamage.AbsorbDamageMultiplier \u203A Owner \u203A Id","older":"2339"}
+{"slug":"ability","id":975,"label":"Tuning \u203A Helena.Talent.MeleeCleaveAbsorbBuff.ReducedDamageReflectDamage.AbsorbDamageMultiplier \u203A Owner \u203A Type","older":"effect"}
 {"slug":"ability","id":979,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Id","older":"213"}
 {"slug":"ability","id":979,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Name","older":"Aftershock"}
 {"slug":"ability","id":979,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Type","older":"talent"}
@@ -130,6 +132,7 @@
 {"slug":"effect","id":82,"label":"Origins"}
 {"slug":"effect","id":83,"label":"Origins"}
 {"slug":"effect","id":84,"label":"Origins"}
+{"slug":"effect","id":85,"label":"Applied By","older":"Zeraleth\u0027s Hunger"}
 {"slug":"effect","id":85,"label":"Origins"}
 {"slug":"effect","id":86,"label":"Origins"}
 {"slug":"effect","id":87,"label":"Origins"}
@@ -145,6 +148,7 @@
 {"slug":"effect","id":1297,"label":"Tuning \u203A Incoming Damage Multiplier \u203A Talent","older":"Meticulous Runesmith"}
 {"slug":"effect","id":1491,"label":"Origins"}
 {"slug":"effect","id":2115,"label":"Origins"}
+{"slug":"effect","id":2135,"label":"Tuning \u203A Max Health Fraction \u203A Owner","older":"Webbed"}
 {"slug":"effect","id":2146,"label":"Origins"}
 {"slug":"effect","id":2171,"label":"Origins"}
 {"slug":"effect","id":2172,"label":"Origins"}
@@ -244,6 +248,8 @@
 {"slug":"talent","id":213,"label":"Tuning \u203A Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage.Duration \u203A Talent \u203A Id","older":"391"}
 {"slug":"talent","id":213,"label":"Tuning \u203A Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage.Duration \u203A Talent \u203A Name","older":"Vanguard\u0027s Advance"}
 {"slug":"talent","id":213,"label":"Tuning \u203A Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage.Duration \u203A Talent \u203A Type","older":"legendary-power"}
+{"slug":"talent","id":390,"label":"Tuning \u203A Warmaster.Talent.MeleeCleaveAbsorbBuff.ReducedDamageReflectDamage.AbsorbDamageMultiplier \u203A Owner \u203A Id","older":"2339"}
+{"slug":"talent","id":390,"label":"Tuning \u203A Warmaster.Talent.MeleeCleaveAbsorbBuff.ReducedDamageReflectDamage.AbsorbDamageMultiplier \u203A Owner \u203A Type","older":"effect"}
 {"slug":"talent","id":676,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks \u203A Talent \u203A Id","older":"183"}
 {"slug":"talent","id":676,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks \u203A Talent \u203A Name","older":"Crackling Inferno"}
 {"slug":"talent","id":676,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Id","older":"183"}

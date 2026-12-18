@@ -210,6 +210,48 @@ public static class AppliedEffects
         return names;
     }
 
+    /// <summary>
+    /// The places of the package naming the asset. <c>Read</c>: a property other than an unread Blueprint variable, a
+    /// graph, or an export the walk cannot read. <c>Unread</c>: a Blueprint variable no graph names.
+    /// </summary>
+    public static (bool Read, bool Unread) Holding(IPackage package, string name)
+    {
+        UObject[] exports;
+        try
+        {
+            exports = [.. package.GetExports()];
+        }
+        catch (Exception)
+        {
+            return (true, false);
+        }
+
+        var (read, unread) = (false, false);
+
+        foreach (var export in exports)
+        {
+            foreach (var property in PropertyWalk.Walk(export))
+            {
+                if (!name.Equals(Leaf(PropertyWalk.AsString(property.Value)), StringComparison.OrdinalIgnoreCase)) continue;
+
+                if (UnreadVariables.Holds(export, RowSinks.Head(property.Path))) unread = true;
+                else read = true;
+            }
+
+            if (export is not UStruct { ScriptBytecode: { Length: > 0 } bytecode }) continue;
+
+            foreach (var statement in bytecode)
+            {
+                foreach (var (constant, _) in Constants(statement, 0, false))
+                {
+                    if (name.Equals(Leaf(constant), StringComparison.OrdinalIgnoreCase)) read = true;
+                }
+            }
+        }
+
+        return (read, unread);
+    }
+
     private static void Take(
         string? path, IReadOnlySet<string> wanted, HashSet<string> seen, List<(string Name, string Path)> names)
     {

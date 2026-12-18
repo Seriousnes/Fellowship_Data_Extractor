@@ -889,6 +889,12 @@ public sealed partial class ModifierIndex
             owner = parent;
         }
 
+        if (owner is { } namespaced && Unread(namespaced) && _binders.TryGetValue(row, out var binders) &&
+            !binders.Contains(namespaced) && binders.ToArray() is [var reader])
+        {
+            owner = reader;
+        }
+
         var modified = Modified(row);
         var printer = Scoped(row)?.Talent ?? TalentClaiming(row, self)?.Source ?? self;
 
@@ -2787,6 +2793,14 @@ public sealed partial class ModifierIndex
     }
 
     /// <summary>Whether a property of the ability or effect binds the row.</summary>
+    /// <summary>
+    /// Whether the record is an effect with <see cref="Entity.Unread"/>. A row under its namespace that the effect does
+    /// not bind and one other ability or effect binds has that one as its owner.
+    /// </summary>
+    public bool Unread(EntityReference record) => Unread(new Key(record.Type, record.Id));
+
+    private bool Unread(Key key) => _entities.GetValueOrDefault(key)?.Unread is true;
+
     public bool Binds(EntityReference holder, string row) =>
         _binders.TryGetValue(row, out var binders) && binders.Contains(new Key(holder.Type, holder.Id));
 

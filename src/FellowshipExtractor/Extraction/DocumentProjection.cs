@@ -46,11 +46,12 @@ public static class DocumentProjection
 
         /// <summary>
         /// Effects the abilities in <paramref name="granted"/> apply or have as parts, in grant order, after
-        /// <paramref name="own"/>.
+        /// <paramref name="own"/>. A part with <see cref="Entity.Unread"/> is none of them.
         /// </summary>
         public IReadOnlyList<EntityReference>? Through(IReadOnlyList<EntityReference>? granted, IReadOnlyList<EntityReference>? own = null) =>
             Distinct((own ?? []).Concat((granted ?? []).SelectMany(ability =>
-                (Links.Applied(ability) ?? []).Concat((Links.Parts(ability) ?? []).Where(part => part.Type == EntityType.Effect)))));
+                (Links.Applied(ability) ?? []).Concat((Links.Parts(ability) ?? [])
+                    .Where(part => part.Type == EntityType.Effect && !Changes.Unread(part))))));
 
         public IReadOnlyList<EntityReference>? Origins(Entity entity) =>
             entity.Type is { } type && entity.NetId is { } id ? Origins(type, id) : null;
@@ -307,6 +308,7 @@ public static class DocumentProjection
             EffectAppliedToTheInstigatorOfTheMainEffect = Dependent(entity, entity.InstigatorDependencyEffectName, references),
             EffectAppliedToTheOwnerOfTheMainEffect = Dependent(entity, entity.OwnerDependencyEffectName, references),
             ActorDependency = entity.ActorDependency,
+            Unread = entity.Unread,
             Applies = Applied(entity, references),
             Grants = references.Changes.Named(entity, entity.GrantedAbilityNames, EntityType.Ability, references),
             Role = roles.Role(entity.Name),
@@ -1175,6 +1177,16 @@ public static class DocumentProjection
             {
                 tuned[row] = reference with { Attribute = applied.Attribute, Op = applied.Op, Percent = applied.Percent };
             }
+        }
+
+        var self = entity is { Type: { } selfType, NetId: { } selfId } ? references.Of(selfType, selfId) : null;
+
+        foreach (var (key, reference) in tuned.ToArray())
+        {
+            tuned[key] = reference with
+            {
+                Unread = (reference.Owner ?? self) is { } reader && references.Changes.Unread(reader) ? true : null,
+            };
         }
 
         var keys = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
