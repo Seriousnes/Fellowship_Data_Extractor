@@ -89,6 +89,14 @@ public sealed class EntityResolver
     /// <summary>Rows an ability or effect binds.</summary>
     private readonly HashSet<string> _boundRows = new(StringComparer.OrdinalIgnoreCase);
 
+    private readonly Dictionary<string, IReadOnlySet<string>> _rowNamers = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The Blueprint, data table and data registry packages naming each row under a talent segment.</summary>
+    public IReadOnlyDictionary<string, IReadOnlySet<string>> RowNamers => _rowNamers;
+
+    /// <summary>The cooked package of the asset the name resolves to.</summary>
+    public string? PackageOf(string assetName) => FindAsset(assetName)?.PackageName.Text;
+
     /// <summary>Ability properties holding the effect classes for its cost, cooldowns and charges.</summary>
     private static readonly string[] TimingEffectFields =
     [
@@ -3559,6 +3567,13 @@ public sealed class EntityResolver
 
         var named = new ConcurrentDictionary<string, byte>(StringComparer.OrdinalIgnoreCase);
 
+        var talented = _constants.Keys
+            .Where(row => row.Contains(".Talent.", StringComparison.OrdinalIgnoreCase) ||
+                          row.Contains(".Talents.", StringComparison.OrdinalIgnoreCase))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var namers = new ConcurrentDictionary<string, ConcurrentDictionary<string, byte>>(StringComparer.OrdinalIgnoreCase);
+
         var naming = _assets
             .Where(asset => NamingClasses.Any(kind => asset.AssetClass.Text.Contains(kind, StringComparison.Ordinal)))
             .Select(asset => asset.PackageName.Text)
@@ -3570,9 +3585,20 @@ public sealed class EntityResolver
 
             foreach (var entry in package.NameMap)
             {
-                if (entry.Name is { } name && unread.TryGetValue(name, out var binding) && !binding.Contains(path)) named.TryAdd(name, 0);
+                if (entry.Name is not { } name) continue;
+                if (unread.TryGetValue(name, out var binding) && !binding.Contains(path)) named.TryAdd(name, 0);
+
+                if (talented.Contains(name))
+                {
+                    namers.GetOrAdd(name, _ => new(StringComparer.OrdinalIgnoreCase)).TryAdd(path, 0);
+                }
             }
         });
+
+        foreach (var (row, packages) in namers)
+        {
+            _rowNamers[row] = packages.Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        }
 
         return [.. unread.Keys.Where(row => !named.ContainsKey(row))];
     }

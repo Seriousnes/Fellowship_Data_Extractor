@@ -236,6 +236,77 @@ public sealed class ModifierIndexTests
         Assert.Equal(3000, Assert.Single(record.Condition!.Effects!).Id);
     }
 
+    private const string ShieldMasteryTag = "Talents.Warmaster.Toughness.BouncyProjectileDefenceBuffCooldownReduction";
+    private const string ShieldMasteryScope = "Warmaster.Toughness.Talent.BouncyProjectileDefensiveBuffCooldownReduction";
+    private const string ShieldMasteryFactor = ShieldMasteryScope + ".Factor";
+    private const string SeparateBlockChance = ShieldMasteryScope + ".PassiveAddedBlockChance";
+    private const string ToughnessPackage = "/Game/Abilities/Heroes/Warmaster/GA_Warmaster_Toughness";
+    private const string SeparatePassivePackage = "/Game/Abilities/Heroes/Warmaster/Talents/SeparatePassives/GE_Warmaster_Talent_IncreasedBlockChance";
+
+    private static Entity[] ShieldMastery()
+    {
+        var toughness = Ability(960, "Warmaster.Toughness") with
+        {
+            NamespaceRows = new Dictionary<string, double> { [ShieldMasteryFactor] = 0.1, [SeparateBlockChance] = 0.1 },
+        };
+
+        var gain = Ability(970, null, (ShieldMasteryFactor, 0.1)) with
+        {
+            GatedConstants = new Dictionary<string, IReadOnlyDictionary<string, double>>
+            {
+                [ShieldMasteryTag] = new Dictionary<string, double> { [ShieldMasteryFactor] = 0.1 },
+            },
+        };
+
+        var talent = Talent(208, "Your Shields Up cooldown is reduced.", ShieldMasteryTag);
+
+        return [toughness, gain, talent];
+    }
+
+    private static IReadOnlyDictionary<string, double> ShieldMasteryRows(string blockChanceNamer)
+    {
+        var entities = ShieldMastery();
+
+        var index = new ModifierIndex(
+            entities,
+            namers: new Dictionary<string, IReadOnlySet<string>>
+            {
+                [ShieldMasteryFactor] = new HashSet<string> { ToughnessPackage },
+                [SeparateBlockChance] = new HashSet<string> { blockChanceNamer },
+            },
+            exported: new HashSet<string> { ToughnessPackage, ExportedEffectPackage });
+
+        return index.Rows(entities[2])!;
+    }
+
+    private const string ExportedEffectPackage = "/Game/Abilities/Heroes/Warmaster/GE_Warmaster_DefenceBuff";
+
+    [Fact]
+    public void ATalentClaimsARowUnderItsTalentNameThatThePackageReadingItsOwnRowNames()
+    {
+        var rows = ShieldMasteryRows(ToughnessPackage);
+
+        Assert.Equal(0.1, rows[ShieldMasteryFactor]);
+        Assert.Equal(0.1, rows[SeparateBlockChance]);
+    }
+
+    [Fact]
+    public void ATalentClaimsARowUnderItsTalentNameThatAnExportedPackageNames()
+    {
+        var rows = ShieldMasteryRows(ExportedEffectPackage);
+
+        Assert.Equal(0.1, rows[SeparateBlockChance]);
+    }
+
+    [Fact]
+    public void ATalentLeavesOutARowUnderItsTalentNameThatOnlyAPackageOutsideTheExportNames()
+    {
+        var rows = ShieldMasteryRows(SeparatePassivePackage);
+
+        Assert.Equal(0.1, rows[ShieldMasteryFactor]);
+        Assert.False(rows.ContainsKey(SeparateBlockChance));
+    }
+
     [Fact]
     public void ATuningReferenceNamesTheOwnerAndTheTalentAndFoldsTheRest()
     {

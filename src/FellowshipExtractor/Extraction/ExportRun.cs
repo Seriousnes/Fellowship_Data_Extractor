@@ -243,7 +243,20 @@ public static class ExportRun
 
         var roles = new EffectRoles(shared, resolver.Heroes.Codenames);
 
-        var modifiers = new ModifierIndex(shared, entity => roles.PartOf(entity.Name));
+        var exported = shared
+            .Where(entity => entity is { Type: EntityType.Ability or EntityType.Effect, Name: not null })
+            .Select(entity => resolver.PackageOf(entity.Name!))
+            .OfType<string>()
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var modifiers = new ModifierIndex(
+            shared, entity => roles.PartOf(entity.Name), namers: resolver.RowNamers, exported: exported);
+
+        foreach (var (row, source) in modifiers.ForeignRows)
+        {
+            Console.WriteLine(
+                $"  {row} left out of {source}: only {string.Join(", ", resolver.RowNamers[row])} names it");
+        }
         var changes = new ChangeIndex(shared, modifiers, unchanged);
         var linked = unchanged.With(changes);
         var marked = SpiritAbilityReferences.Mark(SlottedNames.Mark(CountedStacks.Mark(powered.Entities), resolver.Owners.Slotted));

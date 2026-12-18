@@ -149,11 +149,28 @@ public sealed partial class ModifierIndex
     /// <summary>Links followed past what a talent grants: the effects an ability references, then the abilities an effect grants.</summary>
     private const int ReachHops = 3;
 
+    /// <summary>The cooked packages naming each row under a talent segment.</summary>
+    private readonly IReadOnlyDictionary<string, IReadOnlySet<string>> _namers;
+
+    /// <summary>The cooked packages of the exported abilities and effects.</summary>
+    private readonly IReadOnlySet<string> _exported;
+
+    private readonly List<(string Row, string Source)> _foreign = [];
+
+    /// <summary>Rows under a source's talent name that only an asset outside the export reads.</summary>
+    public IReadOnlyList<(string Row, string Source)> ForeignRows => _foreign;
+
     public ModifierIndex(
-        IEnumerable<Entity> entities, Func<Entity, int?>? partOf = null, IReadOnlyDictionary<string, double>? healthFractions = null)
+        IEnumerable<Entity> entities,
+        Func<Entity, int?>? partOf = null,
+        IReadOnlyDictionary<string, double>? healthFractions = null,
+        IReadOnlyDictionary<string, IReadOnlySet<string>>? namers = null,
+        IReadOnlySet<string>? exported = null)
     {
         _partOf = partOf ?? (_ => null);
         _healthFractions = healthFractions ?? new Dictionary<string, double>();
+        _namers = namers ?? new Dictionary<string, IReadOnlySet<string>>();
+        _exported = exported ?? new HashSet<string>();
 
         var all = entities.Where(entity => entity is { Type: not null, NetId: not null }).ToArray();
 
@@ -521,13 +538,19 @@ public sealed partial class ModifierIndex
 
             foreach (var scope in scopes)
             {
+                var held = rows.Keys.Where(row => row.StartsWith($"{scope}.", StringComparison.OrdinalIgnoreCase)).ToArray();
+
                 foreach (var (row, value) in values)
                 {
-                    if (row.StartsWith($"{scope}.", StringComparison.OrdinalIgnoreCase) && Claimable(key, row) &&
-                        rows.TryAdd(row, value))
+                    if (!row.StartsWith($"{scope}.", StringComparison.OrdinalIgnoreCase) || !Claimable(key, row)) continue;
+
+                    if (!SameReader(row, held))
                     {
-                        ScopedRows++;
+                        if (!rows.ContainsKey(row)) _foreign.Add((row, source.DisplayName ?? $"{key.Type} {key.Id}"));
+                        continue;
                     }
+
+                    if (rows.TryAdd(row, value)) ScopedRows++;
                 }
             }
         }
@@ -1029,6 +1052,19 @@ public sealed partial class ModifierIndex
         if (!_scoped.TryGetValue(row, out var scoped)) _scoped[row] = scoped = Scoped(row);
 
         return scoped is not { } named || named.Talent == source;
+    }
+
+    /// <summary>
+    /// False when only packages outside the export name the row, and none of them names a row the source holds under
+    /// the same talent name. The row's reader is then an asset the export leaves out, not the source's.
+    /// </summary>
+    private bool SameReader(string row, IReadOnlyCollection<string> held)
+    {
+        if (_namers.GetValueOrDefault(row) is not { Count: > 0 } naming || naming.Overlaps(_exported)) return true;
+
+        var holding = held.Select(other => _namers.GetValueOrDefault(other)).OfType<IReadOnlySet<string>>().ToArray();
+
+        return holding.Length == 0 || holding.Any(packages => packages.Overlaps(naming));
     }
 
     /// <summary>The row's path through the name following its talent segment.</summary>

@@ -35,6 +35,8 @@ public sealed class ConstantsTable
 
     public int Count => _byKey.Count;
 
+    public IEnumerable<string> Keys => _byKey.Keys;
+
     public (ConstantRecord? Record, string[] Tables) Lookup(string? rowName)
     {
         if (rowName is null || !_byKey.TryGetValue(rowName, out var list)) return (null, []);
