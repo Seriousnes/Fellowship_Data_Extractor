@@ -135,6 +135,7 @@ public sealed class EntityResolver
     public TargetCountFalloffs Falloffs { get; }
 
     public StaggerDeltas Deltas { get; }
+    public AoeActorRadii AoeRadii { get; }
 
     public ProcRolls Rolls { get; }
 
@@ -349,6 +350,7 @@ public sealed class EntityResolver
 
         Falloffs = new TargetCountFalloffs(provider, mappings, _constants, _tags, name => LoadDefaultObject(FindAsset(name)));
         Deltas = new StaggerDeltas(provider, _constants, _tags, name => LoadDefaultObject(FindAsset(name)));
+        AoeRadii = new AoeActorRadii(provider, mappings, _constants, _abilityNames, name => LoadDefaultObject(FindAsset(name)));
         Rolls = new ProcRolls(_constants, provider);
         Commits = new CommitTriggers(provider, _effectNames, name => Owned(name, EffectTable));
 
@@ -564,6 +566,7 @@ public sealed class EntityResolver
         entity = WithSpentResource(entity, display, tag, cdo);
         entity = WithGeneratedResources(entity);
         entity = WithSuppliedDuration(entity, cdo, tag);
+        entity = WithAoeActorRadius(entity, tag);
         entity = WithOwnTimings(entity);
         entity = WithStatedTimings(entity, cdo, tag);
         entity = WithAssignedModifiers(entity, cdo, tag);
@@ -1026,6 +1029,31 @@ public sealed class EntityResolver
             Duration = duration,
             DurationGates = recovered.Gates.Count == 0 ? entity.DurationGates : recovered.Gates,
             FieldSources = FieldSources.Set(entity.FieldSources, nameof(Entity.Duration), recovered.Source),
+        };
+    }
+
+    private readonly List<string> _aoeActorRadii = [];
+
+    public IReadOnlyCollection<string> AoeActorRadiiRecovered => _aoeActorRadii;
+
+    /// <summary>
+    /// An effect with no radius of its own has the <c>AoeRadius</c> an ability graph sets on the AoE actor with the
+    /// effect's spec. The actor applies the effect inside that sphere alone.
+    /// </summary>
+    private Entity WithAoeActorRadius(Entity entity, TagRecord tag)
+    {
+        if (entity.Radius is not null) return entity;
+        if (!tag.Table.Equals(EffectTable, StringComparison.OrdinalIgnoreCase)) return entity;
+        if (AoeRadii.Radius(tag.Name) is not var (radius, source)) return entity;
+
+        var specs = AoeRadii.Of(tag.Name);
+        _aoeActorRadii.Add(
+            $"{tag.Name} = {radius} from {string.Join(", ", specs.Select(each => $"{each.Ability} on {each.Actor}").Distinct(StringComparer.Ordinal))}");
+
+        return entity with
+        {
+            Radius = radius,
+            FieldSources = FieldSources.Set(entity.FieldSources, nameof(Entity.Radius), source),
         };
     }
 

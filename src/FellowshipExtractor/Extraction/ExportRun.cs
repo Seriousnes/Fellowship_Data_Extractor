@@ -466,6 +466,20 @@ public static class ExportRun
         }
 
         Console.WriteLine(
+            $"  {resolver.AoeActorRadiiRecovered.Count} effect radii read from the AoeRadius an ability graph sets on " +
+            "the AoE actor with the effect's spec");
+
+        foreach (var recovered in resolver.AoeActorRadiiRecovered.Order(StringComparer.Ordinal))
+        {
+            Console.WriteLine($"    {recovered}");
+        }
+
+        foreach (var unread in resolver.AoeRadii.Unread.Distinct(StringComparer.Ordinal))
+        {
+            Console.WriteLine($"    unread: {unread}");
+        }
+
+        Console.WriteLine(
             $"  {resolver.Falloffs.Thresholds} of {resolver.Falloffs.Calls} multi-target damage falloff calls read " +
             $"a threshold, {resolver.Falloffs.ReachedThresholds} of them in a spawned actor or a granted ability, " +
             $"{resolver.Falloffs.EffectsVerified} tied to the one effect reading the scaler's tag, " +

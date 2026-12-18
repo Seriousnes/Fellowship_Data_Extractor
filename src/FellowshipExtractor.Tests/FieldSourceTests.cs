@@ -9,6 +9,7 @@ namespace FellowshipExtractor.Tests;
 public sealed class FieldSourceTests
 {
     private const int Apocalypse = 1273;
+    private const int GrandMeleeFriendlyAura = 2205;
 
     private static JsonObject Document(EntityType type, int id) =>
         Export.Loaded.Documents
@@ -48,6 +49,22 @@ public sealed class FieldSourceTests
         Assert.Equal(["Firemage.CastedPlacedAoe.Cooldown"], Strings(sources["cooldown"]!["rows"]));
         Assert.Equal(["Firemage.CastedPlacedAoe.Radius"], Strings(sources["radius"]!["rows"]));
         Assert.Null(sources["maxTargets"]);
+    }
+
+    /// <summary>
+    /// <c>GA_Warmaster_AoeIncite</c> sets the <c>GameplayEffectSpecHandle</c> of
+    /// <c>BP_Warmaster_AoeIncite_Aura_AoeActor</c> to the spec of Grand Melee's friendly aura, and its <c>AoeRadius</c>
+    /// to <c>Warmaster.AoeIncite.AoeRadius</c>. The actor applies the aura inside that sphere alone.
+    /// </summary>
+    [Fact]
+    public void AnEffectAnAoeActorAppliesHasTheActorsRadius()
+    {
+        var aura = Document(EntityType.Effect, GrandMeleeFriendlyAura);
+        var radius = aura["fieldSources"]!["radius"]!;
+
+        Assert.Equal(1500, aura["radius"]!.GetValue<double>());
+        Assert.Equal("ConstantsRow", radius["kind"]!.GetValue<string>());
+        Assert.Equal(["Warmaster.AoeIncite.AoeRadius"], Strings(radius["rows"]));
     }
 
     [Fact]
