@@ -188,11 +188,14 @@
 {"slug":"effect","id":2478,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Id","older":"213"}
 {"slug":"effect","id":2478,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Name","older":"Aftershock"}
 {"slug":"effect","id":2478,"label":"Tuning \u203A ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Type","older":"talent"}
+{"slug":"effect","id":2554,"label":"Tuning \u203A Parry Chance Increase \u203A Owner","older":"Blinded"}
+{"slug":"effect","id":2576,"label":"Tuning \u203A DamageReduction.Duration \u203A Owner \u203A Id","older":"2727"}
 {"slug":"effect","id":2647,"label":"Tuning \u203A AoeProcBuff.Aoe.DamageStrengthCoefficient \u203A Name","older":"AoeDamageStrengthCoefficient"}
 {"slug":"effect","id":2648,"label":"Tuning \u203A Buff Stack Gain \u203A Name","older":"ProcBuffStackGain"}
 {"slug":"effect","id":2648,"label":"Tuning \u203A Proc Chance \u203A Name","older":"ProcProcChance"}
 {"slug":"effect","id":2648,"label":"Tuning \u203A Stack Cap \u203A Name","older":"ProcStackCap"}
 {"slug":"effect","id":2723,"label":"Origins"}
+{"slug":"effect","id":2726,"label":"Tuning \u203A Incoming Damage Multiplier \u203A Owner","older":"Blinding Horizon"}
 {"slug":"effect","id":2736,"label":"Tuning \u203A Absorb Consumption Scaler \u203A Name","older":"AbsorbConsumptionScaler"}
 {"slug":"effect","id":2736,"label":"Tuning \u203A Max Health Based Absorb Limit \u203A Name","older":"MaxHealthBasedAbsorbLimit"}
 {"slug":"effect","id":2736,"label":"Tuning \u203A Overheal To Absorb Multiplier \u203A Name","older":"OverhealToAbsorbMultiplier"}
@@ -241,6 +244,10 @@
 {"slug":"legendary-power","id":391,"label":"Tuning \u203A Warmaster.MeleeAoeSlow.Talent.ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Id","older":"213"}
 {"slug":"legendary-power","id":391,"label":"Tuning \u203A Warmaster.MeleeAoeSlow.Talent.ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Name","older":"Aftershock"}
 {"slug":"legendary-power","id":391,"label":"Tuning \u203A Warmaster.MeleeAoeSlow.Talent.ReducedIncomingDamageFromTarget.Duration \u203A Talent \u203A Type","older":"talent"}
+{"slug":"legendary-power","id":605,"label":"Tuning \u203A DamageReduction.Duration \u203A Owner \u203A Id","older":"2727"}
+{"slug":"legendary-power","id":605,"label":"Tuning \u203A DamageReduction.IncomingDamageMultiplier \u203A Owner \u203A Id","older":"2727"}
+{"slug":"legendary-power","id":605,"label":"Tuning \u203A Sune.AtTargetInstantAoe.Talent.DamageReduction.Duration \u203A Owner \u203A Id","older":"2727"}
+{"slug":"legendary-power","id":605,"label":"Tuning \u203A Sune.AtTargetInstantAoe.Talent.DamageReduction.IncomingDamageMultiplier \u203A Owner \u203A Id","older":"2727"}
 {"slug":"talent","id":183,"label":"Constants \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks","older":"12"}
 {"slug":"talent","id":183,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks","older":"MaxStacks"}
 {"slug":"talent","id":183,"label":"Tuning \u203A IncreasedCritChance.MaxStacks \u203A Talent \u203A Id","older":"183"}

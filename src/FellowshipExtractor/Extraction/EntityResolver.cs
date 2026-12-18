@@ -332,7 +332,8 @@ public sealed class EntityResolver
             _tags, _effectNames, Presentation, tag => LoadDefaultObject(FindAsset(tag.Name)));
 
         EffectNames = new EffectNameSources(
-            _tags, _effectNames, tag => LoadDefaultObject(FindAsset(tag.Name)), PrintedName, LoadClassDefault);
+            _tags, _effectNames, tag => LoadDefaultObject(FindAsset(tag.Name)), PrintedName, LoadClassDefault,
+            (tag, cdo) => NameOf(tag.Name, cdo), Dependents);
 
         Types = new TypeResolver(
             _tags, Talents, Gems, AugmentationRows, Mappings, Dungeons, Progression, Customizations, TableNames, Heroes,
@@ -392,6 +393,11 @@ public sealed class EntityResolver
 
         return Display.From(Presentation.Find(tag.Name)?.Row, cdo).Name;
     }
+
+    private IEnumerable<string> Dependents(UObject cdo) =>
+        ActorDependencies.Of(cdo, _provider) is { } dependency
+            ? new[] { dependency.AppliedToTheInstigator, dependency.AppliedToTheOwner }.OfType<string>()
+            : [];
 
     private static string ShortRuleSet(string tagName) =>
         tagName.StartsWith(RuleSetPrefix, StringComparison.OrdinalIgnoreCase)
@@ -680,6 +686,13 @@ public sealed class EntityResolver
             else if (TraitGrantees.GetValueOrDefault(tag.Name) is { } trait)
             {
                 entity = entity with { DisplayName = trait.DisplayName, NameInheritedFrom = trait.Origin };
+                NamesInherited++;
+            }
+            else if (entity.Unread is true &&
+                     _unreadEffects.Value.Holders(tag.Name) is [var holder] &&
+                     EffectNames.ForPackage(holder) is { } held)
+            {
+                entity = entity with { DisplayName = held.DisplayName, NameInheritedFrom = held.Origin };
                 NamesInherited++;
             }
         }

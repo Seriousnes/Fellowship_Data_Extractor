@@ -69,9 +69,15 @@ public sealed partial class UnreadEffects
     }
 
     /// <summary>Whether each asset naming the effect's class holds it in a Blueprint variable no graph names.</summary>
-    public bool Holds(string tag)
+    public bool Holds(string tag) => Holders(tag).Count > 0;
+
+    /// <summary>
+    /// Packages naming the effect's class, for an effect each of them holds in a Blueprint variable no graph names.
+    /// Empty for any other effect.
+    /// </summary>
+    public IReadOnlyList<string> Holders(string tag)
     {
-        if (!_names.TryGetValue(tag, out var name) || !_packages.TryGetValue(name, out var package)) return false;
+        if (!_names.TryGetValue(tag, out var name) || !_packages.TryGetValue(name, out var package)) return [];
 
         string[] importers =
         [
@@ -80,12 +86,12 @@ public sealed partial class UnreadEffects
                 .Distinct(StringComparer.OrdinalIgnoreCase),
         ];
 
-        if (importers.Length == 0 || importers.Any(importer => !_blueprints.Contains(importer))) return false;
+        if (importers.Length == 0 || importers.Any(importer => !_blueprints.Contains(importer))) return [];
 
         foreach (var importer in importers)
         {
-            if (!_provider.TryLoadPackage(importer, out var loaded)) return false;
-            if (AppliedEffects.Holding(loaded, name) is not (false, true)) return false;
+            if (!_provider.TryLoadPackage(importer, out var loaded)) return [];
+            if (AppliedEffects.Holding(loaded, name) is not (false, true)) return [];
         }
 
         var namers = _namers.Value.GetValueOrDefault(name) ?? [];
@@ -93,10 +99,10 @@ public sealed partial class UnreadEffects
         if (namers.Any(namer => !namer.Equals(package, StringComparison.OrdinalIgnoreCase) &&
                                 !importers.Contains(namer, StringComparer.OrdinalIgnoreCase)))
         {
-            return false;
+            return [];
         }
 
-        return !_pathed.Value.Contains(name);
+        return _pathed.Value.Contains(name) ? [] : importers;
     }
 
     /// <summary>The packages importing each package.</summary>
