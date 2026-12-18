@@ -31,6 +31,32 @@ public sealed class ExtractionChangeTests
     }
 
     [Fact]
+    public async Task A_member_named_after_the_extractor_adds_its_list_element_is_absent_from_the_patch_notes()
+    {
+        const string one = """{"$type":"ability","id":10,"name":"Rally","changes":[{"field":"Damage","op":"Add","value":5,"target":{"type":"effect","id":1,"name":"Shout"}}]}""";
+        const string unnamed = """{"$type":"ability","id":10,"name":"Rally","changes":[{"field":"Damage","op":"Add","value":5,"target":{"type":"effect","id":1,"name":"Shout"}},{"field":"Haste","op":"Add","value":2,"target":{"type":"effect","id":2}}]}""";
+        const string named = """{"$type":"ability","id":10,"name":"Rally","changes":[{"field":"Damage","op":"Add","value":5,"target":{"type":"effect","id":1,"name":"Shout"}},{"field":"Haste","op":"Add","value":2,"target":{"type":"effect","id":2,"name":"Advance"}}]}""";
+
+        var output = Directory.CreateTempSubdirectory().FullName;
+
+        try
+        {
+            await WriteAsync(output, "1000", one);
+            var folder = await WriteAsync(output, "1001", named);
+
+            ExtractionChanges.Record(folder, Group(one), Group(unnamed));
+            ExtractionChanges.Record(folder, Group(unnamed), Group(named));
+            await PatchNoteWriter.WriteAsync(output, CancellationToken.None);
+
+            Assert.Empty(PatchNotesFile.Read(await File.ReadAllTextAsync(Path.Combine(folder, PatchNotesFile.FileName))));
+        }
+        finally
+        {
+            Directory.Delete(output, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task A_field_the_game_changed_is_in_the_patch_notes()
     {
         var notes = await NotesAsync(older: SwordAt30, firstExport: Sword, reExport: SwordWithout);

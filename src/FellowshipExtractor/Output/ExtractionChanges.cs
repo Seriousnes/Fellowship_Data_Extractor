@@ -117,6 +117,15 @@ public static class ExtractionChanges
             .Where(entry => entry.Label is not null)
             .ToLookup(entry => (entry.Slug, entry.Id, entry.Label!), entry => entry.Older);
 
+        // An element the first export lacks spreads into one field per member, all under the list's label. A member
+        // given a value only after the first export has no record of its own, so it goes with its recorded siblings.
+        var addedUnder = changes
+            .Where(entry => entry.Label is not null && entry.Older is null)
+            .Select(entry => (entry.Slug, entry.Id, Parent: Parent(entry.Label!)))
+            .Where(entry => entry.Parent is not null)
+            .Select(entry => (entry.Slug, entry.Id, entry.Parent!))
+            .ToHashSet();
+
         var kept = new List<PatchNote>(notes.Count);
 
         foreach (var note in notes)
@@ -129,6 +138,9 @@ public static class ExtractionChanges
 
             var fields = note.Fields
                 .Where(field => !first[(note.Key.Slug, note.Key.Id, field.Label)].Contains(field.Older))
+                .Where(field => field.Older is not null ||
+                                Parent(field.Label) is not { } parent ||
+                                !addedUnder.Contains((note.Key.Slug, note.Key.Id, parent)))
                 .ToArray();
 
             if (fields.Length == note.Fields.Count) kept.Add(note);
@@ -137,4 +149,10 @@ public static class ExtractionChanges
 
         return kept;
     }
+
+    /// <summary>The label one step above <paramref name="label" />, or null for a top-level field.</summary>
+    private static string? Parent(string label) =>
+        label.LastIndexOf(Step, StringComparison.Ordinal) is var at and >= 0 ? label[..at] : null;
+
+    private const string Step = " › ";
 }
