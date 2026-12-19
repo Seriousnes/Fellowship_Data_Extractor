@@ -9,14 +9,27 @@ public static partial class GameBuild
 
     public static string Read(ExtractorOptions options)
     {
-        if (Environment.GetEnvironmentVariable(OverrideVariable) is { Length: > 0 } stated) return stated;
+        if (Environment.GetEnvironmentVariable(OverrideVariable) is { Length: > 0 } stated)
+        {
+            return FolderNamePart(stated, OverrideVariable);
+        }
 
         var (manifest, text) = Manifest(options);
 
         return BuildIdEntry().Match(text) is { Success: true } build
-            ? build.Groups[1].Value
+            ? FolderNamePart(build.Groups[1].Value, manifest.FullName)
             : throw new InvalidDataException($"{manifest.FullName} names {Install(options).Name} but declares no buildid.");
     }
+
+    /// <summary>
+    /// The build names the export folder and the mappings file, so it is one file name part. A
+    /// separator in it would put either outside the folder it belongs in.
+    /// </summary>
+    private static string FolderNamePart(string build, string source) =>
+        build.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && build.IndexOfAny(['/', '\\']) < 0
+            ? build
+            : throw new InvalidDataException(
+                $"{source} gives the build '{build}', and a build has no path separator or character invalid in a file name.");
 
     public static DateTimeOffset? Date(ExtractorOptions options)
     {

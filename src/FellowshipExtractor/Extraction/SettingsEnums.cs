@@ -27,7 +27,7 @@ public static class SettingsEnums
 
     public static void Publish(string output, string build)
     {
-        var exported = Path.Combine(output, ExportFolders.Name(build), Settings.FileName);
+        var exported = Path.Combine(ContainedPath.Combine(output, ExportFolders.Name(build)), Settings.FileName);
         var settings = SettingsReader.Read(exported);
 
         var committed = Path.Combine(RepositoryRoot(), "src", "Fellowship.SDK", Settings.FileName);

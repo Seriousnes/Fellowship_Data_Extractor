@@ -84,12 +84,9 @@ public sealed class CountingBody(IHttpResponseBodyFeature inner) : Stream, IHttp
 
     public Task StartAsync(CancellationToken cancellationToken = default) => inner.StartAsync(cancellationToken);
 
-    public Task SendFileAsync(string path, long offset, long? count, CancellationToken cancellationToken = default)
-    {
-        Bytes += count ?? new FileInfo(path).Length - offset;
-
-        return inner.SendFileAsync(path, offset, count, cancellationToken);
-    }
+    // The file's bytes are written through this stream, so its writes count them and the file is opened once.
+    public Task SendFileAsync(string path, long offset, long? count, CancellationToken cancellationToken = default) =>
+        SendFileFallback.SendFileAsync(this, path, offset, count, cancellationToken);
 
     public async Task CompleteAsync()
     {

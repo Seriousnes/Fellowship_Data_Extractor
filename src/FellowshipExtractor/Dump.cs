@@ -1446,7 +1446,7 @@ public static class DumpAll
         var statements = 0;
         var read = 0;
 
-        using var indexStream = File.Create(Path.Combine(folder, "index.json"));
+        using var indexStream = File.Create(ContainedPath.Combine(folder, "index.json"));
         using var index = new Utf8JsonWriter(indexStream, UeJson.WriterOptions);
 
         index.WriteStartObject();
@@ -1480,7 +1480,7 @@ public static class DumpAll
                     name = $"{stem}~{attempt}.txt";
                 }
 
-                var target = Path.Combine(folder, name);
+                var target = ContainedPath.Combine(folder, name);
 
                 using (var writer = new StreamWriter(target, false, new UTF8Encoding(false)))
                 {

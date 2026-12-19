@@ -110,8 +110,13 @@ static string ResolveExport(string argument, string? outputRoot)
         return Path.GetFullPath(argument);
     if (outputRoot is not null)
     {
-        var byId = Path.Combine(outputRoot, "export-" + argument);
-        if (Directory.Exists(byId))
+        var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(outputRoot));
+        var byId = Path.GetFullPath(Path.Combine(root, "export-" + argument));
+        var relative = Path.GetRelativePath(root, byId);
+        if (relative is not ("." or "..")
+            && !relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal)
+            && !Path.IsPathRooted(relative)
+            && Directory.Exists(byId))
             return byId;
     }
     throw new IOException($"No export folder for '{argument}'.");

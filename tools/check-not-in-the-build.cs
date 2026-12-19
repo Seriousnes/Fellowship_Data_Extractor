@@ -52,8 +52,8 @@ try
         switch (args[at])
         {
             case "--self-test": selfTest = true; break;
-            case "--baseline" when at + 1 < args.Length: baseline = Path.GetFullPath(args[++at]); break;
-            case "--candidate" when at + 1 < args.Length: candidate = Path.GetFullPath(args[++at]); break;
+            case "--baseline" when at + 1 < args.Length: baseline = ExportFolder(args[++at]); break;
+            case "--candidate" when at + 1 < args.Length: candidate = ExportFolder(args[++at]); break;
             default: throw new CannotRun($"'{args[at]}' is not an argument.");
         }
     }
@@ -679,6 +679,19 @@ IReadOnlyList<long> Builds(string commit) =>
 ];
 
 string Export(long build) => Path.Combine(root, "output", $"export-{build}");
+
+// The full path of an export folder named on the command line. Its name is export-<build>.
+static string ExportFolder(string argument)
+{
+    var folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(argument));
+
+    if (!Regex.IsMatch(Path.GetFileName(folder), "^export-[0-9]+$"))
+    {
+        throw new CannotRun($"{folder} is not an export folder. Name an output/export-<build>.");
+    }
+
+    return folder;
+}
 
 static bool Carries(string folder) =>
     File.Exists(Path.Combine(folder, "entities.jsonl")) && File.Exists(Path.Combine(folder, "settings.json"));

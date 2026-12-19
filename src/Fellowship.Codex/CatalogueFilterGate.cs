@@ -49,6 +49,28 @@ public sealed class CatalogueFilterGate(RequestDelegate next, TurnstileSettings 
 
     private const string NoStore = "no-store";
 
+    /// <summary>Inline script of the fixed page without Turnstile. The page's policy has its hash.</summary>
+    public const string CookieScript =
+        $$"""
+        document.cookie = '{{Cookie}}=1; path=/; samesite=lax';
+        if (document.cookie.includes('{{Cookie}}=1')) location.replace(location.href);
+        """;
+
+    /// <summary>Inline script of the Turnstile challenge page. The page's policy has its hash.</summary>
+    public const string ChallengeScript =
+        $$"""
+        function codexPass(token) {
+          fetch('{{Pass}}', {
+            method: 'POST',
+            credentials: 'same-origin',
+            body: new URLSearchParams({ '{{TurnstileVerification.ResponseField}}': token })
+          }).then(response => {
+            if (response.ok) location.replace(location.href);
+            else turnstile.reset();
+          }, () => turnstile.reset());
+        }
+        """;
+
     private const string ScriptDocument =
         $$"""
         <!DOCTYPE html>
@@ -56,10 +78,7 @@ public sealed class CatalogueFilterGate(RequestDelegate next, TurnstileSettings 
         <head>
         <meta charset="utf-8">
         <title>Fellowship Codex</title>
-        <script>
-        document.cookie = '{{Cookie}}=1; path=/; samesite=lax';
-        if (document.cookie.includes('{{Cookie}}=1')) location.replace(location.href);
-        </script>
+        <script>{{CookieScript}}</script>
         </head>
         <body>
         <p>Filtered lists need scripts and cookies.</p>
@@ -69,12 +88,17 @@ public sealed class CatalogueFilterGate(RequestDelegate next, TurnstileSettings 
 
     private readonly string document = turnstile.SiteKey is { } siteKey ? ChallengeDocument(siteKey) : ScriptDocument;
 
+    private readonly string policy = turnstile.SiteKey is null
+        ? ContentSecurityPolicy.Gate(CookieScript, challenge: false)
+        : ContentSecurityPolicy.Gate(ChallengeScript, challenge: true);
+
     public Task InvokeAsync(HttpContext http)
     {
         if (!Gated(http)) return next(http);
 
         http.Response.ContentType = "text/html; charset=utf-8";
         http.Response.Headers.CacheControl = NoStore;
+        http.Response.Headers.ContentSecurityPolicy = policy;
 
         return http.Response.WriteAsync(document, http.RequestAborted);
     }
@@ -147,19 +171,8 @@ public sealed class CatalogueFilterGate(RequestDelegate next, TurnstileSettings 
         <head>
         <meta charset="utf-8">
         <title>Fellowship Codex</title>
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-        <script>
-        function codexPass(token) {
-          fetch('{{Pass}}', {
-            method: 'POST',
-            credentials: 'same-origin',
-            body: new URLSearchParams({ '{{TurnstileVerification.ResponseField}}': token })
-          }).then(response => {
-            if (response.ok) location.replace(location.href);
-            else turnstile.reset();
-          }, () => turnstile.reset());
-        }
-        </script>
+        <script src="{{ContentSecurityPolicy.Turnstile}}/turnstile/v0/api.js" async defer></script>
+        <script>{{ChallengeScript}}</script>
         </head>
         <body>
         <div class="cf-turnstile" data-sitekey="{{WebUtility.HtmlEncode(siteKey)}}" data-action="{{Action}}" data-callback="codexPass"></div>

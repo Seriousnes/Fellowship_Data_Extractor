@@ -1,6 +1,6 @@
 // Prints the evidence the cooked game assets have for each description token of an entity.
 //
-//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- <type> <id> [<id> ...] [--token <name>] [--export <folder|file>] [--all]
+//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- <type> <id> [<id> ...] [--token <name>] [--export <folder|entities.jsonl>] [--all]
 //       <type> is an export $type, such as effect. --export names the export to trace, otherwise the highest
 //       output/export-<build>. --all prints every candidate and every referring asset.
 //   dotnet run --artifacts-path <temp folder> tools/trace.cs -- asset <name|path> [<name|path> ...] [--function <name>] [--row <key>] [--raw]
@@ -46,7 +46,7 @@ var line = Arguments.Parse(args);
 
 if (line is null)
 {
-    Console.Error.WriteLine("usage: trace <type> <id> [<id> ...] [--token <name>] [--export <folder|file>] [--all]");
+    Console.Error.WriteLine("usage: trace <type> <id> [<id> ...] [--token <name>] [--export <folder|entities.jsonl>] [--all]");
     Console.Error.WriteLine("       trace asset <name|path> [<name|path> ...] [--function <name>] [--row <key>] [--raw]");
     Console.Error.WriteLine("       trace refs <name> [<name> ...]");
     return 2;
@@ -680,11 +680,13 @@ sealed class Export(string file, string? previous)
                 .ToArray()
             : [];
 
-        var chosen = named is null
+        var full = named is null ? null : Path.GetFullPath(named);
+        var chosen = full is null
             ? builds.FirstOrDefault() is { } highest ? Path.Combine(highest.FullName, "entities.jsonl") : null
-            : Directory.Exists(named) ? Path.Combine(Path.GetFullPath(named), "entities.jsonl") : Path.GetFullPath(named);
+            : Directory.Exists(full) ? Path.Combine(full, "entities.jsonl") : full;
 
-        if (chosen is null || !File.Exists(chosen))
+        // --export names an entities.jsonl or a folder with one. Any other file is refused before the read.
+        if (chosen is null || !string.Equals(Path.GetFileName(chosen), "entities.jsonl", StringComparison.OrdinalIgnoreCase) || !File.Exists(chosen))
         {
             throw new FileNotFoundException(named is null
                 ? $"{options.ResolvedOutputDir} has no export-<build> with entities.jsonl and settings.json."

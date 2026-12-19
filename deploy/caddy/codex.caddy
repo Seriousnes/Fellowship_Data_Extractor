@@ -1,7 +1,13 @@
 codex.fellowshipanalyzer.com {
+	# Caddy sets the header and not the app, so a 403 from a respond rule has it too.
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
 	# Lightpanda runs the catalogue filter gate's script, and each page it loads starts a circuit.
 	@lightpanda header User-Agent *Lightpanda*
 	@lightpandaHint header Sec-Ch-Ua *Lightpanda*
+	# A 403 from a respond rule passes no app middleware, so it has a policy of its own.
+	header @lightpanda Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+	header @lightpandaHint Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
 	respond @lightpanda 403
 	respond @lightpandaHint 403
 

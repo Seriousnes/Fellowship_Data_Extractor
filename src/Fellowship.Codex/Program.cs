@@ -74,6 +74,7 @@ await app.Services.LoadExportAsync(app.Lifetime.ApplicationStopping);
 if (await Sitemap.WriteIfRequestedAsync(app)) return;
 
 app.UseUsage(usage);
+app.UseMiddleware<ContentSecurityPolicy>();
 app.UseMiddleware<CatalogueFilterGate>();
 app.UseMiddleware<CrawlerValidators>();
 
@@ -100,7 +101,10 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseAntiforgery();
 
-app.MapRazorComponents<App>().AddInteractiveServerRenderMode().ServePages();
+// ContentSecurityPolicy sets frame-ancestors with every other directive, so Blazor's own header is off.
+app.MapRazorComponents<App>()
+    .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = null)
+    .ServePages();
 
 CatalogueFilterGate.MapPass(app);
 app.MapCards();

@@ -6,9 +6,44 @@ const BASE = `
 :host { display: block }
 `;
 
+const DROPPED = new Set([
+    'script', 'iframe', 'frame', 'frameset', 'object', 'embed', 'base', 'meta', 'link',
+    'animate', 'animatemotion', 'animatetransform', 'set',
+]);
+
+const ADDRESSES = new Set(['href', 'xlink:href', 'src', 'action', 'formaction', 'poster', 'background']);
+
+function addressable(value) {
+    return ['http:', 'https:'].includes(URL.parse(value, document.baseURI)?.protocol);
+}
+
+// A fragment is parsed in a document with no browsing context, so none of its scripts run and none of
+// its images load there. Scripts, frames, event handler attributes and any address other than http or
+// https are removed before the nodes enter the page.
+function nodes(html) {
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+
+    for (const element of parsed.querySelectorAll('*')) {
+        if (DROPPED.has(element.localName.toLowerCase())) {
+            element.remove();
+            continue;
+        }
+
+        for (const { name, value } of [...element.attributes]) {
+            const lower = name.toLowerCase();
+            if (lower.startsWith('on') || (ADDRESSES.has(lower) && !addressable(value))) element.removeAttribute(name);
+        }
+    }
+
+    // A style element leading the fragment is parsed into the head, so the head's nodes come first.
+    return [...parsed.head.childNodes, ...parsed.body.childNodes];
+}
+
 function paint(host, html) {
     const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
-    root.innerHTML = `<style>${BASE}</style>${html}`;
+    const base = document.createElement('style');
+    base.textContent = BASE;
+    root.replaceChildren(base, ...nodes(html));
     return root;
 }
 
@@ -19,17 +54,23 @@ function wipe(host) {
 const responses = new Map();
 
 function fragment(url, request) {
-    const key = `${url}\n${request ?? ''}`;
+    const address = URL.parse(url, document.baseURI);
+    if (address?.origin !== window.location.origin) return Promise.resolve(null);
+
+    const key = `${address.href}\n${request ?? ''}`;
 
     if (!responses.has(key)) {
-        responses.set(key, fetch(url, {
+        responses.set(key, fetch(address, {
             method: 'QUERY',
             headers: request
                 ? { accept: 'text/html', 'content-type': 'application/json' }
                 : { accept: 'text/html' },
             body: request ?? undefined,
         })
-            .then(async response => ({ ok: response.ok, body: await response.text() }))
+            .then(async response => ({
+                ok: response.ok && (response.headers.get('content-type')?.startsWith('text/html') ?? false),
+                body: await response.text(),
+            }))
             .catch(() => null));
     }
 

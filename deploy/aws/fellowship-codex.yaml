@@ -82,6 +82,11 @@ Resources:
             Items:
               - "*"
           AccessControlMaxAgeSec: 3600
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: true
+            Override: true
 
   OriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
