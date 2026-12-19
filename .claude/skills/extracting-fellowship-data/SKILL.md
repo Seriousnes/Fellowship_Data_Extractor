@@ -54,6 +54,9 @@ A session that only consumes the data, such as SimFell, needs this section and t
   both files.
 - The `fellowship-codex` MCP tools read the main checkout's export: `list_types`, then `find_entity`, then
   `get_entity`.
+- `dotnet run tools/entity.cs -- <type>:<id> [<type>:<id> ...]` prints each named document as indented JSON.
+  `--field <name>` prints the named fields alone. `dotnet run tools/entity.cs -- find <name prefix>` lists the type, id
+  and name of each match.
 - `dotnet run tools/hero-record.cs -- <Hero> find <name prefix>` lists one hero's records.
   `dotnet run tools/hero-record.cs -- <Hero> <type> <id> [field ...]` prints one record's fields.
 - `dotnet run tools/compare-builds.cs -- [older] [newer]` lists the types, fields and settings gained and lost between
@@ -62,6 +65,35 @@ A session that only consumes the data, such as SimFell, needs this section and t
 - An id repeats across types, so an id without its type is ambiguous.
 - A fact the export lacks is a reason to go down the ladder. The fact belongs on the entity's document, and the
   repository's `CLAUDE.md` makes extracting it a standing approval.
+
+## Changing the extractor
+
+A change to a reader follows these steps:
+
+1. Trace the entity: `dotnet run --artifacts-path <temp folder> tools/trace.cs -- <type> <id> [<id> ...]`. One run
+   takes several ids, and `asset` and `refs` take several names. A run for each id mounts the game again.
+2. Run the readers with no file written:
+   `dotnet run --project src/FellowshipExtractor -- documents <type>:<id> [<type>:<id> ...] > <file>`. The file has
+   each named document as its line of `entities.jsonl`, and `tools/entity.cs --export <file>` prints it. The run
+   resolves every tag, as the export does, and writes no texture, patch note or document file.
+3. Run the export: `dotnet run --project src/FellowshipExtractor`.
+4. List each document and field the export changed: `dotnet run tools/diff-export.cs`. It compares `entities.jsonl`
+   with the committed one. Each changed document outside the task is a value to verify and to name in the commit
+   message, or a fault.
+5. Run `dotnet run tools/check-not-in-the-build.cs`, then `dotnet test src/FellowshipExtractor.slnx`.
+
+The code is in these places:
+
+- `src/FellowshipExtractor/Extraction/`: the readers. `EntityResolver.cs` resolves a tag to `Entity` records,
+  `ExportRun.cs` has the order of a run, `ModifierIndex.cs` and `ChangeIndex.cs` have the talent rows and the changes,
+  and `DocumentProjection.cs` projects an `Entity` to its document.
+- `src/Fellowship.SDK/Models/Entity.cs`: the `Entity` record the readers fill.
+- `src/Fellowship.SDK/Documents/`: the document classes of `entities.jsonl`.
+- `src/Fellowship.SDK/Records/` and `src/Fellowship.Codex/Models/RecordProjection.cs`: the records of the codex API,
+  and their projection from a document.
+- `src/FellowshipExtractor.Tests/`: the tests. They read the checked-out export through `Export.Loaded`.
+- Blueprint bytecode: `UStruct` is in the `CUE4Parse.UE4.Objects.UObject` namespace. `KismetExpression` and the `EX_`
+  classes are in `CUE4Parse.UE4.Kismet`.
 
 ## Two principles
 

@@ -2,7 +2,6 @@ using CUE4Parse.Compression;
 using CUE4Parse.FileProvider;
 using CUE4Parse.MappingsProvider.Usmap;
 using CUE4Parse.UE4.Versions;
-using CUE4Parse_Conversion.Textures.BC;
 
 namespace FellowshipExtractor;
 
@@ -21,7 +20,6 @@ public static class ProviderFactory
         }
 
         await EnsureOodleAsync();
-        await EnsureDetexAsync();
 
         var versions = new VersionContainer(options.Game);
 
@@ -58,17 +56,5 @@ public static class ProviderFactory
         }
 
         OodleHelper.Initialize(dll);
-    }
-
-    private static async Task EnsureDetexAsync()
-    {
-        var dll = Path.Combine(AppContext.BaseDirectory, DetexHelper.DLL_NAME);
-        if (!File.Exists(dll) && !await DetexHelper.LoadDllAsync(dll))
-        {
-            Console.Error.WriteLine($"Could not unpack {DetexHelper.DLL_NAME}; BC6H and BC7 textures will not decode.");
-            return;
-        }
-
-        DetexHelper.Initialize(dll);
     }
 }

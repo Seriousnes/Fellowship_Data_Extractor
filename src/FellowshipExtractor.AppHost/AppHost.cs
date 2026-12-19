@@ -20,7 +20,7 @@ var storage = builder.AddAzureStorage("storage")
 
 var icons = storage.AddBlobContainer("icons", "icons");
 
-builder.AddProject<Projects.Fellowship_Codex>("codex")
+builder.AddDotnetProject("codex", "../Fellowship.Codex/Fellowship.Codex.csproj")
     .WithReference(icons)
     .WaitFor(icons)
     .WithHttpEndpoint(port: codexPort, name: "codex-http", isProxied: false)

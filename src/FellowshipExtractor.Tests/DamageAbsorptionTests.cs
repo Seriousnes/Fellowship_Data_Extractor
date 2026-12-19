@@ -26,7 +26,7 @@ public sealed class DamageAbsorptionTests
     {
         var absorption = Export.Loaded.Settings.DamageAbsorption;
 
-        Assert.Empty(absorption.Symbols.GroupBy(symbol => symbol.Symbol).Where(symbols => symbols.Count() > 1));
+        Assert.DoesNotContain(absorption.Symbols.GroupBy(symbol => symbol.Symbol), symbols => symbols.Count() > 1);
         Assert.Contains("AbsorbScaler", absorption.Symbols.Single(symbol => symbol.Symbol == "R").Meaning);
     }
 }

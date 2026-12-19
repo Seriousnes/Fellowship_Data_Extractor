@@ -44,7 +44,8 @@ and its own text reads "56% Strength". That agreement is the verification.
 
 ## Blueprint functions
 
-`provider.ReadScriptData = true` fills `UStruct.ScriptBytecode` with parsed `KismetExpression` trees. `StatCalculation.cs`
+`provider.ReadScriptData = true` fills `UStruct.ScriptBytecode` with parsed `KismetExpression` trees. `UStruct` is in
+`CUE4Parse.UE4.Objects.UObject`, and `KismetExpression` is in `CUE4Parse.UE4.Kismet`. `StatCalculation.cs`
 reads the stat pool coefficients out of `EX_CallMath` chains.
 
 The build's 7,715 `BlueprintGeneratedClass` packages declare 13,044 distinct function names, 595 of them in more than one

@@ -1,11 +1,11 @@
 // Prints the evidence the cooked game assets have for each description token of an entity.
 //
-//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- <type> <id> [--token <name>] [--export <folder|file>] [--all]
+//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- <type> <id> [<id> ...] [--token <name>] [--export <folder|file>] [--all]
 //       <type> is an export $type, such as effect. --export names the export to trace, otherwise the highest
 //       output/export-<build>. --all prints every candidate and every referring asset.
-//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- asset <name|path> [--function <name>] [--row <key>] [--raw]
+//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- asset <name|path> [<name|path> ...] [--function <name>] [--row <key>] [--raw]
 //       Every property and Blueprint function of an asset, or the text of an .ini or .csv. --raw prints properties as JSON.
-//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- refs <name>
+//   dotnet run --artifacts-path <temp folder> tools/trace.cs -- refs <name> [<name> ...]
 //       Every asset referring to a name: an asset, a gameplay tag or a curve row.
 //
 // The installed game's containers are the source, read with the extractor's own readers. The build's artifacts go to a
@@ -46,9 +46,9 @@ var line = Arguments.Parse(args);
 
 if (line is null)
 {
-    Console.Error.WriteLine("usage: trace <type> <id> [--token <name>] [--export <folder|file>] [--all]");
-    Console.Error.WriteLine("       trace asset <name|path> [--function <name>] [--row <key>] [--raw]");
-    Console.Error.WriteLine("       trace refs <name>");
+    Console.Error.WriteLine("usage: trace <type> <id> [<id> ...] [--token <name>] [--export <folder|file>] [--all]");
+    Console.Error.WriteLine("       trace asset <name|path> [<name|path> ...] [--function <name>] [--row <key>] [--raw]");
+    Console.Error.WriteLine("       trace refs <name> [<name> ...]");
     return 2;
 }
 
@@ -61,9 +61,11 @@ if (isEntity && !EntityTypes.TryParse(line.Positional[0], out _))
     return 2;
 }
 
-if (isEntity && !int.TryParse(line.Positional[1], out _))
+var named = line.Positional.Skip(1).ToArray();
+
+if (isEntity && named.FirstOrDefault(id => !int.TryParse(id, out _)) is { } wrong)
 {
-    Console.Error.WriteLine($"'{line.Positional[1]}' is not an id. An id is a whole number.");
+    Console.Error.WriteLine($"'{wrong}' is not an id. An id is a whole number.");
     return 2;
 }
 
@@ -83,12 +85,23 @@ try
     var export = isEntity ? Export.Find(line.Option("--export"), options) : null;
     var game = new Game(await ProviderFactory.CreateAsync(options));
 
-    return line.Positional[0] switch
+    var worst = 0;
+
+    foreach (var name in named)
     {
-        "asset" => Dump.Asset(game, line.Positional[1], line.Option("--function"), line.Option("--row"), line.Has("--raw")),
-        "refs" => Dump.References(game, line.Positional[1]),
-        _ => new Trace(game, export!, line).Run(),
-    };
+        if (named.Length > 1) Console.WriteLine($"##### {line.Positional[0]} {name}");
+
+        worst = Math.Max(worst, line.Positional[0] switch
+        {
+            "asset" => Dump.Asset(game, name, line.Option("--function"), line.Option("--row"), line.Has("--raw")),
+            "refs" => Dump.References(game, name),
+            _ => new Trace(game, export!, line, int.Parse(name, CultureInfo.InvariantCulture)).Run(),
+        });
+
+        if (named.Length > 1) Console.WriteLine();
+    }
+
+    return worst;
 }
 catch (Exception missing) when (missing is InstallNotFoundException or FileNotFoundException or DirectoryNotFoundException)
 {
@@ -118,7 +131,7 @@ sealed record Arguments(IReadOnlyList<string> Positional, IReadOnlyDictionary<st
             else positional.Add(args[at]);
         }
 
-        return positional.Count == 2 ? new Arguments(positional, options) : null;
+        return positional.Count >= 2 ? new Arguments(positional, options) : null;
     }
 }
 
@@ -958,7 +971,7 @@ static class Dump
     }
 }
 
-sealed class Trace(Game game, Export export, Arguments line)
+sealed class Trace(Game game, Export export, Arguments line, int id)
 {
     private const int MostCandidates = 10;
     private const int MostReferring = 25;
@@ -975,7 +988,7 @@ sealed class Trace(Game game, Export export, Arguments line)
     private static readonly string[] Values = ["value", "coefficient", "text", "valueByHero", "ranks", "bracket"];
 
     private readonly string _slug = line.Positional[0].ToLowerInvariant();
-    private readonly int _id = int.Parse(line.Positional[1], CultureInfo.InvariantCulture);
+    private readonly int _id = id;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private readonly bool _all = line.Has("--all");
     private readonly List<Source> _sources = [];

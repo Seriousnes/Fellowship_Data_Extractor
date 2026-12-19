@@ -85,11 +85,11 @@ public sealed class OutputFormatTests
 
         await using (var target = new FolderTarget(folder, Build))
         {
-            await target.WriteDocumentAsync(new AbilityDocument { Id = 1122, Name = "Stone Shield" }, default);
+            await target.WriteDocumentAsync(new AbilityDocument { Id = 1122, Name = "Stone Shield" }, TestContext.Current.CancellationToken);
         }
 
         var line = (await File.ReadAllLinesAsync(
-            Path.Combine(folder, ExportFolders.Name(Build), ExportLayout.EntitiesFile)))[0];
+            Path.Combine(folder, ExportFolders.Name(Build), ExportLayout.EntitiesFile), TestContext.Current.CancellationToken))[0];
         using var document = JsonDocument.Parse(line);
 
         Assert.Equal("ability", document.RootElement.GetProperty(EntityDocuments.Discriminator).GetString());
@@ -112,11 +112,11 @@ public sealed class OutputFormatTests
                     Name = "Searing Blaze",
                     NameBorrowedFrom = new EntityReference(EntityType.GemAbility, 4321, null),
                 },
-                default);
+                TestContext.Current.CancellationToken);
         }
 
         var line = (await File.ReadAllLinesAsync(
-            Path.Combine(folder, ExportFolders.Name(Build), ExportLayout.EntitiesFile)))[0];
+            Path.Combine(folder, ExportFolders.Name(Build), ExportLayout.EntitiesFile), TestContext.Current.CancellationToken))[0];
         using var document = JsonDocument.Parse(line);
 
         Assert.Equal("effect", document.RootElement.GetProperty(EntityDocuments.Discriminator).GetString());
@@ -134,18 +134,18 @@ public sealed class OutputFormatTests
 
         await using (var target = new FolderTarget(folder, Build))
         {
-            await target.WriteImageAsync("Firemage_Bolt_full.webp", [1, 2, 3], default);
-            await target.WriteSettingsAsync(new SettingsFile { GemTypes = ["Ruby"] }, default);
+            await target.WriteImageAsync("Firemage_Bolt_full.webp", [1, 2, 3], TestContext.Current.CancellationToken);
+            await target.WriteSettingsAsync(new SettingsFile { GemTypes = ["Ruby"] }, TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(
             [1, 2, 3],
             await File.ReadAllBytesAsync(
-                Path.Combine(folder, ExportLayout.UiFolder, "Firemage_Bolt_full.webp")));
+                Path.Combine(folder, ExportLayout.UiFolder, "Firemage_Bolt_full.webp"), TestContext.Current.CancellationToken));
 
         var settings = JsonSerializer.Deserialize<SettingsFile>(
             await File.ReadAllTextAsync(
-                Path.Combine(folder, ExportFolders.Name(Build), Extraction.Settings.FileName)),
+                Path.Combine(folder, ExportFolders.Name(Build), Extraction.Settings.FileName), TestContext.Current.CancellationToken),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
         Assert.Equal(["Ruby"], settings!.GemTypes);
@@ -158,8 +158,8 @@ public sealed class OutputFormatTests
 
         await using var target = new FolderTarget(folder, Build);
 
-        await target.WriteImageAsync("T_GoldDivider_full.webp", [7, 7, 7], default);
-        await target.WriteImageAsync("T_GoldDivider_full.webp", [7, 7, 7], default);
+        await target.WriteImageAsync("T_GoldDivider_full.webp", [7, 7, 7], TestContext.Current.CancellationToken);
+        await target.WriteImageAsync("T_GoldDivider_full.webp", [7, 7, 7], TestContext.Current.CancellationToken);
 
         Assert.Single(Directory.EnumerateFiles(Path.Combine(folder, ExportLayout.UiFolder)));
     }
@@ -171,10 +171,10 @@ public sealed class OutputFormatTests
 
         await using var target = new FolderTarget(folder, Build);
 
-        await target.WriteImageAsync("T_GoldDivider_full.webp", [7, 7, 7], default);
+        await target.WriteImageAsync("T_GoldDivider_full.webp", [7, 7, 7], TestContext.Current.CancellationToken);
 
         var failure = await Assert.ThrowsAsync<InvalidOperationException>(
-            () => target.WriteImageAsync("T_GoldDivider_full.webp", [8, 8, 8], default));
+            () => target.WriteImageAsync("T_GoldDivider_full.webp", [8, 8, 8], TestContext.Current.CancellationToken));
 
         Assert.Contains("T_GoldDivider_full.webp", failure.Message, StringComparison.Ordinal);
     }
@@ -184,7 +184,7 @@ public sealed class OutputFormatTests
     {
         var target = new StorageTarget(AzureStorage.FromConnectionString(NoStorage), Build);
 
-        await target.WriteDocumentAsync(new AbilityDocument { Id = 1122, Name = "Stone Shield" }, default);
+        await target.WriteDocumentAsync(new AbilityDocument { Id = 1122, Name = "Stone Shield" }, TestContext.Current.CancellationToken);
 
         Assert.Null(await Record.ExceptionAsync(async () => await target.DisposeAsync()));
     }
@@ -194,8 +194,8 @@ public sealed class OutputFormatTests
     {
         var target = new StorageTarget(AzureStorage.FromConnectionString(NoStorage), Build);
 
-        await target.WriteDocumentAsync(new AbilityDocument { Id = 1122, Name = "Stone Shield" }, default);
-        await target.WriteSettingsAsync(new SettingsFile { GemTypes = ["Ruby"] }, default);
+        await target.WriteDocumentAsync(new AbilityDocument { Id = 1122, Name = "Stone Shield" }, TestContext.Current.CancellationToken);
+        await target.WriteSettingsAsync(new SettingsFile { GemTypes = ["Ruby"] }, TestContext.Current.CancellationToken);
 
         await Assert.ThrowsAsync<FormatException>(async () => await target.DisposeAsync());
     }

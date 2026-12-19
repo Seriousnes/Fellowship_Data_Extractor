@@ -1,5 +1,6 @@
 <Project>
   <PropertyGroup>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NoWarn>$(NoWarn);NU1608</NoWarn>
   </PropertyGroup>
 </Project>

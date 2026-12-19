@@ -53,20 +53,20 @@ public sealed class CooldownHasteTests
     [Fact]
     public void ColdSnapRechargesOnTheChargeEffect()
     {
-        Assert.Equal([CooldownRecovery, Haste], TimeRate(ColdSnap));
-        Assert.Equal([CooldownReduction], Duration(ColdSnap));
+        Assert.Equal([CooldownRecovery, Haste], TimeRate(ColdSnap) ?? []);
+        Assert.Equal([CooldownReduction], Duration(ColdSnap) ?? []);
     }
 
     [Fact]
     public void PricklyVineRechargesWithoutHaste()
     {
-        Assert.Equal([CooldownRecovery], TimeRate(PricklyVine));
-        Assert.Equal([CooldownReduction], Duration(PricklyVine));
+        Assert.Equal([CooldownRecovery], TimeRate(PricklyVine) ?? []);
+        Assert.Equal([CooldownReduction], Duration(PricklyVine) ?? []);
     }
 
     [Fact]
     public void TwilightSkyboltRechargesWithoutCooldownRecovery() =>
-        Assert.Equal([Haste], TimeRate(TwilightSkybolt));
+        Assert.Equal([Haste], TimeRate(TwilightSkybolt) ?? []);
 
     [Fact]
     public void EveryAbilityAboveOneChargeRechargesWithCooldownReduction()
@@ -78,7 +78,7 @@ public sealed class CooldownHasteTests
             .ToArray();
 
         Assert.NotEmpty(charged);
-        Assert.All(charged, ability => Assert.Equal([CooldownReduction], Attributes(ability, "cooldownDurationScalesOff")));
+        Assert.All(charged, ability => Assert.Equal([CooldownReduction], Attributes(ability, "cooldownDurationScalesOff") ?? []));
     }
 
     [Theory]
@@ -98,15 +98,15 @@ public sealed class CooldownHasteTests
     public void IronleafWardCoolsDownOnItsCooldownEffect()
     {
         Assert.Null(Ability(IronleafWard)["charges"]);
-        Assert.Equal([CooldownReduction], Duration(IronleafWard));
-        Assert.Equal([CooldownRecovery], TimeRate(IronleafWard));
+        Assert.Equal([CooldownReduction], Duration(IronleafWard) ?? []);
+        Assert.Equal([CooldownRecovery], TimeRate(IronleafWard) ?? []);
     }
 
     [Fact]
     public void PowerStrikeDividesItsDurationByHaste()
     {
-        Assert.Equal([CooldownReduction, Haste], Duration(PowerStrike));
-        Assert.Equal([CooldownRecovery], TimeRate(PowerStrike));
+        Assert.Equal([CooldownReduction, Haste], Duration(PowerStrike) ?? []);
+        Assert.Equal([CooldownRecovery], TimeRate(PowerStrike) ?? []);
     }
 
     [Fact]

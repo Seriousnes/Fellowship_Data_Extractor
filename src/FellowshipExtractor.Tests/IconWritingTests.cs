@@ -5,8 +5,7 @@ using System.Text.Json.Nodes;
 using FellowshipExtractor.Output;
 using FellowshipExtractor.Textures;
 
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Tests;
 
@@ -19,22 +18,16 @@ public sealed class IconWritingTests
 
     private static (double MeanAlpha, double Visible) Alpha(string file)
     {
-        using var image = Image.Load<Rgba32>(file);
+        using var image = PixelImage.Load(File.ReadAllBytes(file));
 
         long sum = 0, visible = 0, total = 0;
 
-        image.ProcessPixelRows(rows =>
+        foreach (var pixel in image.Pixels)
         {
-            for (var y = 0; y < rows.Height; y++)
-            {
-                foreach (var pixel in rows.GetRowSpan(y))
-                {
-                    sum += pixel.A;
-                    if (pixel.A == byte.MaxValue) visible++;
-                    total++;
-                }
-            }
-        });
+            sum += pixel.Alpha;
+            if (pixel.Alpha == byte.MaxValue) visible++;
+            total++;
+        }
 
         return (sum / (double)total, visible / (double)total);
     }
@@ -42,17 +35,31 @@ public sealed class IconWritingTests
     [Fact]
     public void TheComposeLerpsTowardTheRarityColourInLinearSpaceNotInByteSpace()
     {
-        using var icon = new Image<Rgba32>(3, 1);
+        using var icon = new SKBitmap(PixelImage.Info(3, 1));
 
-        icon[0, 0] = new Rgba32(128, 128, 128, 0);
-        icon[1, 0] = new Rgba32(128, 128, 128, 128);
-        icon[2, 0] = new Rgba32(128, 128, 128, 255);
+        icon.SetPixel(0, 0, new SKColor(128, 128, 128, 0));
+        icon.SetPixel(1, 0, new SKColor(128, 128, 128, 128));
+        icon.SetPixel(2, 0, new SKColor(128, 128, 128, 255));
 
-        using var composed = Image.Load<Rgba32>(RarityImages.Compose(icon, new Rgba32(255, 128, 0, 255)));
+        using var composed = PixelImage.Load(RarityImages.Compose(icon, new SKColor(255, 128, 0, 255)));
 
-        Assert.Equal(new Rgba32(128, 128, 128, 255), composed[0, 0]);
-        Assert.Equal(new Rgba32(205, 128, 92, 255), composed[1, 0]);
-        Assert.Equal(new Rgba32(255, 128, 0, 255), composed[2, 0]);
+        Assert.Equal(new SKColor(128, 128, 128, 255), composed.GetPixel(0, 0));
+        Assert.Equal(new SKColor(205, 128, 92, 255), composed.GetPixel(1, 0));
+        Assert.Equal(new SKColor(255, 128, 0, 255), composed.GetPixel(2, 0));
+    }
+
+    [Fact]
+    public void TheTintMultipliesTheColourOfATranslucentPixelAndLeavesItsAlpha()
+    {
+        using var texture = new SKBitmap(PixelImage.Info(2, 1));
+
+        texture.SetPixel(0, 0, new SKColor(200, 101, 51, 0));
+        texture.SetPixel(1, 0, new SKColor(200, 101, 51, 3));
+
+        using var tinted = PixelImage.Load(RarityImages.Tint(texture, new SKColor(255, 128, 0, 255)));
+
+        Assert.Equal(new SKColor(200, 50, 0, 0), tinted.GetPixel(0, 0));
+        Assert.Equal(new SKColor(200, 50, 0, 3), tinted.GetPixel(1, 0));
     }
 
     [Fact]

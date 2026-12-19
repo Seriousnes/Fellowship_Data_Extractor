@@ -1,11 +1,10 @@
 using FellowshipExtractor.Extraction;
 
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Textures;
 
-public readonly record struct RarityColour(string Rarity, Rgba32 Colour);
+public readonly record struct RarityColour(string Rarity, SKColor Colour);
 
 public static class RarityImages
 {
@@ -17,56 +16,44 @@ public static class RarityImages
         .. settings.Rarities.Select(rung => new RarityColour(rung.Name, Colour(settings, rung.Name))),
     ];
 
-    public static byte[] Tint(Image<Rgba32> texture, Rgba32 colour)
+    public static byte[] Tint(SKBitmap texture, SKColor colour)
     {
-        using var tinted = texture.Clone();
+        using var tinted = PixelImage.Copy(texture);
 
-        tinted.ProcessPixelRows(rows =>
+        var pixels = tinted.GetPixelSpan();
+
+        for (var at = 0; at < pixels.Length; at += PixelImage.Channels)
         {
-            for (var y = 0; y < rows.Height; y++)
-            {
-                var row = rows.GetRowSpan(y);
-                for (var x = 0; x < row.Length; x++)
-                {
-                    ref var pixel = ref row[x];
-                    pixel.R = (byte)(pixel.R * colour.R / 255);
-                    pixel.G = (byte)(pixel.G * colour.G / 255);
-                    pixel.B = (byte)(pixel.B * colour.B / 255);
-                }
-            }
-        });
+            pixels[at] = (byte)(pixels[at] * colour.Red / 255);
+            pixels[at + 1] = (byte)(pixels[at + 1] * colour.Green / 255);
+            pixels[at + 2] = (byte)(pixels[at + 2] * colour.Blue / 255);
+        }
 
         return PngImage.Save(tinted);
     }
 
-    public static byte[] Compose(Image<Rgba32> icon, Rgba32 colour)
+    public static byte[] Compose(SKBitmap icon, SKColor colour)
     {
-        float red = LinearByLevel[colour.R], green = LinearByLevel[colour.G], blue = LinearByLevel[colour.B];
+        float red = LinearByLevel[colour.Red], green = LinearByLevel[colour.Green], blue = LinearByLevel[colour.Blue];
 
-        using var composed = icon.Clone();
+        using var composed = PixelImage.Copy(icon);
 
-        composed.ProcessPixelRows(rows =>
+        var pixels = composed.GetPixelSpan();
+
+        for (var at = 0; at < pixels.Length; at += PixelImage.Channels)
         {
-            for (var y = 0; y < rows.Height; y++)
-            {
-                var row = rows.GetRowSpan(y);
-                for (var x = 0; x < row.Length; x++)
-                {
-                    ref var pixel = ref row[x];
-                    var coverage = pixel.A / 255f;
+            var coverage = pixels[at + 3] / 255f;
 
-                    pixel.R = Encode(float.Lerp(LinearByLevel[pixel.R], red, coverage));
-                    pixel.G = Encode(float.Lerp(LinearByLevel[pixel.G], green, coverage));
-                    pixel.B = Encode(float.Lerp(LinearByLevel[pixel.B], blue, coverage));
-                    pixel.A = byte.MaxValue;
-                }
-            }
-        });
+            pixels[at] = Encode(float.Lerp(LinearByLevel[pixels[at]], red, coverage));
+            pixels[at + 1] = Encode(float.Lerp(LinearByLevel[pixels[at + 1]], green, coverage));
+            pixels[at + 2] = Encode(float.Lerp(LinearByLevel[pixels[at + 2]], blue, coverage));
+            pixels[at + 3] = byte.MaxValue;
+        }
 
         return PngImage.Save(composed);
     }
 
-    private static Rgba32 Colour(Settings settings, string rarity)
+    private static SKColor Colour(Settings settings, string rarity)
     {
         if (!settings.RarityColorRows.TryGetValue(rarity, out var row))
         {
@@ -82,7 +69,7 @@ public static class RarityImages
                 "its icons would be composed against no colour at all.");
         }
 
-        return Color.ParseHex(hex).ToPixel<Rgba32>();
+        return SKColor.Parse(hex);
     }
 
     private static float Linear(float channel) =>

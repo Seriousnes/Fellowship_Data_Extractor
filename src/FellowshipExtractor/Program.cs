@@ -110,6 +110,45 @@ switch (command)
 
         return 0;
     }
+    case "documents":
+    {
+        var keys = new HashSet<DocumentKey>();
+
+        for (var at = 1; at < args.Length; at++)
+        {
+            if (args[at].Equals(ExtractorOptions.InstallFlag, StringComparison.OrdinalIgnoreCase))
+            {
+                at++;
+                continue;
+            }
+
+            var parts = args[at].Split(':');
+
+            if (parts.Length != 2 || !EntityTypes.TryParse(parts[0], out var type) || !int.TryParse(parts[1], out var id))
+            {
+                Console.Error.WriteLine(
+                    $"'{args[at]}' is not a document. A document is <type>:<id>, such as effect:2205. " +
+                    $"Types: {string.Join(", ", Enum.GetValues<EntityType>().Select(EntityTypes.Slug))}.");
+                return 2;
+            }
+
+            keys.Add(new DocumentKey(EntityTypes.Slug(type), id));
+        }
+
+        var documents = Console.Out;
+        Console.SetOut(Console.Error);
+
+        var printed = new PrintTarget(keys, documents);
+
+        await using (printed)
+        {
+            await ExportRun.RunAsync(options, printed);
+        }
+
+        foreach (var absent in printed.Absent) Console.Error.WriteLine($"{absent.Slug} {absent.Id} is not in the export.");
+
+        return printed.Absent.Count > 0 ? 1 : 0;
+    }
     case "patch-notes":
         await PatchNoteWriter.WriteAsync(Argument(args, OutputFlag) ?? options.ResolvedOutputDir, CancellationToken.None);
         return 0;
@@ -165,6 +204,10 @@ switch (command)
                                             found in the Steam libraries
 
              Commands:
+               documents [<type>:<id> ...]
+                                     run the export with no file written, and print each named
+                                     document as its line of entities.jsonl, or every document with
+                                     none named; the run's counts go to the error stream
                usmap                 recover the mappings without exporting
                patch-notes           write each export folder's {PatchNotesFile.FileName} against the
                                      build before it, with no game install

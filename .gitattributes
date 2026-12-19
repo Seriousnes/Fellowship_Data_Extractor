@@ -3,3 +3,7 @@ deploy/** text eol=lf
 Dockerfile text eol=lf
 .dockerignore text eol=lf
 .github/** text eol=lf
+
+output/**/patch-notes.jsonl text eol=lf
+output/**/extraction-changes.jsonl text eol=lf
+src/Fellowship.Codex/build-versions.json text eol=lf

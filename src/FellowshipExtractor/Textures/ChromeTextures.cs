@@ -1,11 +1,11 @@
 using CUE4Parse.FileProvider;
+using CUE4Parse_Conversion.Options;
 using CUE4Parse_Conversion.Textures;
 
 using FellowshipExtractor.Output;
 using FellowshipExtractor.Extraction;
 
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Textures;
 
@@ -193,7 +193,7 @@ public static class ChromeTextures
 
             if (name.Equals(GoldBand.Texture, StringComparison.Ordinal))
             {
-                using var canvas = Image.Load<Rgba32>(content);
+                using var canvas = PixelImage.Load(content);
                 content = GoldBand.Crop(canvas);
             }
 
@@ -202,7 +202,7 @@ public static class ChromeTextures
 
             if (RowTinted.TryGetValue(name, out var row))
             {
-                using var glyph = Image.Load<Rgba32>(content);
+                using var glyph = PixelImage.Load(content);
 
                 await target.WriteImageAsync(
                     TextureSizes.Variant(name, Variable(row)),
@@ -214,7 +214,7 @@ public static class ChromeTextures
 
             if (name.Equals(NodeColorTexture, StringComparison.Ordinal))
             {
-                using var well = Image.Load<Rgba32>(content);
+                using var well = PixelImage.Load(content);
 
                 foreach (var category in NodeColorRows(settings))
                 {
@@ -229,7 +229,7 @@ public static class ChromeTextures
 
             if (!Array.Exists(Tinted, tinted => tinted.Equals(name, StringComparison.Ordinal))) continue;
 
-            using var mask = Image.Load<Rgba32>(content);
+            using var mask = PixelImage.Load(content);
 
             foreach (var entry in ladder)
             {
@@ -277,9 +277,9 @@ public static class ChromeTextures
 
     private static string Variable(string row) => row.Replace('.', '-');
 
-    private static Rgba32 Colour(Settings settings, string row) =>
+    private static SKColor Colour(Settings settings, string row) =>
         settings.Colors.TryGetValue(row, out var hex)
-            ? Color.ParseHex(hex).ToPixel<Rgba32>()
+            ? SKColor.Parse(hex)
             : throw new InvalidOperationException(
                 $"{row} is not a row in the named colour table, so the modifier chrome it paints would be " +
                 "multiplied by no colour at all.");

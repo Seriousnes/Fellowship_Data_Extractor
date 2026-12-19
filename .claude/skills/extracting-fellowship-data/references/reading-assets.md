@@ -9,7 +9,7 @@ A miss on one rung is a reason to go to the next.
 | 0. Already extracted? | `output/export-<build>/entities.jsonl` | Whether a document already has the value. The export is the **output** of extraction. It answers "does the export have this entity's cast time", and is silent on the fields `DA_StatCalculationSettings` declares. |
 | 1. Schema | `UsmapParser` on `mappings/fellowship-<build>.usmap` | The **complete** input set of a system. `CRDynamicItemSettings` enumerates eight things and there is no ninth. Do this before a search of the asset tree: it tells you when to stop. |
 | 2. Config and assets | a reader in `src/FellowshipExtractor/Extraction/` | `ProviderFactory.CreateAsync` mounts the containers, `AssetRegistry.ReadAssets` is the index, and `provider.LoadPackageObject<T>` reads a package. An `.ini` is a container file like any other. Read rows, never file names. |
-| 3. Blueprint bytecode | the `blueprints` command, or `UStruct.ScriptBytecode` | Each function body, every native call in it and that call's arguments. |
+| 3. Blueprint bytecode | the `blueprints` command, or `UStruct.ScriptBytecode` (`UStruct` is in `CUE4Parse.UE4.Objects.UObject`) | Each function body, every native call in it and that call's arguments. |
 | 4. Binary | [reading-the-binary.md](reading-the-binary.md) | The computation inside a native function. |
 
 ## Commands
@@ -20,6 +20,7 @@ A miss on one rung is a reason to go to the next.
 | Command | Result |
 | --- | --- |
 | none | The whole export, in `output/`. |
+| `-- documents [<type>:<id> ...]` | Each named document as its line of `entities.jsonl` on standard output, or every document with none named. No file is written, and the run's counts go to standard error. |
 | `-- --usmap` | Recovers the mappings first, and stops before the export when they come back short. |
 | `-- usmap` | Recovers the mappings alone. |
 | `-- dump <filter> [count]` | Every export of the matching cooked assets as JSON in `output/dump/`. `count` is 1 unless named. |

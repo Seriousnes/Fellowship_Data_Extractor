@@ -22,7 +22,9 @@ dotnet run tools/compare-builds.cs -- <older build or export folder> <newer>
 dotnet run tools/check-not-in-the-build.cs
 ```
 
-For a change within one build, compare against a copy of that build's export folder made before the run.
+For a change within one build, `dotnet run tools/diff-export.cs` lists each document and field the run changed against
+the committed export. `dotnet run tools/diff-export.cs -- <before> <after>` compares two export folders or two files of
+documents.
 
 | Invariant | Count when first measured |
 | --- | --- |
@@ -46,12 +48,10 @@ A test that only looks for "wrote &lt;file&gt;" proves nothing about content. Re
 ## Textures
 
 A cooked texture is block-compressed GPU data. Decoding needs **`CUE4Parse-Conversion`** at the same version as
-`CUE4Parse`. It brings SkiaSharp for encoding: `texture.Decode(ETexturePlatform.DesktopMobile)`, then
-`decoded.Encode(ETextureFormat.Png, false, out var ext)`. The formats are Png, Jpeg, Tga and Dds.
+`CUE4Parse`. It brings SkiaSharp for encoding: `texture.Decode(options)`, then
+`decoded.Encode(options, out var ext)`. `ExportOptions` has the platform and the format: Png, Jpeg, Tga or Webp.
 
 The `ui/` tree had 2,702 textures, of which 2,695 exported: 1,121 `PF_DXT1`, 1,071 `PF_B8G8R8A8`, 489 `PF_DXT5`,
-9 `PF_BC7`, 3 `PF_BC5`, 2 `PF_FloatRGBA`. The 7 that fail are `PF_Unknown` on `MP_*_Video` media streams. Only BC6H and BC7
-need the native `Detex.dll`, **embedded in `CUE4Parse-Conversion`**: `DetexHelper.LoadDllAsync(path)` unpacks it, then
-`Initialize(path)`.
+9 `PF_BC7`, 3 `PF_BC5`, 2 `PF_FloatRGBA`. The 7 that fail are `PF_Unknown` on `MP_*_Video` media streams.
 
 Verify by looking at the image. A decoder given the wrong format still returns bytes.

@@ -1,11 +1,12 @@
 using CUE4Parse.FileProvider;
+using CUE4Parse.UE4.Assets.Exports.Texture;
+using CUE4Parse_Conversion.Options;
 using CUE4Parse_Conversion.Textures;
 
 using FellowshipExtractor.Output;
 using FellowshipExtractor.Extraction;
 
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Textures;
 
@@ -70,7 +71,10 @@ public sealed class IconImages(
             return name;
         }
 
-        using var icon = Image.Load<Rgba32>(encoded.Content!);
+        using var icon = PixelImage.Load(encoded.Content!);
+
+        // BC6H has no alpha channel and decodes as opaque. Compose reads alpha as the rarity colour's coverage.
+        if (texture.Format is EPixelFormat.PF_BC6H) Uncover(icon);
 
         foreach (var entry in rarities)
         {
@@ -79,6 +83,13 @@ public sealed class IconImages(
         }
 
         return name;
+    }
+
+    private static void Uncover(SKBitmap icon)
+    {
+        var pixels = icon.GetPixelSpan();
+
+        for (var at = 3; at < pixels.Length; at += PixelImage.Channels) pixels[at] = 0;
     }
 
     public async Task FlushAsync(IExportTarget target, CancellationToken cancellationToken)

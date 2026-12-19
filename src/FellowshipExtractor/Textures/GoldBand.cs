@@ -1,6 +1,4 @@
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Textures;
 
@@ -16,7 +14,7 @@ public static class GoldBand
 
     public const int Height = LastRow - FirstRow + 1;
 
-    public static byte[] Crop(Image<Rgba32> canvas)
+    public static byte[] Crop(SKBitmap canvas)
     {
         if (canvas.Height != CanvasHeight)
         {
@@ -25,8 +23,8 @@ public static class GoldBand
                 $"{LastRow} are no longer the gold band the header rule draws.");
         }
 
-        using var band = canvas.Clone(painting =>
-            painting.Crop(new Rectangle(0, FirstRow, canvas.Width, Height)));
+        using var band = new SKBitmap(PixelImage.Info(canvas.Width, Height));
+        canvas.GetPixelSpan().Slice(FirstRow * canvas.RowBytes, band.ByteCount).CopyTo(band.GetPixelSpan());
 
         return PngImage.Save(band);
     }

@@ -7,7 +7,7 @@
 // in the export. A page that does not answer is under "failed". "pages" has the missing values each page prints. "texts"
 // has each token of each text given to the codex's text renderer, and whether a value came with it, so a missing value
 // counts whatever the codex prints for it. tools/check-not-in-the-build.cs runs this once for each side of its comparison.
-#:package Microsoft.AspNetCore.Mvc.Testing@10.0.14
+#:package Microsoft.AspNetCore.Mvc.Testing@10.0.16
 #:project ../src/Fellowship.Codex/Fellowship.Codex.csproj
 #:property TargetFramework=net10.0
 #:property PublishAot=false

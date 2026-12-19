@@ -81,12 +81,25 @@ A running `Fellowship.Codex`, `testhost` or `FellowshipExtractor` holds its `bin
 MSB3027). Stop the one you started before a build or an export. An export that ends in `user-mapped section
 open` on an `output/ui` texture has a process holding that file: close it and run the export again.
 
+## Package versions
+
+`global.json` pins the .NET SDK. `dotnet run tools/update-packages.cs` sets each package version to the latest stable
+release compatible with that SDK, and regenerates the lock files. `-- --dry-run` prints the updates alone. The
+`MaxMajor` attribute of a `PackageVersion` in `src/Directory.Packages.props` is the highest major version the script
+picks for that package.
+
 ## Extraction scripts
 
 - `dotnet run tools/check-not-in-the-build.cs`: run it after every change to the extractor, the codex or the export.
 - `dotnet run tools/compare-builds.cs -- <previous> <build>`: run it when a new build's export exists, to find entities
   and fields lost against the build before.
-- `dotnet run tools/trace.cs -- <type> <id>`: run it when a value is missing or wrong, to see where the game holds it.
+- `dotnet run tools/trace.cs -- <type> <id> [<id> ...]`: run it when a value is missing or wrong, to see where the game
+  holds it. One run takes several ids.
+- `dotnet run tools/entity.cs -- <type>:<id> [<type>:<id> ...]`: run it to read documents of the export.
+- `dotnet run tools/diff-export.cs`: run it after an export, to list each document and field changed against the
+  committed export.
+- `dotnet run --project src/FellowshipExtractor -- documents <type>:<id> [<type>:<id> ...]`: run it to print the named
+  documents under the current readers with no file written.
 
 A turn that changes extraction ends with the check passing. The agent fixes a failure itself and does not ask the user.
 

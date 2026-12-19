@@ -1,10 +1,11 @@
 using Fellowship.SDK.Documents;
 using Fellowship.Codex.Services;
 
+using FellowshipExtractor.Textures;
+
 using Microsoft.Extensions.Logging.Abstractions;
 
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Tests;
 
@@ -38,29 +39,29 @@ public sealed class ChromePixelTests
 
     private static string Texture(string url) => Path.Combine(Ui, url[(url.LastIndexOf('/') + 1)..]);
 
-    private static Image<Rgba32> Carried(string url) => Image.Load<Rgba32>(Texture(url));
+    private static SKBitmap Carried(string url) => PixelImage.Load(File.ReadAllBytes(Texture(url)));
 
     private static (int Width, int Height) Shape(string file)
     {
-        using var image = Image.Load(file);
+        using var image = PixelImage.Load(File.ReadAllBytes(file));
         return (image.Width, image.Height);
     }
 
-    private static bool Painted(Image<Rgba32> image, int row)
+    private static bool Painted(SKBitmap image, int row)
     {
         for (var x = 0; x < image.Width; x++)
         {
-            if (image[x, row].A > 0) return true;
+            if (image.GetPixel(x, row).Alpha > 0) return true;
         }
 
         return false;
     }
 
-    private static (Rectangle Box, int Chamfer) Hollow(Image<Rgba32> frame)
+    private static (SKRectI Box, int Chamfer) Hollow(SKBitmap frame)
     {
         var reached = new bool[frame.Width, frame.Height];
-        var walking = new Stack<Point>();
-        walking.Push(new Point(frame.Width / 2, frame.Height / 2));
+        var walking = new Stack<SKPointI>();
+        walking.Push(new SKPointI(frame.Width / 2, frame.Height / 2));
         reached[frame.Width / 2, frame.Height / 2] = true;
 
         int left = frame.Width, right = -1, top = frame.Height, bottom = -1;
@@ -74,12 +75,12 @@ public sealed class ChromePixelTests
             top = Math.Min(top, at.Y);
             bottom = Math.Max(bottom, at.Y);
 
-            foreach (var step in new[] { new Point(1, 0), new Point(-1, 0), new Point(0, 1), new Point(0, -1) })
+            foreach (var step in new[] { new SKPointI(1, 0), new SKPointI(-1, 0), new SKPointI(0, 1), new SKPointI(0, -1) })
             {
-                var next = new Point(at.X + step.X, at.Y + step.Y);
+                var next = new SKPointI(at.X + step.X, at.Y + step.Y);
 
                 if (next.X < 0 || next.Y < 0 || next.X >= frame.Width || next.Y >= frame.Height) continue;
-                if (reached[next.X, next.Y] || frame[next.X, next.Y].A != 0) continue;
+                if (reached[next.X, next.Y] || frame.GetPixel(next.X, next.Y).Alpha != 0) continue;
 
                 reached[next.X, next.Y] = true;
                 walking.Push(next);
@@ -89,10 +90,10 @@ public sealed class ChromePixelTests
         var cut = 0;
         while (cut < frame.Width && !reached[cut, top]) cut++;
 
-        return (new Rectangle(left, top, right - left + 1, bottom - top + 1), cut);
+        return (new SKRectI(left, top, right + 1, bottom + 1), cut);
     }
 
-    private static bool Covers(Image<Rgba32> backing, double inset)
+    private static bool Covers(SKBitmap backing, double inset)
     {
         var left = (int)Math.Ceiling(backing.Width * inset);
         var top = (int)Math.Ceiling(backing.Height * inset);
@@ -101,22 +102,22 @@ public sealed class ChromePixelTests
         {
             for (var x = left; x < backing.Width - left; x++)
             {
-                if (backing[x, y].A < 254) return false;
+                if (backing.GetPixel(x, y).Alpha < 254) return false;
             }
         }
 
         return true;
     }
 
-    private static Rectangle Well(string file)
+    private static SKRectI Well(string file)
     {
-        using var plate = Image.Load<Rgba32>(file);
+        using var plate = PixelImage.Load(File.ReadAllBytes(file));
 
-        var fill = plate[plate.Width / 2, plate.Height / 2];
+        var fill = plate.GetPixel(plate.Width / 2, plate.Height / 2);
 
         var reached = new bool[plate.Width, plate.Height];
-        var walking = new Stack<Point>();
-        walking.Push(new Point(plate.Width / 2, plate.Height / 2));
+        var walking = new Stack<SKPointI>();
+        walking.Push(new SKPointI(plate.Width / 2, plate.Height / 2));
         reached[plate.Width / 2, plate.Height / 2] = true;
 
         int left = plate.Width, right = -1, top = plate.Height, bottom = -1;
@@ -130,19 +131,19 @@ public sealed class ChromePixelTests
             top = Math.Min(top, at.Y);
             bottom = Math.Max(bottom, at.Y);
 
-            foreach (var step in new[] { new Point(1, 0), new Point(-1, 0), new Point(0, 1), new Point(0, -1) })
+            foreach (var step in new[] { new SKPointI(1, 0), new SKPointI(-1, 0), new SKPointI(0, 1), new SKPointI(0, -1) })
             {
-                var next = new Point(at.X + step.X, at.Y + step.Y);
+                var next = new SKPointI(at.X + step.X, at.Y + step.Y);
 
                 if (next.X < 0 || next.Y < 0 || next.X >= plate.Width || next.Y >= plate.Height) continue;
-                if (reached[next.X, next.Y] || !plate[next.X, next.Y].Equals(fill)) continue;
+                if (reached[next.X, next.Y] || !plate.GetPixel(next.X, next.Y).Equals(fill)) continue;
 
                 reached[next.X, next.Y] = true;
                 walking.Push(next);
             }
         }
 
-        return new Rectangle(left, top, right - left + 1, bottom - top + 1);
+        return new SKRectI(left, top, right + 1, bottom + 1);
     }
 
     [Fact]
@@ -154,7 +155,7 @@ public sealed class ChromePixelTests
 
         Assert.All(wells, well =>
         {
-            Assert.Equal(new Size(154, 180), well.Size);
+            Assert.Equal(new SKSizeI(154, 180), well.Size);
             Assert.Equal(208 - well.Right, well.Left);
             Assert.Equal(240 - well.Bottom, well.Top);
         });
@@ -184,7 +185,7 @@ public sealed class ChromePixelTests
 
         var (well, chamfer) = Hollow(frame);
 
-        Assert.Equal(new Rectangle(4, 4, 52, 52), well);
+        Assert.Equal(SKRectI.Create(4, 4, 52, 52), well);
         Assert.Equal(9, chamfer);
     }
 
@@ -207,11 +208,11 @@ public sealed class ChromePixelTests
 
         Assert.All(written, file =>
         {
-            using var frame = Image.Load<Rgba32>(file);
+            using var frame = PixelImage.Load(File.ReadAllBytes(file));
 
             var (well, chamfer) = Hollow(frame);
 
-            Assert.Equal(new Rectangle(4, 4, 52, 52), well);
+            Assert.Equal(SKRectI.Create(4, 4, 52, 52), well);
             Assert.Equal(9, chamfer);
         });
     }
@@ -226,7 +227,7 @@ public sealed class ChromePixelTests
 
         var (well, chamfer) = Hollow(frame);
 
-        Assert.Equal(new Rectangle(10, 10, 108, 108), well);
+        Assert.Equal(SKRectI.Create(10, 10, 108, 108), well);
         Assert.Equal(16, chamfer);
     }
 
@@ -247,11 +248,11 @@ public sealed class ChromePixelTests
 
         Assert.All(
             Enumerable.Range(0, 10),
-            column => Assert.Equal(255, frame[column, middle].A));
+            column => Assert.Equal(255, frame.GetPixel(column, middle).Alpha));
 
         Assert.All(
             Enumerable.Range(frame.Width - 10, 10),
-            column => Assert.Equal(255, frame[column, middle].A));
+            column => Assert.Equal(255, frame.GetPixel(column, middle).Alpha));
     }
 
     [Fact]

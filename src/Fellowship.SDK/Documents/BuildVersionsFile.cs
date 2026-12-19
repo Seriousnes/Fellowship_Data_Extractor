@@ -20,10 +20,10 @@ public static class BuildVersionsFile
 {
     public const string FileName = "build-versions.json";
 
-    private static readonly JsonSerializerOptions Options = new(BuildVersionsJson.Default.Options)
+    private static readonly BuildVersionsJson Relaxed = new(new JsonSerializerOptions(BuildVersionsJson.Default.Options)
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-    };
+    });
 
     public static IReadOnlyList<BuildVersion> Read(string text) =>
         JsonSerializer.Deserialize(text, BuildVersionsJson.Default.BuildVersionArray)
@@ -40,7 +40,7 @@ public static class BuildVersionsFile
 
         for (var at = 0; at < ordered.Length; at++)
         {
-            text.Append("  ").Append(JsonSerializer.Serialize(ordered[at], Options));
+            text.Append("  ").Append(JsonSerializer.Serialize(ordered[at], Relaxed.BuildVersion));
             text.Append(at + 1 < ordered.Length ? ",\n" : "\n");
         }
 

@@ -178,7 +178,7 @@ public sealed class EnemySettings
     {
         var asset = assets.FirstOrDefault(entry => entry.AssetName.Text.Equals(assetName, StringComparison.OrdinalIgnoreCase));
 
-        if (asset.ObjectPath is not { Length: > 0 } path || ClassDefaults.Load(path, provider) is not { } cdo)
+        if (asset?.ObjectPath is not { Length: > 0 } path || ClassDefaults.Load(path, provider) is not { } cdo)
         {
             throw new InvalidOperationException($"No container has {assetName}.");
         }

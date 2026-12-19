@@ -1,34 +1,15 @@
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Png;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Textures;
 
 internal static class PngImage
 {
-    private static readonly PngEncoder Encoder = new()
-    {
-        ColorType = PngColorType.RgbWithAlpha,
-        BitDepth = PngBitDepth.Bit8,
-        CompressionLevel = PngCompressionLevel.BestCompression,
-        FilterMethod = PngFilterMethod.Adaptive,
-        SkipMetadata = true,
-    };
+    private static readonly SKPngEncoderOptions Options = new(SKPngEncoderFilterFlags.AllFilters, zLibLevel: 9);
 
     private static readonly string Identity =
-        $"ImageSharp {PngCache.Version(typeof(PngEncoder))};Rgba32;" +
-        $"{Encoder.ColorType}/{Encoder.BitDepth}/{Encoder.CompressionLevel}/{Encoder.FilterMethod}/{Encoder.SkipMetadata}";
+        $"SkiaSharp {PngCache.Version(typeof(SKBitmap))};Rgba8888;{Options.FilterFlags}/{Options.ZLibLevel}";
 
-    internal static byte[] Save(Image<Rgba32> image)
-    {
-        var pixels = new byte[image.Width * image.Height * 4];
-        image.CopyPixelDataTo(pixels);
-
-        return PngCache.Encoded(Identity, image.Width, image.Height, pixels, () =>
-        {
-            using var png = new MemoryStream();
-            image.Save(png, Encoder);
-            return png.ToArray();
-        });
-    }
+    internal static byte[] Save(SKBitmap image) =>
+        PngCache.Encoded(Identity, image.Width, image.Height, image.GetPixelSpan(), () =>
+            PixelImage.Encoded(image, pixels => pixels.Encode(Options)));
 }

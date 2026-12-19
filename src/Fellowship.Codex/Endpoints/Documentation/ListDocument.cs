@@ -36,7 +36,7 @@ public sealed class ListParameters : IOpenApiOperationTransformer
 
             if (parameter.Schema is not OpenApiSchema schema) continue;
 
-            schema.Example = JsonValue.Create(example);
+            schema.Examples = [JsonValue.Create(example)];
         }
 
         return Task.CompletedTask;

@@ -3,10 +3,7 @@ using System.Text;
 
 using Fellowship.SDK;
 
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Webp;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Textures;
 
@@ -16,20 +13,17 @@ public static class TextureVariants
 {
     private const string CompleteMarker = "complete";
 
-    private static readonly WebpEncoder Encoder = new()
-    {
-        FileFormat = WebpFileFormatType.Lossless,
-        TransparentColorMode = WebpTransparentColorMode.Preserve,
-        Method = WebpEncodingMethod.Level6,
-        SkipMetadata = true,
-    };
+    /// <summary>At lossless compression the quality is the encoder effort.</summary>
+    private static readonly SKWebpEncoderOptions Options = new(SKWebpEncoderCompression.Lossless, quality: 100);
+
+    private static readonly SKSamplingOptions Sampling = new(SKFilterMode.Linear, SKMipmapMode.Linear);
 
     private static readonly string Recipe = string.Join(
         ";",
         [
-            typeof(WebpEncoder).Assembly.GetName().Version!.ToString(),
-            $"{Encoder.FileFormat}/{Encoder.TransparentColorMode}/{Encoder.Method}/{Encoder.SkipMetadata}",
-            "Crop/Top/Lanczos3",
+            $"SkiaSharp {PngCache.Version(typeof(SKBitmap))}",
+            $"{Options.Compression}/{Options.Quality}",
+            $"Crop/Top/{Sampling.Filter}/{Sampling.Mipmap}",
             .. TextureSizes.All.Select(size => $"{size}={TextureSizes.Pixels(size)}"),
         ]);
 
@@ -80,7 +74,7 @@ public static class TextureVariants
 
     public static IReadOnlyList<TextureVariant> Render(byte[] png)
     {
-        using var image = Image.Load<Rgba32>(png);
+        using var image = PixelImage.Load(png);
 
         List<TextureVariant> variants = [];
 
@@ -95,26 +89,22 @@ public static class TextureVariants
         return variants;
     }
 
-    private static byte[] Square(Image<Rgba32> image, int pixels)
+    private static byte[] Square(SKBitmap image, int pixels)
     {
-        using var square = image.Width == pixels && image.Height == pixels
-            ? image.Clone()
-            : image.Clone(source => source.Resize(new ResizeOptions
-            {
-                Size = new Size(pixels, pixels),
-                Mode = ResizeMode.Crop,
-                Position = AnchorPositionMode.Top,
-                Sampler = KnownResamplers.Lanczos3,
-            }));
+        var edge = Math.Min(image.Width, image.Height);
+
+        using var top = new SKBitmap();
+        image.ExtractSubset(top, SKRectI.Create((image.Width - edge) / 2, 0, edge, edge));
+
+        if (edge == pixels) return Encoded(top);
+
+        using var square = top.Resize(PixelImage.Info(pixels, pixels), Sampling)
+            ?? throw new InvalidOperationException(
+                $"The {image.Width}x{image.Height} image did not resize to {pixels} pixels.");
 
         return Encoded(square);
     }
 
-    private static byte[] Encoded(Image<Rgba32> image)
-    {
-        using var webp = new MemoryStream();
-        image.Save(webp, Encoder);
-
-        return webp.ToArray();
-    }
+    private static byte[] Encoded(SKBitmap image) =>
+        PixelImage.Encoded(image, pixels => pixels.Encode(Options));
 }

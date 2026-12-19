@@ -19,7 +19,7 @@ var storage = builder.AddAzureStorage("storage")
 
 var icons = storage.AddBlobContainer("icons", "icons");
 
-var extractor = builder.AddProject<Projects.FellowshipExtractor>("extractor")
+var extractor = builder.AddDotnetProject("extractor", "../FellowshipExtractor/FellowshipExtractor.csproj")
     .WithReference(icons)
     .WaitFor(icons);
 

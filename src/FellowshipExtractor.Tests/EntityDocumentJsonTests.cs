@@ -33,13 +33,11 @@ public sealed class EntityDocumentJsonTests
     public void ADocumentsRuntimeClassIsTheDocumentOfItsTypeField() =>
         Assert.All(Rows, row => Assert.Equal(EntityTypes.Document(row.Type), row.Document.GetType()));
 
-    public static IEnumerable<object[]> CorpusCounts()
+    public static IEnumerable<object?[]> CorpusCounts()
     {
         var method = typeof(TypeResolverTests).GetMethod(nameof(TypeResolverTests.TheCorpusHoldsTheseCounts))!;
-        foreach (var attribute in method.GetCustomAttributes<InlineDataAttribute>())
-        {
-            foreach (var data in attribute.GetData(method)) yield return data;
-        }
+
+        return method.GetCustomAttributes<InlineDataAttribute>().Select(attribute => attribute.Data);
     }
 
     [Theory]

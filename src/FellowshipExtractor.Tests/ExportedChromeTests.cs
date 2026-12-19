@@ -3,8 +3,7 @@ using Fellowship.SDK;
 using FellowshipExtractor.Output;
 using FellowshipExtractor.Textures;
 
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace FellowshipExtractor.Tests;
 
@@ -47,9 +46,8 @@ public sealed class ExportedChromeTests
 
     private static IReadOnlyList<RarityEntry> Ladder => Export.Loaded.Settings.Rarities;
 
-    private static Rgba32 Colour(string rarity) =>
-        Color.ParseHex(Export.Loaded.Settings.Colors[Export.Loaded.Settings.RarityColorRows[rarity]])
-            .ToPixel<Rgba32>();
+    private static SKColor Colour(string rarity) =>
+        SKColor.Parse(Export.Loaded.Settings.Colors[Export.Loaded.Settings.RarityColorRows[rarity]]);
 
     [Fact]
     public void TheGoldRuleIsWrittenAsFourRowsAndEveryOneOfThemIsPainted()
@@ -57,7 +55,7 @@ public sealed class ExportedChromeTests
         var file = Ui(GoldBand.Texture);
         Assert.True(File.Exists(file), $"{GoldBand.Texture} was not written.");
 
-        using var band = Image.Load<Rgba32>(file);
+        using var band = PixelImage.Load(File.ReadAllBytes(file));
 
         Assert.Equal(GoldBand.Height, band.Height);
 
@@ -66,7 +64,7 @@ public sealed class ExportedChromeTests
         for (var y = 0; y < band.Height; y++)
         {
             var painted = false;
-            for (var x = 0; x < band.Width && !painted; x++) painted = band[x, y].A > 0;
+            for (var x = 0; x < band.Width && !painted; x++) painted = band.GetPixel(x, y).Alpha > 0;
 
             if (!painted) blank.Add($"row {y} of the band is empty");
         }
@@ -77,21 +75,21 @@ public sealed class ExportedChromeTests
     [Fact]
     public void TheGoldRuleIsCroppedFromRowsTwentyFourToTwentySevenOfAFiftySixRowCanvas()
     {
-        using var canvas = new Image<Rgba32>(2, GoldBand.CanvasHeight);
+        using var canvas = new SKBitmap(PixelImage.Info(2, GoldBand.CanvasHeight));
 
         for (var y = 0; y < canvas.Height; y++)
         {
-            for (var x = 0; x < canvas.Width; x++) canvas[x, y] = new Rgba32((byte)y, 0, 0, byte.MaxValue);
+            for (var x = 0; x < canvas.Width; x++) canvas.SetPixel(x, y, new SKColor((byte)y, 0, 0, byte.MaxValue));
         }
 
-        using var band = Image.Load<Rgba32>(GoldBand.Crop(canvas));
+        using var band = PixelImage.Load(GoldBand.Crop(canvas));
 
         Assert.Equal(GoldBand.Height, band.Height);
         Assert.Equal(
             [GoldBand.FirstRow, GoldBand.FirstRow + 1, GoldBand.FirstRow + 2, GoldBand.LastRow],
-            [.. Enumerable.Range(0, band.Height).Select(y => (int)band[0, y].R)]);
+            [.. Enumerable.Range(0, band.Height).Select(y => (int)band.GetPixel(0, y).Red)]);
 
-        using var shorter = new Image<Rgba32>(2, GoldBand.CanvasHeight - 1);
+        using var shorter = new SKBitmap(PixelImage.Info(2, GoldBand.CanvasHeight - 1));
 
         var refused = Assert.Throws<InvalidOperationException>(() => GoldBand.Crop(shorter));
         Assert.Contains(GoldBand.Texture, refused.Message, StringComparison.Ordinal);
@@ -123,12 +121,12 @@ public sealed class ExportedChromeTests
 
         foreach (var texture in Tinted)
         {
-            using var source = Image.Load<Rgba32>(Ui(texture));
+            using var source = PixelImage.Load(File.ReadAllBytes(Ui(texture)));
 
             foreach (var rung in Ladder)
             {
                 var variant = TextureSizes.Variant(texture, rung.Name);
-                using var tinted = Image.Load<Rgba32>(Ui(variant));
+                using var tinted = PixelImage.Load(File.ReadAllBytes(Ui(variant)));
 
                 if (Mismatch(source, tinted, Colour(rung.Name)) is { } reading) wrong.Add($"{variant} {reading}");
             }
@@ -177,10 +175,10 @@ public sealed class ExportedChromeTests
                 continue;
             }
 
-            using var source = Image.Load<Rgba32>(plain);
-            using var painted = Image.Load<Rgba32>(Ui(variant));
+            using var source = PixelImage.Load(File.ReadAllBytes(plain));
+            using var painted = PixelImage.Load(File.ReadAllBytes(Ui(variant)));
 
-            var colour = Color.ParseHex(Export.Loaded.Settings.Colors[row]).ToPixel<Rgba32>();
+            var colour = SKColor.Parse(Export.Loaded.Settings.Colors[row]);
 
             if (Mismatch(source, painted, colour) is { } reading) wrong.Add($"{variant} {reading}");
         }
@@ -188,7 +186,7 @@ public sealed class ExportedChromeTests
         Assert.Empty(wrong);
     }
 
-    private static string? Mismatch(Image<Rgba32> source, Image<Rgba32> tinted, Rgba32 colour)
+    private static string? Mismatch(SKBitmap source, SKBitmap tinted, SKColor colour)
     {
         if (tinted.Width != source.Width || tinted.Height != source.Height)
         {
@@ -199,15 +197,15 @@ public sealed class ExportedChromeTests
         {
             for (var x = 0; x < source.Width; x++)
             {
-                var was = source[x, y];
+                var was = source.GetPixel(x, y);
 
-                var expected = new Rgba32(
-                    (byte)(was.R * colour.R / 255),
-                    (byte)(was.G * colour.G / 255),
-                    (byte)(was.B * colour.B / 255),
-                    was.A);
+                var expected = new SKColor(
+                    (byte)(was.Red * colour.Red / 255),
+                    (byte)(was.Green * colour.Green / 255),
+                    (byte)(was.Blue * colour.Blue / 255),
+                    was.Alpha);
 
-                if (tinted[x, y] != expected) return $"reads {tinted[x, y]} at {x},{y} where the multiply gives {expected}";
+                if (tinted.GetPixel(x, y) != expected) return $"reads {tinted.GetPixel(x, y)} at {x},{y} where the multiply gives {expected}";
             }
         }
 

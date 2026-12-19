@@ -22,11 +22,11 @@ public sealed class EntityStoreCorpusTests
         return new EntityStoreService(new FellowshipExport(snapshot.Settings, snapshot.Entities), NullLogger<EntityStoreService>.Instance);
     }
 
-    public static IEnumerable<object[]> Counts()
+    public static IEnumerable<object?[]> Counts()
     {
         var method = typeof(TypeResolverTests).GetMethod(nameof(TypeResolverTests.TheCorpusHoldsTheseCounts))!;
 
-        return method.GetCustomAttributes<InlineDataAttribute>().Select(attribute => attribute.GetData(method).Single());
+        return method.GetCustomAttributes<InlineDataAttribute>().Select(attribute => attribute.Data);
     }
 
     [Theory]

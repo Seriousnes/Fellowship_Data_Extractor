@@ -46,9 +46,9 @@ public sealed class ExtractionChangeTests
 
             ExtractionChanges.Record(folder, Group(one), Group(unnamed));
             ExtractionChanges.Record(folder, Group(unnamed), Group(named));
-            await PatchNoteWriter.WriteAsync(output, CancellationToken.None);
+            await PatchNoteWriter.WriteAsync(output, TestContext.Current.CancellationToken);
 
-            Assert.Empty(PatchNotesFile.Read(await File.ReadAllTextAsync(Path.Combine(folder, PatchNotesFile.FileName))));
+            Assert.Empty(PatchNotesFile.Read(await File.ReadAllTextAsync(Path.Combine(folder, PatchNotesFile.FileName), TestContext.Current.CancellationToken)));
         }
         finally
         {
@@ -105,9 +105,9 @@ public sealed class ExtractionChangeTests
             var folder = await WriteAsync(output, "1001", reExport);
 
             ExtractionChanges.Record(folder, Group(firstExport), Group(reExport));
-            await PatchNoteWriter.WriteAsync(output, CancellationToken.None);
+            await PatchNoteWriter.WriteAsync(output, TestContext.Current.CancellationToken);
 
-            return PatchNotesFile.Read(await File.ReadAllTextAsync(Path.Combine(folder, PatchNotesFile.FileName)));
+            return PatchNotesFile.Read(await File.ReadAllTextAsync(Path.Combine(folder, PatchNotesFile.FileName), TestContext.Current.CancellationToken));
         }
         finally
         {
