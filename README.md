@@ -27,6 +27,15 @@ dotnet run --project src/FellowshipExtractor.Publisher
 dotnet run --project src/FellowshipExtractor.AppHost
 ```
 
+## Show tooltips on your own site
+
+```html
+<script src="https://cdn.codex.fellowshipanalyzer.com/js/tooltips.js" async></script>
+```
+
+The script is `cdn/js/tooltips.js`, and a deploy publishes it to the bucket. Each link to a codex page, except a hero's, then has its tooltip on hover. See
+[codex.fellowshipanalyzer.com/embed](https://codex.fellowshipanalyzer.com/embed).
+
 ## Use the MCP server
 
 ```shell
@@ -34,6 +43,22 @@ dotnet build src/Fellowship.Codex.Mcp -c Release
 ```
 
 `.mcp.json` then serves the newest export in `output/` to Claude Code.
+
+## Deploy
+
+A push to `master` runs `.github/workflows/deploy.yml`. It deploys the codex, publishes the export, the
+textures and `cdn/js/tooltips.js` to the bucket, and applies `deploy/aws/fellowship-codex.yaml` to the
+`fellowship-codex` CloudFormation stack.
+
+Two templates are applied by hand in the CloudFormation console:
+
+- `deploy/aws/fellowship-codex-github.yaml`, in the region of the `fellowship-codex` stack. It creates the
+  role the workflow assumes. Save its `RoleArn` output as the repository secret `INFRASTRUCTURE_ROLE_ARN`.
+- `deploy/aws/fellowship-codex-certificate.yaml`, in `us-east-1`. It creates the CDN's certificate, which
+  ACM renews.
+
+The workflow's role cannot change IAM, so a change to the users in `fellowship-codex.yaml` is applied by hand
+too.
 
 ## Without the game
 

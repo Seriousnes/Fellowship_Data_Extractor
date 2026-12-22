@@ -9,7 +9,7 @@
     return;
 }
 
-<PageTitle>@Heading - Fellowship Codex</PageTitle>
+<PageMeta Title="@Heading" Path="@Where" Description="@About" />
 
 <Crumbs Trail="@(new List<(string, string?)> { (Heading, null) })" />
 
@@ -78,6 +78,10 @@ else
             : Results.Chosen is { } chosen
                 ? FellowshipCodex.Label(chosen)
                 : Here?.Label ?? "Search the codex";
+
+    private string About => Here is { } category
+        ? $"Browse and filter Fellowship {string.Join(", ", PublicTypes.In(category).Select(type => type.Label.ToLowerInvariant()))}, with full tooltips."
+        : "Search every hero, ability, talent, item, dungeon and creature in Fellowship.";
 
     private IReadOnlyList<TypeView> Tabs
     {

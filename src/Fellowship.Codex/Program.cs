@@ -108,6 +108,7 @@ app.MapRazorComponents<App>()
 
 CatalogueFilterGate.MapPass(app);
 app.MapCards();
+app.MapEmbeddedTooltips();
 app.MapAdmin(usage);
 
 app.MapGroup(string.Empty).Serve().RequireCors(Serving.Origins).MapApiEndpoints();

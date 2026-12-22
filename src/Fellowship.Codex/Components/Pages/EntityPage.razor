@@ -10,16 +10,8 @@
 
 @if (Readings.Count > 0)
 {
-    <PageTitle>@Name - Fellowship Codex</PageTitle>
-    <HeadContent>
-        <meta property="og:site_name" content="Fellowship Codex" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="@Name" />
-        <meta property="og:url" content="@Nav.ToAbsoluteUri(Ui.Href(Entity))" />
-        @if (Card?.Summary() is { } summary)
-        {
-            <meta property="og:description" content="@summary" />
-        }
+    <PageMeta Title="@($"{Name} - {Titled}")" Path="@Ui.Path(Entity)" Description="@About"
+              SocialTitle="@Name" SocialPath="@Ui.Href(Entity)" SocialDescription="@Card?.Summary()">
         <meta property="og:image" content="@Nav.ToAbsoluteUri(Cards.Address(Ui, Entity, Search, Reading, History.Builds[0]))" />
         <meta property="og:image:type" content="image/png" />
         @if (Card is { } card)
@@ -29,7 +21,7 @@
         }
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="theme-color" content="@(Card?.Colour ?? Ui.NameColour(Entity))" />
-    </HeadContent>
+    </PageMeta>
     <Crumbs Trail="@(new List<(string, string?)> { (PublicTypes.Label(type), Under), (Name, null) })" />
 
     <h1 class="cx-entity-name"
@@ -85,6 +77,11 @@
     private Bearings Here = new();
 
     private string Name => Ui.Name(Entity);
+
+    private string Titled => char.ToUpperInvariant(PublicTypes.Noun(type)[0]) + PublicTypes.Noun(type)[1..];
+
+    private string About =>
+        $"{Name}, {PublicTypes.Noun(type)} in Fellowship{(Card?.Summary() is { } summary ? $": {summary}" : ".")}";
 
     private string Under => PublicTypes.Where(type);
 

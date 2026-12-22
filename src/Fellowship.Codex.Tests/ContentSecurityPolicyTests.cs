@@ -155,7 +155,7 @@ public partial class ContentSecurityPolicyTests(AdminHost host)
 
     private static string[] Directives(string policy) => policy.Split(';', StringSplitOptions.TrimEntries);
 
-    [GeneratedRegex("""<script(?![^>]*\ssrc=)(?![^>]*\stype="application/json")[^>]*>(?<text>[\s\S]*?)</script>""")]
+    [GeneratedRegex("""<script(?![^>]*\ssrc=)(?![^>]*\stype="application/(?:ld\+)?json")[^>]*>(?<text>[\s\S]*?)</script>""")]
     private static partial Regex InlineScript();
 
     [GeneratedRegex("""<[a-zA-Z][^>]*\son[a-z]+\s*=""")]

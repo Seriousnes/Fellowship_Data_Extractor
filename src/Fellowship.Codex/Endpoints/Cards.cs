@@ -44,23 +44,12 @@ public static class Cards
         ICardService cards,
         CancellationToken cancellationToken)
     {
-        if (!EntityTypes.TryParse(slug, out var type) || !PublicTypes.IsListed(type) ||
-            (store.All(type, id) is { Count: > 0 } live ? live : history.Removed(type, id)?.Readings) is not { Count: > 0 } readings)
-        {
-            return Results.NotFound();
-        }
-
         var raw = QueryHelpers.ParseQuery(http.Request.QueryString.Value);
         raw.Remove(Version);
 
-        var hero = raw.TryGetValue(QueryKeys.Key(ReadingParameter.Hero), out var given) ? StatQuery.NullIfEmpty(given.FirstOrDefault()) : null;
-        var wearer = store.Hero(hero);
+        if (PageAddress.Find(slug, id, named, raw, store, history) is not { } page) return Results.NotFound();
 
-        var document = (wearer is null ? null : readings.FirstOrDefault(reading => EntityStore.Reads(reading, wearer)))
-            ?? readings.FirstOrDefault(reading => PublicTypes.Segment(reading) == named)
-            ?? readings[0];
-
-        var card = await cards.Card(document, PageQuery.Read(raw, store, hero, document));
+        var card = await cards.Card(page.Document, PageQuery.Read(raw, store, page.Hero, page.Document));
 
         return Results.File(await cards.Render(card, cancellationToken), "image/png");
     }

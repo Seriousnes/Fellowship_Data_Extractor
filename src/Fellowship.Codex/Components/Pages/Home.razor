@@ -4,7 +4,10 @@
 @inject IMenuService Menus
 @inject ITextureSource Textures
 
-<PageTitle>Fellowship Codex</PageTitle>
+<PageMeta Path="/"
+          Description="Fellowship database: every hero, ability, talent, item, dungeon and creature in the game, with exact tooltips, talent and attunement calculators, and patch notes." />
+
+<StructuredData Data="Website" />
 
 <section class="cx-home">
     <h1 class="cx-home-name">Fellowship <b>Codex</b></h1>
@@ -75,6 +78,14 @@
 </section>
 
 @code {
+    private static readonly IReadOnlyDictionary<string, object> Website = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "WebSite",
+        ["name"] = PageMeta.Site,
+        ["url"] = CodexAddresses.Origin.AbsoluteUri,
+    };
+
     private IReadOnlyList<IGrouping<int?, HeroDocument>> Roles = [];
 
     private IReadOnlyList<List<(MenuLink Top, IReadOnlyList<MenuLink> Links)>> Database = [];

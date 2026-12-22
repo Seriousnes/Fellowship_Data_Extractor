@@ -143,7 +143,9 @@ Resources:
             Principal:
               Service: cloudfront.amazonaws.com
             Action: s3:GetObject
-            Resource: !Sub "arn:aws:s3:::${BucketName}/ui/*"
+            Resource:
+              - !Sub "arn:aws:s3:::${BucketName}/ui/*"
+              - !Sub "arn:aws:s3:::${BucketName}/js/*"
             Condition:
               StringEquals:
                 AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"

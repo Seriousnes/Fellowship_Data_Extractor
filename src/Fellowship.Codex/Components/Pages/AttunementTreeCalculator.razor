@@ -8,7 +8,9 @@
 @using Microsoft.JSInterop
 @inject IJSRuntime Js
 
-<PageTitle>Attunement trees - Fellowship Codex</PageTitle>
+<PageMeta Title="@(Chosen is null ? "Attunement trees" : $"{Chosen} attunement tree")"
+          Path="@(Chosen is null ? Page : $"{Page}/{Uri.EscapeDataString(Chosen.ToLowerInvariant())}")"
+          Description="@($"Plan a Fellowship {(Chosen is null ? "weapon or neck" : Chosen.ToLowerInvariant())} attunement tree and share it as a link.")" />
 
 <Crumbs Trail="@Trail" />
 

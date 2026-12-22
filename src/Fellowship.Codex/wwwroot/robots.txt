@@ -4,6 +4,7 @@ Disallow: /api/
 Disallow: /swagger
 Disallow: /openapi/
 Disallow: /admin
+Disallow: /embed/
 
 # Search, filter, sort, group and paging links make endless query variants of one page.
 # The sitemap names each page once, without a query.
