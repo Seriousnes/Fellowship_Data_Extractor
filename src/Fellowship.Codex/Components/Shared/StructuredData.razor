@@ -1,0 +1,10 @@
+@using System.Text.Json
+@((MarkupString)$"<script type=\"application/ld+json\">{JsonSerializer.Serialize(Data)}</script>")
+
+@code {
+    /// <summary>
+    /// A schema.org object. The serializer's default encoder escapes angle brackets, so no value closes the
+    /// script element.
+    /// </summary>
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, object> Data { get; set; } = default!;
+}

@@ -1,3 +1,5 @@
+@using Fellowship.SDK.Client
+
 <nav class="cx-crumbs" aria-label="Breadcrumb">
     <ol>
         <li><a href="/">Database</a></li>
@@ -17,6 +19,29 @@
     </ol>
 </nav>
 
+<StructuredData Data="Listed" />
+
 @code {
     [Parameter, EditorRequired] public IReadOnlyList<(string Label, string? Href)> Trail { get; set; } = [];
+
+    // The last crumb is the page itself, so it has no address.
+    private IReadOnlyDictionary<string, object> Listed => new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "BreadcrumbList",
+        ["itemListElement"] = Trail
+            .Where((crumb, index) => crumb.Href is not null || index == Trail.Count - 1)
+            .Prepend(("Database", "/"))
+            .Select((crumb, index) => Item(index + 1, crumb.Item1, crumb.Item2))
+            .ToArray(),
+    };
+
+    private static Dictionary<string, object> Item(int position, string label, string? href)
+    {
+        var item = new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = position, ["name"] = label };
+
+        if (href is not null) item["item"] = new Uri(CodexAddresses.Origin, href).AbsoluteUri;
+
+        return item;
+    }
 }

@@ -3,7 +3,8 @@
 @inject IEntityStoreService Store
 @inject ITextureSource Textures
 
-<PageTitle>@Label - Fellowship Codex</PageTitle>
+<PageMeta Title="@Label" Path="@Href"
+          Description="Every hero in Fellowship, with abilities, talents, legendary items and starting stats." />
 
 <Crumbs Trail="@(new List<(string, string?)> { (Label, null) })" />
 

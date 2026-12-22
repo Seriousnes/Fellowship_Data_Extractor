@@ -7,7 +7,9 @@
 @using Microsoft.JSInterop
 @inject IJSRuntime Js
 
-<PageTitle>Talent calculator - Fellowship Codex</PageTitle>
+<PageMeta Title="@(Wearer is null ? "Talent calculator" : $"{Wearer.Name} talent calculator")"
+          Path="@(Wearer is null ? Page : Address(Wearer.Name, null))"
+          Description="@($"Plan {(Wearer is null ? "a hero’s" : $"{Wearer.Name}’s")} talents in Fellowship with full tooltips, and share the build as a link.")" />
 
 <Crumbs Trail="@Trail" />
 
