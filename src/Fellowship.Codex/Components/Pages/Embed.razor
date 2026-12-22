@@ -1,0 +1,66 @@
+@page "/embed"
+@using Fellowship.SDK.Client
+@inject ICodexViewService Ui
+@inject IEntityStoreService Store
+
+<PageMeta Title="@Label" Path="@Href"
+          Description="Add Fellowship tooltips to your own site. One script gives every link to an item, ability, talent or creature its tooltip on hover." />
+
+<Crumbs Trail="@Trail" />
+
+<h1>@Label</h1>
+
+<Panel Head="Add the script">
+    <Copy>Add this once to each page, or to your site’s template.</Copy>
+    <pre class="cx-embed-code"><code>@Script</code></pre>
+    <button type="button" class="cx-act" data-copy="@Script">Copy</button>
+</Panel>
+
+@if (Example is { } example)
+{
+    <Panel Head="Link to the codex">
+        <Copy>
+            Link to any page here except a hero’s: <EntityLink Entity="example" />. A link copied from an item you have
+            customised keeps your changes.
+        </Copy>
+        <pre class="cx-embed-code"><code>@Link(example)</code></pre>
+        <button type="button" class="cx-act" data-copy="@Link(example)">Copy</button>
+    </Panel>
+}
+
+<Panel Head="Content Security Policy">
+    <Copy>If your site sends a Content-Security-Policy header, add these sources to it.</Copy>
+    <pre class="cx-embed-code"><code>@Policy</code></pre>
+</Panel>
+
+@code {
+    public const string Href = "/embed";
+
+    public const string Label = "Tooltips for your site";
+
+    private static readonly IReadOnlyList<(string Label, string? Href)> Trail = [(Label, null)];
+
+    private static readonly string Origin = CodexAddresses.Origin.AbsoluteUri.TrimEnd('/');
+
+    private static readonly string Cdn = CodexAddresses.Cdn.AbsoluteUri.TrimEnd('/');
+
+    /// <summary>The address the deploy workflow publishes <c>cdn/js/tooltips.js</c> at.</summary>
+    public static readonly string ScriptAddress = $"{Cdn}/js/tooltips.js";
+
+    private static readonly string Script = $"<script src=\"{ScriptAddress}\" async></script>";
+
+    private static readonly string Policy =
+        $"""
+        script-src {Cdn}
+        connect-src {Origin}
+        img-src {Cdn}
+        style-src 'unsafe-inline'
+        """;
+
+    private EntityDocument? Example;
+
+    protected override void OnInitialized() =>
+        Example = Store.Entities.OfType<TalentDocument>().FirstOrDefault(talent => talent.Name is not null);
+
+    private string Link(EntityDocument document) => $"<a href=\"{Origin}{Ui.Path(document)}\">{Ui.Name(document)}</a>";
+}

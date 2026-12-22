@@ -1,0 +1,9 @@
+.cx-embed-code {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    font: 13px/1.6 var(--mono);
+
+    & + .cx-act { background: none; font: inherit; font-weight: 700; cursor: pointer; }
+}

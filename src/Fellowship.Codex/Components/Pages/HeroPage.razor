@@ -7,7 +7,12 @@
 
 @if (Entity is not null)
 {
-    <PageTitle>@Name - Fellowship Codex</PageTitle>
+    <PageMeta Title="@Name" Path="@Ui.Path(Entity)" Description="@About">
+        @if (Entity.Portrait is { } shared)
+        {
+            <meta property="og:image" content="@Nav.ToAbsoluteUri(Textures.Address(shared, TextureSize.Large))" />
+        }
+    </PageMeta>
     <Crumbs Trail="@(new List<(string, string?)> { (Heroes.Label, Heroes.Href), (Name, null) })" />
 
     <div class="cx-hero-head">
@@ -103,6 +108,9 @@
     private IReadOnlyList<(string Label, string Value, string? Unit, string? Href, TooltipLink? Tip)> Facts = [];
 
     private string Name => Ui.Name(Entity!);
+
+    private string About =>
+        $"{Name}{(Entity!.Title is { } title ? $", {title}" : null)}: abilities, talents, legendary items and starting stats for the Fellowship hero.";
 
     private string Calculator => $"{ToolPages.Talents}/{Uri.EscapeDataString(Name.ToLowerInvariant())}";
 

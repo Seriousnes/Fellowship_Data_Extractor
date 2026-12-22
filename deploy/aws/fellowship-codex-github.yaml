@@ -1,0 +1,143 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  IAM role the deploy workflow assumes through GitHub's OIDC provider to apply
+  fellowship-codex.yaml. The role cannot change IAM, so a change to this
+  template or to the users in fellowship-codex.yaml is applied by an
+  administrator.
+
+Parameters:
+  GitHubSubject:
+    Type: String
+    Default: repo:Seriousnes@6109344/Fellowship_Data_Extractor@1324934754:ref:refs/heads/master
+    Description: Subject claim of the workflow's token. GitHub puts the owner id and the repository id in it.
+  OidcProviderArn:
+    Type: String
+    Default: ""
+    Description: ARN of the account's token.actions.githubusercontent.com provider. Leave it empty to create the provider.
+  StackName:
+    Type: String
+    Default: fellowship-codex
+    Description: Name of the stack the workflow updates.
+  BucketName:
+    Type: String
+    Default: fellowship-codex
+    Description: Name of the bucket in that stack.
+  RecordName:
+    Type: String
+    Default: codex.fellowshipanalyzer.com
+    Description: Hostname that serves the codex. The role can change records at this name and below it.
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: Id of the Route 53 public hosted zone for the domain.
+
+Conditions:
+  CreateProvider: !Equals [!Ref OidcProviderArn, ""]
+
+Resources:
+  OidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateProvider
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: fellowship-codex-infrastructure
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If [CreateProvider, !Ref OidcProvider, !Ref OidcProviderArn]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      Policies:
+        - PolicyName: update-codex-stack
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: UpdateStack
+                Effect: Allow
+                Action:
+                  - cloudformation:DescribeStacks
+                  - cloudformation:DescribeEvents
+                  - cloudformation:CreateChangeSet
+                  - cloudformation:DescribeChangeSet
+                  - cloudformation:ExecuteChangeSet
+                  - cloudformation:DeleteChangeSet
+                Resource:
+                  - !Sub "arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${StackName}/*"
+                  - !Sub "arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:changeSet/${StackName}-CS/*"
+              - Sid: ReadTemplateParameters
+                Effect: Allow
+                Action: cloudformation:GetTemplateSummary
+                Resource: "*"
+              - Sid: ConfigureBucket
+                Effect: Allow
+                Action:
+                  - s3:GetBucket*
+                  - s3:Get*Configuration
+                  - s3:PutBucket*
+                  - s3:Put*Configuration
+                Resource: !Sub "arn:aws:s3:::${BucketName}"
+              - Sid: ConfigureDistribution
+                Effect: Allow
+                Action:
+                  - cloudfront:GetDistribution
+                  - cloudfront:GetDistributionConfig
+                  - cloudfront:UpdateDistribution
+                  - cloudfront:ListTagsForResource
+                  - cloudfront:TagResource
+                  - cloudfront:UntagResource
+                Resource: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/*"
+              - Sid: ConfigureDistributionPolicies
+                Effect: Allow
+                Action:
+                  - cloudfront:CreateCachePolicy
+                  - cloudfront:GetCachePolicy
+                  - cloudfront:UpdateCachePolicy
+                  - cloudfront:DeleteCachePolicy
+                  - cloudfront:CreateResponseHeadersPolicy
+                  - cloudfront:GetResponseHeadersPolicy
+                  - cloudfront:UpdateResponseHeadersPolicy
+                  - cloudfront:DeleteResponseHeadersPolicy
+                  - cloudfront:CreateOriginAccessControl
+                  - cloudfront:GetOriginAccessControl
+                  - cloudfront:UpdateOriginAccessControl
+                  - cloudfront:DeleteOriginAccessControl
+                Resource:
+                  - !Sub "arn:aws:cloudfront::${AWS::AccountId}:cache-policy/*"
+                  - !Sub "arn:aws:cloudfront::${AWS::AccountId}:response-headers-policy/*"
+                  - !Sub "arn:aws:cloudfront::${AWS::AccountId}:origin-access-control/*"
+              - Sid: ChangeCodexRecords
+                Effect: Allow
+                Action: route53:ChangeResourceRecordSets
+                Resource: !Sub "arn:aws:route53:::hostedzone/${HostedZoneId}"
+                Condition:
+                  ForAllValues:StringLike:
+                    route53:ChangeResourceRecordSetsNormalizedRecordNames:
+                      - !Ref RecordName
+                      - !Sub "*.${RecordName}"
+              - Sid: ReadRecords
+                Effect: Allow
+                Action:
+                  - route53:GetHostedZone
+                  - route53:ListResourceRecordSets
+                Resource: !Sub "arn:aws:route53:::hostedzone/${HostedZoneId}"
+              - Sid: WaitForRecords
+                Effect: Allow
+                Action: route53:GetChange
+                Resource: arn:aws:route53:::change/*
+
+Outputs:
+  RoleArn:
+    Description: Value of the repository secret INFRASTRUCTURE_ROLE_ARN.
+    Value: !GetAtt DeployRole.Arn

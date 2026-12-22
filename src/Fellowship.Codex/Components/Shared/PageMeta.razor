@@ -1,0 +1,37 @@
+@using Fellowship.SDK.Client
+@inject NavigationManager Nav
+
+<PageTitle>@(Title is null ? Site : $"{Title} - {Site}")</PageTitle>
+<HeadContent>
+    <meta name="description" content="@Description" />
+    <link rel="canonical" href="@(new Uri(CodexAddresses.Origin, Path).AbsoluteUri)" />
+    <meta property="og:site_name" content="@Site" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@(SocialTitle ?? Title ?? Site)" />
+    <meta property="og:url" content="@Nav.ToAbsoluteUri(SocialPath ?? Path)" />
+    <meta property="og:description" content="@(SocialDescription ?? Description)" />
+    @ChildContent
+</HeadContent>
+
+@code {
+    public const string Site = "Fellowship Codex";
+
+    /// <summary>The page's name, with no site name. Home has none.</summary>
+    [Parameter] public string? Title { get; set; }
+
+    [Parameter, EditorRequired] public string Description { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The path search engines index the page under, with no query. The canonical link has the public origin, so a page
+    /// served under another host still names it.
+    /// </summary>
+    [Parameter, EditorRequired] public string Path { get; set; } = "/";
+
+    [Parameter] public string? SocialTitle { get; set; }
+
+    [Parameter] public string? SocialPath { get; set; }
+
+    [Parameter] public string? SocialDescription { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

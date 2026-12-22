@@ -8,7 +8,10 @@
 @inject ITextureSource Textures
 @inject NavigationManager Nav
 
-<PageTitle>@Heading - Fellowship Codex</PageTitle>
+<PageMeta Title="@Heading" Path="@(Build is not null && Here is { } shown ? Address(shown.Build) : Href)"
+          Description="@(Here is { } noted
+              ? $"Every item, ability, talent and creature changed in Fellowship build {Notes.Label(noted.Build)}, compared with build {Notes.Label(noted.Previous)}."
+              : "Changes to items, abilities, talents and creatures in each Fellowship build.")" />
 
 <Crumbs Trail="@Trail" />
 
