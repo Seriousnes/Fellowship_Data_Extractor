@@ -42,13 +42,18 @@
 
     private static readonly string Origin = CodexAddresses.Origin.AbsoluteUri.TrimEnd('/');
 
-    private static readonly string Script = $"<script src=\"{Origin}/js/tooltips.js\" async></script>";
+    private static readonly string Cdn = CodexAddresses.Cdn.AbsoluteUri.TrimEnd('/');
+
+    /// <summary>The address the deploy workflow publishes <c>cdn/js/tooltips.js</c> at.</summary>
+    public static readonly string ScriptAddress = $"{Cdn}/js/tooltips.js";
+
+    private static readonly string Script = $"<script src=\"{ScriptAddress}\" async></script>";
 
     private static readonly string Policy =
         $"""
-        script-src {Origin}
+        script-src {Cdn}
         connect-src {Origin}
-        img-src {CodexAddresses.Cdn.AbsoluteUri.TrimEnd('/')}
+        img-src {Cdn}
         style-src 'unsafe-inline'
         """;
 

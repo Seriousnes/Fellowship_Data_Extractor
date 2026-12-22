@@ -8,7 +8,7 @@ using Fellowship.Codex.Services;
 namespace Fellowship.Codex.Endpoints;
 
 /// <summary>
-/// Tooltips for <c>js/tooltips.js</c>, the script other sites load. The address is an entity page's path
+/// Tooltips for <c>cdn/js/tooltips.js</c>, the script other sites load. The address is an entity page's path
 /// and query under <c>/embed</c>, so a link to a crafted item has that item's tooltip. The request is a GET with no added
 /// header, so a browser sends it to another origin with no preflight and keeps the response.
 /// </summary>

@@ -1,16 +1,16 @@
 // Fellowship Codex tooltips for other sites. Each link to a codex entity page has the entity's tooltip on
 // hover and on keyboard focus:
 //
-//     <script src="https://codex.fellowshipanalyzer.com/js/tooltips.js" async></script>
+//     <script src="https://cdn.codex.fellowshipanalyzer.com/js/tooltips.js" async></script>
 //
-// Links added to the page later have tooltips too. A tap follows the link.
+// Links added to the page later have tooltips too. A tap follows the link. A data-codex attribute on the script
+// element names another codex origin, such as a local one.
 (() => {
-    const script = document.currentScript;
-    if (!script?.src || window.fellowshipCodexTooltips) return;
+    if (window.fellowshipCodexTooltips) return;
 
     window.fellowshipCodexTooltips = true;
 
-    const origin = new URL(script.src).origin;
+    const origin = new URL(document.currentScript?.dataset.codex ?? 'https://codex.fellowshipanalyzer.com').origin;
 
     const PAGE = /^\/([a-z-]+)\/(\d+)(?:\/([a-z0-9-]+))?\/?$/;
     const NO_TOOLTIP = new Set(['hero', 'patch-notes']);

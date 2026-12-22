@@ -40,6 +40,19 @@ public class DeployWorkflowTests
         Assert.Equal(TextureSizes.Folder, Prefix("TEXTURES"));
     }
 
+    [Fact]
+    public void The_workflow_publishes_the_tooltip_script_at_the_address_the_embed_page_gives()
+    {
+        var key = Prefix("SCRIPT");
+
+        Assert.Equal(Components.Pages.Embed.ScriptAddress, Prefix("SCRIPT_URL"));
+        Assert.EndsWith($"/{key}", Components.Pages.Embed.ScriptAddress, StringComparison.Ordinal);
+        Assert.True(File.Exists(Path.Combine(Project.Repository, "cdn", key)));
+        Assert.Contains(
+            $"/{key.Split('/')[0]}/*\"",
+            File.ReadAllText(Path.Combine(Project.Repository, "deploy", "aws", "fellowship-codex.yaml")));
+    }
+
     private static readonly string[] Robots =
         File.ReadAllLines(Path.Combine(Project.Folder, "wwwroot", "robots.txt"));
 

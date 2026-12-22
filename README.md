@@ -30,10 +30,10 @@ dotnet run --project src/FellowshipExtractor.AppHost
 ## Show tooltips on your own site
 
 ```html
-<script src="https://codex.fellowshipanalyzer.com/js/tooltips.js" async></script>
+<script src="https://cdn.codex.fellowshipanalyzer.com/js/tooltips.js" async></script>
 ```
 
-Each link to a codex page, except a hero's, then has its tooltip on hover. See
+The script is `cdn/js/tooltips.js`, and a deploy publishes it to the bucket. Each link to a codex page, except a hero's, then has its tooltip on hover. See
 [codex.fellowshipanalyzer.com/embed](https://codex.fellowshipanalyzer.com/embed).
 
 ## Use the MCP server
