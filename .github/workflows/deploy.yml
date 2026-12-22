@@ -198,10 +198,34 @@ jobs:
           TAG: ${{ steps.image.outputs.tag }}
         run: ssh -o BatchMode=yes "$REMOTE" bash -s -- "$IMAGE" "$TAG" < deploy/server/prune.sh
 
+  # A template with no change leaves the stack as it is. The stack keeps the parameter values it already has.
+  infrastructure:
+    if: ${{ !inputs.tag }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Assume the infrastructure role
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.INFRASTRUCTURE_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Apply the CloudFormation template
+        uses: aws-actions/aws-cloudformation-github-deploy@v2
+        with:
+          name: fellowship-codex
+          template: deploy/aws/fellowship-codex.yaml
+          capabilities: CAPABILITY_NAMED_IAM
+          use-previous-parameter-values: true
+
   # The script calls the codex, so it is published once the codex it calls has answered. A redeploy of an earlier
   # image leaves the script in place.
   script:
-    needs: deploy
+    needs: [deploy, infrastructure]
     if: ${{ !inputs.tag }}
     runs-on: ubuntu-latest
     permissions:
@@ -224,7 +248,7 @@ jobs:
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SCRIPT_URL" || true)
           if [ "$code" != "200" ]; then
-            echo "$SCRIPT_URL answered $code. A 403 means the bucket policy in deploy/aws/fellowship-codex.yaml is not applied: run deploy/aws/provision.ps1." >&2
+            echo "$SCRIPT_URL answered $code. A 403 means the bucket policy in deploy/aws/fellowship-codex.yaml does not let CloudFront read $SCRIPT." >&2
             exit 1
           fi
           echo "$SCRIPT_URL answered 200."
