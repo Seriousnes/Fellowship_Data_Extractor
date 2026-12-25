@@ -3,14 +3,17 @@
 //
 //     <script src="https://cdn.codex.fellowshipanalyzer.com/js/tooltips.js" async></script>
 //
-// Links added to the page later have tooltips too. A tap follows the link. A data-codex attribute on the script
-// element names another codex origin, such as a local one.
+// Links added to the page later have tooltips too. A tap opens the tooltip over the whole screen, with a button to
+// the link's address. With data-mobile="false" on the script element, a tap follows the link. A data-codex attribute
+// on the script element names another codex origin, such as a local one.
 (() => {
     if (window.fellowshipCodexTooltips) return;
 
     window.fellowshipCodexTooltips = true;
 
-    const origin = new URL(document.currentScript?.dataset.codex ?? 'https://codex.fellowshipanalyzer.com').origin;
+    const script = document.currentScript;
+    const mobile = script?.dataset.mobile !== 'false';
+    const origin = new URL(script?.dataset.codex ?? 'https://codex.fellowshipanalyzer.com').origin;
 
     const PAGE = /^\/([a-z-]+)\/(\d+)(?:\/([a-z0-9-]+))?\/?$/;
     const NO_TOOLTIP = new Set(['hero', 'patch-notes']);
@@ -27,6 +30,7 @@
     const STYLE = `
 :host { all: initial !important; display: block !important; position: fixed !important; left: 0 !important;
   top: 0 !important; z-index: 2147483000 !important; pointer-events: none !important }
+:host([data-modal]) { pointer-events: auto !important }
 :host([hidden]) { display: none !important }
 .at { width: max-content; max-width: calc(100vw - 16px); filter: drop-shadow(0 6px 14px #00000073) }
 `;
@@ -39,6 +43,11 @@
     let pointer = null;
     let waiting = 0;
     let following = 0;
+
+    // True from the tap until the tooltip closes, so a tooltip still being requested is modal too.
+    let modal = false;
+    let taps = 0;
+    let overflow = null;
 
     function address(link) {
         let url;
@@ -101,22 +110,56 @@
         content.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     }
 
-    async function draw(link, url) {
-        const html = await fetched(url);
-
-        if (html === null || current !== link || !link.isConnected) return;
-
+    function fill(html, name) {
         const root = box().shadowRoot;
         const style = document.createElement('style');
         style.textContent = STYLE;
 
         content = document.createElement('div');
-        content.className = 'at';
+        content.className = name;
         content.innerHTML = html;
 
+        layer.toggleAttribute('data-modal', modal);
         layer.hidden = false;
         root.replaceChildren(style, content);
+    }
+
+    async function draw(link, url) {
+        const html = await fetched(url);
+
+        if (html === null || modal || current !== link || !link.isConnected) return;
+
+        fill(html, 'at');
         place();
+    }
+
+    // The tap's own navigation is prevented before the request, so a link with no tooltip is followed here.
+    async function present(link, url) {
+        hide();
+
+        modal = true;
+
+        const tap = ++taps;
+        const html = await fetched(`${url}${url.includes('?') ? '&' : '?'}mobile=true`);
+
+        if (!modal || tap !== taps) return;
+
+        if (html === null) {
+            hide();
+            window.location.assign(link.href);
+            return;
+        }
+
+        fill(html, 'over');
+
+        const open = content.querySelector('.open');
+        if (open) open.href = link.href;
+
+        const { style } = document.documentElement;
+        overflow = [style.getPropertyValue('overflow'), style.getPropertyPriority('overflow')];
+        style.setProperty('overflow', 'hidden', 'important');
+
+        content.querySelector('.shut')?.focus();
     }
 
     function show(link, at) {
@@ -136,6 +179,12 @@
         window.clearTimeout(waiting);
         current = null;
         pointer = null;
+        modal = false;
+
+        if (overflow) {
+            document.documentElement.style.setProperty('overflow', ...overflow);
+            overflow = null;
+        }
 
         if (layer) {
             layer.hidden = true;
@@ -143,11 +192,19 @@
         }
     }
 
+    function leave() {
+        if (!modal && !pointer) hide();
+    }
+
+    // Some browsers give a click event no pointerType. Their clicks are taps where the device has no hover.
+    const tapped = event =>
+        event.pointerType ? event.pointerType !== 'mouse' : !window.matchMedia('(hover: hover)').matches;
+
     // The composed path reaches a link inside another component's open shadow root.
     const linkOf = event => event.composedPath().find(node => node instanceof HTMLAnchorElement && node.href);
 
     document.addEventListener('pointerover', event => {
-        if (event.pointerType !== 'mouse') return;
+        if (event.pointerType !== 'mouse' || modal) return;
 
         const link = linkOf(event);
         if (link) show(link, { x: event.clientX, y: event.clientY });
@@ -167,21 +224,50 @@
         });
     }, { passive: true });
 
-    document.documentElement.addEventListener('pointerleave', hide);
+    document.documentElement.addEventListener('pointerleave', () => {
+        if (!modal) hide();
+    });
 
     document.addEventListener('focusin', event => {
+        if (modal) return;
+
         const link = linkOf(event);
         if (link?.matches(':focus-visible')) show(link, null);
     });
 
-    document.addEventListener('focusout', () => {
-        if (!pointer) hide();
-    });
+    document.addEventListener('focusout', leave);
 
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') hide();
     });
 
-    document.addEventListener('click', hide, true);
-    window.addEventListener('scroll', () => { if (!pointer) hide(); }, { capture: true, passive: true });
+    document.addEventListener('click', event => {
+        const path = event.composedPath();
+
+        if (modal && layer && path.includes(layer)) {
+            if (path[0].hasAttribute('data-dismiss')) {
+                event.preventDefault();
+                event.stopPropagation();
+                hide();
+            } else if (path.some(node => node instanceof Element && node.matches('.open'))) {
+                hide();
+            }
+
+            return;
+        }
+
+        const link = mobile && tapped(event) ? linkOf(event) : null;
+        const url = link ? address(link) : null;
+
+        if (!url) {
+            hide();
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        present(link, url);
+    }, true);
+
+    window.addEventListener('scroll', leave, { capture: true, passive: true });
 })();
