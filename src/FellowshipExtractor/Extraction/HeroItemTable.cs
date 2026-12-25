@@ -52,6 +52,8 @@ public sealed class HeroItemTable
 
     private readonly AbstractFileProvider _provider;
     private readonly ArmorTypes _armor;
+    public const string UniqueField = "IsUniqueEquippable";
+
     private readonly ItemSlotNames _slots;
     private readonly VisualCollections _visuals;
     private readonly RarityNames _rarities;
@@ -125,7 +127,7 @@ public sealed class HeroItemTable
             ArmorType = _armor.Label(PropertyWalk.Get(row, "ArmorType")?.GenericValue),
             Stats = [.. primary, .. Template(row, "SecondaryStatsWeightsTemplate", primaryPool: false)],
             Heroes = heroes,
-            UniqueEquipped = PropertyWalk.Get(row, "IsUniqueEquippable")?.GenericValue is true,
+            UniqueEquipped = PropertyWalk.Get(row, UniqueField)?.GenericValue is true,
             Rarity = Rarity(row),
             IconPath = Icon(row, slot?.Type),
             Tags = PropertyWalk.GetTags(row, TagsField) ?? [],

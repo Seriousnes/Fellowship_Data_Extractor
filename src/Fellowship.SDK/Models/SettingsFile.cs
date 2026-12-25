@@ -112,6 +112,9 @@ public sealed record SettingsFile
 
     public IReadOnlyList<LeagueEntry> Leagues { get; init; } = [];
 
+    /// <summary>The run reward table of each league kind.</summary>
+    public IReadOnlyList<RunRewardEntry> RunRewards { get; init; } = [];
+
     public IReadOnlyList<AttunementTreeEntry> AttunementTrees { get; init; } = [];
 
     public IReadOnlyList<AttunementNodeUpgradeCost> AttunementNodeUpgradeCosts { get; init; } = [];

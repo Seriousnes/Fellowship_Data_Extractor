@@ -49,6 +49,10 @@ public sealed record ItemSettingsFile
     public IReadOnlyDictionary<string, double> ItemGemPowers { get; init; } =
         new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>The first item level each slot's items drop at, by slot name. A slot with no entry has no minimum.</summary>
+    public IReadOnlyDictionary<string, int> ItemTypeStartsDropAtItemLevel { get; init; } =
+        new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
     public ItemPowerPotential PowerPotential { get; init; } = new();
 
     public Curve? StatEnchantPower { get; init; }

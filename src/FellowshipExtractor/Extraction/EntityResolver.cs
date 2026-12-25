@@ -327,7 +327,8 @@ public sealed class EntityResolver
             new EnemySettings(provider, _assets, _constants, _presets),
             StaggerComponent.Read(provider, _constants),
             GameModeRespawn.Read(provider, _assets, _constants),
-            SpiritPointGains.Read(provider, _constants));
+            SpiritPointGains.Read(provider, _constants),
+            RunRewards.Read(provider, Leagues, rarities));
 
         EffectIcons = new EffectIconSources(
             _tags, _effectNames, Presentation, tag => LoadDefaultObject(FindAsset(tag.Name)));
@@ -453,6 +454,8 @@ public sealed class EntityResolver
                 ? SlotNames.ByOrdinal(PropertyWalk.AsOrdinal(PropertyWalk.Get(cdo, SlotOrdinalField)?.GenericValue) ?? 0)?.Shipped
                 : null,
             GemSlot = RuleSets.HasGemSocket(ruleSet) ? true : null,
+            UniqueEquipped = IsDynamicDefinition(asset) && cdo is not null &&
+                PropertyWalk.Get(cdo, HeroItemTable.UniqueField)?.GenericValue is true ? true : null,
             AttunementTree = cdo is null ? null : AttunementTrees.Named(PropertyWalk.GetString(cdo, AttunementTrees.ItemField)),
             RuleSet = ruleSet is null ? null : ShortRuleSet(ruleSet),
             Rarities = cdo is null ? null : Empty(DynamicVisuals.Rarities(cdo)),
@@ -1580,7 +1583,7 @@ public sealed class EntityResolver
             ArmorType = item.ArmorType,
             EnabledInGame = item.EnabledInGame ? entity.EnabledInGame : false,
             Stats = entity.Stats ?? Empty(item.Stats),
-            UniqueEquipped = item.UniqueEquipped ? true : null,
+            UniqueEquipped = item.UniqueEquipped ? true : entity.UniqueEquipped,
             Rarities = entity.Rarities ?? (item.Rarity is { } rarity ? [rarity] : null),
             Heroes = Empty([.. item.Heroes.Select(hero => Heroes.Shipped(hero) ?? hero)]),
             Icon = entity.Icon ?? IconName(texture, icons, item.Rarity),
