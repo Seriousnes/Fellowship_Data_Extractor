@@ -88,6 +88,19 @@ public sealed class RunRewardTests
     }
 
     [Fact]
+    public void ARunHasItsBaseGearRolls()
+    {
+        Assert.All(Settings.RunRewards, entry => Assert.Equal(new RunRewardGearRolls(1, 1), entry.GearRolls));
+
+        foreach (var kind in new[] { LeagueKind.Eternal, LeagueKind.Pinnacle })
+        {
+            Assert.Equal(new RunRewardGearRolls(2, 2), Entry(kind).GearRollsByLevelType?["Dungeon"]);
+        }
+
+        Assert.Null(Entry(LeagueKind.Casual).GearRollsByLevelType);
+    }
+
+    [Fact]
     public void ARarityWeightIsKeyedByARarityName()
     {
         var names = Settings.Rarities.Select(rarity => rarity.Name).ToArray();

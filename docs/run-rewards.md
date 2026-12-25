@@ -16,7 +16,9 @@ Gear rolls of a completed run, their item levels and their rarity weights.
 | `itemLevelIncrease` | `Gear.ItemLevelIncrease.Low`, `.High` | Item level increase of a casual gear roll |
 | `itemLevelCap` | `Gear.ItemLevel.Cap` | Highest item level of a casual gear roll |
 | `rarityWeights` | `Gear.Rarity.*` | Weight of each rarity, by its `name` in `rarities` |
-| `extraGearRolls` | `ExtraGearRolls` | Gear rolls added to the base rolls |
+| `gearRolls` | | Base `low` and `high` gear rolls of a run, from the shipping binary |
+| `gearRollsByLevelType` | | Base gear rolls in place of `gearRolls`, by the dungeon's `levelType` |
+| `extraGearRolls` | `ExtraGearRolls` | Low gear rolls added to the base rolls, rounded down |
 
 Each curve has the asset's keys as `points` and its `interpolation`. A field is absent where the table has no row for it.
 
@@ -49,6 +51,14 @@ for Eternal and Pinnacle:
 It then adds one Low roll for each `n` from 1 where `ExtraGearRolls >= n` at the run's difficulty.
 
 A casual run has one Low and one High roll.
+
+`RunRewards.cs` has these counts as constants. Decode the routines again on a new build before relying on them.
+
+## Page
+
+`/tools/run-rewards` has one table for each entry of `runRewards`. Consecutive difficulties with equal rewards share a row.
+The Legendary item level is blank where the Legendary weight is 0. The last table has each start level of
+`itemTypeStartsDropAtItemLevel` with the first Eternal difficulty whose High item level is at least that level.
 
 ## Item level of a roll
 

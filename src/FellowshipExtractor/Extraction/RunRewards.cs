@@ -15,6 +15,16 @@ public static class RunRewards
     private const string CapRow = ItemLevelRow + "Cap";
     private const string RarityRow = "Gear.Rarity.";
     private const string ExtraRollsRow = "ExtraGearRolls";
+    private const string DungeonLevelType = "Dungeon";
+
+    /// <summary>
+    /// Base rolls of <c>UCRContractSuccessDroptableGenerator::CreateHeroItemGroups</c> and the casual droptable in the
+    /// shipping binary. docs/run-rewards.md has the addresses.
+    /// </summary>
+    private static readonly RunRewardGearRolls BaseRolls = new(1, 1);
+
+    private static readonly IReadOnlyDictionary<string, RunRewardGearRolls> BaseRollsByLevelType =
+        new Dictionary<string, RunRewardGearRolls>(StringComparer.Ordinal) { [DungeonLevelType] = new(2, 2) };
 
     public static IReadOnlyList<RunRewardEntry> Read(AbstractFileProvider provider, Leagues leagues, RarityNames rarities)
     {
@@ -68,6 +78,8 @@ public static class RunRewards
             ItemLevelIncrease = Levels(IncreaseRow),
             ItemLevelCap = Row(CapRow),
             RarityWeights = weights.Count > 0 ? weights : null,
+            GearRolls = BaseRolls,
+            GearRollsByLevelType = kind == LeagueKind.Casual ? null : BaseRollsByLevelType,
             ExtraGearRolls = Row(ExtraRollsRow),
         };
 

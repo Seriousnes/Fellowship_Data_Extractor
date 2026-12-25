@@ -1985,6 +1985,16 @@
           ]
         }
       },
+      "gearRolls": {
+        "low": 1,
+        "high": 1
+      },
+      "gearRollsByLevelType": {
+        "Dungeon": {
+          "low": 2,
+          "high": 2
+        }
+      },
       "extraGearRolls": {
         "interpolation": "RCIM_Linear",
         "points": [
@@ -2183,6 +2193,16 @@
           ]
         }
       },
+      "gearRolls": {
+        "low": 1,
+        "high": 1
+      },
+      "gearRollsByLevelType": {
+        "Dungeon": {
+          "low": 2,
+          "high": 2
+        }
+      },
       "extraGearRolls": {
         "interpolation": "RCIM_Linear",
         "points": [
@@ -2275,6 +2295,10 @@
             "value": 315
           }
         ]
+      },
+      "gearRolls": {
+        "low": 1,
+        "high": 1
       }
     }
   ],

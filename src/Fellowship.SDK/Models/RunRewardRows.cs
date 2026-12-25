@@ -24,8 +24,20 @@ public sealed record RunRewardEntry(
     /// <summary>Weights by <see cref="RarityEntry.Name"/>.</summary>
     public IReadOnlyDictionary<string, Curve>? RarityWeights { get; init; }
 
+    /// <summary>Gear rolls of a run before <see cref="ExtraGearRolls"/>, from the shipping binary.</summary>
+    public RunRewardGearRolls GearRolls { get; init; } = new(0, 0);
+
+    /// <summary>
+    /// Gear rolls in place of <see cref="GearRolls"/>, by <see cref="Documents.DungeonDocument.LevelType"/>.
+    /// </summary>
+    public IReadOnlyDictionary<string, RunRewardGearRolls>? GearRollsByLevelType { get; init; }
+
+    /// <summary>Low gear rolls added to <see cref="GearRolls"/>, rounded down.</summary>
     public Curve? ExtraGearRolls { get; init; }
 }
+
+/// <summary>Rolls at the Low and at the High item level.</summary>
+public sealed record RunRewardGearRolls(int Low, int High);
 
 /// <summary>A league by its <see cref="LeagueEntry.Name"/> and <see cref="LeagueEntry.Tag"/>, with the difficulties its table is read at.</summary>
 public sealed record RunRewardLeague(string Name, string Tag, IReadOnlyList<int> Difficulties);

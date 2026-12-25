@@ -1,0 +1,174 @@
+@page "/tools/run-rewards"
+@using Fellowship.SDK.Models
+@inject IEntityStoreService Store
+@inject IDesignTokenService Tokens
+
+<PageMeta Title="Run rewards" Path="@ToolPages.RunRewards"
+          Description="Item levels, gear rolls and rarity weights of Fellowship runs at each Eternal, Pinnacle and Casual difficulty, and the item level each item type starts dropping at." />
+
+<Crumbs Trail="@Trail" />
+
+<h1>Run rewards</h1>
+
+@foreach (var table in Tables)
+{
+    <Panel Head="@table.Entry.Kind.ToString()">
+        <div class="cx-rr-scroll">
+            <table class="cx-rr">
+                <thead>
+                    <tr>
+                        <th rowspan="2" scope="col" class="cx-rr-name">Difficulty</th>
+                        <th colspan="3" scope="colgroup" class="cx-rr-group">Item level</th>
+                        <th colspan="@table.LevelTypes.Count" scope="colgroup" class="cx-rr-group">Gear rolls</th>
+                        <th colspan="@table.Rarities.Count" scope="colgroup" class="cx-rr-group">Rarity weight</th>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="cx-rr-n">Low</th>
+                        <th scope="col" class="cx-rr-n">High</th>
+                        <th scope="col" class="cx-rr-n">Legendary</th>
+                        @foreach (var type in table.LevelTypes)
+                        {
+                            <th scope="col" class="cx-rr-n">@type</th>
+                        }
+                        @foreach (var rarity in table.Rarities)
+                        {
+                            <th scope="col" class="cx-rr-n" style="@Tone(rarity)">@(rarity.DisplayName ?? rarity.Name)</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in table.Rows)
+                    {
+                        <tr>
+                            <th scope="row" class="cx-rr-name">@Range(row)</th>
+                            <td class="cx-rr-n">@CodexView.Number(row.Low)</td>
+                            <td class="cx-rr-n">@CodexView.Number(row.High)</td>
+                            <td class="cx-rr-n">@(row.Legendary is { } legendary ? CodexView.Number(legendary) : null)</td>
+                            @foreach (var rolls in row.GearRolls)
+                            {
+                                <td class="cx-rr-n">@Rolls(rolls)</td>
+                            }
+                            @foreach (var weight in row.Weights)
+                            {
+                                <td class="cx-rr-n">@(weight > 0 ? CodexView.Number(weight) : null)</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </Panel>
+}
+
+@foreach (var entry in Increases)
+{
+    <Panel Head="@entry.Kind.ToString()">
+        <div class="cx-rr-scroll">
+            <table class="cx-rr">
+                <thead>
+                    <tr>
+                        <th rowspan="2" scope="col" class="cx-rr-name">Difficulty</th>
+                        <th colspan="2" scope="colgroup" class="cx-rr-group">Item level increase</th>
+                        <th rowspan="2" scope="col" class="cx-rr-n">Item level cap</th>
+                        <th rowspan="2" scope="col" class="cx-rr-n">Gear rolls</th>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="cx-rr-n">Low</th>
+                        <th scope="col" class="cx-rr-n">High</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var league in entry.Leagues)
+                    {
+                        foreach (var difficulty in league.Difficulties)
+                        {
+                            <tr>
+                                <th scope="row" class="cx-rr-name">@league.Name</th>
+                                <td class="cx-rr-n">@Increase(entry.ItemLevelIncrease?.Low, difficulty)</td>
+                                <td class="cx-rr-n">@Increase(entry.ItemLevelIncrease?.High, difficulty)</td>
+                                <td class="cx-rr-n">@Read(entry.ItemLevelCap, difficulty)</td>
+                                <td class="cx-rr-n">@Rolls(entry.GearRolls)</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </Panel>
+}
+
+@if (StartLevels.Count > 0)
+{
+    <Panel Head="Item type start levels">
+        <div class="cx-rr-scroll">
+            <table class="cx-rr">
+                <thead>
+                    <tr>
+                        <th scope="col" class="cx-rr-name">Item type</th>
+                        <th scope="col" class="cx-rr-n">Item level</th>
+                        <th scope="col" class="cx-rr-n">Eternal difficulty</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var start in StartLevels)
+                    {
+                        <tr>
+                            <th scope="row" class="cx-rr-name">@start.Slot</th>
+                            <td class="cx-rr-n">@start.ItemLevel</td>
+                            <td class="cx-rr-n">@start.Difficulty</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </Panel>
+}
+
+@code {
+    private sealed record RewardTable(
+        RunRewardEntry Entry,
+        IReadOnlyList<string> LevelTypes,
+        IReadOnlyList<RarityEntry> Rarities,
+        IReadOnlyList<RunRewardRow> Rows);
+
+    private static readonly IReadOnlyList<(string Label, string? Href)> Trail = [("Tools", null), ("Run rewards", null)];
+
+    private IReadOnlyList<RewardTable> Tables = [];
+
+    private IReadOnlyList<RunRewardEntry> Increases = [];
+
+    private IReadOnlyList<ItemTypeStartLevel> StartLevels = [];
+
+    protected override void OnInitialized()
+    {
+        var settings = Store.Settings;
+        var dungeons = Store.Entities.OfType<DungeonDocument>().ToArray();
+
+        Tables =
+        [
+            .. settings.RunRewards.Where(entry => entry.ItemLevel is not null).Select(entry =>
+            {
+                var types = RunRewardTables.LevelTypes(entry, dungeons);
+                var rarities = RunRewardTables.Rarities(entry, settings);
+
+                return new RewardTable(entry, types, rarities, RunRewardTables.Rows(entry, types, rarities));
+            }),
+        ];
+        Increases = [.. settings.RunRewards.Where(entry => entry.ItemLevelIncrease is not null)];
+        StartLevels = settings.RunRewards.FirstOrDefault(entry => entry.Kind == LeagueKind.Eternal) is { } eternal
+            ? RunRewardTables.StartLevels(settings.Items, eternal)
+            : [];
+    }
+
+    private string? Tone(RarityEntry rarity) => Tokens.Rarity(rarity.Name) is { } colour ? $"color:{colour}" : null;
+
+    private static string Range(RunRewardRow row) => row.From == row.To ? $"{row.From}" : $"{row.From}–{row.To}";
+
+    private static string Rolls(RunRewardGearRolls rolls) => $"{rolls.Low} Low + {rolls.High} High";
+
+    private static string? Read(Curve? curve, int difficulty) =>
+        RunRewardTables.At(curve, difficulty) is { } value ? CodexView.Number(value) : null;
+
+    private static string? Increase(Curve? curve, int difficulty) =>
+        Read(curve, difficulty) is { } value ? $"+{value}" : null;
+}
