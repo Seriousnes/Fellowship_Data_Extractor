@@ -236,6 +236,10 @@
 {"slug":"effect","id":3274,"label":"Origins"}
 {"slug":"effect","id":3380,"label":"Origins"}
 {"slug":"item","id":2729,"label":"Name","older":"Vigour\u0027s Stole "}
+{"slug":"item","id":5981,"absent":true}
+{"slug":"item","id":5983,"absent":true}
+{"slug":"item","id":5985,"absent":true}
+{"slug":"item","id":5987,"absent":true}
 {"slug":"legendary-power","id":391,"label":"Changes 1 \u203A Target \u203A Id","older":"2428"}
 {"slug":"legendary-power","id":391,"label":"Changes 1 \u203A Target \u203A Name","older":"Aftershock"}
 {"slug":"legendary-power","id":391,"label":"Changes \u203A Field"}

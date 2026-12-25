@@ -2,5 +2,8 @@
   "appHost": {
     "path": "src/FellowshipExtractor.AppHost/FellowshipExtractor.AppHost.csproj"
   },
+  "sdk": {
+    "version": "17.0.2"
+  },
   "channel": "stable"
 }

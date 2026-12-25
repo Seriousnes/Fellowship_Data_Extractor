@@ -4,7 +4,7 @@
 @inject IEntityStoreService Store
 
 <PageMeta Title="@Label" Path="@Href"
-          Description="Add Fellowship tooltips to your own site. One script gives every link to an item, ability, talent or creature its tooltip on hover." />
+          Description="Add Fellowship tooltips to your own site. One script gives every link to an item, ability, talent or creature its tooltip on hover and on tap." />
 
 <Crumbs Trail="@Trail" />
 
@@ -14,6 +14,12 @@
     <Copy>Add this once to each page, or to your site’s template.</Copy>
     <pre class="cx-embed-code"><code>@Script</code></pre>
     <button type="button" class="cx-act" data-copy="@Script">Copy</button>
+</Panel>
+
+<Panel Head="Turn off tooltips on tap">
+    <Copy>A tap on a link opens its tooltip. Add <code>data-mobile="false"</code> to the script for a tap to follow the link.</Copy>
+    <pre class="cx-embed-code"><code>@NoTapScript</code></pre>
+    <button type="button" class="cx-act" data-copy="@NoTapScript">Copy</button>
 </Panel>
 
 @if (Example is { } example)
@@ -48,6 +54,8 @@
     public static readonly string ScriptAddress = $"{Cdn}/js/tooltips.js";
 
     private static readonly string Script = $"<script src=\"{ScriptAddress}\" async></script>";
+
+    private static readonly string NoTapScript = $"<script src=\"{ScriptAddress}\" data-mobile=\"false\" async></script>";
 
     private static readonly string Policy =
         $"""
