@@ -10,6 +10,7 @@ public sealed class ArmorLineTests
 {
     private const int SahrilsArms = 5981;
     private const int RubelliteRing = 5930;
+    private const string Helena = "Helena";
 
     private static readonly JsonSerializerOptions Reading = new()
     {
@@ -17,13 +18,13 @@ public sealed class ArmorLineTests
         PropertyNameCaseInsensitive = true,
     };
 
-    private static ItemDocument Item(int id)
+    private static ItemDocument Item(int id, string hero)
     {
         var body = Export.Loaded.Documents
             .Where(document => document.Type == EntityType.Item && document.Id == id)
             .Select(document => document.Body)
-            .FirstOrDefault()
-            ?? throw new InvalidOperationException($"Item {id} is not in the export.");
+            .FirstOrDefault(body => body["heroes"]!.AsArray().Any(name => name!.GetValue<string>() == hero))
+            ?? throw new InvalidOperationException($"Item {id} of {hero} is not in the export.");
 
         return new ItemDocument
         {
@@ -36,8 +37,8 @@ public sealed class ArmorLineTests
         };
     }
 
-    private static decimal? Armor(int id, int itemLevel) =>
-        StatMagnitudes.Armor(Item(id), Export.Loaded.Settings.StatCalculation, itemLevel);
+    private static decimal? Armor(int id, int itemLevel, string hero = Helena) =>
+        StatMagnitudes.Armor(Item(id, hero), Export.Loaded.Settings.StatCalculation, itemLevel);
 
     [Fact]
     public void ASlotThatWearsNoArmorHasNone() =>
@@ -46,4 +47,10 @@ public sealed class ArmorLineTests
     [Fact]
     public void RisesWithItemLevel() =>
         Assert.True(Armor(SahrilsArms, 360) > Armor(SahrilsArms, 315));
+
+    [Theory]
+    [InlineData("Meiko")]
+    [InlineData("Xavian")]
+    public void AWeaponOfAnotherTankHasNone(string hero) =>
+        Assert.Null(Armor(SahrilsArms, 315, hero));
 }

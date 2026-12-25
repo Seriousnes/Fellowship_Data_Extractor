@@ -119,6 +119,8 @@ public sealed class Settings
 
     public SpiritPointSettings SpiritPoints { get; }
 
+    public IReadOnlyList<RunRewardEntry> RunRewards { get; }
+
     public Settings(
         AbstractFileProvider provider,
         IReadOnlyList<FAssetData> assets,
@@ -146,12 +148,14 @@ public sealed class Settings
         EnemySettings enemies,
         StaggerSettings stagger,
         RespawnSettings respawn,
-        SpiritPointSettings spiritPoints)
+        SpiritPointSettings spiritPoints,
+        IReadOnlyList<RunRewardEntry> runRewards)
     {
         Enemies = enemies;
         Stagger = stagger;
         Respawn = respawn;
         SpiritPoints = spiritPoints;
+        RunRewards = runRewards;
         _attunementTrees = attunementTrees;
         ModifierTypes = recipes.Types;
         EmptyModifierSlot = widgetText.EmptySlot;
@@ -275,6 +279,7 @@ public sealed class Settings
         SpiritPoints = SpiritPoints,
         LeagueKinds = LeagueKinds,
         Leagues = Leagues,
+        RunRewards = RunRewards,
         AttunementTrees = _attunementTrees.NamedTrees,
         AttunementNodeUpgradeCosts = _attunementTrees.UpgradeCosts,
         AttunementNodeColorRows = AttunementNodeColorRows,

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 using CUE4Parse.FileProvider;
 using CUE4Parse.UE4.AssetRegistry.Objects;
 using CUE4Parse.UE4.Assets.Exports;
@@ -18,6 +20,8 @@ public sealed class Leagues
     private const string DifficultiesField = "Difficulties";
     private const string EnumScope = "::";
     private const string ModeEnum = "ECRGameFinderMode";
+    private const string ModifiersField = "GlobalLeagueModifiers";
+    private const string CasualModifier = "Modifiers.Dungeon.Casual.";
     private const string BucketDifficultyField = "Difficulty";
 
     public const string DungeonGameModeEnum = "EDungeonGameMode";
@@ -28,6 +32,7 @@ public sealed class Leagues
     private readonly List<string> _unreached = [];
     private readonly SortedSet<int> _listed = [];
     private readonly SortedSet<int> _matched = [];
+    private readonly Dictionary<string, int> _casualTiers = new(StringComparer.Ordinal);
     private readonly Dictionary<string, IReadOnlyList<int>> _buckets = new(StringComparer.Ordinal);
 
     public IReadOnlySet<int> Listed => _listed;
@@ -120,6 +125,7 @@ public sealed class Leagues
             _listed.UnionWith(league.Difficulties);
             _matched.UnionWith(buckets);
             _buckets[league.Row] = buckets;
+            if (league.Kind == LeagueKind.Casual) _casualTiers[league.Row] = CasualTier(rowName, row);
         }
 
         _entries.Sort((left, right) => left.MinimumDifficulty.CompareTo(right.MinimumDifficulty));
@@ -129,6 +135,33 @@ public sealed class Leagues
         _entries.Where(league => league.Kind == kind).SelectMany(league => league.Difficulties).ToHashSet();
 
     public IReadOnlyList<int> Buckets(LeagueEntry league) => _buckets.GetValueOrDefault(league.Row, []);
+
+    /// <summary>
+    /// Difficulties the league's run reward table is read at. <c>CRCasualDroptableGenerator</c> reads the casual table at
+    /// a <c>CasualRewardTier</c> of 1 to 3 by league, and every casual league lists difficulty 1.
+    /// </summary>
+    public IReadOnlyList<int> RewardDifficulties(LeagueEntry league) =>
+        league.Kind == LeagueKind.Casual ? [_casualTiers[league.Row]] : league.Difficulties;
+
+    private static int CasualTier(string rowName, IPropertyHolder row)
+    {
+        var modifiers = PropertyWalk.Get(row, ModifiersField)?.GenericValue is UScriptArray listed
+            ? listed.Properties.Select(entry => PropertyWalk.AsString(entry?.GenericValue)).OfType<string>()
+            : [];
+
+        int[] tiers =
+        [
+            .. modifiers
+                .Where(tag => tag.StartsWith(CasualModifier, StringComparison.Ordinal))
+                .Select(tag => int.Parse(tag[CasualModifier.Length..], CultureInfo.InvariantCulture)),
+        ];
+
+        return tiers is [var tier]
+            ? tier
+            : throw new InvalidOperationException(
+                $"{RowStructure} row {rowName} has {tiers.Length} {CasualModifier} tags in {ModifiersField}, so its " +
+                "reward tier is unknown.");
+    }
 
     private static LeagueEntry? Read(
         string row,

@@ -16,6 +16,9 @@ public static class EmbeddedTooltips
 {
     public const string Prefix = "embed";
 
+    /// <summary>The query key of <see cref="ItemTooltipRequest.Mobile"/>. An entity page has no such parameter.</summary>
+    private const string Mobile = "mobile";
+
     private static readonly string Cached =
         new CacheControlHeaderValue { Public = true, MaxAge = TimeSpan.FromHours(1) }.ToString();
 
@@ -53,6 +56,7 @@ public static class EmbeddedTooltips
         var query = PageQuery.Read(raw, store, page.Hero, page.Document) with
         {
             Hero = store.Hero(page.Hero)?.Name ?? ui.Reading(page.Document),
+            Mobile = bool.TryParse(raw.GetValueOrDefault(Mobile).FirstOrDefault(), out var mobile) && mobile,
         };
 
         // Set ahead of the response's start, so the output cache stores it with the response.

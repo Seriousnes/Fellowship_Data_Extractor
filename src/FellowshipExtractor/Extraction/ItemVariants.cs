@@ -11,12 +11,11 @@ public static class ItemVariants
         ItemNaming naming,
         HeroNames heroes,
         HeroTextures texture,
-        Func<Entity, bool> wearsArmor)
+        Func<Entity, string, bool> wearsArmor)
     {
         var declared = item.Variants is { Count: > 0 } variants ? variants : null;
         var eligible = declared?.Select(variant => variant.Hero) ?? heroes.Codenames;
 
-        var armored = wearsArmor(item);
         var relative = item.Stats?.FirstOrDefault(slot => slot.Kind == SlotKinds.Primary);
         var cards = new List<Card>();
 
@@ -35,7 +34,7 @@ public static class ItemVariants
             cards.Add(new Card
             {
                 DisplayName = name,
-                ArmorType = armored ? armorType : null,
+                ArmorType = wearsArmor(item, codename) ? armorType : null,
                 PrimaryStat = relative is null ? null : hero.PrimaryStat,
                 Hero = hero.ShippedName,
                 Codename = codename,

@@ -1,0 +1,69 @@
+.cx-rr-scroll {
+  overflow-x: auto;
+}
+
+.cx-rr {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  thead th {
+    text-align: left;
+    vertical-align: bottom;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--sunken);
+    white-space: nowrap;
+
+    &.cx-rr-group {
+      text-align: center;
+      border-left: 1px solid var(--line);
+    }
+
+    &.cx-rr-n {
+      text-align: right;
+    }
+  }
+
+  tbody {
+    th,
+    td {
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--line-soft);
+      white-space: nowrap;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .cx-rr-n {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    tr:hover th,
+    tr:hover td {
+      background: #131f2a;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .cx-rr .cx-rr-name {
+    position: sticky;
+    left: 0;
+  }
+
+  .cx-rr tbody .cx-rr-name {
+    background: var(--panel);
+  }
+}

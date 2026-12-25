@@ -19,6 +19,20 @@ re-anchor from the name-literal chain before reusing one.
 `StatRows` and `StatMagnitudes` in `src/Fellowship.SDK/Calculations/` implement the formula.
 `StatPoolTests` and `TemperStaminaTests` in `src/FellowshipExtractor.Tests` pin the coefficients and the temper step.
 
+## Item armor type
+
+Decoded against **27468066**. The routine at **0x5645830**, relative to the image base, takes the item's
+`HeroItemType` and the hero. The first matching row applies:
+
+| `HeroItemType` | Armor type |
+| --- | --- |
+| Weapon, for `CharacterID.Hero.Warmaster` | Plate |
+| Back | Cloth |
+| Necklace, Ring, Trinket, Weapon, Charm | None |
+| Any other | The hero's `ArmorType` |
+
+`EntityResolver.WearsArmor` has the Weapon rule.
+
 ## Item power
 
 Decoded against **24952830**, implemented in `src/Fellowship.SDK/Calculations/ItemPower.cs` and pinned

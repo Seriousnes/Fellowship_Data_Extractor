@@ -14,6 +14,8 @@ public static class ToolPages
 
     public const string ProcChance = "/tools/proc-chance";
 
+    public const string RunRewards = "/tools/run-rewards";
+
     public static IReadOnlyList<(string Label, string Href)> All { get; } =
     [
         ("Talent Calculator", Talents),
@@ -21,5 +23,6 @@ public static class ToolPages
         ("Power Potential", PowerPotential),
         ("Multi-Target Damage Falloff", Falloff),
         ("Proc Chance", ProcChance),
+        ("Run Rewards", RunRewards),
     ];
 }

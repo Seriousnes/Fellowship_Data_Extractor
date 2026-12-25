@@ -20,7 +20,8 @@ public sealed class EntityResolver
     private const string RuleSetPrefix = "DynamicHeroItemRuleSet.";
     private const string VisualKeyField = "VisualCollectionMappingKey";
     private const string SlotOrdinalField = "HeroItemType";
-    private const string StaminaStat = "Stamina";
+    private const string WeaponSlot = "Weapon";
+    private const string ArmoredWeaponHero = "Warmaster";
     private const string DungeonLevelType = "Dungeon";
     private const string AdventureLevelType = "Adventure";
     private const string HoveredIconField = "UIIconHovered";
@@ -327,7 +328,8 @@ public sealed class EntityResolver
             new EnemySettings(provider, _assets, _constants, _presets),
             StaggerComponent.Read(provider, _constants),
             GameModeRespawn.Read(provider, _assets, _constants),
-            SpiritPointGains.Read(provider, _constants));
+            SpiritPointGains.Read(provider, _constants),
+            RunRewards.Read(provider, Leagues, rarities));
 
         EffectIcons = new EffectIconSources(
             _tags, _effectNames, Presentation, tag => LoadDefaultObject(FindAsset(tag.Name)));
@@ -453,6 +455,8 @@ public sealed class EntityResolver
                 ? SlotNames.ByOrdinal(PropertyWalk.AsOrdinal(PropertyWalk.Get(cdo, SlotOrdinalField)?.GenericValue) ?? 0)?.Shipped
                 : null,
             GemSlot = RuleSets.HasGemSocket(ruleSet) ? true : null,
+            UniqueEquipped = IsDynamicDefinition(asset) && cdo is not null &&
+                PropertyWalk.Get(cdo, HeroItemTable.UniqueField)?.GenericValue is true ? true : null,
             AttunementTree = cdo is null ? null : AttunementTrees.Named(PropertyWalk.GetString(cdo, AttunementTrees.ItemField)),
             RuleSet = ruleSet is null ? null : ShortRuleSet(ruleSet),
             Rarities = cdo is null ? null : Empty(DynamicVisuals.Rarities(cdo)),
@@ -739,11 +743,14 @@ public sealed class EntityResolver
             : [entity];
     }
 
-    private bool WearsArmor(Entity item) =>
+    /// <summary>
+    /// The shipping binary gives a weapon an armor type for <c>CharacterID.Hero.Warmaster</c> alone.
+    /// </summary>
+    private bool WearsArmor(Entity item, string codename) =>
         item.Slot is { } slot &&
         (HeroItems.ArmoredSlots.Contains(slot) ||
-         (StatCalculation.SlotWeights.TryGetValue(slot, out var weight) && weight.ArmorWeight > 0 &&
-          item.Stats?.Any(stat => stat.Stat.Equals(StaminaStat, StringComparison.OrdinalIgnoreCase)) is true));
+         (slot.Equals(WeaponSlot, StringComparison.OrdinalIgnoreCase) &&
+          codename.Equals(ArmoredWeaponHero, StringComparison.OrdinalIgnoreCase)));
 
     private HeroTextures DynamicTextures(UObject cdo, IconWriter? icons)
     {
@@ -1580,7 +1587,7 @@ public sealed class EntityResolver
             ArmorType = item.ArmorType,
             EnabledInGame = item.EnabledInGame ? entity.EnabledInGame : false,
             Stats = entity.Stats ?? Empty(item.Stats),
-            UniqueEquipped = item.UniqueEquipped ? true : null,
+            UniqueEquipped = item.UniqueEquipped ? true : entity.UniqueEquipped,
             Rarities = entity.Rarities ?? (item.Rarity is { } rarity ? [rarity] : null),
             Heroes = Empty([.. item.Heroes.Select(hero => Heroes.Shipped(hero) ?? hero)]),
             Icon = entity.Icon ?? IconName(texture, icons, item.Rarity),

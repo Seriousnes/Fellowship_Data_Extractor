@@ -55,6 +55,10 @@ public class Site : IAsyncLifetime
     public Task<IBrowserContext> NewContextAsync(IEnumerable<KeyValuePair<string, string>>? headers = null) =>
         browser!.NewContextAsync(new BrowserNewContextOptions { BaseURL = Root.ToString(), ExtraHTTPHeaders = headers });
 
+    /// <summary>A context with a phone's screen and touch input.</summary>
+    public Task<IBrowserContext> NewTouchContextAsync() =>
+        browser!.NewContextAsync(new BrowserNewContextOptions(playwright!.Devices["Pixel 7"]) { BaseURL = Root.ToString() });
+
     public virtual async ValueTask DisposeAsync()
     {
         if (browser is not null) await browser.DisposeAsync();

@@ -8,9 +8,7 @@ public sealed class ArmorTypeTests(Export export)
     private IEnumerable<ItemDocument> Items(string slot) =>
         export.Store.Entities.OfType<ItemDocument>().Where(item => item.Slot == slot);
 
-    private static bool Tank(ItemDocument weapon) =>
-        weapon.Stats?.Any(stat => stat.Stat.Equals("Stamina", StringComparison.OrdinalIgnoreCase)) is true &&
-        weapon.RuleSet is not null;
+    private static bool Helenas(ItemDocument weapon) => weapon.Hero == Hero.Helena && weapon.RuleSet is not null;
 
     [Theory]
     [InlineData("Neck")]
@@ -22,22 +20,26 @@ public sealed class ArmorTypeTests(Export export)
     }
 
     [Fact]
-    public void A_weapon_without_a_stamina_slot_has_no_armor_line()
+    public void A_weapon_of_another_hero_has_no_armor()
     {
-        var weapons = Items(WeaponSlot).Where(weapon => !Tank(weapon)).ToArray();
+        var weapons = Items(WeaponSlot).Where(weapon => !Helenas(weapon)).ToArray();
 
         Assert.NotEmpty(weapons);
+        Assert.All(weapons, weapon => Assert.Null(weapon.ArmorType));
         Assert.All(weapons, weapon =>
             Assert.Null(StatMagnitudes.Armor(weapon, export.Store.Settings.StatCalculation, 300)));
     }
 
-    [Fact]
-    public void A_tank_weapon_wears_its_heros_armor()
+    [Theory]
+    [InlineData(315, 303)]
+    [InlineData(255, 256)]
+    [InlineData(240, 245)]
+    public void Helenas_weapons_have_the_armor_the_combat_log_has(int itemLevel, int armor)
     {
-        var weapons = Items(WeaponSlot).Where(Tank).ToArray();
+        var weapons = Items(WeaponSlot).Where(Helenas).ToArray();
 
         Assert.NotEmpty(weapons);
         Assert.All(weapons, weapon =>
-            Assert.Equal(export.Store.Hero(weapon.Hero!.Value.ToString())!.ArmorType, weapon.ArmorType?.ToString()));
+            Assert.Equal(armor, StatMagnitudes.Armor(weapon, export.Store.Settings.StatCalculation, itemLevel)));
     }
 }

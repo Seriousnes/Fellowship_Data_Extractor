@@ -14,6 +14,7 @@ public sealed class ItemSettings
     private const string PowerPotentialKey = "HeroItemPowerPotentialSettings";
     private const string SocketMultipliersKey = "GemSocketPowerMultipliers";
     private const string GemPowersKey = "ItemGemPowers";
+    private const string StartLevelsKey = "ItemTypeStartsDropAtItemLevel";
     private const string MaxItemLevelKey = "MaxItemLevel";
     private const string LevelsPerUpgradeKey = "ItemLevelsPerUpgrade";
     private const string DefaultStaminaKey = "TemperDefaultStaminaMultiplier";
@@ -81,7 +82,8 @@ public sealed class ItemSettings
                 slot => slot.Type, slot => slot.Shipped, StringComparer.OrdinalIgnoreCase),
             GemSocketPowerMultipliers = ByTier(
                 config, mappings, config.RequiredList(SocketMultipliersKey), SocketTierEnum, Number),
-            ItemGemPowers = Slots(config, mappings, config.RequiredList(GemPowersKey), slots),
+            ItemGemPowers = Slots(config, mappings, GemPowersKey, slots, Number),
+            ItemTypeStartsDropAtItemLevel = Slots(config, mappings, StartLevelsKey, slots, Integer),
             PowerPotential = potentialSettings,
             TemperDefaultStaminaMultiplier = Number(
                 config.Text(DefaultStaminaKey), DefaultStaminaKey, config.Path),
@@ -194,37 +196,41 @@ public sealed class ItemSettings
                 $"{enumName} declares '{member}', and its trailing digits are not the tier it names.");
     }
 
-    private static Dictionary<string, double> Slots(
-        ConfigIni config, TypeMappings mappings, ConfigList map, ItemSlotNames slots)
+    private static Dictionary<string, TValue> Slots<TValue>(
+        ConfigIni config,
+        TypeMappings mappings,
+        string setting,
+        ItemSlotNames slots,
+        Func<string, string, string, TValue> read)
     {
         var members = EnumOrdinals.Members(mappings, ItemTypeEnum);
-        var powers = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+        var bySlot = new Dictionary<string, TValue>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var (key, value) in map.Pairs())
+        foreach (var (key, value) in config.RequiredList(setting).Pairs())
         {
             if (!members.Values.Contains(key, StringComparer.Ordinal))
             {
                 throw new InvalidOperationException(
-                    $"[{SettingsSection}] in {config.Path} keys {GemPowersKey} by '{key}', and {ItemTypeEnum} " +
+                    $"[{SettingsSection}] in {config.Path} keys {setting} by '{key}', and {ItemTypeEnum} " +
                     "does not declare it.");
             }
 
             if (slots.Find(key) is not { } slot)
             {
                 throw new InvalidOperationException(
-                    $"[{SettingsSection}] in {config.Path} keys {GemPowersKey} by '{key}', and the shipped " +
+                    $"[{SettingsSection}] in {config.Path} keys {setting} by '{key}', and the shipped " +
                     "slot names do not cover it, so the entry would belong to a slot no item is in.");
             }
 
-            powers[slot.Shipped] = Number(value.Text, $"{GemPowersKey}.{key}", config.Path);
+            bySlot[slot.Shipped] = read(value.Text, $"{setting}.{key}", config.Path);
         }
 
-        if (powers.Count == 0)
+        if (bySlot.Count == 0)
         {
             throw new InvalidOperationException(
-                $"[{SettingsSection}] in {config.Path} writes {GemPowersKey} with no entries at all.");
+                $"[{SettingsSection}] in {config.Path} writes {setting} with no entries at all.");
         }
 
-        return powers;
+        return bySlot;
     }
 }

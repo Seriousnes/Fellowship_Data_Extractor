@@ -1,3 +1,5 @@
+using System.Globalization;
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Primitives;
 
@@ -40,6 +42,7 @@ public static class PageQuery
             MaxUpgrades = Number(values, ReadingParameter.MaxUpgrades),
             NoSocket = values.ContainsKey(QueryKeys.Key(ReadingParameter.NoSocket)),
             Gem = Number(values, ReadingParameter.Gem),
+            Armor = Decimal(values, ReadingParameter.Armor),
             AllocatedAttunements = Number(values, ReadingParameter.AllocatedAttunements),
             Modifiers = ItemModifiers.TryParse(Value(values, ReadingParameter.Modifiers), out var modifiers)
                 ? modifiers.Values
@@ -60,4 +63,9 @@ public static class PageQuery
 
     private static int? Number(IReadOnlyDictionary<string, string> values, ReadingParameter parameter) =>
         Value(values, parameter) is { } value && int.TryParse(value, out var number) ? number : null;
+
+    private static decimal? Decimal(IReadOnlyDictionary<string, string> values, ReadingParameter parameter) =>
+        decimal.TryParse(Value(values, parameter), NumberStyles.Number, CultureInfo.InvariantCulture, out var number)
+            ? number
+            : null;
 }

@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.DependencyInjection;
 
@@ -59,6 +60,29 @@ public class EmbeddedTooltipTests(AdminHost host)
 
         Assert.NotEqual(await ReadAsync($"{page}?itemLevel=200"), await ReadAsync($"{page}?itemLevel=300"));
     }
+
+    [Fact]
+    public async Task The_page_query_has_the_armor_of_the_tooltip()
+    {
+        const string Address = "/embed/item/5898/tooltip?hero=Mara";
+
+        Assert.DoesNotContain("+968 Armor", Text(await ReadAsync(Address)));
+        Assert.Contains("+968 Armor", Text(await ReadAsync($"{Address}&armor=968")));
+    }
+
+    [Fact]
+    public async Task The_mobile_tooltip_has_a_close_button_and_a_link_to_the_page()
+    {
+        Assert.DoesNotContain("data-dismiss", await ReadAsync($"/embed{Talent}/tooltip"));
+
+        var mobile = await ReadAsync($"/embed{Talent}/tooltip?mobile=true");
+
+        Assert.Contains("data-dismiss", mobile);
+        Assert.Contains("class=\"open\"", mobile);
+    }
+
+    private static string Text(string html) =>
+        Regex.Replace(WebUtility.HtmlDecode(Regex.Replace(html, "<[^>]+>", " ")), @"\s+", " ");
 
     [Fact]
     public async Task One_entity_of_each_listed_type_has_a_tooltip_at_its_page_address()
