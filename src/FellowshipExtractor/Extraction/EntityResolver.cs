@@ -20,7 +20,8 @@ public sealed class EntityResolver
     private const string RuleSetPrefix = "DynamicHeroItemRuleSet.";
     private const string VisualKeyField = "VisualCollectionMappingKey";
     private const string SlotOrdinalField = "HeroItemType";
-    private const string StaminaStat = "Stamina";
+    private const string WeaponSlot = "Weapon";
+    private const string ArmoredWeaponHero = "Warmaster";
     private const string DungeonLevelType = "Dungeon";
     private const string AdventureLevelType = "Adventure";
     private const string HoveredIconField = "UIIconHovered";
@@ -742,11 +743,14 @@ public sealed class EntityResolver
             : [entity];
     }
 
-    private bool WearsArmor(Entity item) =>
+    /// <summary>
+    /// The shipping binary gives a weapon an armor type for <c>CharacterID.Hero.Warmaster</c> alone.
+    /// </summary>
+    private bool WearsArmor(Entity item, string codename) =>
         item.Slot is { } slot &&
         (HeroItems.ArmoredSlots.Contains(slot) ||
-         (StatCalculation.SlotWeights.TryGetValue(slot, out var weight) && weight.ArmorWeight > 0 &&
-          item.Stats?.Any(stat => stat.Stat.Equals(StaminaStat, StringComparison.OrdinalIgnoreCase)) is true));
+         (slot.Equals(WeaponSlot, StringComparison.OrdinalIgnoreCase) &&
+          codename.Equals(ArmoredWeaponHero, StringComparison.OrdinalIgnoreCase)));
 
     private HeroTextures DynamicTextures(UObject cdo, IconWriter? icons)
     {
