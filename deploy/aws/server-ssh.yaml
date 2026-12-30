@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  IAM role the deploy workflows assume through GitHub's OIDC provider to open
+  port 22 of the Lightsail instance to the runner's address, and to close it
+  after the deploy. An administrator applies this template.
+
+Parameters:
+  GitHubSubjects:
+    Type: CommaDelimitedList
+    Default: repo:Seriousnes@6109344/Fellowship_Data_Extractor@1324934754:ref:refs/heads/master,repo:Seriousnes/FellowshipAnalyzer:ref:refs/heads/master
+    Description: Subject claims of the workflows' tokens.
+  InstanceId:
+    Type: String
+    Default: 2be16ed5-24b8-4a21-b383-589018a524f6
+    Description: Id at the end of the Lightsail instance's ARN.
+
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: lightsail-deploy-ssh
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub "arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubjects
+      Policies:
+        - PolicyName: open-and-close-ssh
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - lightsail:OpenInstancePublicPorts
+                  - lightsail:CloseInstancePublicPorts
+                Resource: !Sub "arn:aws:lightsail:${AWS::Region}:${AWS::AccountId}:Instance/${InstanceId}"
+
+Outputs:
+  RoleArn:
+    Description: Value of the repository secret SERVER_SSH_ROLE_ARN in both repositories.
+    Value: !GetAtt Role.Arn
