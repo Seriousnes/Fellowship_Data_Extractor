@@ -8,6 +8,8 @@ public sealed record EffectRecord : EntityRecord
 
     public IReadOnlyList<string>? EffectTags { get; init; }
 
+    public IReadOnlyList<string>? ApplicationIgnoreTags { get; init; }
+
     public string? Description { get; init; }
     public string? Icon { get; init; }
 
@@ -60,6 +62,8 @@ public sealed record EffectRecord : EntityRecord
     public IReadOnlyList<EffectModifier>? Modifiers { get; init; }
 
     public IReadOnlyList<CalculationModifier>? CalculationModifiers { get; init; }
+
+    public IReadOnlyList<ExecutionModifier>? ExecutionModifiers { get; init; }
 
     public string? CalculationPreset { get; init; }
 

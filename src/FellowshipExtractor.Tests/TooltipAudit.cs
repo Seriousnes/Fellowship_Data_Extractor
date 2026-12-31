@@ -47,7 +47,8 @@ public sealed record TooltipNumber(
 /// <summary>
 /// Every literal number in every description, against the numbers on the entity's document and the documents linked
 /// to it: granted abilities, effects those apply, the ability it is part of and the ability applying it. A modifier
-/// shows its value through its op, so an additive 1.6 printed as a percent reads 160 and never 60.
+/// shows its value through its op, so an additive 1.6 printed as a percent reads 160 and never 60. No page prints
+/// <c>executionModifiers</c>, the terms of one tick or one hit, so the audit skips them.
 /// </summary>
 public static partial class TooltipAudit
 {
@@ -57,7 +58,7 @@ public static partial class TooltipAudit
     private static readonly HashSet<string> Skipped = new(
         ["id", "target", "while", "whileTarget", "owner", "talent", "appliedBy", "partOf", "changedBy", "nameBorrowedFrom",
          "textureBorrowedFrom", "grants", "applies", "parentClass", "row", "column", "icon", "color", "heroes", "effectTags",
-         "ticks", "result", "atMaxStacks", "setByCallerScaling", "parts", "siblings"],
+         "ticks", "result", "atMaxStacks", "setByCallerScaling", "parts", "siblings", "slot", "executionModifiers"],
         StringComparer.Ordinal);
 
     private static readonly HashSet<EntityType> Unaudited =

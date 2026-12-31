@@ -47,15 +47,15 @@ public static class EffectModifiers
     private const string ExecutionsField = "Executions";
     private const string CalculationModifiersField = "CalculationModifiers";
     private const string CapturedAttributeField = "CapturedAttribute";
-    private const string RequireTagsField = "RequireTags";
+    internal const string RequireTagsField = "RequireTags";
     private const string SetByCallerKind = "SetByCaller";
     private const string SetByCallerField = "SetByCallerMagnitude";
     private const string DataTagField = "DataTag";
     private const string TagNameField = "TagName";
 
-    private const string IgnoreTagsField = "IgnoreTags";
-    private const string SourceTagsField = "SourceTags";
-    private const string TargetTagsField = "TargetTags";
+    internal const string IgnoreTagsField = "IgnoreTags";
+    internal const string SourceTagsField = "SourceTags";
+    internal const string TargetTagsField = "TargetTags";
     public const string TargetMark = "~target:";
 
     private static readonly string[] TagFilterFields = [SourceTagsField, TargetTagsField];
@@ -241,7 +241,7 @@ public static class EffectModifiers
         ];
 
     /// <summary>One tag list of a modifier's <c>SourceTags</c> or <c>TargetTags</c> requirements; null when it is empty.</summary>
-    private static string[]? FilterTags(IPropertyHolder? modifier, string filter, string field) =>
+    internal static string[]? FilterTags(IPropertyHolder? modifier, string filter, string field) =>
         modifier is not null &&
         PropertyWalk.GetStruct(modifier, filter) is { } requirements &&
         PropertyWalk.GetTags(requirements, field) is { Length: > 0 } tags

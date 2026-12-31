@@ -4,6 +4,8 @@ public sealed record TalentRecord : EntityRecord
 {
     public IReadOnlyList<ResourceGainRecord>? Generates { get; init; }
 
+    public int? Slot { get; init; }
+
     public string? Description { get; init; }
     public string? Icon { get; init; }
     public IReadOnlyList<PlaceholderRecord>? Placeholders { get; init; }

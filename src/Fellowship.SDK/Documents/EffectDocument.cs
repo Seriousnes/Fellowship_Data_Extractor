@@ -13,6 +13,14 @@ public sealed class EffectDocument : EntityDocument
     /// <summary>The tags the effect's target has while the effect is active: its <c>TargetTagsGameplayEffectComponent</c>'s granted tags.</summary>
     public IReadOnlyList<string>? GrantedTags { get; init; }
 
+    /// <summary>
+    /// The <c>ApplicationTagRequirements.IgnoreTags</c> of the effect's <c>TargetTagRequirementsGameplayEffectComponent</c>,
+    /// with those of its native class: an application on a target with any of them has no effect. An effect a talent
+    /// grants with <c>CharacterContext.Dead</c> here is lost at a revive, because the hero is dead when the talents'
+    /// effects are granted again.
+    /// </summary>
+    public IReadOnlyList<string>? ApplicationIgnoreTags { get; init; }
+
     /// <summary>The calculation class of each of the effect's <c>Executions</c>, without its package.</summary>
     public IReadOnlyList<string>? Executions { get; init; }
 
@@ -155,6 +163,9 @@ public sealed class EffectDocument : EntityDocument
 
     /// <summary>Modifiers its executions apply with a magnitude the applier sets on the spec.</summary>
     public IReadOnlyList<SetByCallerModifier>? SetByCallerModifiers { get; init; }
+
+    /// <summary>Modifiers its executions apply with a fixed magnitude or one a magnitude calculation class answers.</summary>
+    public IReadOnlyList<ExecutionModifier>? ExecutionModifiers { get; init; }
 
     /// <summary>
     /// The row of <c>DT_EffectCalculationPresets</c> the effect's <c>EffectCalculationPreset</c> names, on an effect

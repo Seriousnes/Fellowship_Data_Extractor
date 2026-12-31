@@ -145,6 +145,7 @@
 {"slug":"effect","id":501,"label":"Logged Under \u203A Name","older":"Soulflame "}
 {"slug":"effect","id":501,"label":"Name","older":"Soulflame "}
 {"slug":"effect","id":502,"label":"Siblings \u203A Soulflame  \u203A Name","older":"Soulflame "}
+{"slug":"effect","id":1282,"label":"Tuning \u203A IncreasedBlockChance.AdditionalBlockChance \u203A Owner \u203A Id","older":"3090"}
 {"slug":"effect","id":1297,"label":"Tuning \u203A Incoming Damage Multiplier \u203A Talent","older":"Meticulous Runesmith"}
 {"slug":"effect","id":1491,"label":"Origins"}
 {"slug":"effect","id":2115,"label":"Origins"}
@@ -261,6 +262,8 @@
 {"slug":"talent","id":213,"label":"Tuning \u203A Warmaster.MoveToTargetStun.Talent.ArrivalMeleeAoeSlow.TargetExtraWarmasterDamage.Duration \u203A Talent \u203A Type","older":"legendary-power"}
 {"slug":"talent","id":390,"label":"Tuning \u203A Warmaster.Talent.MeleeCleaveAbsorbBuff.ReducedDamageReflectDamage.AbsorbDamageMultiplier \u203A Owner \u203A Id","older":"2339"}
 {"slug":"talent","id":390,"label":"Tuning \u203A Warmaster.Talent.MeleeCleaveAbsorbBuff.ReducedDamageReflectDamage.AbsorbDamageMultiplier \u203A Owner \u203A Type","older":"effect"}
+{"slug":"talent","id":645,"label":"Tuning \u203A IncreasedBlockChance.AdditionalBlockChance \u203A Owner \u203A Id","older":"3090"}
+{"slug":"talent","id":645,"label":"Tuning \u203A Warmaster.Talent.IncreasedBlockChance.AdditionalBlockChance \u203A Owner \u203A Id","older":"3090"}
 {"slug":"talent","id":676,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks \u203A Talent \u203A Id","older":"183"}
 {"slug":"talent","id":676,"label":"Tuning \u203A Firemage.CastedDotBoostProjectile.Talent.IncreasedCritChance.MaxStacks \u203A Talent \u203A Name","older":"Crackling Inferno"}
 {"slug":"talent","id":676,"label":"Tuning \u203A Max Stacks \u203A Talent \u203A Id","older":"183"}

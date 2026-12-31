@@ -558,6 +558,7 @@ public sealed class EntityResolver
                 CalculationPreset = _presets.Executed(cdo),
                 ExpertiseScaling = ExpertiseScalings.OfEffect(cdo, _presets.Executed(cdo), _presets.Rows, _provider),
                 TargetTags = Empty(AbilityTaskReads.GrantedTags(cdo, _provider)),
+                ApplicationIgnoreTags = Empty(ApplicationTagRequirements.IgnoreTags(cdo, _provider)),
                 ApplierTags = hits || EffectAssetTags.Of(cdo, _provider).Any(EffectAssetTags.IsSchool) ? entity.ApplierTags : null,
                 Executions = Empty(AbilityTaskReads.Executions(cdo, _provider)),
                 DurationPolicy = policy,
@@ -1603,6 +1604,7 @@ public sealed class EntityResolver
         Icon = IconName(talent.IconPath, icons) ?? entity.Icon,
         Heroes = [talent.HeroName],
         TalentSlot = talent.Slot,
+        TalentSlotId = talent.SlotId,
         TalentRow = talent.Row,
         TalentColumn = talent.Column,
         TalentCost = talent.Cost,
@@ -2105,6 +2107,7 @@ public sealed class EntityResolver
             TickrateIgnoresHaste = cdo is not null && GameplayEffects.IgnoresHaste(cdo) ? true : null,
             CalculationModifiers = cdo is null ? null : Empty(CalculationModifiers.Of(cdo, _provider, _constants)),
             SetByCallerModifiers = cdo is null ? null : Empty(CalculationModifiers.SetByCallers(cdo, _provider)),
+            ExecutionModifiers = cdo is null ? null : Empty(CalculationModifiers.Stated(cdo, _provider, _constants)),
             MaxStacks = maxStacks,
             Infinite = Infinite(cdo) ? true : null,
             ScalesOff = scaling.Count == 0 ? null : [.. scaling],
@@ -3580,6 +3583,32 @@ public sealed class EntityResolver
 
             _byAssetName.Remove(name);
             ambiguous.Add(name);
+        }
+
+        IndexGrantedClasses(ambiguous);
+    }
+
+    /// <summary>
+    /// Gives a name several assets share to the class a live talent grants. Two classes are named
+    /// <c>GE_Warmaster_Talent_IncreasedBlockChance</c>: Guarded Veteran grants one, and a retired talent alone grants
+    /// the other.
+    /// </summary>
+    private void IndexGrantedClasses(IReadOnlySet<string> ambiguous)
+    {
+        var granted = TalentTrees.LiveAugmentations(_provider, _assets, _tags)
+            .Select(path => _provider.TryLoadPackage(AbilityPresentationIndex.PackagePath(path), out var package) ? package : null)
+            .SelectMany(package => package?.GetExports() ?? [])
+            .SelectMany(augmentation => ClassPaths(augmentation, GrantedEffectsField))
+            .Where(path => ambiguous.Contains(ClassName(path)))
+            .Select(AbilityPresentationIndex.PackagePath)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var shared in _assets
+            .Where(asset => granted.Contains(asset.PackageName.Text))
+            .GroupBy(asset => asset.AssetName.Text, StringComparer.OrdinalIgnoreCase)
+            .Where(shared => ambiguous.Contains(shared.Key)))
+        {
+            if (shared.ToArray() is [var only]) _byAssetName[shared.Key] = only;
         }
     }
 

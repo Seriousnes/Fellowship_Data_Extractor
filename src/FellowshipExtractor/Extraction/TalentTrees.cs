@@ -13,6 +13,9 @@ public sealed record Talent(string HeroName, string Slot, int Row, int Column, i
     public string? IconPath { get; init; }
 
     public int? Augmentation { get; init; }
+
+    /// <summary>The net id of the <see cref="Slot"/> tag, equal to the number the tag ends in.</summary>
+    public required int SlotId { get; init; }
 }
 
 public sealed class TalentTrees
@@ -24,6 +27,7 @@ public sealed class TalentTrees
     private const string TalentDataClass = "CRTalentData";
     private const string AssetPrefix = "DA_Talents_";
     private const string TalentsField = "Talents";
+    private const string AugmentationField = "CharacterAugmentationAsset";
     private const string SlotPrefix = "Talent.ID.Talent";
 
     private readonly Dictionary<string, Talent> _byAugmentation = new(StringComparer.OrdinalIgnoreCase);
@@ -84,6 +88,32 @@ public sealed class TalentTrees
         }
     }
 
+    /// <summary>Path of the augmentation asset of each talent in a live slot and not disabled in the game.</summary>
+    public static IEnumerable<string> LiveAugmentations(
+        AbstractFileProvider provider, IReadOnlyList<FAssetData> assets, IReadOnlyList<TagRecord> tags)
+    {
+        var slots = LiveSlots(tags);
+
+        foreach (var asset in assets)
+        {
+            if (!asset.AssetClass.Text.Equals(TalentDataClass, StringComparison.Ordinal)) continue;
+            if (!provider.TryLoadPackage(AbilityPresentationIndex.PackagePath(asset.ObjectPath), out var package)) continue;
+
+            foreach (var data in package.GetExports())
+            {
+                if (PropertyWalk.Get(data, TalentsField)?.GenericValue is not UScriptArray rows) continue;
+
+                foreach (var entry in rows.Properties)
+                {
+                    if (entry?.GenericValue is not FScriptStruct { StructType: IPropertyHolder row }) continue;
+                    if (PropertyWalk.Get(row, DisabledInGameField)?.GenericValue is true) continue;
+                    if (PropertyWalk.GetString(row, "TalentID") is not { } slot || !slots.ContainsKey(slot)) continue;
+                    if (PropertyWalk.GetString(row, AugmentationField) is { } path) yield return path;
+                }
+            }
+        }
+    }
+
     public Talent? ForAugmentation(string assetName) => _byAugmentation.GetValueOrDefault(assetName);
 
     public IReadOnlyList<Talent> InSlot(int netId) =>
@@ -107,6 +137,7 @@ public sealed class TalentTrees
                 TalentColumn = talent.Column,
                 TalentCost = talent.Cost,
                 Augmentation = talent.Augmentation,
+                TalentSlotId = talent.SlotId,
             }),
     ];
 
@@ -182,7 +213,7 @@ public sealed class TalentTrees
             column = gridRow == previous ? column + 1 : 1;
             previous = gridRow;
 
-            var augmentation = PropertyWalk.GetString(row, "CharacterAugmentationAsset") is { } path
+            var augmentation = PropertyWalk.GetString(row, AugmentationField) is { } path
                 ? AbilityPresentationIndex.AssetName(path)
                 : null;
 
@@ -201,6 +232,7 @@ public sealed class TalentTrees
                     ? PropertyWalk.GetString(brush, "ResourceObject")
                     : null,
                 Augmentation = netId,
+                SlotId = slots[slot],
             };
 
             if (augmentation is not null && netId is not null) _byAugmentation[augmentation] = talent;

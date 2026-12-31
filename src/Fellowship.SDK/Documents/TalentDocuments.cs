@@ -4,6 +4,12 @@ namespace Fellowship.SDK.Documents;
 
 public sealed class TalentDocument : EntityDocument
 {
+    /// <summary>
+    /// The number of the talent's <c>Talent.ID.Talent&lt;N&gt;</c> slot in its hero's tree, and the id of its
+    /// <see cref="TalentSlotDocument"/>. A combat log lists talents by the text order of the slot tag: 1, 10, 11, 2.
+    /// </summary>
+    public int? Slot { get; init; }
+
     public string? Description { get; init; }
     public string? Icon { get; init; }
     public IReadOnlyList<Placeholder>? Placeholders { get; init; }

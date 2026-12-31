@@ -10,7 +10,8 @@ namespace FellowshipExtractor.Extraction;
 /// The attribute-based modifiers an effect's executions apply. Each execution in <c>Executions</c>, inherited from the
 /// nearest class declaring it, names its calculation class and lists its <c>CalculationModifiers</c>. A modifier whose
 /// magnitude is <c>AttributeBased</c> and evaluates the backing attribute's magnitude is read, onto a captured
-/// attribute or a transient aggregator. Seething Poison's Creeping Death modifier is one.
+/// attribute or a transient aggregator. Seething Poison's Creeping Death modifier is one. <see cref="SetByCallers"/>
+/// and <see cref="Stated"/> read the modifiers of the other magnitude types.
 /// </summary>
 public static class CalculationModifiers
 {
@@ -45,6 +46,11 @@ public static class CalculationModifiers
     private const string SetByCallerType = "SetByCaller";
     private const string SetByCallerField = "SetByCallerMagnitude";
     private const string DataTagField = "DataTag";
+    private const string ScalableFloatType = "ScalableFloat";
+    private const string ScalableFloatField = "ScalableFloatMagnitude";
+    private const string CustomType = "CustomCalculationClass";
+    private const string CustomField = "CustomMagnitude";
+    private const string CustomClassField = "CalculationClassMagnitude";
 
     public static IReadOnlyList<CalculationModifier> Of(UObject effect, AbstractFileProvider provider, ConstantsTable constants)
     {
@@ -116,6 +122,128 @@ public static class CalculationModifiers
         return found;
     }
 
+    /// <summary>
+    /// The modifiers of the effect's executions whose magnitude is a <c>ScalableFloat</c> or a
+    /// <c>CustomCalculationClass</c>, in the asset's order. Two equal entries are two modifiers.
+    /// </summary>
+    public static IReadOnlyList<ExecutionModifier> Stated(
+        UObject effect, AbstractFileProvider provider, ConstantsTable constants)
+    {
+        if (ClassDefaults.Inherited(effect, ExecutionsField, provider)?.GenericValue is not UScriptArray executions) return [];
+
+        var found = new List<ExecutionModifier>();
+
+        foreach (var element in executions.Properties)
+        {
+            if (element?.GenericValue is not FScriptStruct { StructType: IPropertyHolder execution }) continue;
+            if (Leaf(PropertyWalk.GetString(execution, ClassField)) is not { } calculation) continue;
+            if (PropertyWalk.Get(execution, ModifiersField)?.GenericValue is not UScriptArray modifiers) continue;
+
+            foreach (var entry in modifiers.Properties)
+            {
+                if (entry?.GenericValue is not FScriptStruct { StructType: IPropertyHolder modifier }) continue;
+
+                if (Stated(calculation, modifier, provider, constants, effect) is { } read) found.Add(read);
+            }
+        }
+
+        return found;
+    }
+
+    private static ExecutionModifier? Stated(
+        string calculation, IPropertyHolder modifier, AbstractFileProvider provider, ConstantsTable constants, UObject effect)
+    {
+        if (PropertyWalk.GetStruct(modifier, MagnitudeField) is not { } magnitude) return null;
+        if (Member(PropertyWalk.GetString(magnitude, CalculationTypeField)) is not { } type) return null;
+        if (type is not (ScalableFloatType or CustomType)) return null;
+        if (Member(PropertyWalk.GetString(modifier, OpField)) is not { } op) return null;
+        if (Aggregated(modifier) is not var (captured, transient)) return null;
+
+        var read = new ExecutionModifier(calculation, op)
+        {
+            Attribute = captured.Name,
+            Transient = transient,
+            AttributeSource = captured.Source,
+            SourceRequireTags = EffectModifiers.FilterTags(modifier, EffectModifiers.SourceTagsField, EffectModifiers.RequireTagsField),
+            SourceIgnoreTags = EffectModifiers.FilterTags(modifier, EffectModifiers.SourceTagsField, EffectModifiers.IgnoreTagsField),
+            TargetRequireTags = EffectModifiers.FilterTags(modifier, EffectModifiers.TargetTagsField, EffectModifiers.RequireTagsField),
+            TargetIgnoreTags = EffectModifiers.FilterTags(modifier, EffectModifiers.TargetTagsField, EffectModifiers.IgnoreTagsField),
+        };
+
+        if (type == CustomType)
+        {
+            return Leaf(PropertyWalk.GetStruct(magnitude, CustomField) is { } custom
+                ? PropertyWalk.GetString(custom, CustomClassField)
+                : null) is { } named
+                ? Computed(read with { Calculation = named }, magnitude, provider, constants, effect)
+                : null;
+        }
+
+        if (PropertyWalk.GetStruct(magnitude, ScalableFloatField) is not { } scalable) return null;
+
+        if (Unresolved(scalable, constants) is { } missing) return read with { Row = missing };
+
+        var (value, row, curve) = Scalable(scalable, provider, constants, effect.Name, 0);
+
+        return read with
+        {
+            Value = value,
+            Row = row,
+            Curve = curve,
+            Ranks = curve is null ? MagnitudeCalculations.ScalableRanks(scalable, constants) : null,
+        };
+    }
+
+    /// <summary>The tuning row a scalable float names, where no constants table has it.</summary>
+    private static string? Unresolved(IPropertyHolder scalable, ConstantsTable constants) =>
+        PropertyWalk.GetStruct(scalable, CurveField) is { } handle &&
+        PropertyWalk.GetString(handle, RowField) is { } row && row != NoName &&
+        (PropertyWalk.GetString(handle, CurveTableField) is not { } table || table == NoName) &&
+        constants.Lookup(row).Record?.Value is null
+            ? row
+            : null;
+
+    private static ExecutionModifier Computed(
+        ExecutionModifier read, IPropertyHolder magnitude, AbstractFileProvider provider, ConstantsTable constants, UObject effect)
+    {
+        var context = EffectContext.For(effect, null);
+        var gates = new List<string>();
+        var bare = MagnitudeCalculations.Reduced(magnitude, provider, constants, null, gates, context);
+        var byTag = new SortedDictionary<string, double>(StringComparer.Ordinal);
+
+        foreach (var gate in gates.Distinct(StringComparer.Ordinal))
+        {
+            var held = MagnitudeCalculations.Reduced(
+                magnitude, provider, constants, new HashSet<string>([gate], StringComparer.Ordinal), null, context);
+
+            if (held.Value is { } value && value != bare.Value) byTag[gate] = value;
+        }
+
+        var formula = bare.HasValue ? null : MagnitudeCalculations.Formula(magnitude, provider, constants);
+
+        return read with
+        {
+            Value = bare.Value,
+            ValueLow = bare.Low,
+            ValueHigh = bare.High,
+            ValuesByTag = byTag.Count == 0 ? null : new Dictionary<string, double>(byTag, StringComparer.Ordinal),
+            Formula = formula?.Text,
+            ScalesOff = formula?.Attributes,
+        };
+    }
+
+    /// <summary>The captured attribute or the transient aggregator a modifier applies to; null for one naming neither.</summary>
+    private static ((string? Name, string? Source, bool Snapshot) Captured, string? Transient)? Aggregated(IPropertyHolder modifier)
+    {
+        var transient = Member(PropertyWalk.GetString(modifier, AggregatorTypeField)) == TransientAggregator &&
+                        PropertyWalk.GetStruct(modifier, TransientIdentifierField) is { } identifier
+            ? PropertyWalk.GetString(identifier, TagNameField)
+            : null;
+        var captured = transient is null ? Captured(PropertyWalk.GetStruct(modifier, CapturedField)) : default;
+
+        return captured.Name is null && transient is null ? null : (captured, transient);
+    }
+
     private static SetByCallerModifier? SetByCaller(string calculation, IPropertyHolder modifier)
     {
         if (PropertyWalk.GetStruct(modifier, MagnitudeField) is not { } magnitude) return null;
@@ -124,14 +252,7 @@ public static class CalculationModifiers
         if (PropertyWalk.GetStruct(byCaller, DataTagField) is not { } tag) return null;
         if (PropertyWalk.GetString(tag, TagNameField) is not { } dataTag || dataTag == NoName) return null;
         if (Member(PropertyWalk.GetString(modifier, OpField)) is not { } op) return null;
-
-        var transient = Member(PropertyWalk.GetString(modifier, AggregatorTypeField)) == TransientAggregator &&
-                        PropertyWalk.GetStruct(modifier, TransientIdentifierField) is { } identifier
-            ? PropertyWalk.GetString(identifier, TagNameField)
-            : null;
-        var captured = transient is null ? Captured(PropertyWalk.GetStruct(modifier, CapturedField)) : default;
-
-        if (captured.Name is null && transient is null) return null;
+        if (Aggregated(modifier) is not var (captured, transient)) return null;
 
         return new SetByCallerModifier(calculation, op, dataTag)
         {

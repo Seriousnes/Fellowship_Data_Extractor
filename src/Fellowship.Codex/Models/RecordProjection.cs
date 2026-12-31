@@ -280,6 +280,8 @@ public static class RecordProjection
             Schools = Some(tags),
             Modifiers = Some(document.Modifiers),
             CalculationModifiers = Some(document.CalculationModifiers),
+            ExecutionModifiers = Some(document.ExecutionModifiers),
+            ApplicationIgnoreTags = Some(document.ApplicationIgnoreTags),
             CalculationPreset = document.CalculationPreset,
             ExpertiseScaling = document.ExpertiseScaling,
             Talents = document.Talents,
@@ -529,6 +531,7 @@ public static class RecordProjection
         {
             Type = EntityType.Talent,
             Id = document.Id,
+            Slot = document.Slot,
             Generates = Generated(document.Generates),
             Name = PublicTypes.NameOf(document),
             Description = view.PlainText(document.Description, tokens, []),

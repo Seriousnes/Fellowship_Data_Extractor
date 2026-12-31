@@ -191,6 +191,10 @@ public sealed record Entity
 
     public IReadOnlyList<SetByCallerModifier>? SetByCallerModifiers { get; init; }
 
+    public IReadOnlyList<ExecutionModifier>? ExecutionModifiers { get; init; }
+
+    public IReadOnlyList<string>? ApplicationIgnoreTags { get; init; }
+
     public int? MaxStacks { get; init; }
 
     /// <summary>The <see cref="MaxStacks"/> of another effect, where a description value is for one stack of it.</summary>
@@ -384,6 +388,8 @@ public sealed record Entity
     public IReadOnlyList<string>? Replacements { get; init; }
 
     public string? TalentSlot { get; init; }
+
+    public int? TalentSlotId { get; init; }
 
     public int? TalentRow { get; init; }
 
