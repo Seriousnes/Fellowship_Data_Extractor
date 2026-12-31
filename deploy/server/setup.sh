@@ -32,8 +32,6 @@ JSON
 sudo systemctl enable docker
 sudo systemctl restart docker
 
-sudo install -d -o ubuntu -g ubuntu /opt/codex
-
 sudo install -d /etc/caddy/sites
 sudo install -m 0644 "${script_dir}/codex.caddy" /etc/caddy/sites/codex.caddy
 
@@ -43,14 +41,3 @@ if ! sudo caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile; then
 fi
 
 sudo systemctl reload caddy
-
-# The deploy workflow signs in as codex-deploy, and its key runs codex-deploy.sh alone. The public key goes in
-# /home/codex-deploy/.ssh/authorized_keys after the options in the line below.
-#
-#     restrict,command="sudo /usr/local/sbin/codex-deploy $SSH_ORIGINAL_COMMAND" ssh-ed25519 ...
-id codex-deploy > /dev/null 2>&1 || sudo useradd --create-home --shell /bin/sh codex-deploy
-sudo install -d -m 0755 -o root -g root /home/codex-deploy/.ssh
-sudo install -m 0755 -o root -g root "${script_dir}/codex-deploy.sh" /usr/local/sbin/codex-deploy
-echo 'codex-deploy ALL=(root) NOPASSWD: /usr/local/sbin/codex-deploy' | sudo tee /etc/sudoers.d/codex-deploy > /dev/null
-sudo chmod 0440 /etc/sudoers.d/codex-deploy
-sudo visudo -cf /etc/sudoers.d/codex-deploy

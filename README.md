@@ -51,6 +51,31 @@ A push to `master` runs `.github/workflows/deploy.yml`. It deploys the codex, pu
 textures and `cdn/js/tooltips.js` to the bucket, and applies `deploy/aws/fellowship-codex.yaml` to the
 `fellowship-codex` CloudFormation stack.
 
+The `deploy` job deploys the container through [TrustedDeploy](https://github.com/Seriousnes/TrustedDeploy), which
+accepts the workflow's GitHub OIDC token. `deploy/deploy-container.sh` sends the request with the image tag and the
+secret settings.
+
+To prepare the server and the repository:
+
+1. Copy `deploy/server/setup.sh` and `deploy/caddy/codex.caddy` to one folder on the server, and run `setup.sh` there.
+   It installs Docker and the Caddy site, and restarts Docker.
+2. Install TrustedDeploy with `--image-prefix ghcr.io/seriousnes/`.
+3. In its web UI, add this app:
+
+   | Field | Value |
+   |---|---|
+   | Name | `fellowship-codex` |
+   | Image | `ghcr.io/seriousnes/fellowship-codex` |
+   | Host port | 5280 |
+   | Container port | 8080 |
+   | Health path | `/health` |
+   | Memory | 512 |
+   | Volumes | `codex_codex-data:/data` |
+   | Settings | `DOTNET_gcServer=0`, `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, `ASPNETCORE_URLS=http://+:8080`, `Usage__Database=/data/usage.db` |
+
+4. Add a trusted publisher to the app: this repository, `deploy.yml` and `refs/heads/master`.
+5. Save TrustedDeploy's URL as the repository variable `DEPLOY_URL`.
+
 Two templates are applied by hand in the CloudFormation console:
 
 - `deploy/aws/fellowship-codex-github.yaml`, in the region of the `fellowship-codex` stack. It creates the

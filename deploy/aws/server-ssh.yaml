@@ -1,14 +1,14 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  IAM role the deploy workflows assume through GitHub's OIDC provider to open
-  port 22 of the Lightsail instance to the runner's address, and to close it
-  after the deploy. An administrator applies this template.
+  IAM role the FellowshipAnalyzer deploy workflow assumes through GitHub's OIDC
+  provider to open port 22 of the Lightsail instance to the runner's address,
+  and to close it after the deploy. An administrator applies this template.
 
 Parameters:
   GitHubSubjects:
     Type: CommaDelimitedList
-    Default: repo:Seriousnes@OWNER_ID/Fellowship_Data_Extractor@1324934754:ref:refs/heads/master,repo:Seriousnes/FellowshipAnalyzer:ref:refs/heads/master
-    Description: Subject claims of the workflows' tokens.
+    Default: repo:Seriousnes/FellowshipAnalyzer:ref:refs/heads/master
+    Description: Subject claims of the workflow's tokens.
   InstanceId:
     Type: String
     Default: 2be16ed5-24b8-4a21-b383-589018a524f6
@@ -43,5 +43,5 @@ Resources:
 
 Outputs:
   RoleArn:
-    Description: Value of the repository secret SERVER_SSH_ROLE_ARN in both repositories.
+    Description: Value of the repository secret SERVER_SSH_ROLE_ARN in FellowshipAnalyzer.
     Value: !GetAtt Role.Arn

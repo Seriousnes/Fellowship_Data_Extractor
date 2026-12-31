@@ -16,8 +16,6 @@ concurrency:
 
 env:
   IMAGE: ghcr.io/seriousnes/fellowship-codex
-  REMOTE: codex-deploy@foundry.seriousnes.com
-  INSTANCE: seriousnes
   SITE: https://codex.fellowshipanalyzer.com
   HEALTH_URL: https://codex.fellowshipanalyzer.com/health
   TEXTURES: ui
@@ -121,37 +119,12 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Assume the role for the server's firewall
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: ${{ secrets.SERVER_SSH_ROLE_ARN }}
-          aws-region: ${{ secrets.AWS_REGION }}
-
-      - name: Open port 22 to this runner
-        id: ssh
-        run: |
-          address=$(curl -fsS --retry 3 https://checkip.amazonaws.com)
-          rule="fromPort=22,toPort=22,protocol=tcp,cidrs=$address/32"
-          echo "rule=$rule" >> "$GITHUB_OUTPUT"
-          aws lightsail open-instance-public-ports --instance-name "$INSTANCE" --port-info "$rule" > /dev/null
-          deadline=$((SECONDS + 90))
-          until timeout 5 bash -c "exec 3<>/dev/tcp/${REMOTE#*@}/22" 2> /dev/null; do
-            if [ "$SECONDS" -ge "$deadline" ]; then echo "Port 22 did not open." >&2; exit 1; fi
-            sleep 3
-          done
-
-      - name: Open the connection to the server
+      # TrustedDeploy starts the previous container again when the new one does not answer 200 from /health.
+      - name: Deploy the container
         env:
-          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
-
-      - name: Write the environment
-        env:
+          DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.image.outputs.tag }}
           S3_BUCKET: ${{ secrets.S3_BUCKET }}
           S3_PUBLIC_URL: ${{ secrets.S3_PUBLIC_URL }}
           REGION: ${{ secrets.AWS_REGION }}
@@ -163,35 +136,23 @@ jobs:
           TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
           TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
           TURNSTILE_HOSTNAMES: codex.fellowshipanalyzer.com
+        # A site key with no secret key stops the codex at startup, so the three Turnstile settings are sent together.
         run: |
-          umask 077
-          {
-            printf 'S3__Bucket=%s\n' "$S3_BUCKET"
-            printf 'S3__PublicUrl=%s\n' "$S3_PUBLIC_URL"
-            printf 'AWS_REGION=%s\n' "$REGION"
-            printf 'AWS_ACCESS_KEY_ID=%s\n' "$KEY_ID"
-            printf 'AWS_SECRET_ACCESS_KEY=%s\n' "$SECRET"
-            printf 'GitHub__ClientId=%s\n' "$OAUTH_CLIENT_ID"
-            printf 'GitHub__ClientSecret=%s\n' "$OAUTH_CLIENT_SECRET"
-            printf 'GitHub__Owners=%s\n' "$OWNERS"
-            # A site key with no secret key stops the codex at startup, so the three keys are written together.
-            if [ -n "$TURNSTILE_SITE_KEY" ] && [ -n "$TURNSTILE_SECRET_KEY" ]; then
-              printf 'Turnstile__SiteKey=%s\n' "$TURNSTILE_SITE_KEY"
-              printf 'Turnstile__SecretKey=%s\n' "$TURNSTILE_SECRET_KEY"
-              printf 'Turnstile__Hostnames=%s\n' "$TURNSTILE_HOSTNAMES"
-            fi
-          } > codex.env
-          ssh -o BatchMode=yes "$REMOTE" compose "$(sha256sum < deploy/compose.yaml | cut -d' ' -f1)"
-          ssh -o BatchMode=yes "$REMOTE" env < codex.env
-          rm codex.env
-
-      - name: Pull the image and start the container
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ACTOR: ${{ github.actor }}
-          TAG: ${{ steps.image.outputs.tag }}
-        run: |
-          printf '%s' "$TOKEN" | ssh -o BatchMode=yes "$REMOTE" start "$TAG" "$ACTOR"
+          jq -n '{
+            Codex__Image: env.TAG,
+            S3__Bucket: env.S3_BUCKET,
+            S3__PublicUrl: env.S3_PUBLIC_URL,
+            AWS_REGION: env.REGION,
+            AWS_ACCESS_KEY_ID: env.KEY_ID,
+            AWS_SECRET_ACCESS_KEY: env.SECRET,
+            GitHub__ClientId: env.OAUTH_CLIENT_ID,
+            GitHub__ClientSecret: env.OAUTH_CLIENT_SECRET,
+            GitHub__Owners: env.OWNERS
+          } + if env.TURNSTILE_SITE_KEY != "" and env.TURNSTILE_SECRET_KEY != "" then {
+            Turnstile__SiteKey: env.TURNSTILE_SITE_KEY,
+            Turnstile__SecretKey: env.TURNSTILE_SECRET_KEY,
+            Turnstile__Hostnames: env.TURNSTILE_HOSTNAMES
+          } else {} end' | deploy/deploy-container.sh fellowship-codex "$TAG"
 
       - name: Wait for the codex to answer
         run: |
@@ -205,19 +166,7 @@ jobs:
             sleep 3
           done
           echo "The codex did not answer 200 from $HEALTH_URL within 120 seconds." >&2
-          ssh -o BatchMode=yes "$REMOTE" logs >&2
           exit 1
-
-      - name: Prune old images from the server
-        env:
-          TAG: ${{ steps.image.outputs.tag }}
-        run: ssh -o BatchMode=yes "$REMOTE" prune "$TAG"
-
-      - name: Close port 22 to this runner
-        if: ${{ always() && steps.ssh.outputs.rule }}
-        env:
-          RULE: ${{ steps.ssh.outputs.rule }}
-        run: aws lightsail close-instance-public-ports --instance-name "$INSTANCE" --port-info "$RULE" > /dev/null
 
   # A template with no change leaves the stack as it is. The stack keeps the parameter values it already has.
   infrastructure:

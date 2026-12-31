@@ -8,8 +8,9 @@ Description: >-
 Parameters:
   GitHubSubject:
     Type: String
-    Default: repo:Seriousnes@OWNER_ID/Fellowship_Data_Extractor@1324934754:ref:refs/heads/master
-    Description: Subject claim of the workflow's token. GitHub puts the owner id and the repository id in it.
+    Description: >-
+      Subject claim of the workflow's token, repo:OWNER@OWNER_ID/REPOSITORY@REPOSITORY_ID:ref:refs/heads/master.
+      gh api repos/OWNER/REPOSITORY prints both ids.
   OidcProviderArn:
     Type: String
     Default: ""
